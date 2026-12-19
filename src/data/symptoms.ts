@@ -1,5 +1,6 @@
+import { podcastFindings } from "./podcastSymptoms";
 import type { SymptomEntry } from "../types/symptom";
-import { markSymptomSourceChecked } from "./contentReview";
+import { prepareContent } from "./contentReview";
 
 const symptomEntrySeeds: SymptomEntry[] = [
   {
@@ -113,7 +114,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "Schwangerschaft mit Proteinurie"
     ],
     commonCauseIds: [
-      "diabetes-mellitus-entgleisung",
+      "diabetische-nephropathie",
       "hypertensive-nephropathie",
       "chronische-niereninsuffizienz",
       "orthostatische-proteinurie",
@@ -403,16 +404,18 @@ const symptomEntrySeeds: SymptomEntry[] = [
     ],
     commonCauseIds: [
       "herzinsuffizienz",
-      "asthma-copd",
+      "asthma",
+      "copd",
       "atemwegsinfekt-pneumonie",
-      "anaemie",
+      "eisenmangelanaemie",
+      "anaemie-chronische-entzuendung-ckd",
       "angststoerung-panikattacken"
     ],
     importantCauseIds: [
       "akutes-koronarsyndrom",
       "lungenembolie",
       "pneumothorax",
-      "tachyarrhythmie",
+      "tachyarrhythmie-bradyarrhythmie",
       "metabolische-azidose"
     ],
     rareButImportantCauseIds: [
@@ -501,12 +504,13 @@ const symptomEntrySeeds: SymptomEntry[] = [
     commonCauseIds: [
       "gastroenteritis-intraabdominelle-infektion",
       "arzneimittelnebenwirkung",
-      "reflux-gastritis-ulcus",
-      "migraene-vestibulaer",
+      "gastritis",
+      "vestibulaere-migraene",
       "schwangerschaft"
     ],
     importantCauseIds: [
       "diabetes-mellitus-entgleisung",
+      "diabetische-ketoazidose",
       "akutes-koronarsyndrom",
       "akutes-abdomen",
       "niereninsuffizienz-uraemie",
@@ -591,7 +595,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "anhaltende Tachykardie"
     ],
     commonCauseIds: [
-      "vorhofflimmern-vorhofflattern",
+      "vorhofflimmern",
       "extrasystolie",
       "angststoerung-panikattacken",
       "hyperthyreose",
@@ -601,7 +605,8 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "supraventrikulaere-tachykardie",
       "ventrikulaere-tachykardie",
       "akutes-koronarsyndrom",
-      "anaemie",
+      "eisenmangelanaemie",
+      "anaemie-chronische-entzuendung-ckd",
       "lungenembolie"
     ],
     rareButImportantCauseIds: [
@@ -696,7 +701,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "nephrogener-diabetes-insipidus",
       "lithium-induzierter-diabetes-insipidus",
       "hypokaliaemie",
-      "diabetes-mellitus-entgleisung"
+      "diabetische-ketoazidose"
     ],
     rareButImportantCauseIds: [
       "hypophysen-hypothalamus-laesion",
@@ -786,6 +791,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
     ],
     importantCauseIds: [
       "nebenniereninsuffizienz",
+      "steroid-nebenniereninsuffizienz",
       "hypothyreose",
       "niereninsuffizienz-uraemie",
       "atemwegsinfekt-pneumonie",
@@ -875,8 +881,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "primaerer-hyperparathyreoidismus",
       "malignomassoziierte-hyperkalzaemie",
       "thiazid-lithium-hyperkalzaemie",
-      "vitamin-d-intoxikation",
-      "chronische-niereninsuffizienz-mineralstoerung"
+      "vitamin-d-intoxikation"
     ],
     importantCauseIds: [
       "multiples-myelom",
@@ -966,7 +971,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
     commonCauseIds: [
       "schlafmangel-schlafstoerung",
       "depression",
-      "anaemie-eisenmangel",
+      "eisenmangelanaemie",
       "hypothyreose",
       "arzneimittelnebenwirkung"
     ],
@@ -1056,7 +1061,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "Synkope",
       "Hypotonie oder Schock",
       "neurologisches Defizit",
-      "reissender Schmerz in Rücken",
+      "reißender Schmerz mit Ausstrahlung in den Rücken",
       "akute Dyspnoe oder Hypoxie",
       "Fieber plus Thoraxschmerz"
     ],
@@ -1145,7 +1150,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
     ],
     commonCauseIds: [
       "chronische-niereninsuffizienz",
-      "diabetes-mellitus-entgleisung",
+      "diabetische-nephropathie",
       "hypertensive-nephropathie",
       "praerenales-aki-exsikkose",
       "medikamentoes-nephrotoxisch"
@@ -1324,7 +1329,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
     ],
     commonCauseIds: [
       "gastroenteritis-intraabdominelle-infektion",
-      "reflux-gastritis-ulcus",
+      "gastritis",
       "gallensteine-cholezystitis",
       "appendizitis",
       "pyelonephritis-harnwegsinfekt"
@@ -1412,6 +1417,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "tuberkulose",
       "haematologische-neoplasien",
       "systemischer-lupus-erythematodes",
+      "systemische-vaskulitis",
       "vaskulitis-polymyalgia-rheumatica"
     ],
     rareButImportantCauseIds: [
@@ -1627,7 +1633,8 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "schlaganfall-tia",
       "vestibularisneuritis",
       "tachyarrhythmie-bradyarrhythmie",
-      "anaemie",
+      "eisenmangelanaemie",
+      "anaemie-chronische-entzuendung-ckd",
       "hypoglykaemie"
     ],
     rareButImportantCauseIds: [
@@ -1673,4 +1680,4 @@ const symptomEntrySeeds: SymptomEntry[] = [
   }
 ];
 
-export const symptomEntries: SymptomEntry[] = symptomEntrySeeds.map(markSymptomSourceChecked);
+export const symptomEntries: SymptomEntry[] = [...symptomEntrySeeds, ...podcastFindings].filter(entry => entry.reviewStatus !== "draft").map(prepareContent);

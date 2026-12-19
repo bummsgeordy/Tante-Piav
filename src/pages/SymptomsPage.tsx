@@ -1,9 +1,10 @@
+import { PodcastLinks } from "../components/PodcastLinks";
 import { memo, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, ExternalLink } from "lucide-react";
-import { causes } from "../data/causes";
+import { causeById } from "../data/causes";
 import { symptomEntries } from "../data/symptoms";
 import { SearchBar } from "../components/SearchBar";
-import type { Cause, PiavCategory } from "../types/medical";
+import type { Cause, CauseCategory } from "../types/medical";
 import type { SymptomEntry, SymptomKind } from "../types/symptom";
 import { getCategoryLabel } from "../utils/getCategoryLabel";
 import { getSearchSuggestions } from "../utils/searchSuggestions";
@@ -14,7 +15,7 @@ interface SymptomsPageProps {
   selectedSymptomId: string | null;
   onQueryChange: (query: string) => void;
   onSelectCause: (cause: Cause) => void;
-  onSelectCategory: (category: PiavCategory) => void;
+  onSelectCategory: (category: CauseCategory) => void;
   onSelectSymptom: (entry: SymptomEntry) => void;
 }
 
@@ -26,7 +27,6 @@ const kindGroups: Array<{ kind: SymptomKind; title: string }> = [
   { kind: "befund", title: "Befunde" }
 ];
 
-const causeById = new Map(causes.map((cause) => [cause.id, cause]));
 
 export function SymptomsPage({
   query,
@@ -59,9 +59,11 @@ export function SymptomsPage({
         setExpandedKinds((current) => new Set([...current, selectedEntry.kind]));
         setExpandedSymptomIds((current) => new Set([...current, selectedEntry.id]));
       }
-      document
-        .getElementById(`symptom-${selectedSymptomId}`)
-        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      window.requestAnimationFrame(() => {
+        const target = document.getElementById(`symptom-${selectedSymptomId}`);
+        target?.scrollIntoView({ block: "start" });
+        target?.querySelector("button")?.focus({ preventScroll: true });
+      });
     });
 
     return () => window.cancelAnimationFrame(frame);
@@ -179,6 +181,7 @@ export function SymptomsPage({
           </div>
         ) : null}
 
+        {visibleKinds.length === 0 && <p role="status">Keine passenden Symptome oder Befunde.</p>}
         {kindGroups.map((group) => {
           const entries = grouped.get(group.kind) ?? [];
           if (entries.length === 0) {
@@ -207,9 +210,7 @@ export function SymptomsPage({
                   </span>
                   <span className="min-w-0">
                     <span className="block text-lg font-bold text-clinical-ink">{group.title}</span>
-                    <span className="block text-sm text-clinical-muted">
-                      {entries.length} Einträge
-                    </span>
+
                   </span>
                 </button>
                 <button
@@ -217,7 +218,7 @@ export function SymptomsPage({
                   onClick={() => toggleKind(group.kind)}
                   type="button"
                 >
-                  {entries.length} Einträge
+                  {entries.length} {entries.length === 1 ? "Eintrag" : "Einträge"}
                 </button>
               </header>
 
@@ -260,7 +261,7 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
   isExpanded: boolean;
   isActive: boolean;
   onSelectCause: (cause: Cause) => void;
-  onSelectCategory: (category: PiavCategory) => void;
+  onSelectCategory: (category: CauseCategory) => void;
   onSelectSymptom: (entry: SymptomEntry) => void;
   onToggle: (entry: SymptomEntry) => void;
 }) {
@@ -318,10 +319,12 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
                 Red Flags
               </h4>
               <p className="mt-1 text-xs leading-5 text-red-900">
-                {entry.redFlags.slice(0, 4).join(" · ")}
+                {entry.redFlags.join(" · ")}
               </p>
             </aside>
           </div>
+
+          <PodcastLinks kind="symptom" id={entry.id} />
 
           <div className="mt-3 grid gap-2 lg:grid-cols-3">
             <CauseColumn
@@ -340,7 +343,7 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
               causeIds={entry.rareButImportantCauseIds}
               onSelectCategory={onSelectCategory}
               onSelectCause={onSelectCause}
-              title="selten, aber gefährlich"
+              title="seltener, aber wichtig"
             />
           </div>
 
@@ -353,7 +356,7 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
                 Kontextabhängig und unvollständig; keine individuelle Diagnostikempfehlung.
               </p>
               <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-6 text-clinical-muted">
-                {entry.suggestedBasicWorkup.slice(0, 5).map((item) => (
+                {entry.suggestedBasicWorkup.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
@@ -372,8 +375,9 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
                   </button>
                 ))}
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {entry.sources.slice(0, 3).map((source) => (
+              <p className="mt-3 text-xs text-clinical-muted">Version {entry.contentVersion} · Fachprüfung ausstehend</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {entry.sources.map((source) => (
                   <a
                     className="inline-flex items-center gap-1 rounded-md border border-clinical-line px-2 py-1 text-xs font-medium text-clinical-accent hover:border-clinical-accent"
                     href={source.url}
@@ -402,7 +406,7 @@ function CauseColumn({
 }: {
   causeIds: string[];
   onSelectCause: (cause: Cause) => void;
-  onSelectCategory: (category: PiavCategory) => void;
+  onSelectCategory: (category: CauseCategory) => void;
   title: string;
 }) {
   return (
@@ -411,18 +415,12 @@ function CauseColumn({
         {title}
       </h4>
       <div className="mt-2 grid gap-1.5">
+        {!causeIds.some(id => causeById.has(id)) && (
+          <p className="text-sm text-clinical-muted">Noch keine ausgearbeitete Karte. Kein Ausschluss.</p>
+        )}
         {causeIds.map((id) => {
           const cause = causeById.get(id);
-          if (!cause) {
-            return (
-              <span
-                className="rounded-md bg-slate-50 px-2 py-1.5 text-xs leading-5 text-clinical-muted"
-                key={id}
-              >
-                {humanizeId(id)} · nicht quellengeprüfter Entwurf ausgeblendet
-              </span>
-            );
-          }
+          if (!cause) return null;
 
           return (
             <div className="rounded-md bg-clinical-surface p-2" key={cause.id}>
@@ -447,10 +445,3 @@ function CauseColumn({
     </section>
   );
 }
-
-const humanizeId = (id: string) =>
-  id
-    .replace(/ae/g, "ä")
-    .replace(/oe/g, "ö")
-    .replace(/ue/g, "ü")
-    .replace(/-/g, " ");

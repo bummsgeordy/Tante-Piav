@@ -1,15 +1,17 @@
-import { categories } from "../data/categories";
+import { categories, causeGroups } from "../data/categories";
 import { specialties } from "../data/specialties";
-import type { Frequency, PiavCategory, Specialty, Urgency } from "../types/medical";
+import type { CauseCategory, Frequency, PiavCategory, Specialty, Urgency } from "../types/medical";
 
-export const getCategoryLabel = (category: PiavCategory) =>
-  categories.find((item) => item.id === category)?.title ?? category;
+const labels = new Map(causeGroups.map(item => [item.id, item.title]));
+const specialtyLabels = new Map(specialties.map(item => [item.id, item.label]));
+
+export const getCategoryLabel = (category: CauseCategory) => labels.get(category) ?? category;
 
 export const getCategoryAcronym = (category: PiavCategory) =>
   categories.find((item) => item.id === category)?.acronym ?? "";
 
 export const getSpecialtyLabel = (specialty: Specialty) =>
-  specialties.find((item) => item.id === specialty)?.label ?? specialty;
+  specialtyLabels.get(specialty) ?? specialty;
 
 export const getFrequencyLabel = (frequency: Frequency) => {
   const labels: Record<Frequency, string> = {

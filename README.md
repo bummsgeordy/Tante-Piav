@@ -13,6 +13,64 @@ Das Akronym TANTE PIAV wurde durch Dres. Ingo Krenz und Andreas Klinge im Podcas
 - Der Begriff TANTE PIAV wird nicht als eigene Erfindung dieses Projekts dargestellt.
 - Logos oder geschützte Grafiken des Podcasts werden nicht verwendet.
 
+## Podcast und Gesamtliste
+
+Stand 19.12.2026: Der [RSS-Feed von Denkfabrik Medizin](https://denkfabrik-medizin.podigee.io/feed/mp3)
+enthielt die Folgen 1 bis 52 und einen Trailer. Unter **Podcast → Folgen** gibt es zu jedem Eintrag
+eine eigene Lernnotiz, einen Link zum Original und eine ausklappbare Fallauflösung bzw. ein Fazit.
+Die Suche berücksichtigt auch die Auflösung. Zeitmarken sind Näherungen und können je nach
+Ausgabe der Audiodatei abweichen.
+
+- **TANTE PIAV**: 19 Folgen mit ausdrücklichem Durchgang. Aufgeführt ist eine Auswahl der diskutierten Möglichkeiten, kein wörtliches Protokoll.
+- **Fall**: 11 weitere Fallfolgen mit eigener redaktioneller Zuordnung zum Schema.
+- **Übrige 22 Folgen und Trailer**: Methoden, Studien, Beobachtungen und Gespräche ohne erfundene Fallauflösung oder nachträglich unterstellten Akronym-Durchgang.
+
+**Podcast → Gesamtliste** ordnet die Beispiele aus der aktuellen Auswahl den neun Kategorien zu.
+Jeder Eintrag führt zur betreffenden Folge. Die Anzahl der Diskussionen sagt nichts über die
+medizinische Wahrscheinlichkeit aus. Die Fragen zum Denkweg beziehen auch die Methodenfolgen ein.
+Ein Beispiel zum Vergleichen: nach `Nachtschweiß` suchen und die Folgen 7, 41 und 43 öffnen.
+
+Grundlage sind die Folgenbeschreibungen und lokal automatisch erstellte deutsche Transkripte.
+Die betreffenden Gesprächsstellen wurden gezielt ausgewertet, nicht vollständig gegen das Audio
+abgehört. Fehler bei Verneinungen, Fachbegriffen und der Zuordnung bleiben möglich. Fallhypothesen,
+Ausgang und ergänzende Fachhinweise sind getrennt. Weder die Notizen noch die Synthese sind vom
+Podcast autorisiert oder klinisch freigegeben.
+
+### Abgleich mit den medizinischen Karten
+
+Der Abgleich ergänzt 217 Ursachen und 47 Symptome bzw. Befunde. Zusammen mit den
+bestehenden Karten stehen 299 Ursachen und 66 Symptome/Befunde zur Verfügung.
+51 Folgen haben redaktionelle Kartenbezüge. Der Trailer und der tiermedizinische Fall
+in Folge 32 bleiben als Lernnotizen erhalten, ohne Zuordnung zu humanmedizinischen Karten.
+
+- **Folge → Karte:** In der geöffneten Folge führen „Symptome & Befunde“ und „Ursachenkarten“ zu den verknüpften Einträgen. Auch Vergleichsdiagnosen und verworfene Hypothesen sind enthalten.
+- **Karte → Folge:** In der Detailansicht unter „Denkfabrik Medizin“ führen nummerierte Links zur Originalfolge. Die Audiowiedergabe ist extern und benötigt eine Internetverbindung.
+- **Beispiel:** „Blut im Urin“ führt unter anderem zu Folge 5 und zur IgA-Nephropathie. Diese war im ersten Fall eine Vermutung, keine histologisch gesicherte Diagnose.
+- **Grenzen:** Zuordnungen sind thematisch, kein vollständiger Wortindex. Eine Karte kann breiter sein als die konkrete Erwähnung. Mitbesprochene Erkrankungen werden nicht automatisch Ursachen eines Symptoms. Der Podcast ersetzt keine medizinische Quelle. Fachquellen stehen gesondert an der Karte.
+
+Die neun Buchstaben bleiben unverändert. „Weitere Perspektiven“ bündelt Differenzialdiagnosen ohne eindeutige Zuordnung, etwa neurologische und funktionelle Krankheitsbilder. Reihenfolge und Gruppierung sind Lernhilfen, keine verbindliche Klassifikation.
+
+### Lokaler Redaktionsablauf
+
+Für den Web-Build sind weder Audio noch MacWhisper nötig. Optional auf macOS mit Python 3,
+`curl`, `ffprobe` und der MacWhisper-CLI mit lokalem Parakeet-v3-Modell:
+
+```bash
+python3 scripts/podcast.py --refresh 52
+python3 scripts/podcast.py --check 52
+```
+
+Ohne Folgennummern verarbeitet das Skript alle Einträge im lokalen Feed (0 = Trailer).
+`--refresh` lädt den Feed neu. Bereits vorliegende Aufnahmen und Transkripte werden geprüft
+und weiterverwendet. `--check` prüft offline die Laufzeit sowie das Transkriptende, nicht den Inhalt.
+Bei einem Fehler die genannte Datei prüfen und nur bei Bedarf lokal ersetzen.
+Arbeitsdateien verbleiben in `.cache/denkfabrik/`. Niemals Audiodateien oder Volltranskripte
+in Git, `public/` oder Deployment-Artefakte aufnehmen. Die Projektlizenz gilt nicht für fremde
+Podcastinhalte. Es gibt keinen automatischen Upload und keine Live-Abfrage des Feeds in der App.
+
+Für neue Folgen zuerst die Originalquelle und Passagen prüfen, dann Metadaten und eigene
+Lernnotizen und explizite Karten-IDs in `src/data/podcastLinks.ts` zusammen ergänzen, den Datenstand aktualisieren und `npm run check` ausführen.
+
 ## Disclaimer
 
 Diese App ist eine Gedankenstütze.
@@ -93,6 +151,13 @@ Medizinische Inhalte liegen getrennt vom UI-Code in `src/data/`.
 - `src/data/contentAudit.ts`: maschinenlesbares Inventar sichtbarer und ausgeblendeter Inhalte
 - `src/data/referencedCauseCompletions.ts`: nicht veröffentlichte Referenzentwürfe
 - `src/data/symptoms.ts`: symptom-, befund- und labororientierte Einstiegsebene
+- `src/data/podcastFeed.json`: lokaler Stand der Folgennummern, Titel, Daten, Laufzeiten und Originallinks
+- `src/data/podcast.ts`: Lernnotizen, Fallausgänge, Kategorien, Fachhinweise und Synthese
+- `src/data/podcastComparisons.ts`: direkte Vergleiche von Fällen mit ähnlichen Leitsymptomen
+- `src/data/podcastCauses.ts`, `podcastSymptoms.ts`: klinische Ergänzungen, getrennt von den Episodennotizen
+- `src/data/podcastSources.ts`: medizinische Literatur und Abrufstand, keine kopierten Volltexte
+- `src/data/podcastLinks.ts`: getrennte Zuordnungen für Ursachen und Befunde, in beiden Richtungen verwendet
+- `src/utils/podcastSearch.ts`: lokale Suche in Lernnotizen, Krankheitsbildern, Symptomen und Suchvarianten
 - `src/data/sourceRegistry.ts`: zentrale, wiederverwendbare Quellenlinks
 - `src/data/specialties.ts`: Fachgebietsfilter
 - `src/data/roadmap.ts`: Roadmap-Daten
@@ -119,17 +184,16 @@ export type Urgency = "ambulant" | "zeitnah" | "notfall";
 
 ### Prüfstatus medizinischer Inhalte
 
-Cause- und Symptom-Datensätze können folgende Stati tragen:
+Cause- und Symptom-Datensätze können folgende Prüfstatus tragen:
 
 - `draft`: nicht individuell geprüft; in App, Suche und Trefferzahlen ausgeblendet
 - `source-checked`: Quellen redaktionell abgeglichen
 - `clinical-review-pending`: klinische Fachprüfung steht aus
 - `clinician-reviewed`: nur nach dokumentierter Prüfung durch medizinisch qualifizierte Personen
 
-Der aktuelle Codex-Quellenabgleich ist keine ärztliche Fachfreigabe. Sichtbare
-Detailkarten zeigen Inhaltsversion und Datum des letzten Quellenabgleichs. Alle
-automatisch aus IDs abgeleiteten Referenzkarten bleiben getrennte Entwürfe, bis
-sie individuell ausgearbeitet und geprüft wurden.
+Ein Quellenlink allein belegt keine Prüfung. Ohne individuell dokumentierten Abgleich
+weisen die ausgearbeiteten Karten auf die ausstehende Fachprüfung hin und erhalten
+kein pauschales Prüfdatum. Die Inhaltsversion ist kein Freigabedatum. Noch nicht ausgearbeitete Referenzen bleiben im Entwurfsinventar und sind nicht als Karten sichtbar. Die Tests prüfen IDs, Quellenangaben und Rückverweise, nicht die klinische Richtigkeit.
 
 ### Symptomorientierte Datenebene
 
@@ -141,7 +205,7 @@ sie individuell ausgearbeitet und geprüft wurden.
 
 Die Suche durchsucht Causes und SymptomEntries. Umlaute, Bindestriche, Groß-/Kleinschreibung und einfache deutsche Schreibvarianten werden über `normalizeSearchTerm.ts`, `synonymDictionary.ts`, SymptomEntry-Synonyme, Tags und `searchBoostTerms` abgefangen, z. B. `Hypertonie / hoher Blutdruck`, `Dyspnoe / Luftnot / Atemnot`, `Ödeme / Oedeme / Wassereinlagerung`, `Übelkeit / Uebelkeit / Nausea`.
 
-Die Seite `Symptome` gruppiert Einträge nach Symptom, Labor, Vitalparameter, Syndrom und Befund. Jeder Eintrag zeigt Ursachen in drei Spalten: häufig, wichtig / nicht verpassen und selten, aber gefährlich. Verknüpfte Causes öffnen die Cause-Detailkarte; TANTE-PIAV-Kategorien springen zurück in die App-Übersicht.
+Die Seite `Symptome` gruppiert Einträge nach Symptom, Labor, Vitalparameter, Syndrom und Befund. Jeder Eintrag zeigt Ursachen in drei Spalten: häufig, wichtig / nicht verpassen und seltener, aber wichtig. Verknüpfte Causes öffnen die Cause-Detailkarte; TANTE-PIAV-Kategorien springen zurück in die App-Übersicht.
 
 ## Quellen
 
@@ -190,8 +254,7 @@ Produktionsansicht. Sie ersetzen keine inhaltliche Prüfung durch Fachpersonen.
 
 ### Phase 2: Mehr Symptome, Befunde und Erkrankungen einpflegen
 
-- erste symptom- und befundorientierte Datenebene ist angelegt
-- symptomorientierte Einstiegsebene ergänzen
+- neue Podcastfälle mit den Symptomkarten verknüpfen und Fallauflösungen gegenhören
 - weitere häufige Beratungsanlässe und Leitsymptome einpflegen
 - mehr krankheits- und befundbezogene Suchbegriffe ergänzen
 - Synonyme, Umgangssprache und deutsche Schreibvarianten ausbauen

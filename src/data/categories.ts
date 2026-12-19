@@ -1,4 +1,4 @@
-import type { Category } from "../types/medical";
+import type { Category, CauseCategory } from "../types/medical";
 
 export const categories: Category[] = [
   {
@@ -72,5 +72,21 @@ export const categories: Category[] = [
     subtitle: "Ischämie, Embolie, Herz-Kreislauf",
     description:
       "Akute und chronische vaskuläre sowie kardiale Ursachen mit besonderem Blick auf zeitkritische Muster."
+  }
+];
+
+export interface CauseGroup {
+  id: CauseCategory;
+  title: string;
+  description: string;
+}
+
+// Keep the mnemonic at nine letters. Some differentials need an extra perspective.
+export const causeGroups: CauseGroup[] = [
+  ...categories,
+  {
+    id: "zusatz",
+    title: "Weitere Perspektiven",
+    description: "Neurologische, funktionelle und andere Ursachen ohne eindeutige Zuordnung zum Akronym."
   }
 ];

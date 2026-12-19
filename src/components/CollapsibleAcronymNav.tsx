@@ -1,8 +1,8 @@
 import { ChevronRight } from "lucide-react";
-import type { Category, PiavCategory } from "../types/medical";
+import type { Category, CauseCategory, PiavCategory } from "../types/medical";
 
 interface CollapsibleAcronymNavProps {
-  activeCategory: PiavCategory;
+  activeCategory: CauseCategory;
   categories: Category[];
   onSelect: (category: PiavCategory) => void;
 }
@@ -50,7 +50,7 @@ export function CollapsibleAcronymNav({
 }
 
 interface CollapsedAcronymRailProps {
-  activeCategory: PiavCategory;
+  activeCategory: CauseCategory;
   categories: Category[];
   isVisible: boolean;
   onSelect: (category: PiavCategory) => void;
@@ -69,7 +69,7 @@ export function CollapsedAcronymRail({
   return (
     <nav
       aria-label="TANTE PIAV reduzierte Abschnittsnavigation"
-      className={`${isDesktop ? "hidden lg:fixed lg:z-40 lg:flex lg:w-14 lg:flex-col lg:gap-2" : "fixed left-0 right-0 z-30 flex gap-1 overflow-x-auto border-y border-clinical-line bg-white/95 px-3 py-2 shadow-sm backdrop-blur sm:px-5 lg:hidden"} transition-[opacity,transform] duration-300 ease-out will-change-transform motion-reduce:transition-none ${
+      className={`${isDesktop ? "hidden lg:fixed lg:z-40 lg:flex lg:w-14 lg:flex-col lg:gap-1 lg:max-h-[calc(100dvh-var(--app-header-height)-1.5rem)] lg:overflow-y-auto" : "fixed left-0 right-0 z-30 grid grid-cols-9 gap-1 border-y border-clinical-line bg-white/95 px-3 py-2 shadow-sm backdrop-blur sm:px-5 lg:hidden"} transition-[opacity,transform] duration-300 ease-out will-change-transform motion-reduce:transition-none ${
         isVisible
           ? "pointer-events-auto translate-x-0 translate-y-0 scale-100 opacity-100"
           : "pointer-events-none -translate-y-3 scale-95 opacity-0 lg:-translate-x-8 lg:translate-y-0"
@@ -87,6 +87,7 @@ export function CollapsedAcronymRail({
       {categories.map((category, index) => (
         <button
           aria-label={`Zu ${category.title} springen`}
+          aria-current={activeCategory === category.id ? "location" : undefined}
           className="shrink-0 rounded-lg transition-transform duration-300 ease-out focus:outline-none focus:ring-4 focus:ring-teal-100 hover:scale-105 motion-reduce:transition-none"
           key={category.id}
           onClick={() => onSelect(category.id)}
@@ -114,7 +115,7 @@ function Letter({
   return (
     <span
       className={`flex shrink-0 items-center justify-center rounded-lg font-black text-white transition ${
-        compact ? "h-9 w-9 text-base sm:h-10 sm:w-10 lg:h-14 lg:w-14 lg:text-2xl" : "h-9 w-9 text-lg"
+        compact ? "mx-auto h-9 w-full max-w-10 text-base sm:h-10 lg:h-[clamp(2rem,calc((100dvh-var(--app-header-height)-4rem)/9),3.5rem)] lg:max-w-14 lg:text-xl" : "h-9 w-9 text-lg"
       } ${active ? "bg-clinical-accent" : "bg-clinical-ink"}`}
     >
       {category.acronym}

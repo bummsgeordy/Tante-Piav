@@ -9,6 +9,7 @@ export type PiavCategory =
   | "angeboren"
   | "vaskulaer-kardiovaskulaer";
 
+export type CauseCategory = PiavCategory | "zusatz";
 export type Frequency = "haeufig" | "relevant" | "selten";
 export type Urgency = "ambulant" | "zeitnah" | "notfall";
 export type ReviewStatus =
@@ -55,7 +56,7 @@ export interface SourceLink {
 export interface Cause {
   id: string;
   title: string;
-  category: PiavCategory;
+  category: CauseCategory;
   frequency: Frequency;
   urgency: Urgency;
   specialties: Specialty[];

@@ -1,38 +1,33 @@
-import { causes, draftCauses } from "./causes";
+import { causes, causeById, unpublishedCauses } from "./causes";
+import { referencedCauseIds } from "./referencedCauseCompletions";
 import { symptomEntries } from "./symptoms";
+import type { Cause } from "../types/medical";
+import type { SymptomEntry } from "../types/symptom";
 
-export interface ContentAuditRecord {
-  id: string;
-  kind: "cause" | "symptom";
-  status: "published" | "draft-hidden";
-  reviewStatus: string;
-  lastSourceReview?: string;
-  sourceCount: number;
-}
+export const draftIds = new Set([
+  ...referencedCauseIds.filter(id => !causeById.has(id)),
+  ...unpublishedCauses.map(cause => cause.id)
+]);
 
-export const contentAudit: ContentAuditRecord[] = [
-  ...causes.map((cause) => ({
-    id: cause.id,
-    kind: "cause" as const,
-    status: "published" as const,
-    reviewStatus: cause.reviewStatus ?? "clinical-review-pending",
-    lastSourceReview: cause.lastSourceReview,
-    sourceCount: cause.sources.length
-  })),
-  ...draftCauses.map((cause) => ({
-    id: cause.id,
-    kind: "cause" as const,
-    status: "draft-hidden" as const,
-    reviewStatus: cause.reviewStatus ?? "draft",
-    lastSourceReview: cause.lastSourceReview,
-    sourceCount: cause.sources.length
-  })),
-  ...symptomEntries.map((entry) => ({
+function published(entry: Cause | SymptomEntry) {
+  return {
     id: entry.id,
-    kind: "symptom" as const,
-    status: "published" as const,
-    reviewStatus: entry.reviewStatus ?? "clinical-review-pending",
+    kind: "urgency" in entry ? "cause" : "symptom",
+    status: "published",
+    reviewStatus: entry.reviewStatus,
+    priority: "urgency" in entry ? entry.urgency : entry.kind,
+    clinicalReviewPending: entry.reviewStatus !== "clinician-reviewed",
+    evidenceNotes: entry.evidenceNotes ?? [],
     lastSourceReview: entry.lastSourceReview,
     sourceCount: entry.sources.length
+  };
+}
+
+export const contentAudit = [
+  ...causes.map(published),
+  ...symptomEntries.map(published),
+  ...Array.from(draftIds, id => ({
+    id, kind: "cause", status: "draft-hidden", reviewStatus: "draft",
+    clinicalReviewPending: true, sourceCount: 0
   }))
 ];

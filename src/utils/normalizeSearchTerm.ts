@@ -2,6 +2,7 @@ import { canonicalSearchReplacements } from "./synonymDictionary";
 
 export const normalizeSearchTerm = (value: string) => {
   const normalized = value
+    .normalize("NFC")
     .toLocaleLowerCase("de-DE")
     .replace(/ä/g, "ae")
     .replace(/ö/g, "oe")
@@ -15,11 +16,11 @@ export const normalizeSearchTerm = (value: string) => {
     .replace(/\s+/g, " ")
     .trim();
 
-  return Object.entries(canonicalSearchReplacements).reduce(
-    (term, [variant, canonical]) =>
-      term.replace(new RegExp(`(^|\\s)${escapeRegExp(variant)}(?=\\s|$)`, "g"), `$1${canonical}`),
-    normalized
-  );
+  return normalized.replace(variants, (_, prefix, word) => prefix + canonicalSearchReplacements[word]);
 };
 
-const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// Keys in the dictionary contain only normalized letters, digits and spaces.
+const variants = new RegExp(
+  "(^|\\s)(" + Object.keys(canonicalSearchReplacements).sort((a,b) => b.length - a.length).join("|") + ")(?=\\s|$)",
+  "g"
+);

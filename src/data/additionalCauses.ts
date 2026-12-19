@@ -99,7 +99,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     shortDescription:
       "Chronisch reduzierte Nierenfunktion und/oder Zeichen von Nierenschädigung; eng verbunden mit Hypertonie, Diabetes, Proteinurie und kardiovaskulärem Risiko.",
     examples: ["diabetische Nephropathie", "hypertensive Nephropathie", "glomeruläre Erkrankungen"],
-    typicalClues: ["eGFR <60 über mindestens 3 Monate", "Albuminurie", "Hypertonie", "Anämie", "Elektrolytstörungen"],
+    typicalClues: ["Über mindestens drei Monate: eGFR unter 60 ml/min/1,73 m² oder Zeichen einer Nierenschädigung wie persistierende Albuminurie", "Hypertonie", "Anämie", "Elektrolytstörungen"],
     redFlags: ["rascher eGFR-Abfall", "Proteinurie plus Hämaturie", "Hyperkaliämie", "Überwässerung", "urämische Symptome"],
     relatedSymptoms: ["proteinurie", "hoher-blutdruck", "nierenschwaeche-egfr-abfall", "muedigkeit-leistungsknick", "gewichtszunahme-oedeme"],
     symptomEntryIds: ["proteinurie", "hoher-blutdruck", "nierenschwaeche-egfr-abfall", "muedigkeit-leistungsknick", "gewichtszunahme-oedeme"],
@@ -108,8 +108,13 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     hasMajorRedFlags: true,
     sources: [
       {
+        title: "National Kidney Foundation: Kriterien für CKD",
+        url: "https://www.kidney.org/what-criteria-ckd",
+        type: "sonstiges"
+      },
+      {
         title: "KDIGO 2024 CKD Guideline",
-        url: "https://kdigo.org/kdigo-announces-publication-of-2024-ckd-guideline/",
+        url: "https://kdigo.org/guidelines/ckd-evaluation-and-management/",
         type: "leitlinie",
         usage: "open-reference"
       },
@@ -568,21 +573,26 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   {
     id: "pseudohyperkaliaemie",
     title: "Pseudohyperkaliämie",
-    category: "toxisch-medikamentoes",
+    category: "endokrin-metabolisch",
     frequency: "relevant",
-    urgency: "ambulant",
+    urgency: "zeitnah",
     specialties: ["innere-medizin", "allgemeinmedizin", "nephrologie"],
     shortDescription:
-      "Falsch erhöhtes Kalium durch Präanalytik oder Zellzerfall in der Probe; muss vor riskanter Behandlung bedacht werden.",
+      "Messartefakt im Rahmen der Kaliumabklärung, keine Stoffwechselstörung. Ein stark erhöhter Kaliumwert erfordert auch bei Verdacht auf einen Messfehler sofortige Abklärung.",
     examples: ["Hämolyse der Probe", "starkes Faustballen", "Thrombozytose/Leukozytose"],
-    typicalClues: ["klinisch asymptomatisch", "normales EKG", "hämolytische Probe", "Diskrepanz zu Vorwerten"],
-    redFlags: ["trotzdem EKG-Veränderungen", "hoher Risikokontext", "echte Hyperkaliämie nicht sicher ausgeschlossen"],
+    typicalClues: ["hämolytische Probe", "Diskrepanz zu Vorwerten", "deutlich höheres Serumkalium als gleichzeitig gemessenes Plasmakalium"],
+    redFlags: ["stark erhöhter oder rasch steigender Kaliumwert", "EKG-Veränderungen", "Muskelschwäche oder Herzrhythmusstörungen"],
+    practicalNotes: ["Beschwerdefreiheit und ein unauffälliges EKG schließen eine echte Hyperkaliämie nicht aus.", "Bei Verdacht zeitgleich abgenommene Serum- und Lithium-Heparin-Plasmaproben zügig vergleichen. Die Notfallversorgung darf sich dadurch nicht verzögern."],
+    relatedCauses: ["hyperkaliaemie"],
     relatedSymptoms: ["hyperkaliaemie"],
     symptomEntryIds: ["hyperkaliaemie"],
     searchBoostTerms: ["Hämolyse Probe", "Präanalytik", "falsch erhöhtes Kalium"],
     tags: ["Pseudohyperkaliämie", "Kalium", "Präanalytik"],
     hasMajorRedFlags: true,
-    sources: [{ title: "AAFP: Potassium Disorders", url: "https://www.aafp.org/pubs/afp/issues/2023/0100/potassium-disorders-hypokalemia-hyperkalemia.html", type: "review" }]
+    sources: [
+      { title: "UK Kidney Association: Pseudohyperkaliämie, Abschnitt 15.3", url: "https://guidelines.ukkidney.org/hyperkalaemia/11-1-ii-hyperkalaemia-in-hospital/11-1-3-ii-hyperkalaemia-in-hospital-15-1-15-3/", type: "leitlinie" },
+      { title: "AAFP: Potassium Disorders", url: "https://www.aafp.org/pubs/afp/issues/2023/0100/potassium-disorders-hypokalemia-hyperkalemia.html", type: "review" }
+    ]
   },
   {
     id: "rhabdomyolyse",

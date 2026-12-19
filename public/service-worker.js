@@ -1,80 +1,39 @@
-const CACHE_PREFIX = "tante-piav-pwa-";
-const CACHE_VERSION = `${CACHE_PREFIX}v3-content-review`;
-const APP_SHELL = [
-  "./",
-  "./index.html",
-  "./manifest.webmanifest",
-  "./pwa-icon-192.png",
-  "./pwa-icon-512.png",
-  "./tante-piav-header.png"
-];
+const scope = self.registration.scope;
+const prefix = "tante-piav-pwa-" + scope + ":";
+const version = prefix + "__RELEASE__";
+const files = ["__FILES__"];
+const assets = new Set(files.map(file => new URL(file, scope).href));
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.addAll(APP_SHELL)));
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(version).then(cache =>
+    cache.addAll(Array.from(assets, url => new Request(url, { cache: "reload" })))
+  ));
 });
 
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_VERSION)
-            .map((key) => caches.delete(key))
-        )
-      )
-      .then(() => self.clients.claim())
-  );
+self.addEventListener("activate", event => {
+  event.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys
+      .filter(key => key.startsWith(prefix) && key !== version)
+      .map(key => caches.delete(key))))
+    .then(() => self.clients.claim()));
 });
 
-self.addEventListener("message", (event) => {
-  if (event.data?.type === "SKIP_WAITING") {
-    self.skipWaiting();
-  }
+self.addEventListener("message", event => {
+  if (event.data?.type === "SKIP_WAITING") event.waitUntil(self.skipWaiting());
 });
 
-self.addEventListener("fetch", (event) => {
+self.addEventListener("fetch", event => {
   const request = event.request;
-  if (request.method !== "GET") {
-    return;
-  }
+  if (request.method !== "GET" || !request.url.startsWith(scope)) return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) {
-    return;
-  }
+  url.search = "";
+  const index = new URL("index.html", scope).href;
+  const target = url.href === scope ? index : url.href;
+  if (!assets.has(target)) return;
 
-  if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then(async (response) => {
-          if (response.ok) {
-            const cache = await caches.open(CACHE_VERSION);
-            await cache.put("./", response.clone());
-          }
-          return response;
-        })
-        .catch(async () => {
-          const cache = await caches.open(CACHE_VERSION);
-          return (await cache.match("./")) || (await cache.match("./index.html"));
-        })
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.open(CACHE_VERSION).then(async (cache) => {
-      const cached = await cache.match(request);
-      if (cached) {
-        return cached;
-      }
-
-      const response = await fetch(request);
-      if (response.ok && response.type !== "opaque") {
-        await cache.put(request, response.clone());
-      }
-      return response;
-    })
-  );
+  // Never mix HTML from a waiting release with older cached chunks.
+  event.respondWith(caches.open(version)
+    .then(cache => cache.match(target))
+    .then(response => response || fetch(request)));
 });

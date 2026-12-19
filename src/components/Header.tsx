@@ -10,6 +10,7 @@ interface HeaderProps {
 const navItems: Array<{ id: PageId; label: string }> = [
   { id: "home", label: "App" },
   { id: "symptoms", label: "Symptome" },
+  { id: "podcast", label: "Podcast" },
   { id: "about", label: "Über" },
   { id: "roadmap", label: "Roadmap" }
 ];
@@ -52,30 +53,31 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
 
   return (
     <header
-      className="sticky top-0 z-30 border-b border-clinical-line bg-white/95 backdrop-blur"
+      className="sticky top-0 z-30 border-b border-clinical-line bg-white"
       ref={headerRef}
     >
-      <div className="mx-auto grid max-w-7xl gap-2 px-3 py-1 sm:grid-cols-[minmax(220px,1fr)_auto] sm:items-center sm:px-5 lg:grid-cols-[minmax(420px,1fr)_auto] lg:gap-4 lg:px-6">
+      <div className="mx-auto grid max-w-7xl gap-2 px-3 py-1 md:grid-cols-[minmax(0,1fr)_auto] md:items-center sm:px-5 lg:gap-4 lg:px-6">
         <button
           aria-label="Zur App-Startseite"
-          className="min-w-0 justify-self-stretch sm:justify-self-start"
+          className="min-w-0 justify-self-stretch md:justify-self-start"
           onClick={() => onNavigate("home")}
           type="button"
         >
           <img
             alt="Projektinterne TANTE-PIAV-Illustration"
-            className="h-20 w-full object-contain object-left sm:h-24 sm:w-[min(52vw,700px)] lg:h-28 lg:w-[min(58vw,820px)]"
+            className="h-20 w-full object-contain object-center md:object-left sm:h-24 lg:h-28"
             src={headerImageSrc}
           />
         </button>
 
         <nav
           aria-label="Hauptnavigation"
-          className="flex flex-wrap items-center gap-2 sm:justify-end"
+          className="flex flex-wrap items-center justify-between gap-y-1 md:justify-end lg:gap-1"
         >
           {navItems.map((item) => (
             <button
-              className={`rounded-md px-3 py-2 text-sm font-medium transition ${
+              aria-current={currentPage === item.id ? "page" : undefined}
+              className={`inline-flex min-h-10 items-center gap-1 rounded-md px-1 text-[13px] min-[370px]:px-1.5 sm:px-3 sm:text-sm font-medium transition ${
                 currentPage === item.id
                   ? "bg-clinical-ink text-white"
                   : "text-clinical-text hover:bg-slate-100"
@@ -84,18 +86,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
               onClick={() => onNavigate(item.id)}
               type="button"
             >
+              {item.id === "podcast" && <Podcast aria-hidden="true" size={16} className="hidden sm:block" />}
               {item.label}
             </button>
           ))}
-          <a
-            className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-clinical-text hover:bg-slate-100"
-            href="https://denkfabrikmedizin.de/"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <Podcast aria-hidden="true" size={16} />
-            Denkfabrik Medizin Podcast
-          </a>
         </nav>
       </div>
     </header>

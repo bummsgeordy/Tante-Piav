@@ -1,15 +1,17 @@
 import { ArrowLeft } from "lucide-react";
 import { useRef } from "react";
 import type { Cause } from "../types/medical";
+import type { SymptomEntry } from "../types/symptom";
 import { CauseDetail } from "../components/CauseDetail";
 
 interface CauseDetailPageProps {
+  onSelectSymptom: (entry: SymptomEntry) => void;
   cause: Cause;
   onClose: () => void;
   onSelectCause: (cause: Cause) => void;
 }
 
-export function CauseDetailPage({ cause, onClose, onSelectCause }: CauseDetailPageProps) {
+export function CauseDetailPage({ cause, onClose, onSelectCause, onSelectSymptom }: CauseDetailPageProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -71,9 +73,9 @@ export function CauseDetailPage({ cause, onClose, onSelectCause }: CauseDetailPa
           </div>
         </header>
 
-        <main className="min-h-0 flex-1 overflow-y-auto px-3 py-3 sm:px-5 lg:px-6">
-          <CauseDetail cause={cause} onSelectCause={onSelectCause} />
-        </main>
+        <div key={cause.id} className="min-h-0 flex-1 overflow-y-auto px-3 py-3 sm:px-5 lg:px-6">
+          <CauseDetail onSelectSymptom={onSelectSymptom} cause={cause} onSelectCause={onSelectCause} />
+        </div>
       </div>
     </div>
   );

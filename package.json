@@ -13,7 +13,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "test": "vitest run",
-    "validate:data": "vitest run src/data/contentIntegrity.test.ts",
+    "validate:data": "vitest run src/data",
     "check": "npm run lint && npm run test && npm run build",
     "audit": "npm audit --audit-level=high"
   },

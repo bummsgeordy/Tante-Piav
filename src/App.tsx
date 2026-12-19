@@ -4,10 +4,12 @@ import { Header } from "./components/Header";
 import { OfflineBanner } from "./components/OfflineBanner";
 import { UpdateBanner } from "./components/UpdateBanner";
 import { defaultFilters } from "./utils/filterCauses";
-import type { Cause, CauseFilters, PiavCategory } from "./types/medical";
+import type { Cause, CauseFilters, CauseCategory } from "./types/medical";
 import type { SymptomEntry } from "./types/symptom";
 import type { PageId } from "./types/navigation";
 import { HomePage } from "./pages/HomePage";
+
+const PodcastPage = lazy(() => import("./pages/PodcastPage"));
 
 const AboutPage = lazy(() =>
   import("./pages/AboutPage").then((module) => ({ default: module.AboutPage }))
@@ -22,17 +24,24 @@ const SymptomsPage = lazy(() =>
   import("./pages/SymptomsPage").then((module) => ({ default: module.SymptomsPage }))
 );
 
+function pageFromHash(): PageId {
+  const id = window.location.hash.slice(1);
+  return id === "podcast" || id === "symptoms" || id === "about" || id === "roadmap" ? id : "home";
+}
+
 export default function App() {
-  const [page, setPage] = useState<PageId>("home");
+  const [page, setPage] = useState<PageId>(pageFromHash);
+  const [comparison, setComparison] = useState("");
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState<CauseFilters>(defaultFilters);
   const [selectedCause, setSelectedCause] = useState<Cause | null>(null);
   const [selectedSymptomId, setSelectedSymptomId] = useState<string | null>(null);
+  const [targetCategory, setTargetCategory] = useState<CauseCategory | null>(null);
   const returnScrollY = useRef(0);
   const returnFocusElement = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [page]);
 
   useEffect(() => {
@@ -50,8 +59,28 @@ export default function App() {
 
   const navigate = useCallback((nextPage: PageId) => {
     setSelectedCause(null);
+    setTargetCategory(null);
+    setSelectedSymptomId(null);
+    setComparison("");
     setPage(nextPage);
   }, []);
+
+  useEffect(() => {
+    const handleHash = () => navigate(pageFromHash());
+    window.addEventListener("hashchange", handleHash);
+    return () => window.removeEventListener("hashchange", handleHash);
+  }, [navigate]);
+
+  useEffect(() => {
+    if (page !== pageFromHash()) {
+      window.history.pushState(null, "", page === "home" ? window.location.pathname : `#${page}`);
+    }
+  }, [page]);
+
+  const compareCases = (topic: string) => {
+    navigate("podcast");
+    setComparison(topic);
+  };
 
   const selectCause = useCallback((cause: Cause) => {
     if (!selectedCause) {
@@ -64,24 +93,23 @@ export default function App() {
 
   const selectSymptom = useCallback((entry: SymptomEntry) => {
     setSelectedCause(null);
+    setQuery("");
     setSelectedSymptomId(entry.id);
     setPage("symptoms");
   }, []);
 
-  const selectCategory = useCallback((category: PiavCategory) => {
+  const selectCategory = useCallback((category: CauseCategory) => {
     setSelectedCause(null);
+    setQuery("");
+    setFilters(defaultFilters);
+    setTargetCategory(category);
     setPage("home");
-    window.setTimeout(() => {
-      document
-        .getElementById(`section-${category}`)
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 0);
   }, []);
 
   const closeCauseDetail = useCallback(() => {
     setSelectedCause(null);
     window.requestAnimationFrame(() => {
-      window.scrollTo({ top: returnScrollY.current, behavior: "auto" });
+      window.scrollTo({ top: returnScrollY.current, behavior: "instant" });
       returnFocusElement.current?.focus({ preventScroll: true });
     });
   }, []);
@@ -93,7 +121,9 @@ export default function App() {
       <UpdateBanner />
       <div className="flex-1">
         <Suspense fallback={<PageLoader />}>
-          {page === "about" ? (
+          {page === "podcast" ? (
+            <PodcastPage onSelectCause={selectCause} comparison={comparison} onSelectSymptom={selectSymptom} onSelectCategory={selectCategory} />
+          ) : page === "about" ? (
             <AboutPage />
           ) : page === "roadmap" ? (
             <RoadmapPage />
@@ -108,6 +138,8 @@ export default function App() {
             />
           ) : (
             <HomePage
+              onCompare={compareCases}
+              targetCategory={targetCategory}
               filters={filters}
               onFiltersChange={setFilters}
               onQueryChange={setQuery}
@@ -122,6 +154,7 @@ export default function App() {
         <Suspense fallback={null}>
           <CauseDetailPage
             cause={selectedCause}
+            onSelectSymptom={selectSymptom}
             onClose={closeCauseDetail}
             onSelectCause={selectCause}
           />

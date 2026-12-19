@@ -1,8 +1,8 @@
+import { podcastCauses } from "./podcastCauses";
 import type { Cause, SourceLink } from "../types/medical";
 import { additionalCauseSeeds } from "./additionalCauses";
-import { markCauseDraft, markCauseSourceChecked } from "./contentReview";
+import { prepareContent } from "./contentReview";
 import { criticalCauseSeeds } from "./criticalCauseSeeds";
-import { referencedCauseCompletions } from "./referencedCauseCompletions";
 
 const awmf: SourceLink = {
   title: "AWMF Leitlinienregister",
@@ -80,7 +80,6 @@ const baseCauses: Cause[] = [
     typicalClues: ["Trauma-Ereignis", "Druckschmerz", "Belastungsschmerz", "Hämatom"],
     redFlags: ["Fehlstellung", "Durchblutungs- oder Sensibilitätsstörung", "Offene Fraktur"],
     relatedSymptoms: ["Schmerz", "Schwellung", "Bewegungseinschränkung", "Synkope"],
-    relatedCauses: ["osteoporose-fraktur", "nicht-akzidentelles-trauma"],
     sources: [awmf, msd],
     tags: ["sturz", "fraktur", "prellung", "orthopädie", "unfall"],
     hasMajorRedFlags: true
@@ -134,7 +133,7 @@ const baseCauses: Cause[] = [
     typicalClues: ["Bauchschmerz nach Unfall", "Abwehrspannung", "Flankenschmerz"],
     redFlags: ["Kreislaufinstabilität", "Peritonismus", "Synkope", "Makrohämaturie"],
     relatedSymptoms: ["Bauchschmerz", "Schwindel", "Hämaturie", "Übelkeit"],
-    relatedCauses: ["mesenterialischaemie", "pyelonephritis-harnwegsinfekt"],
+    relatedCauses: ["pyelonephritis-harnwegsinfekt"],
     sources: [awmf, msd],
     tags: ["bauchtrauma", "blutung", "milz", "leber", "hämaturie"],
     hasMajorRedFlags: true
@@ -188,7 +187,7 @@ const baseCauses: Cause[] = [
     typicalClues: ["Morgensteifigkeit", "Symmetrische MCP/PIP-Schwellung", "Erhöhte Entzündungswerte"],
     redFlags: ["Akut rotes heißes Einzelgelenk", "Fieber", "Neurologische Zeichen bei HWS-Beteiligung"],
     relatedSymptoms: ["Gelenkschmerz", "Müdigkeit", "Fieber", "Gewichtsverlust"],
-    relatedCauses: ["vaskulitiden", "sepsis"],
+    relatedCauses: ["sepsis"],
     sources: [awmf, nice, msd],
     tags: ["rheuma", "arthritis", "autoimmun", "gelenke"],
     hasMajorRedFlags: true
@@ -206,7 +205,7 @@ const baseCauses: Cause[] = [
     typicalClues: ["Photosensitivität", "Arthralgien", "Proteinurie", "Zytopenien"],
     redFlags: ["Akute Nierenfunktionseinschränkung", "Krampfanfall", "Thrombose", "Schwere Zytopenie"],
     relatedSymptoms: ["Müdigkeit", "Ausschlag", "Gelenkschmerz", "Fieber"],
-    relatedCauses: ["genetische-nierenerkrankungen", "venenthrombose"],
+    relatedCauses: ["genetische-nierenerkrankungen"],
     sources: [awmf, nice, msd],
     tags: ["sle", "lupus", "proteinurie", "autoimmun"],
     hasMajorRedFlags: true
@@ -278,7 +277,7 @@ const baseCauses: Cause[] = [
     typicalClues: ["Eisenmangelanämie", "Blut im Stuhl", "Neue Stuhlgewohnheitsänderung"],
     redFlags: ["Ileuszeichen", "Starke Blutung", "Ungewollter Gewichtsverlust"],
     relatedSymptoms: ["Anämie", "Bauchschmerz", "Gewichtsverlust", "Müdigkeit"],
-    relatedCauses: ["zoeliakie", "hereditaere-tumorsyndrome"],
+    relatedCauses: ["zoeliakie"],
     sources: [awmf, nice, msd],
     tags: ["darmkrebs", "anämie", "okkultes blut", "tumor"],
     hasMajorRedFlags: true
@@ -296,7 +295,7 @@ const baseCauses: Cause[] = [
     typicalClues: ["Knoten", "Einziehung", "Mamillensekretion", "Asymmetrie"],
     redFlags: ["Neu aufgetretener harter Knoten", "Entzündliche Brustveränderung", "Knochenschmerz mit Schwäche"],
     relatedSymptoms: ["Brustschmerz", "Gewichtsverlust", "Knochenschmerz", "Müdigkeit"],
-    relatedCauses: ["hereditaere-tumorsyndrome", "haematologische-neoplasien"],
+    relatedCauses: ["haematologische-neoplasien"],
     sources: [awmf, nice, msd],
     tags: ["brustkrebs", "mamma", "knoten", "tumor"],
     hasMajorRedFlags: true
@@ -656,7 +655,7 @@ const baseCauses: Cause[] = [
     typicalClues: ["Diarrhoe", "Erbrechen", "Fieber", "Lokaler Druckschmerz"],
     redFlags: ["Peritonismus", "Blutige Diarrhoe", "Dehydratation", "Sepsiszeichen"],
     relatedSymptoms: ["Bauchschmerz", "Fieber", "Erbrechen", "Diarrhoe"],
-    relatedCauses: ["abdominaltrauma", "mesenterialischaemie"],
+    relatedCauses: ["abdominaltrauma"],
     sources: [awmf, rki, nice],
     tags: ["gastroenteritis", "appendizitis", "divertikulitis", "bauch"],
     hasMajorRedFlags: true
@@ -746,7 +745,7 @@ const baseCauses: Cause[] = [
     typicalClues: ["Herzgeräusch", "Zyanose", "Belastungsintoleranz", "Bekannte Vorgeschichte"],
     redFlags: ["Synkope bei Belastung", "Zyanose", "Akute Herzinsuffizienz", "Arrhythmie"],
     relatedSymptoms: ["Dyspnoe", "Synkope", "Palpitationen", "Müdigkeit"],
-    relatedCauses: ["herzinsuffizienz", "rhythmusstoerungen"],
+    relatedCauses: ["herzinsuffizienz", "tachyarrhythmie-bradyarrhythmie"],
     sources: [esc, dgk, msd],
     tags: ["herzfehler", "angeboren", "zyanose", "herzgeräusch"],
     hasMajorRedFlags: true
@@ -764,7 +763,7 @@ const baseCauses: Cause[] = [
     typicalClues: ["Familienanamnese", "Hämatome", "OP-Blutungen", "Junge Thrombose"],
     redFlags: ["Intrakranielle Blutung", "Lungenembolie", "Schwere Blutung", "Schwangerschaftskomplikation"],
     relatedSymptoms: ["Blutung", "Anämie", "Dyspnoe", "Beinschwellung"],
-    relatedCauses: ["lungenembolie", "venenthrombose"],
+    relatedCauses: ["lungenembolie"],
     sources: [awmf, nice, msd],
     tags: ["gerinnung", "hämophilie", "thrombophilie", "blutung"],
     hasMajorRedFlags: true
@@ -818,7 +817,7 @@ const baseCauses: Cause[] = [
     typicalClues: ["FAST-Zeichen", "Akute Sprachstörung", "Hemiparese", "Gesichtsfeldstörung"],
     redFlags: ["Akutes neurologisches Defizit", "Bewusstseinsstörung", "Starker Vernichtungskopfschmerz"],
     relatedSymptoms: ["Schwindel", "Kopfschmerz", "Sprachstörung", "Lähmung"],
-    relatedCauses: ["schaedel-hirn-trauma", "vorhofflimmern"],
+    relatedCauses: ["schaedel-hirn-trauma", "tachyarrhythmie-bradyarrhythmie"],
     sources: [dgn, awmf, nice],
     tags: ["schlaganfall", "tia", "fast", "neurologie"],
     hasMajorRedFlags: true
@@ -836,7 +835,7 @@ const baseCauses: Cause[] = [
     typicalClues: ["Plötzliche Dyspnoe", "Pleuritischer Schmerz", "Beinschwellung", "Risikofaktoren"],
     redFlags: ["Synkope", "Hypotonie", "Hypoxie", "Rechtsherzbelastung"],
     relatedSymptoms: ["Dyspnoe", "Thoraxschmerz", "Synkope", "Beinschwellung"],
-    relatedCauses: ["venenthrombose", "angeborene-gerinnungsstoerungen"],
+    relatedCauses: ["angeborene-gerinnungsstoerungen"],
     sources: [esc, awmf, msd],
     tags: ["lungenembolie", "thrombose", "dyspnoe", "notfall"],
     hasMajorRedFlags: true
@@ -854,7 +853,7 @@ const baseCauses: Cause[] = [
     typicalClues: ["Belastungsdyspnoe", "Ödeme", "Orthopnoe", "Erhöhtes NT-proBNP"],
     redFlags: ["Lungenödem", "Ruhedyspnoe", "Hypotonie", "Zyanose"],
     relatedSymptoms: ["Dyspnoe", "Müdigkeit", "Beinschwellung", "Gewichtszunahme"],
-    relatedCauses: ["akutes-koronarsyndrom", "rhythmusstoerungen"],
+    relatedCauses: ["akutes-koronarsyndrom", "tachyarrhythmie-bradyarrhythmie"],
     sources: [esc, dgk, awmf],
     tags: ["herzinsuffizienz", "ödeme", "dyspnoe", "ntprobnp"],
     hasMajorRedFlags: true
@@ -940,11 +939,6 @@ const mergedCauses = causeAugmentations.reduce<Cause[]>((items, seed) => {
   return items;
 }, baseCauses);
 
-export const causes: Cause[] = mergedCauses.map(markCauseSourceChecked);
-
-// These IDs are referenced by symptom matrices, but their content was generated
-// heuristically. Keeping them separate prevents accidental publication or search hits.
-const publishedCauseIds = new Set(causes.map((cause) => cause.id));
-export const draftCauses: Cause[] = referencedCauseCompletions
-  .filter((cause) => !publishedCauseIds.has(cause.id))
-  .map(markCauseDraft);
+export const causes = [...mergedCauses, ...podcastCauses].filter(item => item.reviewStatus !== "draft").map(prepareContent);
+export const causeById = new Map(causes.map(cause => [cause.id, cause]));
+export const unpublishedCauses = mergedCauses.filter(item => item.reviewStatus === "draft");

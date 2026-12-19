@@ -25,16 +25,16 @@ export function FilterPanel({ filters, onFiltersChange }: FilterPanelProps) {
         </button>
       </div>
 
-      <div className="mt-2 grid gap-2 md:grid-cols-3">
+      <div className="mt-2 grid grid-cols-3 gap-1 sm:gap-2">
         <SpecialtyFilter
           onChange={(value) => update("specialty", value)}
           value={filters.specialty}
         />
 
-        <label className="block text-sm font-medium text-clinical-ink">
+        <label className="block min-w-0 text-xs sm:text-sm font-medium text-clinical-ink">
           Häufigkeit
           <select
-            className="mt-1 w-full rounded-md border border-clinical-line bg-white px-3 py-2 text-sm text-clinical-text outline-none focus:border-clinical-accent focus:ring-2 focus:ring-teal-100"
+            className="mt-1 w-full rounded-md border border-clinical-line bg-white px-1 py-2 text-sm text-clinical-text outline-none focus:border-clinical-accent focus:ring-2 focus:ring-teal-100"
             onChange={(event) => update("frequency", event.target.value as Frequency | "all")}
             value={filters.frequency}
           >
@@ -45,10 +45,10 @@ export function FilterPanel({ filters, onFiltersChange }: FilterPanelProps) {
           </select>
         </label>
 
-        <label className="block text-sm font-medium text-clinical-ink">
+        <label className="block min-w-0 text-xs sm:text-sm font-medium text-clinical-ink">
           Dringlichkeit
           <select
-            className="mt-1 w-full rounded-md border border-clinical-line bg-white px-3 py-2 text-sm text-clinical-text outline-none focus:border-clinical-accent focus:ring-2 focus:ring-teal-100"
+            className="mt-1 w-full rounded-md border border-clinical-line bg-white px-1 py-2 text-sm text-clinical-text outline-none focus:border-clinical-accent focus:ring-2 focus:ring-teal-100"
             onChange={(event) => update("urgency", event.target.value as Urgency | "all")}
             value={filters.urgency}
           >

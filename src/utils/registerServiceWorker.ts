@@ -30,7 +30,7 @@ export function registerServiceWorker() {
 
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible" && navigator.onLine) {
-          void registration.update();
+          void registration.update().catch(() => { /* Keep the installed version offline. */ });
         }
       });
     } catch (error) {
@@ -38,7 +38,12 @@ export function registerServiceWorker() {
     }
   });
 
+  let controlled = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!controlled) {
+      controlled = true;
+      return;
+    }
     if (!isReloading) {
       isReloading = true;
       window.location.reload();

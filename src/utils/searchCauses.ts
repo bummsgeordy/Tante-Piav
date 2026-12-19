@@ -1,6 +1,6 @@
 import Fuse from "fuse.js";
 import { specialties } from "../data/specialties";
-import { symptomEntries } from "../data/symptoms";
+import { getLinkedSymptomsForCause } from "./getLinkedSymptomsForCause";
 import type { Cause } from "../types/medical";
 import { getCategoryLabel } from "./getCategoryLabel";
 import { normalizeSearchTerm } from "./normalizeSearchTerm";
@@ -32,11 +32,13 @@ const enrichCause = (cause: Cause): SearchableCause => {
       cause.title,
       searchCategory,
       cause.shortDescription,
+      ...cause.examples,
+      ...cause.typicalClues,
       cause.tags.join(" "),
       cause.relatedSymptoms.join(" "),
       cause.searchBoostTerms?.join(" ") ?? "",
       cause.symptomEntryIds?.join(" ") ?? "",
-      getLinkedSymptomTerms(cause).join(" ")
+      getLinkedSymptomsForCause(cause).flatMap(entry => [entry.title, ...entry.synonyms]).join(" ")
     ].join(" ")
   );
   const normalizedText = normalizeSearchTerm(
@@ -100,21 +102,13 @@ export const searchCauses = (causes: Cause[], query: string) => {
   const { fuse, items } = getSearchIndex(causes);
   const byId = new Map<string, Cause>();
 
-  [trimmed, normalizeSearchTerm(trimmed)].forEach((queryVariant) => {
-    const normalizedVariant = normalizeSearchTerm(queryVariant);
-    if (!normalizedVariant) {
-      return;
-    }
+  const term = normalizeSearchTerm(trimmed);
+  if (!term) return [];
+  for (const item of items) {
+    if (item.normalizedText.includes(term)) byId.set(item.id, item);
+  }
 
-    items.forEach((item) => {
-      if (item.primaryNormalizedText.includes(normalizedVariant)) {
-        byId.set(item.id, item);
-      }
-    });
-
-  });
-
-  if (normalizeSearchTerm(trimmed).length >= 4 && byId.size < 12) {
+  if (term.length >= 5 && !byId.size) {
     fuse.search(trimmed).slice(0, 12).forEach((result) => {
       if ((result.score ?? 1) <= 0.24) {
         byId.set(result.item.id, result.item);
@@ -123,12 +117,4 @@ export const searchCauses = (causes: Cause[], query: string) => {
   }
 
   return Array.from(byId.values());
-};
-
-const getLinkedSymptomTerms = (cause: Cause) => {
-  const related = new Set([...(cause.symptomEntryIds ?? []), ...cause.relatedSymptoms]);
-
-  return symptomEntries
-    .filter((entry) => related.has(entry.id) || entry.commonCauseIds.includes(cause.id) || entry.importantCauseIds.includes(cause.id) || entry.rareButImportantCauseIds.includes(cause.id))
-    .flatMap((entry) => [entry.title, entry.kind, ...entry.synonyms, ...entry.tags]);
 };

@@ -1,6 +1,6 @@
 import { AttributionBox } from "../components/AttributionBox";
 import { DisclaimerBox } from "../components/DisclaimerBox";
-import { CONTENT_VERSION, LAST_SOURCE_REVIEW } from "../data/contentReview";
+import { CONTENT_VERSION } from "../data/contentReview";
 
 export function AboutPage() {
   return (
@@ -23,7 +23,7 @@ export function AboutPage() {
         <section className="rounded-lg border border-clinical-line bg-clinical-surface p-4">
           <h2 className="text-lg font-semibold text-clinical-ink">Datenstand und Prüfung</h2>
           <p className="mt-2 text-sm leading-6 text-clinical-muted">
-            Inhaltsversion {CONTENT_VERSION}, Quellenabgleich vom {formatDate(LAST_SOURCE_REVIEW)}.
+            Inhaltsversion {CONTENT_VERSION}. Quellenlinks allein belegen keine Einzelprüfung.
             Sichtbare Karten wurden redaktionell mit Quellen verknüpft. Eine klinische
             Fachprüfung durch qualifizierte Personen steht aus, sofern eine Karte nicht
             ausdrücklich anders gekennzeichnet ist. Automatisch erzeugte Entwürfe sind in
@@ -34,6 +34,3 @@ export function AboutPage() {
     </main>
   );
 }
-
-const formatDate = (value: string) =>
-  new Intl.DateTimeFormat("de-DE").format(new Date(`${value}T00:00:00`));

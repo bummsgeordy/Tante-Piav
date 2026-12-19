@@ -18,7 +18,7 @@ export const roadmap: RoadmapPhase[] = [
     phase: "Phase 2",
     title: "Mehr Symptome, Befunde und Erkrankungen einpflegen",
     items: [
-      "Symptomorientierte Einstiegsebene ergänzen",
+      "Neue Podcastfälle mit den Symptomkarten verknüpfen und Fallauflösungen gegenhören",
       "Weitere häufige Beratungsanlässe und Leitsymptome einpflegen",
       "Mehr krankheits- und befundbezogene Suchbegriffe ergänzen",
       "Synonyme, Umgangssprache und deutsche Schreibvarianten ausbauen",

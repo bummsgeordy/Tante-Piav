@@ -1,13 +1,13 @@
 import { ChevronDown, ChevronRight } from "lucide-react";
-import type { Category, Cause } from "../types/medical";
+import type { Cause } from "../types/medical";
+import type { CauseGroup } from "../data/categories";
 import type { SymptomEntry } from "../types/symptom";
 import { CauseCard } from "./CauseCard";
 
 interface GroupedCauseListProps {
-  categories: Category[];
+  categories: CauseGroup[];
   causesByCategory: Map<string, Cause[]>;
   expandedCategoryIds: Set<string>;
-  autoExpandMatchingCategories?: boolean;
   onCollapseAll: () => void;
   onExpandAll: () => void;
   onSelectCause: (cause: Cause) => void;
@@ -16,7 +16,6 @@ interface GroupedCauseListProps {
 }
 
 export function GroupedCauseList({
-  autoExpandMatchingCategories = false,
   categories,
   causesByCategory,
   expandedCategoryIds,
@@ -26,13 +25,7 @@ export function GroupedCauseList({
   onSelectSymptom,
   onToggleCategory
 }: GroupedCauseListProps) {
-  const isCategoryExpanded = (category: Category) => {
-    const categoryCauses = causesByCategory.get(category.id) ?? [];
-    return (
-      expandedCategoryIds.has(category.id) ||
-      (autoExpandMatchingCategories && categoryCauses.length > 0)
-    );
-  };
+  const isCategoryExpanded = (category: CauseGroup) => expandedCategoryIds.has(category.id);
 
   const hasExpandedCategory = categories.some(isCategoryExpanded);
 

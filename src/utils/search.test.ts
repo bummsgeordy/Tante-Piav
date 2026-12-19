@@ -33,6 +33,23 @@ describe("deutsche Suche", () => {
     }
   );
 
+  it.each([["Nachtschweiß", "Fieber"], ["AKI", "CKD"], ["Präsynkope", "Synkope"],
+    ["Bewusstlosigkeit", "Synkope"], ["Palpitationen", "Tachykardie"]])(
+    "setzt %s nicht mit %s gleich", (a, b) => {
+      expect(normalizeSearchTerm(a)).not.toBe(normalizeSearchTerm(b));
+    }
+  );
+
+  it.each([
+    ["Blut im Urin", "iga-nephropathie", "haematurie"],
+    ["Nachtschweiss", "lymphom", "nachtschweiss"],
+    ["Knotenrose", "sarkoidose-granulomatoese-erkrankung", "erythema-nodosum"],
+    ["Stuhl-Elastase", "exokrine-pankreasinsuffizienz", "stuhl-elastase"]
+  ])("verknüpft %s mit Ursache und Befund", (query, causeId, symptomId) => {
+    expect(searchCauses(causes, query).some(item => item.id === causeId)).toBe(true);
+    expect(searchSymptoms(symptomEntries, query).some(item => item.id === symptomId)).toBe(true);
+  });
+
   it("nimmt ausgeblendete Entwürfe nicht in die Suche auf", () => {
     expect(searchCauses(causes, "Castleman")).toHaveLength(0);
     expect(searchSymptoms(symptomEntries, "Castleman")).toHaveLength(0);

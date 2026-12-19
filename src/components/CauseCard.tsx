@@ -19,7 +19,7 @@ function CauseCardComponent({ cause, onSelect, onSelectSymptom }: CauseCardProps
       <div className="flex min-w-0 flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase leading-4 tracking-wide text-clinical-accent">
-            {getCategoryAcronym(cause.category)} - {getCategoryLabel(cause.category)}
+            {cause.category !== "zusatz" && `${getCategoryAcronym(cause.category)} - `}{getCategoryLabel(cause.category)}
           </p>
           <h3 className="mt-0.5 break-words text-sm font-bold leading-5 text-clinical-ink sm:text-base">
             {cause.title}

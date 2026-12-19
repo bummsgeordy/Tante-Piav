@@ -1,6 +1,8 @@
+import { PodcastLinks } from "./PodcastLinks";
 import { CircleCheck, Clock3, ExternalLink } from "lucide-react";
-import { causes } from "../data/causes";
+import { causeById } from "../data/causes";
 import type { Cause } from "../types/medical";
+import type { SymptomEntry } from "../types/symptom";
 import {
   getCategoryLabel,
   getFrequencyLabel,
@@ -8,16 +10,15 @@ import {
   getUrgencyLabel
 } from "../utils/getCategoryLabel";
 import { getLinkedSymptomsForCause } from "../utils/getLinkedSymptomsForCause";
-import { FrequencyBadge, RedFlagBadge, UrgencyBadge } from "./Badges";
 
-const causeById = new Map(causes.map((item) => [item.id, item]));
 
 interface CauseDetailProps {
+  onSelectSymptom: (entry: SymptomEntry) => void;
   cause: Cause;
   onSelectCause: (cause: Cause) => void;
 }
 
-export function CauseDetail({ cause, onSelectCause }: CauseDetailProps) {
+export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDetailProps) {
   const related = (cause.relatedCauses ?? [])
     .map((id) => causeById.get(id))
     .filter((item): item is Cause => Boolean(item));
@@ -35,12 +36,6 @@ export function CauseDetail({ cause, onSelectCause }: CauseDetailProps) {
             {cause.shortDescription}
           </p>
         </div>
-      </div>
-
-      <div className="mt-4 flex flex-wrap gap-2">
-        <FrequencyBadge frequency={cause.frequency} />
-        <UrgencyBadge urgency={cause.urgency} />
-        <RedFlagBadge major={cause.hasMajorRedFlags} />
       </div>
 
       <dl className="mt-5 grid gap-3 rounded-lg bg-clinical-surface p-4 text-sm sm:grid-cols-3">
@@ -73,7 +68,7 @@ export function CauseDetail({ cause, onSelectCause }: CauseDetailProps) {
         ) : null}
       </div>
 
-      <section className="mt-6">
+      {cause.tags.length > 0 && <section className="mt-6">
         <h3 className="text-base font-semibold text-clinical-ink">Tags</h3>
         <div className="mt-2 flex flex-wrap gap-2">
           {cause.tags.map((tag) => (
@@ -85,7 +80,9 @@ export function CauseDetail({ cause, onSelectCause }: CauseDetailProps) {
             </span>
           ))}
         </div>
-      </section>
+      </section>}
+
+      <PodcastLinks kind="cause" id={cause.id} />
 
       {linkedSymptoms.length > 0 ? (
         <section className="mt-6 rounded-lg border border-clinical-line bg-clinical-surface p-4">
@@ -94,12 +91,13 @@ export function CauseDetail({ cause, onSelectCause }: CauseDetailProps) {
           </h3>
           <div className="mt-2 flex flex-wrap gap-2">
             {linkedSymptoms.map((entry) => (
-              <span
+              <button
                 className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-clinical-accent"
                 key={entry.id}
+                type="button" onClick={() => onSelectSymptom(entry)}
               >
                 {entry.title}
-              </span>
+              </button>
             ))}
           </div>
         </section>
@@ -110,7 +108,7 @@ export function CauseDetail({ cause, onSelectCause }: CauseDetailProps) {
           <div>
             <h3 className="text-base font-semibold text-clinical-ink">Quellen und Datenstand</h3>
             <p className="mt-1 text-xs leading-5 text-clinical-muted">
-              Quellen redaktionell abgeglichen. Keine klinische Fachfreigabe und keine
+              Version {cause.contentVersion}. Keine klinische Fachfreigabe und keine
               individuelle Empfehlung.
             </p>
           </div>
@@ -174,7 +172,7 @@ function ReviewStatus({ cause }: { cause: Cause }) {
         <Clock3 aria-hidden="true" size={15} />
       )}
       <span>
-        {isClinicianReviewed ? "Klinisch geprüft" : "Klinische Prüfung ausstehend"} · {date}
+        {isClinicianReviewed ? "Klinisch geprüft" : "Klinische Prüfung ausstehend"} · Quellenprüfung: {date}
       </span>
     </div>
   );

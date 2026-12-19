@@ -111,21 +111,13 @@ export const searchSymptoms = (entries: SymptomEntry[], query: string) => {
   const { fuse, items } = getSearchIndex(entries);
   const byId = new Map<string, SymptomEntry>();
 
-  [trimmed, normalizeSearchTerm(trimmed)].forEach((queryVariant) => {
-    const normalizedVariant = normalizeSearchTerm(queryVariant);
-    if (!normalizedVariant) {
-      return;
-    }
+  const term = normalizeSearchTerm(trimmed);
+  if (!term) return [];
+  for (const item of items) {
+    if (item.normalizedText.includes(term)) byId.set(item.id, item);
+  }
 
-    items.forEach((item) => {
-      if (item.primaryNormalizedText.includes(normalizedVariant)) {
-        byId.set(item.id, item);
-      }
-    });
-
-  });
-
-  if (normalizeSearchTerm(trimmed).length >= 4 && byId.size < 6) {
+  if (term.length >= 5 && !byId.size) {
     fuse.search(trimmed).slice(0, 6).forEach((result) => {
       if ((result.score ?? 1) <= 0.24) {
         byId.set(result.item.id, result.item);

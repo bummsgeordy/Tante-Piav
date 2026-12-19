@@ -36,7 +36,7 @@ export const criticalCauseSeeds: Cause[] = [
     redFlags: ["EKG-Veränderungen", "Arrhythmie oder Synkope", "rasch ansteigendes Kalium", "schwere Nierenfunktionsstörung", "ausgeprägte Muskelschwäche"],
     relatedSymptoms: ["hyperkaliaemie", "nierenschwaeche-egfr-abfall", "palpitationen-tachykardie", "synkope-kollaps"],
     sources: [
-      { title: "UK Kidney Association: Hyperkalaemia Guideline 2023", url: "https://www.ukkidney.org/health-professionals/guidelines/treatment-acute-hyperkalaemia-adults-0", type: "leitlinie", usage: "open-reference" }
+      { title: "UK Kidney Association: Hyperkalaemia", url: "https://guidelines.ukkidney.org/hyperkalaemia/", type: "leitlinie" }
     ],
     tags: ["Hyperkaliämie", "Kalium hoch", "EKG", "CKD", "RAAS", "MRA"],
     hasMajorRedFlags: true,
@@ -160,7 +160,7 @@ export const criticalCauseSeeds: Cause[] = [
     ],
     tags: ["Subarachnoidalblutung", "Donnerschlagkopfschmerz", "SAB", "Aneurysma"],
     hasMajorRedFlags: true,
-    symptomEntryIds: ["kopfschmerz", "synkope-kollaps"]
+    symptomEntryIds: ["synkope-kollaps"]
   },
   {
     id: "hypertensiver-notfall",

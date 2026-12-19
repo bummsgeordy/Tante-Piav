@@ -1,1 +1,1 @@
-export type PageId = "home" | "symptoms" | "about" | "roadmap";
+export type PageId = "home" | "symptoms" | "podcast" | "about" | "roadmap";

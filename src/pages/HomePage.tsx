@@ -1,7 +1,9 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { categories } from "../data/categories";
+import { categories, causeGroups } from "../data/categories";
+import { ChevronRight, Headphones } from "lucide-react";
+import { comparisons } from "../data/podcastComparisons";
 import { causes } from "../data/causes";
-import type { Cause, CauseFilters, PiavCategory } from "../types/medical";
+import type { Cause, CauseFilters, CauseCategory, PiavCategory } from "../types/medical";
 import type { SymptomEntry } from "../types/symptom";
 import {
   CollapsedAcronymRail,
@@ -16,6 +18,8 @@ import { getSearchSuggestions } from "../utils/searchSuggestions";
 import { searchCauses } from "../utils/searchCauses";
 
 interface HomePageProps {
+  onCompare: (topic: string) => void;
+  targetCategory: CauseCategory | null;
   query: string;
   filters: CauseFilters;
   onQueryChange: (query: string) => void;
@@ -25,6 +29,8 @@ interface HomePageProps {
 }
 
 export function HomePage({
+  onCompare,
+  targetCategory,
   query,
   filters,
   onQueryChange,
@@ -32,9 +38,12 @@ export function HomePage({
   onSelectCause,
   onSelectSymptom
 }: HomePageProps) {
-  const [activeCategory, setActiveCategory] = useState<PiavCategory>(categories[0].id);
+  const [activeCategory, setActiveCategory] = useState<CauseCategory>(categories[0].id);
   const [isAcronymCollapsed, setIsAcronymCollapsed] = useState(false);
-  const [expandedCategoryIds, setExpandedCategoryIds] = useState<Set<PiavCategory>>(() => new Set());
+  const [expandedCategoryIds, setExpandedCategoryIds] = useState<Set<CauseCategory>>(
+    () => new Set(targetCategory ? [targetCategory] : [])
+  );
+  const [searchExpansion, setSearchExpansion] = useState<{key: string; ids: Set<CauseCategory>} | null>(null);
   const [headerHeight, setHeaderHeight] = useState(getHeaderHeight);
   const navigationTargetRef = useRef<PiavCategory | null>(null);
   const navigationUnlockTimerRef = useRef<number | null>(null);
@@ -48,8 +57,8 @@ export function HomePage({
   }, [deferredQuery, filters]);
 
   const causesByCategory = useMemo(() => {
-    const grouped = new Map<PiavCategory, Cause[]>();
-    categories.forEach((category) => grouped.set(category.id, []));
+    const grouped = new Map<CauseCategory, Cause[]>();
+    causeGroups.forEach((category) => grouped.set(category.id, []));
     visibleCauses.forEach((cause) => {
       grouped.get(cause.category)?.push(cause);
     });
@@ -57,7 +66,25 @@ export function HomePage({
   }, [visibleCauses]);
 
   const suggestions = useMemo(() => getSearchSuggestions(deferredQuery), [deferredQuery]);
-  const autoExpandMatchingCategories = hasActiveSearchContext && visibleCauses.length <= 80;
+  const expansionKey = JSON.stringify([deferredQuery, filters]);
+  const openIds = hasActiveSearchContext
+    ? searchExpansion?.key === expansionKey ? searchExpansion.ids
+      : new Set(visibleCauses.map(cause => cause.category))
+    : expandedCategoryIds;
+  const setOpenIds = (ids: Set<CauseCategory>) => {
+    if (hasActiveSearchContext) setSearchExpansion({key: expansionKey, ids});
+    else setExpandedCategoryIds(ids);
+  };
+
+  useEffect(() => {
+    if (!targetCategory) return;
+    const frame = requestAnimationFrame(() => {
+      const section = document.getElementById(`section-${targetCategory}`);
+      section?.scrollIntoView({ block: "start" });
+      section?.querySelector("button")?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [targetCategory]);
 
   useEffect(() => {
     const updateHeaderHeight = (event: Event) => {
@@ -83,7 +110,7 @@ export function HomePage({
         const isAtDocumentEnd =
           window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
         if (isAtDocumentEnd) {
-          setActiveCategory(categories[categories.length - 1].id);
+          setActiveCategory(causeGroups[causeGroups.length - 1].id);
           return;
         }
 
@@ -93,7 +120,7 @@ export function HomePage({
 
         const category = visibleEntries[0]?.target.getAttribute("data-category-id");
         if (category) {
-          setActiveCategory(category as PiavCategory);
+          setActiveCategory(category as CauseCategory);
         }
       },
       {
@@ -103,7 +130,7 @@ export function HomePage({
       }
     );
 
-    categories.forEach((category) => {
+    causeGroups.forEach((category) => {
       const section = document.getElementById(`section-${category.id}`);
       if (section) {
         observer.observe(section);
@@ -145,7 +172,7 @@ export function HomePage({
   const scrollToCategory = (category: PiavCategory) => {
     navigationTargetRef.current = category;
     setActiveCategory(category);
-    setExpandedCategoryIds((current) => new Set([...current, category]));
+    setOpenIds(new Set([...openIds, category]));
     window.setTimeout(() => {
       document
         .getElementById(`section-${category}`)
@@ -171,24 +198,18 @@ export function HomePage({
   );
 
   const toggleCategory = (category: string) => {
-    setExpandedCategoryIds((current) => {
-      const next = new Set(current);
-      const typedCategory = category as PiavCategory;
-      if (next.has(typedCategory)) {
-        next.delete(typedCategory);
-      } else {
-        next.add(typedCategory);
-      }
-      return next;
-    });
+    const next = new Set(openIds);
+    const id = category as CauseCategory;
+    if (!next.delete(id)) next.add(id);
+    setOpenIds(next);
   };
 
   const expandAllCategories = () => {
-    setExpandedCategoryIds(new Set(categories.map((category) => category.id)));
+    setOpenIds(new Set(causeGroups.map((category) => category.id)));
   };
 
   const collapseAllCategories = () => {
-    setExpandedCategoryIds(new Set());
+    setOpenIds(new Set());
   };
 
   const focusResults = () => {
@@ -218,7 +239,7 @@ export function HomePage({
         className="overflow-hidden border-b border-clinical-line bg-clinical-surface"
         id="app-start"
       >
-        <div className="mx-auto grid max-w-7xl gap-3 px-3 py-3 sm:px-5 lg:grid-cols-[minmax(360px,0.85fr)_minmax(520px,1.15fr)] lg:px-6">
+        <div className="mx-auto grid max-w-7xl gap-3 px-3 py-3 sm:px-5 lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.8fr)] lg:items-start lg:px-6">
           <div className="grid gap-3 lg:relative">
             <SearchBar
               onQueryChange={onQueryChange}
@@ -236,7 +257,27 @@ export function HomePage({
             <div aria-hidden="true" className="h-px" id="acronym-nav-collapse-sentinel" />
           </div>
 
-          <FilterPanel filters={filters} onFiltersChange={onFiltersChange} />
+          <div className="grid min-w-0 gap-5">
+            <FilterPanel filters={filters} onFiltersChange={onFiltersChange} />
+            <section className="hidden px-1 lg:block">
+              <h2 className="flex items-center gap-2 pb-2 text-base font-semibold text-clinical-ink">
+                <Headphones size={18} aria-hidden className="text-clinical-accent" />
+                Fälle aus dem Podcast vergleichen
+              </h2>
+              <div className="divide-y divide-clinical-line border-y border-clinical-line">
+                {comparisons.map(group => (
+                  <button type="button" key={group.title} onClick={() => onCompare(group.title)}
+                    className="flex w-full items-center gap-3 py-2.5 text-left hover:bg-teal-50">
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-bold text-clinical-accentDark">{group.title}</span>
+                      <span className="block text-sm leading-5 text-clinical-muted">{group.question}</span>
+                    </span>
+                    <ChevronRight size={17} aria-hidden className="text-clinical-muted" />
+                  </button>
+                ))}
+              </div>
+            </section>
+          </div>
         </div>
       </section>
 
@@ -274,10 +315,9 @@ export function HomePage({
           />
 
           <GroupedCauseList
-            autoExpandMatchingCategories={autoExpandMatchingCategories}
-            categories={categories}
+            categories={causeGroups}
             causesByCategory={causesByCategory}
-            expandedCategoryIds={expandedCategoryIds}
+            expandedCategoryIds={openIds}
             onCollapseAll={collapseAllCategories}
             onExpandAll={expandAllCategories}
             onSelectCause={onSelectCause}

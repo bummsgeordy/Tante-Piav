@@ -50,7 +50,6 @@ export const references = {
   diabetischerFussinfekt: source("NCBI Bookshelf: Diabetic foot infection: antimicrobial prescribing", "https://www.ncbi.nlm.nih.gov/books/NBK550101/", "review"),
   diarrhoeAkut: source("MSD Manual: Diarrhea", "https://www.msdmanuals.com/professional/gastrointestinal-disorders/symptoms-of-gastrointestinal-disorders/diarrhea", "manual"),
   dili: source("MSD Manual: Liver Injury Caused by Drugs", "https://www.msdmanuals.com/professional/hepatic-and-biliary-disorders/drugs-and-the-liver/liver-injury-caused-by-drugs", "manual"),
-  diuretika: source("NCBI Bookshelf: Thiazide Diuretics", "https://www.ncbi.nlm.nih.gov/books/NBK548680/", "review"),
   divertikulitis: source("MSD Manual: Colonic Diverticulitis", "https://www.msdmanuals.com/professional/gastrointestinal-disorders/diverticular-disease/colonic-diverticulitis", "manual"),
   duenneBasalmembran: source("NCBI Bookshelf: Thin Basement Membrane Nephropathy", "https://www.ncbi.nlm.nih.gov/books/NBK594234/", "review"),
   dysphagie: source("MSD Manual: Dysphagia", "https://www.msdmanuals.com/professional/gastrointestinal-disorders/esophageal-and-swallowing-disorders/dysphagia", "manual"),
@@ -194,7 +193,7 @@ export const references = {
   polyarthritis: source("AAFP: Polyarticular Joint Pain in Adults: Evaluation and Differential Diagnosis", "https://www.aafp.org/afp/2023/0100/polyarticular-joint-pain", "review"),
   polycythaemiaVera: source("MedlinePlus: Polycythemia vera", "https://medlineplus.gov/genetics/condition/polycythemia-vera/", "manual"),
   polyurie: source("MSD Manual: Polyuria", "https://www.msdmanuals.com/professional/nephrology/symptoms-of-nephrologic-disorders/polyuria", "manual"),
-  praetibialesMyxoedem: source("NCBI Bookshelf: Graves’ Disease: Complications", "https://www.ncbi.nlm.nih.gov/books/NBK285551/", "review"),
+  praetibialesMyxoedem: { title: "DermNet: Pretibial myxoedema", url: "https://dermnetnz.org/topics/pretibial-myxoedema", type: "manual", accessedAt: "2026-12-20" },
   prostatahyperplasie: source("MSD Manual: Benign Prostatic Hyperplasia", "https://www.msdmanuals.com/professional/genitourinary-disorders/benign-prostate-disease/benign-prostatic-hyperplasia", "manual"),
   prostatitis: source("MSD Manual: Prostatitis", "https://www.msdmanuals.com/professional/genitourinary-disorders/benign-prostate-disease/prostatitis", "manual"),
   protheseninfekt: source("MSD Manual: Prosthetic Joint Infectious Arthritis", "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/infections-of-joints-and-bones/prosthetic-joint-infectious-arthritis", "manual"),
@@ -217,7 +216,6 @@ export const references = {
   septischeArthritis: source("MSD Manual: Acute Infectious Arthritis", "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/infections-of-joints-and-bones/acute-infectious-arthritis", "manual"),
   septischeEmbolie: source("NCBI Bookshelf: Septic Embolism", "https://www.ncbi.nlm.nih.gov/books/NBK549827/", "review"),
   serositis: source("MSD Manual: Pleural Effusion", "https://www.msdmanuals.com/professional/pulmonary-disorders/mediastinal-and-pleural-disorders/pleural-effusion", "manual"),
-  siadh: source("MSD Manual: Syndrome of Inappropriate ADH Secretion (SIADH)", "https://www.msdmanuals.com/professional/nephrology/electrolyte-disorders/syndrome-of-inappropriate-adh-secretion-siadh", "manual"),
   sialadenitis: source("NCBI Bookshelf: Submandibular Sialadenitis and Sialadenosis", "https://www.ncbi.nlm.nih.gov/books/NBK562211/", "review"),
   sibo: source("MSD Manual: Small Intestinal Bacterial Overgrowth (SIBO)", "https://www.msdmanuals.com/professional/gastrointestinal-disorders/malabsorption-syndromes/small-intestinal-bacterial-overgrowth-sibo", "manual"),
   sjoegren: source("NCBI Bookshelf: Sjögren’s syndrome", "https://www.ncbi.nlm.nih.gov/books/NBK459485/", "review"),
@@ -249,6 +247,6 @@ export const references = {
   virushepatitis: source("MSD Manual: Overview of Acute Viral Hepatitis", "https://www.msdmanuals.com/professional/hepatic-and-biliary-disorders/hepatitis/overview-of-acute-viral-hepatitis", "manual"),
   vitaminDIntoxikation: source("MSD Manual: Vitamin D Toxicity", "https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency%2C-dependency%2C-and-toxicity/vitamin-d-toxicity", "manual"),
   vorhofflimmern: source("MSD Manual: Atrial Fibrillation", "https://www.msdmanuals.com/professional/cardiovascular-disorders/specific-cardiac-arrhythmias/atrial-fibrillation", "manual"),
-  wolframSyndrom: source("NCBI Bookshelf: WFS1 Spectrum Disorder", "https://www.ncbi.nlm.nih.gov/books/NBK4144/", "review"),
+  wolframSyndrom: { title: "MedlinePlus Genetics: Wolfram syndrome", url: "https://medlineplus.gov/genetics/condition/wolfram-syndrome/", type: "manual", accessedAt: "2026-12-20" },
   zystenleber: source("NCBI Bookshelf: Polycystic Liver Disease", "https://www.ncbi.nlm.nih.gov/books/NBK549882/", "review")
-};
+} satisfies Record<string, SourceLink>;

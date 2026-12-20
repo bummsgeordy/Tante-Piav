@@ -2,13 +2,15 @@ import { ChevronRight } from "lucide-react";
 import type { Category, CauseCategory, PiavCategory } from "../types/medical";
 
 interface CollapsibleAcronymNavProps {
-  activeCategory: CauseCategory;
+  activeCategory?: CauseCategory;
+  available: Set<CauseCategory>;
   categories: Category[];
   onSelect: (category: PiavCategory) => void;
 }
 
 export function CollapsibleAcronymNav({
   activeCategory,
+  available,
   categories,
   onSelect
 }: CollapsibleAcronymNavProps) {
@@ -21,9 +23,10 @@ export function CollapsibleAcronymNav({
       <div className="grid divide-y divide-clinical-line">
         {categories.map((category) => (
           <button
-            className={`group grid min-w-0 grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2 text-left transition hover:bg-teal-50 focus:outline-none focus:ring-4 focus:ring-inset focus:ring-teal-100 ${
+            className={`group disabled:opacity-50 grid min-w-0 grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2 text-left transition hover:bg-teal-50 focus:outline-none focus:ring-4 focus:ring-inset focus:ring-teal-100 ${
               activeCategory === category.id ? "bg-teal-50" : "bg-white"
             }`}
+            disabled={!available.has(category.id)}
             key={category.id}
             onClick={() => onSelect(category.id)}
             type="button"
@@ -50,7 +53,8 @@ export function CollapsibleAcronymNav({
 }
 
 interface CollapsedAcronymRailProps {
-  activeCategory: CauseCategory;
+  activeCategory?: CauseCategory;
+  available: Set<CauseCategory>;
   categories: Category[];
   isVisible: boolean;
   onSelect: (category: PiavCategory) => void;
@@ -59,6 +63,7 @@ interface CollapsedAcronymRailProps {
 
 export function CollapsedAcronymRail({
   activeCategory,
+  available,
   categories,
   isVisible,
   onSelect,
@@ -88,7 +93,8 @@ export function CollapsedAcronymRail({
         <button
           aria-label={`Zu ${category.title} springen`}
           aria-current={activeCategory === category.id ? "location" : undefined}
-          className="shrink-0 rounded-lg transition-transform duration-300 ease-out focus:outline-none focus:ring-4 focus:ring-teal-100 hover:scale-105 motion-reduce:transition-none"
+          className="shrink-0 disabled:opacity-40 rounded-lg transition-transform duration-300 ease-out focus:outline-none focus:ring-4 focus:ring-teal-100 hover:scale-105 motion-reduce:transition-none"
+          disabled={!available.has(category.id)}
           key={category.id}
           onClick={() => onSelect(category.id)}
           style={{ transitionDelay: isVisible ? `${index * 18}ms` : "0ms" }}

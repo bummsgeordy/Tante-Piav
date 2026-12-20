@@ -4,7 +4,23 @@ import { contentAudit, draftIds } from "./contentAudit";
 import { symptomEntries } from "./symptoms";
 
 const unique = (items: string[]) => new Set(items).size === items.length;
-const allKnownCauseIds = new Set([...causeById.keys(), ...draftIds]);
+const generalPortals = new Set([
+  "https://register.awmf.org",
+  "https://www.msdmanuals.com/professional",
+  "https://dgn.org",
+  "https://cks.nice.org.uk",
+  "https://www.endocrine.org/clinical-practice-guidelines",
+  "https://www.endokrinologie.net",
+  "https://diabetesjournals.org/care/issue",
+  "https://www.deutsche-diabetes-gesellschaft.de",
+  "https://www.who.int",
+  "https://www.rki.de",
+  "https://www.escardio.org/Guidelines",
+  "https://dgk.org",
+  "https://www.eurothyroid.com/guidelines",
+  "https://kdigo.org/guidelines"
+]);
+const date = /^\d{4}-\d{2}-\d{2}$/;
 
 describe("medizinische Datenintegrität", () => {
   it("verwendet eindeutige IDs und trennt veröffentlichte Karten von Entwürfen", () => {
@@ -28,14 +44,15 @@ describe("medizinische Datenintegrität", () => {
 
   });
 
-  it("verknüpft alle Symptom-Ursachen mit einer veröffentlichten Karte oder einem dokumentierten Entwurf", () => {
+  it("verknüpft alle Symptom-Ursachen mit einer veröffentlichten Karte", () => {
     symptomEntries.forEach((entry) => {
       const referencedIds = [
         ...entry.commonCauseIds,
         ...entry.importantCauseIds,
-        ...entry.rareButImportantCauseIds
+        ...entry.rareButImportantCauseIds,
+        ...(entry.mimicCauseIds ?? [])
       ];
-      referencedIds.forEach((id) => expect(allKnownCauseIds.has(id), `${entry.id}: ${id}`).toBe(true));
+      referencedIds.forEach((id) => expect(causeById.has(id), `${entry.id}: ${id}`).toBe(true));
     });
   });
 
@@ -46,7 +63,32 @@ describe("medizinische Datenintegrität", () => {
       for (const id of cause.relatedCauses ?? []) expect(causeById.has(id), cause.id + ": " + id).toBe(true);
     }
     for (const entry of symptomEntries) {
-      expect(unique([...entry.commonCauseIds, ...entry.importantCauseIds, ...entry.rareButImportantCauseIds]), entry.id).toBe(true);
+      expect(unique([...entry.commonCauseIds, ...entry.importantCauseIds, ...entry.rareButImportantCauseIds, ...(entry.mimicCauseIds ?? [])]), entry.id).toBe(true);
+    }
+  });
+
+  it("trennt konkrete Fachbelege, redaktionellen Abgleich und persönliche Freigabe", () => {
+    for (const card of [...causes, ...symptomEntries]) {
+      const urls = card.sources.map(s => s.url.replace(/\/$/, ""));
+      expect(unique(urls), card.id).toBe(true);
+      expect(urls.some(url => !generalPortals.has(url)), card.id).toBe(true);
+      if (card.lastSourceReview) expect(card.lastSourceReview).toMatch(date);
+      if (card.reviewStatus === "clinician-reviewed") {
+        expect(card.clinicalReview?.reviewer.trim(), card.id).toBeTruthy();
+        expect(card.clinicalReview?.reviewedAt).toMatch(date);
+        expect(card.clinicalReview?.contentVersion).toBe(card.contentVersion);
+        expect(card.lastSourceReview).toMatch(date);
+      }
+    }
+  });
+
+  it("belegt Notfallkonstellationen und trennt sie von der Grunddringlichkeit", () => {
+    for (const card of causes) {
+      if (card.urgency === "notfall") expect(card.emergencyWhen, card.id).toBeUndefined();
+      else if (!card.emergencyWhen) continue;
+      expect(card.hasMajorRedFlags && card.redFlags.length > 0, card.id).toBe(true);
+      expect(card.lastSourceReview, card.id).toMatch(date);
+      expect(card.sources.some(s => s.accessedAt && !generalPortals.has(s.url.replace(/\/$/, ""))), card.id).toBe(true);
     }
   });
 

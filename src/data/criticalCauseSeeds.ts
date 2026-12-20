@@ -1,8 +1,12 @@
+import { evidence, statPearls } from "./evidence";
 import type { Cause } from "../types/medical";
 
 export const criticalCauseSeeds: Cause[] = [
   {
     id: "akutes-nierenversagen",
+    lastSourceReview: "2026-12-20",
+    relatedCauses: ["postrenale-obstruktion", "praerenales-aki-exsikkose", "medikamentoes-nephrotoxisch"],
+    emergencyWhen: "Anurie, schwere Azidose oder Hyperkaliämie, Lungenödem oder urämische Komplikationen.",
     title: "Akute Nierenschädigung / AKI",
     category: "endokrin-metabolisch",
     frequency: "relevant",
@@ -14,20 +18,20 @@ export const criticalCauseSeeds: Cause[] = [
     typicalClues: ["Kreatininanstieg gegenüber Vorwerten", "Oligurie", "Exsikkose oder Überwässerung", "neue Medikamente oder Kontrastmittel", "Harnabflussstörung"],
     redFlags: ["Anurie", "Hyperkaliämie", "schwere Azidose", "Lungenödem", "urämische Symptome", "rasch progredienter Verlauf"],
     relatedSymptoms: ["nierenschwaeche-egfr-abfall", "hyperkaliaemie", "gewichtszunahme-oedeme"],
-    sources: [
-      { title: "NICE NG148: Acute kidney injury", url: "https://www.nice.org.uk/guidance/ng148", type: "leitlinie", usage: "open-reference" },
-      { title: "KDIGO: Acute Kidney Injury", url: "https://kdigo.org/guidelines/acute-kidney-injury/", type: "leitlinie", usage: "link-only" }
-    ],
+    sources: [evidence.aki, evidence.gfr],
     tags: ["AKI", "akute Nierenschädigung", "Kreatinin", "Oligurie", "postrenal"],
     hasMajorRedFlags: true,
     symptomEntryIds: ["nierenschwaeche-egfr-abfall", "hyperkaliaemie"]
   },
   {
     id: "hyperkaliaemie",
+    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Bei akuter Gefährdung EKG und erforderliche Kontrollmessung parallel veranlassen. Nicht erst einen Messfehler ausschließen."],
+    emergencyWhen: "Stark erhöhtes oder rasch ansteigendes Kalium, Symptome oder EKG-Veränderungen. Ein normales EKG entwarnt nicht.",
     title: "Hyperkaliämie",
     category: "endokrin-metabolisch",
     frequency: "relevant",
-    urgency: "notfall",
+    urgency: "zeitnah",
     specialties: ["nephrologie", "kardiologie", "innere-medizin", "allgemeinmedizin"],
     shortDescription:
       "Erhöhtes Serumkalium, häufig bei eingeschränkter Nierenfunktion, Medikamenteneffekten, Azidose oder Zellzerfall; Ausmaß, Dynamik und EKG bestimmen die Dringlichkeit.",
@@ -35,15 +39,16 @@ export const criticalCauseSeeds: Cause[] = [
     typicalClues: ["Nierenfunktionsstörung", "kaliumsteigernde Medikamente", "Muskelschwäche", "auffälliges EKG", "hämolytische Probe als mögliche Messstörung"],
     redFlags: ["EKG-Veränderungen", "Arrhythmie oder Synkope", "rasch ansteigendes Kalium", "schwere Nierenfunktionsstörung", "ausgeprägte Muskelschwäche"],
     relatedSymptoms: ["hyperkaliaemie", "nierenschwaeche-egfr-abfall", "palpitationen-tachykardie", "synkope-kollaps"],
-    sources: [
-      { title: "UK Kidney Association: Hyperkalaemia", url: "https://guidelines.ukkidney.org/hyperkalaemia/", type: "leitlinie" }
-    ],
+    sources: [evidence.potassium],
     tags: ["Hyperkaliämie", "Kalium hoch", "EKG", "CKD", "RAAS", "MRA"],
     hasMajorRedFlags: true,
     symptomEntryIds: ["hyperkaliaemie", "nierenschwaeche-egfr-abfall"]
   },
   {
     id: "hyponatriaemie",
+    lastSourceReview: "2026-12-20",
+    relatedCauses: ["siadh", "thiazid-induzierte-hyponatriaemie", "cerebral-salt-wasting"],
+    emergencyWhen: "Krampfanfall oder schwere Bewusstseinsstörung. Andere Ursachen parallel berücksichtigen.",
     title: "Hyponatriämie",
     category: "endokrin-metabolisch",
     frequency: "haeufig",
@@ -55,15 +60,15 @@ export const criticalCauseSeeds: Cause[] = [
     typicalClues: ["neue Medikamente", "Erbrechen oder Flüssigkeitsverlust", "pulmonale oder neurologische Erkrankung", "Ödeme", "Hypotonie"],
     redFlags: ["Krampfanfall", "Bewusstseinsstörung", "Somnolenz", "starke Kopfschmerzen oder Erbrechen", "rascher Natriumabfall"],
     relatedSymptoms: ["hyponatriaemie", "uebelkeit-erbrechen", "muedigkeit-leistungsknick"],
-    sources: [
-      { title: "European Clinical Practice Guideline: Hyponatraemia", url: "https://academic.oup.com/ejendo/article/170/3/G1/6668028", type: "leitlinie", usage: "open-reference" }
-    ],
+    sources: [evidence.sodium, statPearls("NBK470386", "Hyponatremia", "2026-06-19")],
     tags: ["Hyponatriämie", "Natrium niedrig", "SIADH", "Thiazid", "Polydipsie"],
     hasMajorRedFlags: true,
     symptomEntryIds: ["hyponatriaemie"]
   },
   {
     id: "hyperkalzaemie",
+    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Starke Erhöhung, Verwirrtheit, Rhythmusstörung oder akute Nierenschädigung.",
     title: "Hyperkalzämie",
     category: "endokrin-metabolisch",
     frequency: "relevant",
@@ -76,6 +81,7 @@ export const criticalCauseSeeds: Cause[] = [
     redFlags: ["Bewusstseinsstörung", "akute Nierenschädigung", "Arrhythmie", "deutliche Exsikkose", "rasch ansteigendes Calcium"],
     relatedSymptoms: ["hyperkalzaemie", "polyurie-polydipsie", "muedigkeit-leistungsknick", "gewichtsabnahme"],
     sources: [
+      statPearls("NBK430714", "Hypercalcemia", "2024-05-07"),
       { title: "Society for Endocrinology: Acute hypercalcaemia", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5314807/", type: "leitlinie", usage: "open-reference" }
     ],
     tags: ["Hyperkalzämie", "Calcium hoch", "Hyperparathyreoidismus", "Malignität"],
@@ -85,7 +91,7 @@ export const criticalCauseSeeds: Cause[] = [
   {
     id: "anaphylaxie",
     title: "Anaphylaxie",
-    category: "toxisch-medikamentoes",
+    category: "zusatz",
     frequency: "selten",
     urgency: "notfall",
     specialties: ["allgemeinmedizin", "innere-medizin", "pneumologie"],
@@ -95,7 +101,9 @@ export const criticalCauseSeeds: Cause[] = [
     typicalClues: ["plötzlicher Beginn nach möglichem Auslöser", "Urtikaria oder Angioödem", "Giemen oder Stridor", "Hypotonie", "gastrointestinale Beschwerden"],
     redFlags: ["Stridor oder Atemwegsödem", "schwere Dyspnoe", "Hypotonie oder Kollaps", "Bewusstseinsstörung", "rasch progredienter Verlauf"],
     relatedSymptoms: ["dyspnoe-luftnot", "synkope-kollaps", "uebelkeit-erbrechen"],
+    lastSourceReview: "2026-12-20",
     sources: [
+      statPearls("NBK482124", "Anaphylaxis", "2023-01-26"),
       { title: "AWMF S2k-Leitlinie Anaphylaxie", url: "https://register.awmf.org/de/leitlinien/detail/061-025", type: "leitlinie", usage: "link-only" }
     ],
     tags: ["Anaphylaxie", "Allergie", "Stridor", "Angioödem", "Schock"],
@@ -115,7 +123,9 @@ export const criticalCauseSeeds: Cause[] = [
     typicalClues: ["abrupter maximaler Schmerzbeginn", "Thorax- oder Rückenschmerz", "Puls- oder Blutdruckdifferenz", "Aortenaneurysma oder Bindegewebserkrankung"],
     redFlags: ["Schock", "neurologisches Defizit", "Synkope", "Extremitätenischämie", "neue Aortenklappeninsuffizienz"],
     relatedSymptoms: ["brustschmerz", "synkope-kollaps", "akuter-bauchschmerz"],
+    lastSourceReview: "2026-12-20",
     sources: [
+      statPearls("NBK441963", "Aortic Dissection", "2024-10-06"),
       { title: "2022 ACC/AHA Guideline for Aortic Disease", url: "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001106", type: "leitlinie", usage: "link-only" }
     ],
     tags: ["Aortendissektion", "akutes Aortensyndrom", "Thoraxschmerz", "Rückenschmerz"],
@@ -125,7 +135,7 @@ export const criticalCauseSeeds: Cause[] = [
   {
     id: "pneumothorax",
     title: "Pneumothorax",
-    category: "trauma",
+    category: "zusatz",
     frequency: "relevant",
     urgency: "notfall",
     specialties: ["pneumologie", "innere-medizin", "allgemeinmedizin"],
@@ -135,7 +145,9 @@ export const criticalCauseSeeds: Cause[] = [
     typicalClues: ["plötzlicher einseitiger Thoraxschmerz", "akute Dyspnoe", "einseitig abgeschwächtes Atemgeräusch", "Trauma oder Intervention"],
     redFlags: ["Hypotonie", "schwere Hypoxie", "zunehmende Atemnot", "einseitig fehlendes Atemgeräusch mit Kreislaufzeichen"],
     relatedSymptoms: ["brustschmerz", "dyspnoe-luftnot"],
+    lastSourceReview: "2026-12-20",
     sources: [
+      statPearls("NBK459302", "Spontaneous Pneumothorax", "2025-07-22"),
       { title: "British Thoracic Society: Pleural Disease Guideline", url: "https://www.brit-thoracic.org.uk/quality-improvement/guidelines/pleural-disease/", type: "leitlinie", usage: "link-only" }
     ],
     tags: ["Pneumothorax", "Spannungspneumothorax", "Dyspnoe", "Thoraxschmerz"],
@@ -154,8 +166,10 @@ export const criticalCauseSeeds: Cause[] = [
     examples: ["aneurysmatische Subarachnoidalblutung", "nichtaneurysmatische Subarachnoidalblutung"],
     typicalClues: ["Donnerschlagkopfschmerz", "Nackensteife", "Erbrechen", "kurze Bewusstlosigkeit", "neurologisches Defizit"],
     redFlags: ["plötzlich stärkster Kopfschmerz", "Bewusstseinsstörung", "Krampfanfall", "neurologisches Defizit", "Meningismus"],
-    relatedSymptoms: ["kopfschmerz", "synkope-kollaps", "uebelkeit-erbrechen"],
+    relatedSymptoms: ["kopfschmerzen", "synkope-kollaps", "uebelkeit-erbrechen"],
+    lastSourceReview: "2026-12-20",
     sources: [
+      statPearls("NBK441958", "Subarachnoid Hemorrhage", "2026-10-18"),
       { title: "AHA/ASA 2023 Guideline: Aneurysmal Subarachnoid Hemorrhage", url: "https://professional.heart.org/en/guidelines-statements/2023-guideline-for-the-management-of-patients-with-aneurysmal-subarachnoidstr0000000000000436", type: "leitlinie", usage: "link-only" }
     ],
     tags: ["Subarachnoidalblutung", "Donnerschlagkopfschmerz", "SAB", "Aneurysma"],
@@ -164,6 +178,8 @@ export const criticalCauseSeeds: Cause[] = [
   },
   {
     id: "hypertensiver-notfall",
+    lastSourceReview: "2026-12-20",
+    relatedCauses: ["praeeklampsie", "essenzielle-hypertonie"],
     title: "Hypertensiver Notfall",
     category: "vaskulaer-kardiovaskulaer",
     frequency: "selten",
@@ -175,9 +191,7 @@ export const criticalCauseSeeds: Cause[] = [
     typicalClues: ["sehr hoher Blutdruck", "neurologische Symptome", "Thoraxschmerz", "Dyspnoe", "akute Nierenfunktionsverschlechterung"],
     redFlags: ["neurologisches Defizit oder Bewusstseinsstörung", "Thoraxschmerz", "akute Dyspnoe oder Lungenödem", "Aortensyndrom", "akute Nierenschädigung", "Schwangerschaft"],
     relatedSymptoms: ["hoher-blutdruck", "brustschmerz", "dyspnoe-luftnot", "nierenschwaeche-egfr-abfall"],
-    sources: [
-      { title: "Nationale VersorgungsLeitlinie Hypertonie", url: "https://www.leitlinien.de/themen/hypertonie", type: "leitlinie", usage: "open-reference" }
-    ],
+    sources: [evidence.bp, evidence.preeclampsia],
     tags: ["hypertensiver Notfall", "Blutdruck", "Organschaden", "hypertensive Krise"],
     hasMajorRedFlags: true,
     symptomEntryIds: ["hoher-blutdruck"]

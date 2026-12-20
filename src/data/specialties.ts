@@ -9,6 +9,7 @@ export const specialties: SpecialtyOption[] = [
   { id: "nephrologie", label: "Nephrologie" },
   { id: "pneumologie", label: "Pneumologie" },
   { id: "gastroenterologie", label: "Gastroenterologie" },
+  { id: "hno", label: "Hals-Nasen-Ohren-Heilkunde" },
   { id: "neurologie", label: "Neurologie" },
   { id: "rheumatologie", label: "Rheumatologie" },
   { id: "onkologie", label: "Onkologie" },

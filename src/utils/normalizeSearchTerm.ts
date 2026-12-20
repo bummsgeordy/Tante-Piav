@@ -11,9 +11,7 @@ export const normalizeSearchTerm = (value: string) => {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/['’`´]/g, "")
-    .replace(/[‐‑‒–—−-]/g, " ")
-    .replace(/[+/_,;:()[\]{}]/g, " ")
-    .replace(/\s+/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
   return normalized.replace(variants, (_, prefix, word) => prefix + canonicalSearchReplacements[word]);

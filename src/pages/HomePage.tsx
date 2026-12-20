@@ -15,7 +15,7 @@ import { SearchBar } from "../components/SearchBar";
 import { SearchContextBar } from "../components/SearchContextBar";
 import { defaultFilters, filterCauses } from "../utils/filterCauses";
 import { getSearchSuggestions } from "../utils/searchSuggestions";
-import { searchCauses } from "../utils/searchCauses";
+import { findCauses } from "../utils/searchCauses";
 
 interface HomePageProps {
   onCompare: (topic: string) => void;
@@ -51,11 +51,21 @@ export function HomePage({
   const activeFilterCount = getActiveFilterCount(filters);
   const hasActiveSearchContext = deferredQuery.trim().length > 0 || activeFilterCount > 0;
 
+  const search = useMemo(() => findCauses(causes, deferredQuery), [deferredQuery]);
   const visibleCauses = useMemo(() => {
-    const searched = searchCauses(causes, deferredQuery);
-    return sortByClinicalPriority(filterCauses(searched, filters));
-  }, [deferredQuery, filters]);
+    const results = filterCauses(search.results, filters);
+    return deferredQuery.trim() ? results : sortByClinicalPriority(results);
+  }, [deferredQuery, filters, search]);
 
+  const resultGroups = useMemo(() => {
+    if (!hasActiveSearchContext) return causeGroups;
+    const ids = [...new Set(visibleCauses.map(cause => cause.category))];
+    const groups = causeGroups.filter(group => ids.includes(group.id));
+    return deferredQuery.trim() ? groups.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id)) : groups;
+  }, [visibleCauses, hasActiveSearchContext, deferredQuery]);
+  const available = useMemo(() => new Set(resultGroups.map(group => group.id)), [resultGroups]);
+
+  const currentCategory = available.has(activeCategory) ? activeCategory : resultGroups[0]?.id;
   const causesByCategory = useMemo(() => {
     const grouped = new Map<CauseCategory, Cause[]>();
     causeGroups.forEach((category) => grouped.set(category.id, []));
@@ -109,8 +119,8 @@ export function HomePage({
 
         const isAtDocumentEnd =
           window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-        if (isAtDocumentEnd) {
-          setActiveCategory(causeGroups[causeGroups.length - 1].id);
+        if (isAtDocumentEnd && resultGroups.length) {
+          setActiveCategory(resultGroups[resultGroups.length - 1].id);
           return;
         }
 
@@ -130,7 +140,7 @@ export function HomePage({
       }
     );
 
-    causeGroups.forEach((category) => {
+    resultGroups.forEach((category) => {
       const section = document.getElementById(`section-${category.id}`);
       if (section) {
         observer.observe(section);
@@ -138,7 +148,7 @@ export function HomePage({
     });
 
     return () => observer.disconnect();
-  }, [headerHeight, visibleCauses.length]);
+  }, [headerHeight, resultGroups]);
 
   useEffect(() => {
     let observer: IntersectionObserver | null = null;
@@ -205,7 +215,7 @@ export function HomePage({
   };
 
   const expandAllCategories = () => {
-    setOpenIds(new Set(causeGroups.map((category) => category.id)));
+    setOpenIds(available);
   };
 
   const collapseAllCategories = () => {
@@ -250,7 +260,8 @@ export function HomePage({
               suggestions={suggestions}
             />
             <CollapsibleAcronymNav
-              activeCategory={activeCategory}
+              activeCategory={currentCategory}
+              available={available}
               categories={categories}
               onSelect={scrollToCategory}
             />
@@ -289,7 +300,8 @@ export function HomePage({
       >
         <div className="relative hidden lg:block">
           <CollapsedAcronymRail
-            activeCategory={activeCategory}
+            activeCategory={currentCategory}
+            available={available}
             categories={categories}
             isVisible={isAcronymCollapsed}
             onSelect={scrollToCategory}
@@ -299,7 +311,8 @@ export function HomePage({
 
         <div className="min-w-0 flex-1">
           <CollapsedAcronymRail
-            activeCategory={activeCategory}
+            activeCategory={currentCategory}
+            available={available}
             categories={categories}
             isVisible={isAcronymCollapsed}
             onSelect={scrollToCategory}
@@ -315,7 +328,9 @@ export function HomePage({
           />
 
           <GroupedCauseList
-            categories={causeGroups}
+            categories={resultGroups}
+            labels={search.labels}
+            emergencies={filters.urgency === "notfall"}
             causesByCategory={causesByCategory}
             expandedCategoryIds={openIds}
             onCollapseAll={collapseAllCategories}

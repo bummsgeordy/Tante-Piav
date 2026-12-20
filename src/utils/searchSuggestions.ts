@@ -4,7 +4,8 @@ import { specialties } from "../data/specialties";
 import { symptomEntries } from "../data/symptoms";
 import type { SymptomKind } from "../types/symptom";
 import { normalizeSearchTerm } from "./normalizeSearchTerm";
-import { synonymGroups } from "./searchSynonyms";
+import { abbreviations } from "./synonymDictionary";
+import { searchMatcher } from "./searchSynonyms";
 
 export type SearchSuggestionKind =
   | "Ursache"
@@ -43,9 +44,10 @@ const getSuggestionTerms = () => {
   }
 
   const terms = new Map<string, IndexedSuggestion>();
+  const symptomIds = new Set(symptomEntries.map(entry => entry.id));
   const addTerm = (value: string, kind: SearchSuggestionKind, priority: number) => {
-    const term = value.trim();
-    const normalized = normalizeSearchTerm(term);
+    const normalized = normalizeSearchTerm(value);
+    const term = abbreviations.has(normalized) ? value.trim().toUpperCase() : value.trim();
     if (term.length < 3 || !normalized) {
       return;
     }
@@ -58,14 +60,16 @@ const getSuggestionTerms = () => {
 
   categories.forEach((category) => {
     addTerm(category.title, "Kategorie", 2);
-    addTerm(category.subtitle, "Suchbegriff", 7);
   });
   specialties.forEach((specialty) => addTerm(specialty.label, "Fachgebiet", 5));
 
   causes.forEach((cause) => {
     addTerm(cause.title, "Ursache", 0);
+    cause.synonyms?.forEach(name => addTerm(name, "Ursache", 1));
     cause.tags.forEach((tag) => addTerm(tag, "Suchbegriff", 6));
-    cause.relatedSymptoms.forEach((symptom) => addTerm(symptom, "Suchbegriff", 5));
+    cause.relatedSymptoms.forEach(symptom => {
+      if (!symptomIds.has(symptom)) addTerm(symptom, "Suchbegriff", 5);
+    });
     cause.redFlags.forEach((redFlag) => addTerm(redFlag, "Suchbegriff", 8));
     cause.examples.forEach((example) => addTerm(example, "Suchbegriff", 7));
     cause.searchBoostTerms?.forEach((term) => addTerm(term, "Suchbegriff", 4));
@@ -78,7 +82,6 @@ const getSuggestionTerms = () => {
     entry.tags.forEach((tag) => addTerm(tag, "Suchbegriff", 5));
   });
 
-  synonymGroups.flat().forEach((synonym) => addTerm(synonym, "Suchbegriff", 6));
   cachedSuggestionTerms = Array.from(terms.values());
   return cachedSuggestionTerms;
 };
@@ -89,9 +92,15 @@ export const getSearchSuggestions = (query: string, limit = 8): SearchSuggestion
     return [];
   }
 
-  return getSuggestionTerms()
-    .filter(({ normalized }) => normalized.includes(normalizedQuery))
+  const matches = searchMatcher(normalizedQuery);
+  const meaning = abbreviations.get(normalizedQuery);
+  const terms = getSuggestionTerms().filter(({ normalized }) => matches(normalized));
+  if (meaning && !terms.some(item => item.term === meaning)) {
+    terms.push({ term: meaning, kind: "Suchbegriff", normalized: normalizedQuery, priority: 0 });
+  }
+  return terms
     .sort((a, b) => {
+      if (meaning && a.term !== b.term && (a.term === meaning || b.term === meaning)) return a.term === meaning ? -1 : 1;
       const startsA = a.normalized.startsWith(normalizedQuery);
       const startsB = b.normalized.startsWith(normalizedQuery);
       if (startsA !== startsB) {

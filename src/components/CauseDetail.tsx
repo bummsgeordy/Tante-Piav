@@ -45,7 +45,7 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
         </div>
         <div>
           <dt className="font-semibold text-clinical-ink">Dringlichkeit</dt>
-          <dd className="mt-1 text-clinical-muted">{getUrgencyLabel(cause.urgency)}</dd>
+          <dd className="mt-1 text-clinical-muted">{cause.emergencyWhen && "Ohne Warnzeichen: "}{getUrgencyLabel(cause.urgency)}</dd>
         </div>
         <div>
           <dt className="font-semibold text-clinical-ink">Fachgebiete</dt>
@@ -54,6 +54,11 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
           </dd>
         </div>
       </dl>
+      {cause.emergencyWhen && (
+        <p className="mt-2 rounded-md border border-red-100 bg-red-50 p-3 text-sm text-red-900">
+          <strong>Notfallkonstellation:</strong> {cause.emergencyWhen}
+        </p>
+      )}
       <p className="mt-2 text-xs leading-5 text-clinical-muted">
         Häufigkeit und Dringlichkeit sind grobe, kontextabhängige Orientierungen und keine
         patientenbezogene Risikoeinschätzung.
@@ -108,8 +113,7 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
           <div>
             <h3 className="text-base font-semibold text-clinical-ink">Quellen und Datenstand</h3>
             <p className="mt-1 text-xs leading-5 text-clinical-muted">
-              Version {cause.contentVersion}. Keine klinische Fachfreigabe und keine
-              individuelle Empfehlung.
+              Version {cause.contentVersion}. Keine individuelle Empfehlung.
             </p>
           </div>
           <ReviewStatus cause={cause} />
@@ -153,7 +157,7 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
 }
 
 function ReviewStatus({ cause }: { cause: Cause }) {
-  const isClinicianReviewed = cause.reviewStatus === "clinician-reviewed";
+  const approval = cause.reviewStatus === "clinician-reviewed" && cause.clinicalReview;
   const date = cause.lastSourceReview
     ? new Intl.DateTimeFormat("de-DE").format(new Date(`${cause.lastSourceReview}T00:00:00`))
     : "nicht dokumentiert";
@@ -161,18 +165,18 @@ function ReviewStatus({ cause }: { cause: Cause }) {
   return (
     <div
       className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs font-semibold ${
-        isClinicianReviewed
+        approval
           ? "border-emerald-200 bg-emerald-50 text-emerald-800"
           : "border-amber-200 bg-amber-50 text-amber-900"
       }`}
     >
-      {isClinicianReviewed ? (
+      {approval ? (
         <CircleCheck aria-hidden="true" size={15} />
       ) : (
         <Clock3 aria-hidden="true" size={15} />
       )}
       <span>
-        {isClinicianReviewed ? "Klinisch geprüft" : "Klinische Prüfung ausstehend"} · Quellenprüfung: {date}
+        {approval ? `Klinisch geprüft: ${approval.reviewer} (${approval.reviewedAt})` : "Klinische Prüfung ausstehend"} · Quellenprüfung: {date}
       </span>
     </div>
   );

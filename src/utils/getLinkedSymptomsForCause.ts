@@ -11,7 +11,7 @@ symptomEntries.forEach((entry) => {
     symptomByLookupTerm.set(normalizeSearchTerm(term), entry);
   });
 
-  [...entry.commonCauseIds, ...entry.importantCauseIds, ...entry.rareButImportantCauseIds].forEach(
+  [...entry.commonCauseIds, ...entry.importantCauseIds, ...entry.rareButImportantCauseIds, ...(entry.mimicCauseIds ?? [])].forEach(
     (causeId) => {
       const current = symptomsByCauseId.get(causeId) ?? [];
       current.push(entry);

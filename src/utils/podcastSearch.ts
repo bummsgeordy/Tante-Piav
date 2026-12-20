@@ -3,6 +3,7 @@ import { categories } from "../data/categories";
 import { episodes, type Episode } from "../data/podcast";
 import { comparisons } from "../data/podcastComparisons";
 import { symptomEntries } from "../data/symptoms";
+import { searchMatcher } from "./searchSynonyms";
 import { normalizeSearchTerm } from "./normalizeSearchTerm";
 
 export const podcastSymptoms = new Map(symptomEntries.map(entry => [entry.id, entry]));
@@ -20,7 +21,7 @@ const index = episodes.map(episode => ({
     }),
     ...episode.causeIds.flatMap(id => {
       const cause = causeById.get(id);
-      return cause ? [cause.title, ...cause.tags] : [];
+      return cause ? [cause.title, ...(cause.synonyms ?? []), ...cause.tags] : [];
     }),
     ...episode.symptoms.flatMap(id => {
       const entry = podcastSymptoms.get(id);
@@ -31,9 +32,9 @@ const index = episodes.map(episode => ({
 
 export function findEpisodes(query: string, format: Episode["format"] | "Alle" = "Alle") {
   const number = /^(?:folge\s*|#)?(\d+)$/i.exec(query.trim());
-  const words = normalizeSearchTerm(query).split(" ");
+  const matches = normalizeSearchTerm(query).split(" ").map(searchMatcher);
   return index.filter(({ episode, text }) =>
     (format === "Alle" || format === episode.format) &&
-    (number ? episode.number === Number(number[1]) : words.every(word => text.includes(word)))
+    (number ? episode.number === Number(number[1]) : matches.every(match => match(text)))
   ).map(row => row.episode);
 }

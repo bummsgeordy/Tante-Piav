@@ -1,3 +1,4 @@
+import { evidence, statPearls } from "./evidence";
 import type { Cause } from "../types/medical";
 
 export const additionalCauseSeeds: Partial<Cause>[] = [
@@ -81,13 +82,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Katecholamine", "Metanephrine", "paroxysmale Hypertonie", "Schwitzen"],
     tags: ["Phäochromozytom", "Paragangliom", "Hypertonie", "Palpitationen"],
     hasMajorRedFlags: true,
-    sources: [
-      {
-        title: "Endocrine Society Clinical Practice Guidelines",
-        url: "https://www.endocrine.org/clinical-practice-guidelines",
-        type: "leitlinie"
-      }
-    ]
+    sources: [statPearls("NBK589700", "Pheochromocytoma", "2024-11-07")]
   },
   {
     id: "chronische-niereninsuffizienz",
@@ -136,11 +131,6 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
         title: "AHA/ACC/HFSA 2022 Heart Failure Guideline",
         url: "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001063",
         type: "leitlinie"
-      },
-      {
-        title: "NCBI Bookshelf: Heart Failure",
-        url: "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
-        type: "review"
       }
     ]
   },
@@ -171,6 +161,8 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "hyperthyreose",
+    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Verdacht auf thyreotoxische Krise mit Fieber, ausgeprägter Tachykardie und Bewusstseinsstörung.",
     title: "Hyperthyreose / Thyreotoxikose",
     category: "endokrin-metabolisch",
     frequency: "haeufig",
@@ -186,14 +178,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["TSH supprimiert", "Basedow", "T3", "T4", "Thyreotoxikose"],
     tags: ["Hyperthyreose", "Basedow", "Gewichtsverlust", "Tachykardie", "Vorhofflimmern"],
     hasMajorRedFlags: true,
-    sources: [
-      { title: "AWMF Leitlinienregister", url: "https://register.awmf.org/", type: "leitlinie" },
-      {
-        title: "European Thyroid Association Guidelines",
-        url: "https://www.eurothyroid.com/guidelines/",
-        type: "leitlinie"
-      }
-    ]
+    sources: [statPearls("NBK537053", "Hyperthyroidism", "2023-03-19"), statPearls("NBK448195", "Graves Disease", "2023-06-20")]
   },
   {
     id: "cushing-syndrom",
@@ -227,13 +212,16 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "diabetes-mellitus-entgleisung",
+    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Verdacht auf DKA oder HHS, etwa bei tiefer Atmung, starker Austrocknung oder Vigilanzstörung.",
+    relatedCauses: ["hhs", "diabetische-ketoazidose"],
     title: "Diabetes mellitus / Hyperglykämische Entgleisung",
     category: "endokrin-metabolisch",
     frequency: "haeufig",
     urgency: "zeitnah",
     specialties: ["diabetologie", "endokrinologie", "innere-medizin", "allgemeinmedizin", "nephrologie", "kardiologie"],
     shortDescription:
-      "Hyperglykämie kann Polyurie, Polydipsie, Gewichtsverlust, Müdigkeit, Infektneigung und bei Entgleisung DKA/HHS verursachen.",
+      "Eine Hyperglykämie kann Polyurie, Durst und Gewichtsverlust verursachen. Ketoazidose und hyperosmolares Syndrom sind akute Notfälle.",
     examples: ["Typ-2-Diabetes", "Typ-1-Diabetes", "LADA", "Steroid-induzierte Hyperglykämie", "HHS", "DKA"],
     typicalClues: ["Polyurie", "Polydipsie", "Müdigkeit", "Gewichtsverlust", "Infektionen", "Glukosurie"],
     redFlags: ["Ketone", "Azidose", "Erbrechen", "Bauchschmerz", "Tachypnoe", "Bewusstseinsstörung", "Exsikkose"],
@@ -242,22 +230,16 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Hyperglykämie", "DKA", "HHS", "Polyurie", "Polydipsie", "HbA1c"],
     tags: ["Diabetes", "Hyperglykämie", "DKA", "HHS", "Polyurie", "Gewichtsverlust"],
     hasMajorRedFlags: true,
-    sources: [
-      {
-        title: "MSD Manual Professional: Type 2 Diabetes Mellitus",
-        url: "https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/diabetes-mellitus-and-hypoglycemia/type-2-diabetes-mellitus",
-        type: "manual"
-      },
-      { title: "ADA Standards of Care", url: "https://diabetesjournals.org/care/issue", type: "leitlinie" },
-      { title: "DDG", url: "https://www.deutsche-diabetes-gesellschaft.de/", type: "leitlinie" }
-    ]
+    sources: [evidence.crises, statPearls("NBK507713", "Type 1 Diabetes", "2026-11-02")]
   },
   {
     id: "nebenniereninsuffizienz",
+    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Verdacht auf Nebennierenkrise, besonders bei Erbrechen, Hypotonie, Schock oder Bewusstseinsstörung.",
     title: "Nebenniereninsuffizienz / Nebennierenkrise",
     category: "endokrin-metabolisch",
     frequency: "selten",
-    urgency: "notfall",
+    urgency: "zeitnah",
     specialties: ["endokrinologie", "innere-medizin", "allgemeinmedizin"],
     shortDescription:
       "Wichtige endokrine Differenzialdiagnose bei Müdigkeit, Gewichtsverlust, Hypotonie, Hyponatriämie, Übelkeit/Erbrechen und Bauchschmerz.",
@@ -269,13 +251,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Addison", "Cortisol niedrig", "ACTH", "Nebennierenkrise", "Hyponatriämie"],
     tags: ["Nebenniereninsuffizienz", "Addison", "Hyponatriämie", "Gewichtsverlust", "Hypotonie"],
     hasMajorRedFlags: true,
-    sources: [
-      {
-        title: "Endocrine Society Clinical Practice Guidelines",
-        url: "https://www.endocrine.org/clinical-practice-guidelines",
-        type: "leitlinie"
-      }
-    ]
+    sources: [statPearls("NBK499968", "Adrenal Crisis", "2025-02-15"), statPearls("NBK441832", "Adrenal Insufficiency", "2023-08-17")]
   },
   {
     id: "vasovagale-synkope",
@@ -323,10 +299,13 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "tachyarrhythmie-bradyarrhythmie",
+    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Synkope, Kreislaufinstabilität, Thoraxschmerz, akute Luftnot oder anhaltende ventrikuläre Tachykardie.",
+    relatedCauses: ["supraventrikulaere-tachykardie", "ventrikulaere-tachykardie", "vorhofflattern", "vorhofflimmern"],
     title: "Tachy- oder Bradyarrhythmie",
     category: "vaskulaer-kardiovaskulaer",
     frequency: "relevant",
-    urgency: "notfall",
+    urgency: "zeitnah",
     specialties: ["kardiologie", "innere-medizin", "allgemeinmedizin"],
     shortDescription:
       "Rhythmusstörungen können Synkope, Palpitationen, Schwindel, Dyspnoe oder hämodynamische Instabilität verursachen.",
@@ -335,13 +314,10 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     redFlags: ["Synkope", "Thoraxschmerz", "Hypotonie", "bekannte Herzerkrankung"],
     relatedSymptoms: ["synkope-kollaps", "palpitationen-tachykardie", "schwindel-vertigo", "dyspnoe-luftnot"],
     symptomEntryIds: ["synkope-kollaps", "palpitationen-tachykardie", "schwindel-vertigo", "dyspnoe-luftnot"],
-    searchBoostTerms: ["Arrhythmie", "Bradykardie", "Tachykardie", "AV-Block", "VT"],
+    searchBoostTerms: ["Rhythmusstörungen", "Tachyarrhythmie", "Bradyarrhythmie", "Herzrhythmusstörung"],
     tags: ["Arrhythmie", "Synkope", "Palpitationen", "EKG"],
     hasMajorRedFlags: true,
-    sources: [
-      { title: "MSD Manual Professional: Palpitations", url: "https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/palpitations", type: "manual" },
-      { title: "ESC Guidelines", url: "https://www.escardio.org/Guidelines", type: "leitlinie" }
-    ]
+    sources: [statPearls("NBK441972", "Supraventricular Tachycardia", "2025-02-18"), statPearls("NBK532954", "Ventricular Tachycardia", "2026-03-23")]
   },
   {
     id: "aortenstenose-strukturelle-herzerkrankung",
@@ -360,10 +336,11 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Aortenstenose", "Herzgeräusch", "HOCM", "Kardiomyopathie"],
     tags: ["Aortenstenose", "Herzerkrankung", "Synkope", "Herzgeräusch"],
     hasMajorRedFlags: true,
-    sources: [{ title: "ESC Guidelines", url: "https://www.escardio.org/Guidelines", type: "leitlinie" }]
+    sources: [statPearls("NBK557628", "Aortic Stenosis", "2023-04-16")]
   },
   {
     id: "gastrointestinale-blutung",
+    lastSourceReview: "2026-12-20",
     title: "Gastrointestinale Blutung",
     category: "vaskulaer-kardiovaskulaer",
     frequency: "relevant",
@@ -379,17 +356,15 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["GI-Blutung", "Meläna", "Hämatochezie", "Hämatemesis", "okkulte Blutung"],
     tags: ["Blutung", "Anämie", "Gastroenterologie", "Notfall"],
     hasMajorRedFlags: true,
-    sources: [
-      { title: "MSD Manual Professional", url: "https://www.msdmanuals.com/professional", type: "manual" },
-      { title: "AWMF Leitlinienregister", url: "https://register.awmf.org/", type: "leitlinie" }
-    ]
+    sources: [statPearls("NBK470300", "Upper Gastrointestinal Bleeding", "2024-08-17"), statPearls("NBK459328", "Acute Abdomen", "2025-02-15")]
   },
   {
     id: "appendizitis",
+    lastSourceReview: "2026-12-20",
     title: "Appendizitis",
     category: "infektion",
     frequency: "haeufig",
-    urgency: "zeitnah",
+    urgency: "notfall",
     specialties: ["gastroenterologie", "allgemeinmedizin", "innere-medizin"],
     shortDescription:
       "Häufige chirurgische Ursache akuter Bauchschmerzen, klassisch rechts unten, aber klinisch variabel.",
@@ -401,34 +376,35 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Blinddarm", "McBurney", "rechtsseitiger Unterbauchschmerz"],
     tags: ["Appendizitis", "Bauchschmerz", "Fieber", "Chirurgie"],
     hasMajorRedFlags: true,
-    sources: [
-      { title: "AAFP: Acute Abdominal Pain in Adults", url: "https://www.aafp.org/pubs/afp/issues/2023/0600/acute-abdominal-pain-adults.html", type: "review" },
-      { title: "NCBI Bookshelf: Acute Abdomen", url: "https://www.ncbi.nlm.nih.gov/books/NBK459328/", type: "review" }
-    ]
+    sources: [statPearls("NBK493193", "Appendicitis", "2024-02-12"), statPearls("NBK459328", "Acute Abdomen", "2025-02-15")]
   },
   {
     id: "gallensteine-cholezystitis",
-    title: "Gallensteine / Cholezystitis",
-    category: "infektion",
+    lastSourceReview: "2026-12-20",
+    relatedCauses: ["akute-cholezystitis", "choledocholithiasis", "akute-cholangitis", "pankreatitis"],
+    title: "Gallensteine / biliäre Kolik",
+    category: "zusatz",
     frequency: "haeufig",
     urgency: "zeitnah",
     specialties: ["gastroenterologie", "allgemeinmedizin", "innere-medizin"],
     shortDescription:
-      "Biliäre Kolik und Cholezystitis verursachen häufig rechtsseitige Oberbauchschmerzen, Übelkeit und ggf. Fieber.",
-    examples: ["biliäre Kolik", "akute Cholezystitis", "Choledocholithiasis"],
-    typicalClues: ["rechter Oberbauch", "postprandial", "Übelkeit", "Murphy-Zeichen"],
+      "Ein vorübergehender Abflussverschluss kann starke Oberbauchschmerzen verursachen. Ein Stein allein bedeutet keine Infektion.",
+    examples: ["Symptomatische Gallenblasensteine", "Biliäre Kolik"],
+    typicalClues: ["Rechter Oberbauch oder Epigastrium", "Übelkeit", "Anfallsartiger Verlauf"],
     redFlags: ["Ikterus plus Fieber", "Sepsis", "Peritonismus", "Pankreatitiszeichen"],
-    relatedSymptoms: ["akuter-bauchschmerz", "uebelkeit-erbrechen", "fieber-unklarer-genese"],
-    symptomEntryIds: ["akuter-bauchschmerz", "uebelkeit-erbrechen", "fieber-unklarer-genese"],
-    searchBoostTerms: ["Gallenblase", "biliäre Kolik", "Choledocholithiasis", "Murphy"],
-    tags: ["Gallensteine", "Cholezystitis", "Oberbauch", "Ikterus"],
+    relatedSymptoms: ["akuter-bauchschmerz", "uebelkeit-erbrechen"],
+    symptomEntryIds: ["akuter-bauchschmerz", "uebelkeit-erbrechen"],
+    searchBoostTerms: ["Gallenblase", "Biliäre Kolik"],
+    tags: ["Cholelithiasis", "Gallensteine", "Kolik"],
     hasMajorRedFlags: true,
-    sources: [{ title: "AAFP: Acute Abdominal Pain in Adults", url: "https://www.aafp.org/pubs/afp/issues/2023/0600/acute-abdominal-pain-adults.html", type: "review" }]
+    sources: [statPearls("NBK459370", "Gallstones (Cholelithiasis)", "2026-06-19"), statPearls("NBK459171", "Acute Cholecystitis", "2025-07-06")]
   },
   {
     id: "pankreatitis",
+    lastSourceReview: "2026-12-20",
+    relatedCauses: ["choledocholithiasis", "gallensteine-cholezystitis", "alkohol"],
     title: "Akute Pankreatitis",
-    category: "toxisch-medikamentoes",
+    category: "zusatz",
     frequency: "relevant",
     urgency: "notfall",
     specialties: ["gastroenterologie", "innere-medizin", "allgemeinmedizin"],
@@ -442,20 +418,18 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Lipase", "Pankreas", "Oberbauch", "Gürtelschmerz"],
     tags: ["Pankreatitis", "Lipase", "Bauchschmerz", "Alkohol", "Gallensteine"],
     hasMajorRedFlags: true,
-    sources: [
-      { title: "AAFP: Acute Abdominal Pain in Adults", url: "https://www.aafp.org/pubs/afp/issues/2023/0600/acute-abdominal-pain-adults.html", type: "review" },
-      { title: "AWMF Leitlinienregister", url: "https://register.awmf.org/", type: "leitlinie" }
-    ]
+    sources: [statPearls("NBK482468", "Acute Pancreatitis", "2025-08-02")]
   },
   {
     id: "ileus",
+    lastSourceReview: "2026-12-20",
     title: "Ileus / Darmobstruktion",
-    category: "vaskulaer-kardiovaskulaer",
+    category: "zusatz",
     frequency: "relevant",
     urgency: "notfall",
     specialties: ["gastroenterologie", "innere-medizin", "allgemeinmedizin"],
     shortDescription:
-      "Mechanische oder paralytische Darmobstruktion mit Bauchschmerz, Distension, Erbrechen und Stuhl-/Windverhalt.",
+      "Mechanische Passagebehinderung oder funktionelle Darmlähmung können zu Distension, Schmerzen, Erbrechen und Stuhlverhalt führen. Ischämie als mögliche Ursache oder Komplikation beachten.",
     examples: ["Bridenileus", "Tumorobstruktion", "paralytischer Ileus"],
     typicalClues: ["Distension", "Erbrechen", "Voroperationen", "Stuhlverhalt"],
     redFlags: ["Peritonismus", "Ischämieverdacht", "Sepsis", "Kreislaufinstabilität"],
@@ -464,7 +438,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Darmverschluss", "Obstruktion", "Stuhlverhalt", "Briden"],
     tags: ["Ileus", "Darmverschluss", "Bauchschmerz", "Erbrechen"],
     hasMajorRedFlags: true,
-    sources: [{ title: "NCBI Bookshelf: Acute Abdomen", url: "https://www.ncbi.nlm.nih.gov/books/NBK459328/", type: "review" }]
+    sources: [statPearls("NBK558937", "Ileus", "2023-08-23"), statPearls("NBK448079", "Small Bowel Obstruction", "2025-01-19"), evidence.ileus]
   },
   {
     id: "eisenmangelanaemie",
@@ -531,8 +505,10 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "haemolyse",
+    lastSourceReview: "2026-12-20",
+    relatedCauses: ["autoimmunhaemolyse", "paroxysmale-naechtliche-haemoglobinurie", "thrombotische-mikroangiopathie"],
     title: "Hämolyse",
-    category: "autoimmun",
+    category: "zusatz",
     frequency: "relevant",
     urgency: "zeitnah",
     specialties: ["innere-medizin", "onkologie", "rheumatologie"],
@@ -546,10 +522,12 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Hämolyse", "LDH", "Haptoglobin", "Coombs", "Schistozyten"],
     tags: ["Hämolyse", "Anämie", "Autoimmun", "Ikterus"],
     hasMajorRedFlags: true,
-    sources: [{ title: "MSD Manual Professional: Evaluation of Anemia", url: "https://www.msdmanuals.com/professional/hematology-and-oncology/approach-to-the-patient-with-anemia/evaluation-of-anemia", type: "manual" }]
+    sources: [evidence.hemolysis]
   },
   {
     id: "raas-mra-hyperkaliaemie",
+    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Starker oder rascher Kaliumanstieg, Muskelschwäche oder auffälliges EKG.",
     title: "RAAS-/MRA-assoziierte Hyperkaliämie",
     category: "toxisch-medikamentoes",
     frequency: "haeufig",
@@ -565,13 +543,12 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["ACE-Hemmer", "ARB", "Spironolacton", "Eplerenon", "RAAS", "MRA"],
     tags: ["Hyperkaliämie", "RAAS", "Medikamente", "CKD"],
     hasMajorRedFlags: true,
-    sources: [
-      { title: "NEJM: Managing Hyperkalemia Caused by RAAS Inhibitors", url: "https://www.nejm.org/doi/full/10.1056/NEJMra035279", type: "review" },
-      { title: "AAFP: Potassium Disorders", url: "https://www.aafp.org/pubs/afp/issues/2023/0100/potassium-disorders-hypokalemia-hyperkalemia.html", type: "review" }
-    ]
+    sources: [evidence.potassium, evidence.hypokalemia]
   },
   {
     id: "pseudohyperkaliaemie",
+    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Starke oder rasche Kaliumerhöhung bis zur Klärung wie potenziell echte Hyperkaliämie beurteilen.",
     title: "Pseudohyperkaliämie",
     category: "endokrin-metabolisch",
     frequency: "relevant",
@@ -589,13 +566,11 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Hämolyse Probe", "Präanalytik", "falsch erhöhtes Kalium"],
     tags: ["Pseudohyperkaliämie", "Kalium", "Präanalytik"],
     hasMajorRedFlags: true,
-    sources: [
-      { title: "UK Kidney Association: Pseudohyperkaliämie, Abschnitt 15.3", url: "https://guidelines.ukkidney.org/hyperkalaemia/11-1-ii-hyperkalaemia-in-hospital/11-1-3-ii-hyperkalaemia-in-hospital-15-1-15-3/", type: "leitlinie" },
-      { title: "AAFP: Potassium Disorders", url: "https://www.aafp.org/pubs/afp/issues/2023/0100/potassium-disorders-hypokalemia-hyperkalemia.html", type: "review" }
-    ]
+    sources: [evidence.potassium, evidence.hypokalemia]
   },
   {
     id: "rhabdomyolyse",
+    lastSourceReview: "2026-12-20",
     title: "Rhabdomyolyse",
     category: "trauma",
     frequency: "relevant",
@@ -611,17 +586,18 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["CK", "Myoglobin", "Muskelzerfall", "dunkler Urin"],
     tags: ["Rhabdomyolyse", "Hyperkaliämie", "AKI", "Trauma"],
     hasMajorRedFlags: true,
-    sources: [{ title: "MSD Manual Professional", url: "https://www.msdmanuals.com/professional", type: "manual" }]
+    sources: [statPearls("NBK448168", "Rhabdomyolysis", "2025-07-07"), evidence.aki]
   },
   {
     id: "benigner-paroxysmaler-lagerungsschwindel",
+    lastSourceReview: "2026-12-20",
     title: "Benigner paroxysmaler Lagerungsschwindel",
-    category: "vaskulaer-kardiovaskulaer",
+    category: "zusatz",
     frequency: "haeufig",
     urgency: "ambulant",
-    specialties: ["allgemeinmedizin", "neurologie"],
+    specialties: ["hno", "allgemeinmedizin", "neurologie"],
     shortDescription:
-      "Häufige periphere Schwindelursache mit kurzen, lageabhängigen Drehschwindelattacken.",
+      "Verlagerte Otokonien in einem Bogengang des Innenohrs lösen kurze Drehschwindelattacken bei Lagewechsel aus.",
     examples: ["posteriorer Bogengang", "horizontaler Bogengang"],
     typicalClues: ["Sekunden dauernd", "lagegetriggert", "Dix-Hallpike passend", "zwischen Attacken besser"],
     redFlags: ["neurologische Defizite", "neuer starker Kopfschmerz", "Gangunfähigkeit", "atypischer Nystagmus"],
@@ -630,18 +606,17 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["BPPV", "Lagerungsschwindel", "Dix-Hallpike", "Epley"],
     tags: ["Schwindel", "BPPV", "Vertigo", "Lagerung"],
     hasMajorRedFlags: true,
-    sources: [
-      { title: "NEJM: Benign Paroxysmal Positional Vertigo", url: "https://www.nejm.org/doi/abs/10.1056/NEJM199911183412107", type: "review" },
-      { title: "AAFP: Dizziness Evaluation", url: "https://www.aafp.org/pubs/afp/issues/2023/0500/dizziness.html", type: "review" }
-    ]
+    sources: [evidence.vertigo, statPearls("NBK470308", "Benign Paroxysmal Positional Vertigo", "2025-11-30")]
   },
   {
     id: "vestibulaere-migraene",
+    lastSourceReview: "2026-12-20",
+    relatedCauses: ["migraene"],
     title: "Vestibuläre Migräne",
-    category: "vaskulaer-kardiovaskulaer",
+    category: "zusatz",
     frequency: "relevant",
     urgency: "ambulant",
-    specialties: ["neurologie", "allgemeinmedizin"],
+    specialties: ["hno", "neurologie", "allgemeinmedizin"],
     shortDescription:
       "Episodischer Schwindel im Zusammenhang mit Migräneanamnese, Kopfschmerz, Photophobie oder Phonophobie.",
     examples: ["Schwindelattacken mit Migränesymptomen", "Migräneäquivalent"],
@@ -652,17 +627,20 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["vestibuläre Migräne", "Migräneschwindel", "Photophobie", "Phonophobie"],
     tags: ["Schwindel", "Migräne", "Vertigo", "Neurologie"],
     hasMajorRedFlags: true,
-    sources: [{ title: "AAFP: Dizziness Evaluation", url: "https://www.aafp.org/pubs/afp/issues/2023/0500/dizziness.html", type: "review" }]
+    sources: [evidence.vestibular, evidence.vertigo]
   },
   {
     id: "vestibularisneuritis",
-    title: "Vestibularisneuritis / akutes vestibuläres Syndrom",
-    category: "infektion",
+    lastSourceReview: "2026-12-20",
+    relatedCauses: ["schlaganfall-tia", "kleinhirnblutung"],
+    emergencyWhen: "Zentrale oder unklare Befunde, neue Hörminderung oder schwere Gangunsicherheit: sofortige Schlaganfallabklärung.",
+    title: "Akute unilaterale Vestibulopathie (Vestibularisneuritis)",
+    category: "zusatz",
     frequency: "relevant",
     urgency: "zeitnah",
-    specialties: ["neurologie", "allgemeinmedizin", "innere-medizin"],
+    specialties: ["hno", "neurologie", "allgemeinmedizin", "innere-medizin"],
     shortDescription:
-      "Akuter anhaltender vestibulärer Schwindel, der klinisch von zentralen Ursachen wie Kleinhirn-/Hirnstamminfarkt abgegrenzt werden muss.",
+      "Periphere Ursache eines akuten vestibulären Syndroms (AVS). Vor der Zuordnung zentrale Ursachen wie Kleinhirn- oder Hirnstamminfarkt dringend abgrenzen.",
     examples: ["akute unilaterale Vestibulopathie", "postinfektiöse Neuritis"],
     typicalClues: ["anhaltender Drehschwindel", "Übelkeit", "Nystagmus", "Gangunsicherheit"],
     redFlags: ["HINTS zentral", "fokale neurologische Zeichen", "neuer Kopf-/Nackenschmerz", "Gangunfähigkeit"],
@@ -671,9 +649,6 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Vestibularisneuritis", "akutes vestibuläres Syndrom", "HINTS"],
     tags: ["Schwindel", "Vestibularisneuritis", "AVS", "Schlaganfall"],
     hasMajorRedFlags: true,
-    sources: [
-      { title: "AAFP: Dizziness Evaluation", url: "https://www.aafp.org/pubs/afp/issues/2023/0500/dizziness.html", type: "review" },
-      { title: "PMC: TiTrATE approach", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4522574/", type: "review" }
-    ]
+    sources: [evidence.vertigo, evidence.grace]
   }
 ];

@@ -8,6 +8,8 @@ export const causeEpisodes: Record<string, number[]> = {
   "agranulozytose": [16],
   "ags": [37],
   "akromegalie": [6, 11, 18, 23, 25, 31],
+  "akute-cholangitis": [2],
+  "akute-cholezystitis": [2],
   "akutes-koronarsyndrom": [2, 3, 13, 15, 17, 19, 25, 26, 28, 33, 35, 39, 40, 45, 46, 48],
   "akutes-nierenversagen": [3, 19, 23, 26, 31, 43, 44],
   "alkohol": [7, 8, 10, 18, 41],
@@ -110,6 +112,7 @@ export const causeEpisodes: Record<string, number[]> = {
   "hyperthyreose": [6, 7, 16, 31, 33, 35, 41, 43],
   "hyperventilation": [35],
   "hypoaldosteronismus-typ-4-rta": [37],
+  "hhs": [3, 6],
   "hypoglykaemie": [6, 7, 13, 18, 23, 30, 34, 40],
   "hypogonadismus": [11],
   "hypokaliaemie": [10, 12, 14, 35, 37],
@@ -168,6 +171,7 @@ export const causeEpisodes: Record<string, number[]> = {
   "mody": [6, 23, 45],
   "morbus-crohn": [51],
   "morbus-wilson": [8],
+  "migraene": [30, 42],
   "multiples-myelom": [1, 7, 10, 11, 31, 35, 36, 38, 41, 43],
   "mumps": [6, 16],
   "mundhoehlenkarzinom": [16],
@@ -288,6 +292,7 @@ export const causeEpisodes: Record<string, number[]> = {
 };
 
 export const symptomEpisodes: Record<string, number[]> = {
+  "bewusstseinsstoerung": [18],
   "akuter-bauchschmerz": [2, 3, 12, 25, 26, 27, 30, 39, 50, 51],
   "anaemie": [1, 4, 7, 8, 43],
   "beinroetung": [45, 49],

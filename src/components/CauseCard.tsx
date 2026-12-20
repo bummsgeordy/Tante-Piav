@@ -7,11 +7,13 @@ import { getCategoryAcronym, getCategoryLabel } from "../utils/getCategoryLabel"
 
 interface CauseCardProps {
   cause: Cause;
+  conditional: boolean;
+  matchLabel?: string;
   onSelect: (cause: Cause) => void;
   onSelectSymptom?: (entry: SymptomEntry) => void;
 }
 
-function CauseCardComponent({ cause, onSelect, onSelectSymptom }: CauseCardProps) {
+function CauseCardComponent({ cause, conditional, matchLabel, onSelect, onSelectSymptom }: CauseCardProps) {
   const linkedSymptoms = useMemo(() => getLinkedSymptomsForCause(cause).slice(0, 3), [cause]);
 
   return (
@@ -20,6 +22,8 @@ function CauseCardComponent({ cause, onSelect, onSelectSymptom }: CauseCardProps
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase leading-4 tracking-wide text-clinical-accent">
             {cause.category !== "zusatz" && `${getCategoryAcronym(cause.category)} - `}{getCategoryLabel(cause.category)}
+            {matchLabel && ` · ${matchLabel}`}
+            {conditional && <span className="text-amber-900"> · Notfall bei Warnzeichen</span>}
           </p>
           <h3 className="mt-0.5 break-words text-sm font-bold leading-5 text-clinical-ink sm:text-base">
             {cause.title}

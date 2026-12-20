@@ -1,15 +1,16 @@
+import { evidence } from "./evidence";
 import type { SymptomEntry } from "../types/symptom";
 import { causeById } from "./causes";
 import { references } from "./podcastSources";
 
 // Die Fachzuordnung folgt den tatsächlich verlinkten Ursachen. Die Zusatzgruppe
 // außerhalb von TANTE PIAV bekommt keinen künstlichen Akronymbuchstaben.
-function finding(entry: Omit<SymptomEntry, "tags" | "specialties" | "piavCategories">): SymptomEntry {
-  const links = [...entry.commonCauseIds, ...entry.importantCauseIds, ...entry.rareButImportantCauseIds]
+function finding(entry: Omit<SymptomEntry, "tags" | "specialties" | "piavCategories"> & { tags?: string[] }): SymptomEntry {
+  const links = [...entry.commonCauseIds, ...entry.importantCauseIds, ...entry.rareButImportantCauseIds, ...(entry.mimicCauseIds ?? [])]
     .flatMap(id => causeById.get(id) ?? []);
   return {
     ...entry,
-    tags: [],
+    tags: entry.tags ?? [],
     specialties: [...new Set(links.flatMap(cause => cause.specialties))],
     piavCategories: [...new Set(links.map(cause => cause.category).filter(id => id !== "zusatz"))]
   };
@@ -24,30 +25,32 @@ export const podcastFindings: SymptomEntry[] = [
     suggestedBasicWorkup: ["Temperatur und Gewichtsverlauf objektivieren", "Infektionsrisiko, Herzgeräusche und Lymphknoten prüfen"],
     commonCauseIds: ["arzneimittelnebenwirkung", "hyperthyreose", "angststoerung-panikattacken", "exogene-thyreotoxikose"],
     importantCauseIds: ["tuberkulose", "lymphom", "endokarditis", "hiv"],
-    rareButImportantCauseIds: ["vaskulitis-polymyalgia-rheumatica", "polycythaemia-vera", "riesenzellarteriitis"],
+    rareButImportantCauseIds: ["vaskulitis-polymyalgia-rheumatica", "polycythaemia-vera", "riesenzellarteriitis", "chronische-infektion"],
     sources: [references.nachtschweiss]
   }),
   finding({
     id: "ikterus", title: "Ikterus / Gelbsucht", kind: "befund",
+    lastSourceReview: "2026-12-20",
     synonyms: ["Gelbe Augen", "Hyperbilirubinämie", "Sklerenikterus", "Schmerzloser Ikterus"],
     shortDescription: "Bilirubinanstieg kann vor, in oder nach der Leber entstehen. Schmerzlosigkeit ist keine Entwarnung.",
     redFlags: ["Fieber mit Oberbauchschmerz", "Verwirrtheit oder Blutung"],
     suggestedBasicWorkup: ["Direktes und indirektes Bilirubin, Leberwerte und Hämolysezeichen unterscheiden", "Bei Abflussverdacht Sonografie erwägen"],
     commonCauseIds: ["choledocholithiasis", "virushepatitis"],
-    importantCauseIds: ["pankreaskarzinom", "cholangiokarzinom", "dili", "haemolyse"],
+    importantCauseIds: ["pankreaskarzinom", "cholangiokarzinom", "dili", "haemolyse", "akute-cholangitis"],
     rareButImportantCauseIds: ["bilirubin-transport", "budd-chiari"],
-    sources: [references.ikterus]
+    sources: [evidence.tokyo, references.ikterus]
   }),
   finding({
     id: "leberwerte", title: "Erhöhte Leberwerte / Cholestase", kind: "labor",
+    lastSourceReview: "2026-12-20",
     synonyms: ["Gallenstau", "Gamma-GT", "GGT", "AP erhöht", "Transaminasen", "Leberwerterhöhung"],
     shortDescription: "Das Verhältnis von Transaminasen und Cholestaseparametern hilft, das Muster einzugrenzen. Eine erhöhte AP kann auch aus dem Knochen stammen.",
     redFlags: ["Ikterus mit Fieber", "Gerinnungsstörung oder Bewusstseinsveränderung"],
     suggestedBasicWorkup: ["Vorwerte, Medikamente, Alkohol und Infektanamnese", "Bilirubin, INR und Bildgebung im Kontext"],
     commonCauseIds: ["masld", "alkohol", "dili", "choledocholithiasis"],
-    importantCauseIds: ["virushepatitis", "autoimmunhepatitis", "lebermetastasen", "herzinsuffizienz", "stauungsleber"],
+    importantCauseIds: ["virushepatitis", "autoimmunhepatitis", "lebermetastasen", "herzinsuffizienz", "stauungsleber", "akute-cholangitis"],
     rareButImportantCauseIds: ["pbc", "psc", "morbus-wilson", "alpha-1-antitrypsinmangel", "haemochromatose"],
-    sources: [references.leberwerte]
+    sources: [evidence.tokyo, references.leberwerte]
   }),
   finding({
     id: "polyarthritis", title: "Gelenkschmerzen / Polyarthritis", kind: "symptom",
@@ -84,25 +87,28 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "hyperglykaemie", title: "Hyperglykämie / erhöhter Blutzucker", kind: "labor",
+    lastSourceReview: "2026-12-20",
+    tags: ["HHS", "DKA", "Hyperosmolares Koma"],
     synonyms: ["Hohe Glukose", "Zucker hoch", "HbA1c erhöht", "Überzuckerung"],
     shortDescription: "Stress- oder medikamentenbedingte Hyperglykämie von einem persistierenden Diabetes unterscheiden. Negative Antikörper schließen Typ 1 nicht sicher aus.",
     redFlags: ["Erbrechen mit Ketonen oder tiefer Atmung", "Exsikkose oder Vigilanzstörung"],
     suggestedBasicWorkup: ["Messkontext und HbA1c, bei akuter Erkrankung Ketone und Säure-Basen-Status prüfen", "Bei unklarem Typ Insulinsekretion und Antikörper kontextbezogen bewerten"],
     commonCauseIds: ["diabetes-hypoglykaemie-hyperglykaemie", "steroid-hyperglykaemie"],
-    importantCauseIds: ["typ-1-diabetes-lada", "diabetes-mellitus-entgleisung", "cushing-syndrom", "pankreaskarzinom", "diabetische-ketoazidose", "pankreopriver-diabetes"],
+    importantCauseIds: ["typ-1-diabetes-lada", "diabetes-mellitus-entgleisung", "cushing-syndrom", "pankreaskarzinom", "diabetische-ketoazidose", "pankreopriver-diabetes", "hhs"],
     rareButImportantCauseIds: ["mody", "akromegalie", "glukagonom", "mitochondrialer-diabetes"],
-    sources: [references.diabetesTyp2, references.steroidHyperglykaemie, references.niceDiabetesTyp1]
+    sources: [evidence.crises, references.diabetesTyp2, references.steroidHyperglykaemie, references.niceDiabetesTyp1]
   }),
   finding({
     id: "unterzuckerung", title: "Unterzuckerungsgefühl / Hypoglykämie", kind: "symptom",
+    lastSourceReview: "2026-12-20",
     synonyms: ["Zittern bei Hunger", "Unterzucker", "Niedriger Blutzucker", "Whipple-Trias"],
-    shortDescription: "Symptome allein beweisen keine Hypoglykämie. Entscheidend sind zeitgleicher niedriger Glukosewert und Besserung nach Anhebung.",
-    redFlags: ["Krampf, Verwirrtheit oder Bewusstlosigkeit", "Wiederkehrende schwere Episoden"],
+    shortDescription: "Die Whipple-Trias hilft bei der diagnostischen Einordnung. Bei Diabetes bedeutet notwendige Fremdhilfe wegen geistiger oder körperlicher Beeinträchtigung eine schwere Hypoglykämie, unabhängig vom dokumentierten Messwert.",
+    redFlags: ["Bei Krampf, Bewusstlosigkeit oder fehlender Selbsthilfefähigkeit sofortige Notfallhilfe. Nicht die Besserung abwarten.", "Wiederkehrende schwere Episoden"],
     suggestedBasicWorkup: ["Glukose während der Symptome sowie Einnahme von Insulin oder Sulfonylharnstoffen erfassen", "Mahlzeitenbezug und Organfunktion einordnen"],
     commonCauseIds: ["hypoglykaemie", "arzneimittelnebenwirkung", "diabetes-hypoglykaemie-hyperglykaemie"],
     importantCauseIds: ["alkohol", "nebenniereninsuffizienz", "leberzirrhose-portalhypertension", "sepsis"],
     rareButImportantCauseIds: ["insulinom", "glykogenose", "insulin-autoimmunsyndrom"],
-    sources: [references.hypoglykaemie]
+    sources: [evidence.hypo, references.hypoglykaemie]
   }),
   finding({
     id: "husten", title: "Husten", kind: "symptom",
@@ -112,7 +118,7 @@ export const podcastFindings: SymptomEntry[] = [
     suggestedBasicWorkup: ["Atemfrequenz und Sauerstoffsättigung", "Medikamente, Rauch- und Infektionsanamnese"],
     commonCauseIds: ["atemwegsinfekt-pneumonie", "asthma", "copd"],
     importantCauseIds: ["bronchialkarzinom", "herzinsuffizienz", "tuberkulose", "lungenembolie"],
-    rareButImportantCauseIds: ["anca-vaskulitis"],
+    rareButImportantCauseIds: ["anca-vaskulitis", "interstitielle-lungenerkrankung"],
     sources: [references.husten]
   }),
   finding({
@@ -145,19 +151,20 @@ export const podcastFindings: SymptomEntry[] = [
     suggestedBasicWorkup: ["Lokalisation, Verletzung, Tumoranamnese und Medikamente", "Bildgebung sowie Calcium, Phosphat und AP je nach Befund"],
     commonCauseIds: ["sturz-prellung-fraktur", "osteoporose-fraktur"],
     importantCauseIds: ["multiples-myelom", "knochenmetastasen", "osteomyelitis", "osteomalazie", "osteonekrose"],
-    rareButImportantCauseIds: ["osteogenesis-imperfecta", "hypophosphataemische-rachitis", "akromegalie"],
+    rareButImportantCauseIds: ["osteogenesis-imperfecta", "hypophosphataemische-rachitis", "akromegalie", "langerhanszell-histiozytose"],
     sources: [references.knochenmetastasen, references.osteomyelitis, references.osteomalazie]
   }),
   finding({
     id: "kalium-niedrig", title: "Hypokaliämie", kind: "labor",
+    lastSourceReview: "2026-12-20",
     synonyms: ["Kalium niedrig", "Kaliummangel", "Kaliumverlust"],
     shortDescription: "Gastrointestinale Verluste, renale Ausscheidung und Umverteilung unterscheiden. Hypertonie kann auf Mineralokortikoidwirkung hinweisen.",
-    redFlags: ["Herzrhythmusstörung", "Ausgeprägte Schwäche oder Lähmung"],
+    redFlags: ["Ausgeprägter Kaliummangel, Arrhythmie, deutliche EKG-Veränderung oder Lähmung: sofortige Notfallbeurteilung."],
     suggestedBasicWorkup: ["Verlauf, EKG, Magnesium und Säure-Basen-Status", "Medikamente, Blutdruck und Urinkalium im Kontext"],
     commonCauseIds: ["diuretika", "gastroenteritis-intraabdominelle-infektion"],
     importantCauseIds: ["primaerer-hyperaldosteronismus", "cushing-syndrom", "renovaskulaere-hypertonie"],
     rareButImportantCauseIds: ["liddle", "salzverlust-tubulopathien", "lakritz"],
-    sources: [references.hypokaliaemie]
+    sources: [evidence.hypokalemia, references.hypokaliaemie]
   }),
   finding({
     id: "halsschmerzen", title: "Halsschmerzen / Schluckschmerz", kind: "symptom",
@@ -205,14 +212,18 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "hoerminderung", title: "Hörminderung", kind: "symptom",
+    lastSourceReview: "2026-12-20",
     synonyms: ["Schwerhörigkeit", "Hörverlust", "Hörstörung"],
     shortDescription: "Schallleitung und Innenohrfunktion unterscheiden. Eine Hörhilfe lässt keinen Schluss auf die Ursache zu.",
-    redFlags: ["Plötzlich einseitiger Hörverlust", "Neue neurologische Ausfälle"],
-    suggestedBasicWorkup: ["Zeitverlauf, Lärm und Medikamente", "Otoskopie und Hörprüfung"],
+    redFlags: ["Plötzlicher ein- oder beidseitiger Hörverlust ohne erklärenden Außen- oder Mittelohrbefund: sofort fachärztlich abklären.", "Bei neuen neurologischen Ausfällen sofortige Schlaganfallabklärung."],
+    suggestedBasicWorkup: [
+      "Beginn, Seitenvergleich, Lärm und Medikamente erfassen. Otoskopie und Hörprüfung.",
+      "NICE NG98: Bei Erwachsenen mit nicht durch Außen- oder Mittelohrbefunde erklärtem Hörverlust, der innerhalb von höchstens drei Tagen in den letzten 30 Tagen entstand, sofortige Zuweisung zur Beurteilung binnen 24 Stunden."
+    ],
     commonCauseIds: ["altersschwerhoerigkeit", "arzneimittelnebenwirkung"],
-    importantCauseIds: ["schaedel-hirn-trauma", "meningitis"],
+    importantCauseIds: ["schaedel-hirn-trauma", "meningitis", "hoersturz", "schlaganfall-tia"],
     rareButImportantCauseIds: ["alport-syndrom", "mitochondrialer-diabetes"],
-    sources: [references.hoerminderung]
+    sources: [evidence.hearing, evidence.vertigo, references.hoerminderung]
   }),
   finding({
     id: "steppergang", title: "Steppergang / Fußheberschwäche", kind: "befund",
@@ -254,8 +265,8 @@ export const podcastFindings: SymptomEntry[] = [
     redFlags: ["Verwirrtheit, Atemnot oder Kreislaufinstabilität", "Nackensteife", "Neutropenie"],
     suggestedBasicWorkup: ["Vitalparameter, Immunstatus, Reise- und Medikamentenanamnese", "Gezielte Fokussuche"],
     commonCauseIds: ["atemwegsinfekt-pneumonie", "pyelonephritis-harnwegsinfekt", "gastroenteritis-intraabdominelle-infektion", "haut-weichteilinfektion"],
-    importantCauseIds: ["sepsis", "meningitis", "erysipel", "septische-arthritis"],
-    rareButImportantCauseIds: ["endokarditis", "malaria"],
+    importantCauseIds: ["sepsis", "meningitis", "erysipel", "septische-arthritis", "akute-cholangitis"],
+    rareButImportantCauseIds: ["endokarditis", "malaria", "medikamentenfieber"],
     sources: [references.fieberAkut]
   }),
   finding({
@@ -326,14 +337,22 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "kopfschmerzen", title: "Kopfschmerzen", kind: "symptom",
+    lastSourceReview: "2026-12-20",
     synonyms: ["Kopfschmerz", "Cephalgie", "Vernichtungskopfschmerz"],
     shortDescription: "Primäre Kopfschmerzen von neuen oder veränderten sekundären Formen abgrenzen.",
-    redFlags: ["Schlagartiger Maximalschmerz", "Neurologischer Ausfall", "Fieber mit Nackensteife", "Neue Sehstörung"],
+    redFlags: [
+      "Schlagartiger Maximalschmerz",
+      "Neurologischer Ausfall",
+      "Fieber mit Nackensteife",
+      "Neue Sehstörung",
+      "Neue starke Kopfschmerzen in Schwangerschaft oder Wochenbett",
+      "Ähnliche Beschwerden bei mehreren Personen mit möglicher CO-Exposition"
+    ],
     suggestedBasicWorkup: ["Zeit bis Schmerzmaximum und Begleitsymptome erfassen", "Neurologischen Status und Blutdruck prüfen"],
-    commonCauseIds: ["spannungskopfschmerz", "vestibulaere-migraene", "arzneimittelnebenwirkung"],
-    importantCauseIds: ["subarachnoidalblutung", "meningitis", "hypertensiver-notfall"],
-    rareButImportantCauseIds: ["riesenzellarteriitis", "halsarteriendissektion"],
-    sources: [references.kopfschmerzen]
+    commonCauseIds: ["spannungskopfschmerz", "migraene", "arzneimittelnebenwirkung"],
+    importantCauseIds: ["subarachnoidalblutung", "meningitis", "hypertensiver-notfall", "praeeklampsie"],
+    rareButImportantCauseIds: ["riesenzellarteriitis", "halsarteriendissektion", "kohlenmonoxidvergiftung", "kleinhirnblutung"],
+    sources: [evidence.migraine, evidence.preeclampsia, evidence.co, references.kopfschmerzen]
   }),
   finding({
     id: "muskelschwaeche", title: "Schwäche / Kraftverlust", kind: "symptom",
@@ -343,7 +362,7 @@ export const podcastFindings: SymptomEntry[] = [
     suggestedBasicWorkup: ["Muster, Kraft und Reflexe prüfen", "Medikamente, Glukose, Elektrolyte und CK nach Kontext"],
     commonCauseIds: ["arzneimittelnebenwirkung", "elektrolytstoerungen"],
     importantCauseIds: ["schlaganfall-tia", "hypokaliaemie", "hyperkaliaemie", "nebenniereninsuffizienz"],
-    rareButImportantCauseIds: ["dermatomyositis"],
+    rareButImportantCauseIds: ["dermatomyositis", "periodische-paralyse"],
     sources: [references.muskelschwaeche]
   }),
   finding({
@@ -354,7 +373,7 @@ export const podcastFindings: SymptomEntry[] = [
     suggestedBasicWorkup: ["Unfall, Osteoporose, Infektions- und Tumoranamnese", "Neurologischer Befund und Lokalisation"],
     commonCauseIds: ["sturz-prellung-fraktur", "arthrose"],
     importantCauseIds: ["osteoporose-fraktur", "knochenmetastasen", "osteomyelitis"],
-    rareButImportantCauseIds: ["multiples-myelom", "aortendissektion"],
+    rareButImportantCauseIds: ["multiples-myelom", "aortendissektion", "rupturiertes-aortenaneurysma"],
     sources: [references.rueckenschmerzen]
   }),
   finding({
@@ -365,12 +384,13 @@ export const podcastFindings: SymptomEntry[] = [
     suggestedBasicWorkup: ["Verteilung, Verlauf, Infektzeichen, Expositionen und Blutbild berücksichtigen"],
     commonCauseIds: ["tonsillopharyngitis", "ebv"],
     importantCauseIds: ["lymphom", "leukaemie", "hiv", "tuberkulose"],
-    rareButImportantCauseIds: ["katzenkratzkrankheit", "toxoplasmose", "sarkoidose-granulomatoese-erkrankung"],
+    rareButImportantCauseIds: ["katzenkratzkrankheit", "toxoplasmose", "sarkoidose-granulomatoese-erkrankung", "castleman-erkrankung"],
     sources: [references.lymphadenopathie]
   }),
   finding({
     id: "erythema-nodosum", title: "Erythema nodosum", kind: "befund",
-    synonyms: ["Knotenrose", "Schmerzhafte Knoten am Schienbein", "Löfgren-Syndrom"],
+    tags: ["Löfgren-Syndrom"],
+    synonyms: ["Knotenrose", "Schmerzhafte Knoten am Schienbein"],
     shortDescription: "Schmerzhafte subkutane Knoten an den Unterschenkeln können eine entzündliche Reaktion auf unterschiedliche Auslöser sein.",
     redFlags: ["Atemnot", "Hohes Fieber mit reduziertem Allgemeinzustand"],
     suggestedBasicWorkup: ["Infekt- und Medikamentenanamnese, Gelenkbeteiligung und pulmonale Hinweise prüfen"],
@@ -419,7 +439,7 @@ export const podcastFindings: SymptomEntry[] = [
     redFlags: ["Fieber mit Harnstau", "Anurie", "Schock", "Plötzlicher anhaltender starker Schmerz"],
     suggestedBasicWorkup: ["Urinstatus, Nierenfunktion und Sonografie im Kontext", "Auch vaskuläre Ursachen berücksichtigen"],
     commonCauseIds: ["urolithiasis", "pyelonephritis-harnwegsinfekt"],
-    importantCauseIds: ["adpkd", "nierentrauma"],
+    importantCauseIds: ["adpkd", "nierentrauma", "postrenale-obstruktion"],
     rareButImportantCauseIds: ["niereninfarkt", "nierenvenenthrombose"],
     sources: [references.flankenschmerz, references.urolithiasis]
   }),
@@ -474,7 +494,7 @@ export const podcastFindings: SymptomEntry[] = [
     redFlags: ["Plötzlicher Sehverlust", "Augenschmerz", "Gesichtsfeldausfall oder neue neurologische Symptome"],
     suggestedBasicWorkup: ["Beginn und Ein- oder Beidseitigkeit, Sehschärfe und Pupillen prüfen", "Bei akuten Ausfällen sofortige Abklärung"],
     commonCauseIds: ["diabetes-hypoglykaemie-hyperglykaemie", "arzneimittelnebenwirkung"],
-    importantCauseIds: ["schlaganfall-tia", "hypertensiver-notfall", "riesenzellarteriitis"],
+    importantCauseIds: ["schlaganfall-tia", "hypertensiver-notfall", "riesenzellarteriitis", "praeeklampsie"],
     rareButImportantCauseIds: ["hypophysen-hypothalamus-laesion", "intrakranielle-drucksteigerung"],
     sources: [references.sehstoerung, references.akuterSehverlust]
   }),
@@ -491,14 +511,16 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "heisser-fuss", title: "Überwärmter Fuß bei Neuropathie", kind: "befund",
-    synonyms: ["Roter Fuß", "Geschwollener Fuß", "Diabetischer Fuß", "Charcot-Fuß"],
+    lastSourceReview: "2026-12-20",
+    tags: ["Charcot-Fuß"],
+    synonyms: ["Roter Fuß", "Geschwollener Fuß", "Diabetischer Fuß"],
     shortDescription: "Bei gestörter Sensibilität kann trotz geringer Schmerzen eine schwere Schädigung vorliegen. Eine Wunde ist für eine aktive Neuroosteoarthropathie nicht erforderlich.",
     redFlags: ["Schon bei Verdacht auf Charcot-Fuß dringende Abklärung", "Fieber, Nekrose oder rasch fortschreitende Rötung"],
     suggestedBasicWorkup: ["Seitenvergleich, Wunden, Sensibilität und Durchblutung beurteilen", "Bei Charcot-Verdacht unverzüglich entlasten und fachlich abklären"],
     commonCauseIds: ["sturz-prellung-fraktur", "gicht"],
     importantCauseIds: ["charcot-fuss", "diabetischer-fussinfekt", "osteomyelitis"],
     rareButImportantCauseIds: ["nekrotisierende-fasziitis"],
-    sources: [references.niceDiabetischerFuss, references.charcotFuss, references.diabetischerFussinfekt]
+    sources: [evidence.charcot, evidence.foot, references.niceDiabetischerFuss, references.charcotFuss, references.diabetischerFussinfekt]
   }),
   finding({
     id: "insulinmangel", title: "Insulinmangel bei unklarem Diabetestyp", kind: "befund",
@@ -519,7 +541,7 @@ export const podcastFindings: SymptomEntry[] = [
     suggestedBasicWorkup: ["Bei akutem Verdacht sofortige klinische und elektrokardiografische Beurteilung", "Verlauf mit testspezifischen Grenzwerten berücksichtigen"],
     commonCauseIds: ["herzinsuffizienz", "chronische-niereninsuffizienz"],
     importantCauseIds: ["akutes-koronarsyndrom", "myokarditis", "lungenembolie", "sepsis"],
-    rareButImportantCauseIds: ["aortendissektion"],
+    rareButImportantCauseIds: ["aortendissektion", "spontane-koronararteriendissektion"],
     sources: [references.troponinErhoeht]
   }),
   finding({
@@ -528,9 +550,9 @@ export const podcastFindings: SymptomEntry[] = [
     shortDescription: "Chronisch niedrige Werte von einem akuten Druckabfall mit Minderperfusion unterscheiden.",
     redFlags: ["Schockzeichen", "Blutung", "Synkope mit Brustschmerz oder Dyspnoe"],
     suggestedBasicWorkup: ["Vitalparameter und Organperfusion, Volumenstatus und Medikamente", "Orthostaseprüfung nur bei stabilem Kreislauf"],
-    commonCauseIds: ["orthostatische-hypotonie", "arzneimittelnebenwirkung", "dehydratation-exsikkose"],
-    importantCauseIds: ["sepsis", "gastrointestinale-blutung", "akutes-koronarsyndrom"],
-    rareButImportantCauseIds: ["nebenniereninsuffizienz", "anaphylaxie"],
+    commonCauseIds: ["orthostatische-hypotonie", "arzneimittelnebenwirkung", "dehydratation-exsikkose", "medikamentoes-induzierte-hypotonie"],
+    importantCauseIds: ["sepsis", "gastrointestinale-blutung", "akutes-koronarsyndrom", "ektopische-schwangerschaft"],
+    rareButImportantCauseIds: ["nebenniereninsuffizienz", "anaphylaxie", "rupturiertes-aortenaneurysma", "tamponade"],
     sources: [references.orthostase, references.dehydratationExsikkose]
   })
 ];

@@ -1,10 +1,13 @@
+import { evidence, statPearls } from "./evidence";
+import { causeById } from "./causes";
 import { podcastFindings } from "./podcastSymptoms";
 import type { SymptomEntry } from "../types/symptom";
 import { prepareContent } from "./contentReview";
 
-const symptomEntrySeeds: SymptomEntry[] = [
+const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   {
     id: "hoher-blutdruck",
+    lastSourceReview: "2026-12-20",
     title: "Hoher Blutdruck / Hypertonie",
     kind: "vitalparameter",
     synonyms: [
@@ -18,12 +21,8 @@ const symptomEntrySeeds: SymptomEntry[] = [
     shortDescription:
       "Häufig essenziell, aber sekundäre Ursachen aktiv mitdenken bei jungem Beginn, schwerer oder therapieresistenter Hypertonie, Hypokaliämie, CKD, Schlafapnoe-Hinweisen oder paroxysmalen Symptomen.",
     redFlags: [
-      "hypertensive Krise mit neurologischen Symptomen, Thoraxschmerz, Dyspnoe oder akuter Nierenfunktionsverschlechterung",
-      "neurologisches Defizit oder Sehstörung",
-      "Thoraxschmerz oder Verdacht auf Aortendissektion",
-      "Schwangerschaft mit Hypertonie",
-      "Hypokaliämie plus Hypertonie",
-      "junger Beginn oder sehr schwere Hypertonie"
+      "Akuter Blutdruckanstieg mit neurologischem Defizit, Sehstörung, Thoraxschmerz, Ruhedyspnoe oder akuter Nierenschädigung: sofortige Notfallabklärung",
+      "Hypertonie in der Schwangerschaft oder im Wochenbett mit Kopfschmerz, Sehstörung oder Oberbauchschmerz: sofort abklären, auch ohne Proteinurie"
     ],
     commonCauseIds: [
       "essenzielle-hypertonie",
@@ -37,19 +36,14 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "renovaskulaere-hypertonie",
       "phaeochromozytom-paragangliom",
       "cushing-syndrom",
-      "schilddruesenfunktionsstoerungen"
+      "schilddruesenfunktionsstoerungen",
+      "hypertensiver-notfall",
+      "praeeklampsie"
     ],
     rareButImportantCauseIds: [
       "akromegalie",
       "aortenisthmusstenose",
-      "primaerer-hyperparathyreoidismus",
-      "schwangerschaft-praeeklampsie"
-    ],
-    piavCategories: [
-      "endokrin-metabolisch",
-      "vaskulaer-kardiovaskulaer",
-      "toxisch-medikamentoes",
-      "angeboren"
+      "primaerer-hyperparathyreoidismus"
     ],
     specialties: [
       "allgemeinmedizin",
@@ -63,7 +57,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "Medikamenten- und Substanzanamnese: NSAR, Steroide, Sympathomimetika, orale Kontrazeptiva, Lakritz, Stimulanzien",
       "Kreatinin/eGFR, Kalium, Natrium, Urinstatus, Albumin-Kreatinin-Ratio",
       "HbA1c/Glukose, Lipide, TSH",
-      "bei Hypokaliämie oder resistenter Hypertonie: Aldosteron/Renin-Screening erwägen",
+      "Aldosteron und Renin besonders bei Hypokaliämie oder resistenter Hypertonie prüfen. Normales Kalium schließt Hyperaldosteronismus nicht aus. Die Endocrine Society schlägt 2025 ein breiteres Screening aller Menschen mit Hypertonie abhängig von Ressourcen vor.",
       "bei typischer Klinik: Schlafapnoe-Screening, renovaskuläre Abklärung, Katecholamin-/Metanephrin-Diagnostik"
     ],
     tags: [
@@ -76,7 +70,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "Hyperaldosteronismus",
       "Phäochromozytom"
     ],
-    sources: [
+    sources: [evidence.bp, evidence.aldosterone, evidence.preeclampsia,
       {
         title: "NCBI Bookshelf: Secondary Hypertension",
         url: "https://www.ncbi.nlm.nih.gov/books/NBK544305/",
@@ -125,21 +119,13 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "nephrotisches-syndrom",
       "lupusnephritis",
       "amyloidose",
-      "monoklonale-gammopathie-renale-beteiligung"
+      "monoklonale-gammopathie-renale-beteiligung",
+      "praeeklampsie"
     ],
     rareButImportantCauseIds: [
       "anti-gbm-erkrankung",
       "anca-vaskulitis",
-      "alport-syndrom",
-      "praeeklampsie"
-    ],
-    piavCategories: [
-      "endokrin-metabolisch",
-      "autoimmun",
-      "vaskulaer-kardiovaskulaer",
-      "infektion",
-      "angeboren",
-      "neoplastisch"
+      "alport-syndrom"
     ],
     specialties: [
       "nephrologie",
@@ -164,7 +150,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "Glomerulonephritis",
       "nephrotisches Syndrom"
     ],
-    sources: [
+    sources: [evidence.preeclampsia,
       {
         title: "NCBI Bookshelf: Proteinuria",
         url: "https://www.ncbi.nlm.nih.gov/books/NBK564390/",
@@ -186,15 +172,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
     id: "gewichtsabnahme",
     title: "Ungewollte Gewichtsabnahme",
     kind: "symptom",
-    synonyms: [
-      "Gewichtsverlust",
-      "ungewollter Gewichtsverlust",
-      "Gewichtsabnahme",
-      "Kachexie",
-      "B-Symptomatik",
-      "Sarkopenie",
-      "Appetitverlust"
-    ],
+    synonyms: ["Gewichtsverlust", "ungewollter Gewichtsverlust", "Gewichtsabnahme"],
     shortDescription:
       "Breite Differenzialdiagnose aus Malignität, GI-Erkrankungen, endokrinen Ursachen, Infektionen, psychischen Erkrankungen, Medikamenten und sozialen/funktionellen Faktoren.",
     redFlags: [
@@ -228,14 +206,6 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "hiv",
       "tuberkulose"
     ],
-    piavCategories: [
-      "neoplastisch",
-      "endokrin-metabolisch",
-      "infektion",
-      "psychosomatisch-psychiatrisch",
-      "toxisch-medikamentoes",
-      "autoimmun"
-    ],
     specialties: [
       "allgemeinmedizin",
       "innere-medizin",
@@ -253,15 +223,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "Urinstatus, Stuhlblut je nach Kontext",
       "weitere Diagnostik fokussiert nach Anamnese und Befund"
     ],
-    tags: [
-      "Gewichtsverlust",
-      "B-Symptomatik",
-      "Malignom",
-      "Hyperthyreose",
-      "Depression",
-      "Malabsorption",
-      "Infektion"
-    ],
+    tags: ["Gewichtsverlust", "B-Symptomatik", "Malignom", "Hyperthyreose", "Depression", "Malabsorption", "Infektion", "Kachexie", "Sarkopenie", "Appetitverlust"],
     sources: [
       {
         title: "BMJ Best Practice: Assessment of unintentional weight loss",
@@ -317,20 +279,13 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "leberzirrhose-portalhypertension",
       "hypothyreose",
       "cushing-syndrom",
-      "tiefe-venenthrombose"
+      "tiefe-venenthrombose",
+      "praeeklampsie"
     ],
     rareButImportantCauseIds: [
       "konstriktive-perikarditis",
       "pulmonale-hypertonie",
-      "lymphoedem",
-      "praeeklampsie"
-    ],
-    piavCategories: [
-      "vaskulaer-kardiovaskulaer",
-      "endokrin-metabolisch",
-      "toxisch-medikamentoes",
-      "neoplastisch",
-      "angeboren"
+      "lymphoedem"
     ],
     specialties: [
       "innere-medizin",
@@ -358,7 +313,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "Cushing",
       "Amlodipin"
     ],
-    sources: [
+    sources: [evidence.preeclampsia,
       {
         title: "MSD Manual Professional: Edema",
         url: "https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/edema",
@@ -416,23 +371,16 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "lungenembolie",
       "pneumothorax",
       "tachyarrhythmie-bradyarrhythmie",
-      "metabolische-azidose"
+      "metabolische-azidose",
+      "anaemie"
     ],
     rareButImportantCauseIds: [
       "aortendissektion",
       "myasthenia-gravis",
       "interstitielle-lungenerkrankung",
       "pulmonale-hypertonie",
-      "anaphylaxie"
-    ],
-    piavCategories: [
-      "vaskulaer-kardiovaskulaer",
-      "infektion",
-      "trauma",
-      "psychosomatisch-psychiatrisch",
-      "endokrin-metabolisch",
-      "autoimmun",
-      "toxisch-medikamentoes"
+      "anaphylaxie",
+      "tamponade"
     ],
     specialties: [
       "innere-medizin",
@@ -506,7 +454,8 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "arzneimittelnebenwirkung",
       "gastritis",
       "vestibulaere-migraene",
-      "schwangerschaft"
+      "schwangerschaft",
+      "migraene"
     ],
     importantCauseIds: [
       "diabetes-mellitus-entgleisung",
@@ -514,22 +463,18 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "akutes-koronarsyndrom",
       "akutes-abdomen",
       "niereninsuffizienz-uraemie",
-      "hyperkalzaemie"
+      "hyperkalzaemie",
+      "reflux-gastritis-ulcus",
+      "ektopische-schwangerschaft",
+      "akute-cholezystitis"
     ],
     rareButImportantCauseIds: [
       "nebenniereninsuffizienz",
       "hyponatriaemie",
       "intrakranielle-drucksteigerung",
       "akute-intermittierende-porphyrie",
-      "zyklisches-erbrechen"
-    ],
-    piavCategories: [
-      "infektion",
-      "toxisch-medikamentoes",
-      "endokrin-metabolisch",
-      "vaskulaer-kardiovaskulaer",
-      "neoplastisch",
-      "psychosomatisch-psychiatrisch"
+      "zyklisches-erbrechen",
+      "kohlenmonoxidvergiftung"
     ],
     specialties: [
       "allgemeinmedizin",
@@ -574,15 +519,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
     id: "palpitationen-tachykardie",
     title: "Palpitationen / Tachykardie",
     kind: "symptom",
-    synonyms: [
-      "Palpitationen",
-      "Herzrasen",
-      "Tachykardie",
-      "Herzstolpern",
-      "Arrhythmie",
-      "Pulsrasen",
-      "unregelmäßiger Puls"
-    ],
+    synonyms: ["Palpitationen", "Herzrasen", "Tachykardie", "Herzstolpern", "Pulsrasen", "unregelmäßiger Puls"],
     shortDescription:
       "Häufig Arrhythmie, Extrasystolie, Angst/Panik, Substanzen oder systemischer Stress; endokrin besonders Hyperthyreose und Phäochromozytom mitdenken.",
     redFlags: [
@@ -607,21 +544,15 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "akutes-koronarsyndrom",
       "eisenmangelanaemie",
       "anaemie-chronische-entzuendung-ckd",
-      "lungenembolie"
+      "lungenembolie",
+      "vorhofflattern",
+      "tachyarrhythmie-bradyarrhythmie"
     ],
     rareButImportantCauseIds: [
       "phaeochromozytom-paragangliom",
       "long-qt-syndrom",
       "brugada-syndrom",
       "myokarditis"
-    ],
-    piavCategories: [
-      "vaskulaer-kardiovaskulaer",
-      "endokrin-metabolisch",
-      "toxisch-medikamentoes",
-      "psychosomatisch-psychiatrisch",
-      "angeboren",
-      "infektion"
     ],
     specialties: [
       "kardiologie",
@@ -637,15 +568,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "TSH, Blutbild, Elektrolyte, Kreatinin",
       "Langzeit-EKG/Event-Recorder je nach Häufigkeit"
     ],
-    tags: [
-      "Palpitationen",
-      "Herzrasen",
-      "Vorhofflimmern",
-      "Hyperthyreose",
-      "Panikattacke",
-      "Phäochromozytom",
-      "Arrhythmie"
-    ],
+    tags: ["Palpitationen", "Herzrasen", "Vorhofflimmern", "Hyperthyreose", "Panikattacke", "Phäochromozytom", "Arrhythmie"],
     sources: [
       {
         title: "PMC: Approach to palpitations in primary care",
@@ -666,19 +589,10 @@ const symptomEntrySeeds: SymptomEntry[] = [
   },
   {
     id: "polyurie-polydipsie",
+    lastSourceReview: "2026-12-20",
     title: "Polyurie / Polydipsie",
     kind: "symptom",
-    synonyms: [
-      "Polyurie",
-      "Polydipsie",
-      "viel Durst",
-      "viel Wasserlassen",
-      "Nykturie",
-      "Diabetes insipidus",
-      "AVP-D",
-      "AVP-R",
-      "primäre Polydipsie"
-    ],
+    synonyms: ["Polyurie", "Polydipsie", "viel Durst", "viel Wasserlassen"],
     shortDescription:
       "Klassisch bei Diabetes mellitus, aber auch AVP-Mangel/Diabetes insipidus, nephrogene Formen, primäre Polydipsie, Hyperkalzämie, Hypokaliämie, CKD und Medikamente beachten.",
     redFlags: [
@@ -701,21 +615,14 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "nephrogener-diabetes-insipidus",
       "lithium-induzierter-diabetes-insipidus",
       "hypokaliaemie",
-      "diabetische-ketoazidose"
+      "diabetische-ketoazidose",
+      "hhs"
     ],
     rareButImportantCauseIds: [
       "hypophysen-hypothalamus-laesion",
       "sarkoidose-hypophyse",
       "langerhanszell-histiozytose",
       "familiaerer-diabetes-insipidus"
-    ],
-    piavCategories: [
-      "endokrin-metabolisch",
-      "toxisch-medikamentoes",
-      "psychosomatisch-psychiatrisch",
-      "trauma",
-      "neoplastisch",
-      "angeboren"
     ],
     specialties: [
       "endokrinologie",
@@ -732,17 +639,8 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "Medikamente: Diuretika, Lithium, SGLT2-Hemmer",
       "bei Verdacht auf AVP-Störung endokrinologische/nephrologische Spezialdiagnostik"
     ],
-    tags: [
-      "Polyurie",
-      "Polydipsie",
-      "Diabetes mellitus",
-      "Diabetes insipidus",
-      "AVP-D",
-      "Lithium",
-      "Hyperkalzämie",
-      "Hypokaliämie"
-    ],
-    sources: [
+    tags: ["Polyurie", "Polydipsie", "Diabetes mellitus", "Diabetes insipidus", "AVP-D", "Lithium", "Hyperkalzämie", "Hypokaliämie", "Nykturie", "AVP-R", "primäre Polydipsie"],
+    sources: [evidence.crises,
       {
         title: "ScienceDirect: Diagnosis and differential diagnosis of diabetes insipidus",
         url: "https://www.sciencedirect.com/science/article/abs/pii/S1521690X20300257",
@@ -762,21 +660,14 @@ const symptomEntrySeeds: SymptomEntry[] = [
   },
   {
     id: "hyponatriaemie",
+    lastSourceReview: "2026-12-20",
     title: "Hyponatriämie",
     kind: "labor",
-    synonyms: [
-      "Hyponatriämie",
-      "Hyponatriaemie",
-      "niedriges Natrium",
-      "Natrium niedrig",
-      "Na niedrig",
-      "SIADH"
-    ],
+    synonyms: ["Hyponatriämie", "Hyponatriaemie", "niedriges Natrium", "Natrium niedrig", "Na niedrig"],
     shortDescription:
       "Häufige Elektrolytstörung. Entscheidend sind Schweregrad, Symptomatik, Akuität, Osmolalität und Volumenstatus.",
     redFlags: [
-      "Krampfanfall",
-      "Bewusstseinsstörung",
+      "Krampfanfall oder schwere Bewusstseinsstörung: sofortige Notfallbeurteilung, andere Ursachen parallel prüfen",
       "schwere akute Hyponatriämie",
       "Erbrechen, Kopfschmerz, Somnolenz",
       "Sturz/Delir bei älteren Patienten",
@@ -787,7 +678,8 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "siadh",
       "herzinsuffizienz",
       "leberzirrhose-portalhypertension",
-      "primaere-polydipsie"
+      "primaere-polydipsie",
+      "diuretika"
     ],
     importantCauseIds: [
       "nebenniereninsuffizienz",
@@ -802,14 +694,6 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "cerebral-salt-wasting",
       "mdma-intoxikation",
       "hypophyseninsuffizienz"
-    ],
-    piavCategories: [
-      "endokrin-metabolisch",
-      "toxisch-medikamentoes",
-      "neoplastisch",
-      "infektion",
-      "vaskulaer-kardiovaskulaer",
-      "psychosomatisch-psychiatrisch"
     ],
     specialties: [
       "innere-medizin",
@@ -827,16 +711,8 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "TSH und Morgen-Cortisol/ACTH je nach Kontext",
       "Infekt-, pulmonale, ZNS- und Tumorhinweise prüfen"
     ],
-    tags: [
-      "Hyponatriämie",
-      "SIADH",
-      "Thiazid",
-      "Nebenniereninsuffizienz",
-      "Hypothyreose",
-      "Herzinsuffizienz",
-      "Polydipsie"
-    ],
-    sources: [
+    tags: ["Hyponatriämie", "SIADH", "Thiazid", "Nebenniereninsuffizienz", "Hypothyreose", "Herzinsuffizienz", "Polydipsie"],
+    sources: [evidence.sodium,
       {
         title: "NCBI Bookshelf: SIADH",
         url: "https://www.ncbi.nlm.nih.gov/books/NBK507777/",
@@ -894,13 +770,6 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "familiaere-hypokalziurische-hyperkalzaemie",
       "tertiaerer-hyperparathyreoidismus",
       "milch-alkali-syndrom"
-    ],
-    piavCategories: [
-      "endokrin-metabolisch",
-      "neoplastisch",
-      "toxisch-medikamentoes",
-      "autoimmun",
-      "angeboren"
     ],
     specialties: [
       "endokrinologie",
@@ -980,7 +849,8 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "chronische-niereninsuffizienz",
       "diabetes-mellitus-entgleisung",
       "malignom-unklarer-primaertumor",
-      "chronische-infektion"
+      "chronische-infektion",
+      "anaemie"
     ],
     rareButImportantCauseIds: [
       "nebenniereninsuffizienz",
@@ -988,15 +858,6 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "myasthenia-gravis",
       "haemochromatose",
       "zoeliakie"
-    ],
-    piavCategories: [
-      "psychosomatisch-psychiatrisch",
-      "endokrin-metabolisch",
-      "toxisch-medikamentoes",
-      "neoplastisch",
-      "infektion",
-      "autoimmun",
-      "vaskulaer-kardiovaskulaer"
     ],
     specialties: [
       "allgemeinmedizin",
@@ -1044,16 +905,10 @@ const symptomEntrySeeds: SymptomEntry[] = [
   },
   {
     id: "brustschmerz",
+    lastSourceReview: "2026-12-20",
     title: "Thoraxschmerz / Brustschmerz",
     kind: "symptom",
-    synonyms: [
-      "Thoraxschmerz",
-      "Brustschmerz",
-      "Brustdruck",
-      "retrosternaler Schmerz",
-      "pektanginöse Beschwerden",
-      "Angina pectoris"
-    ],
+    synonyms: ["Thoraxschmerz", "Brustschmerz", "Brustdruck", "retrosternaler Schmerz", "pektanginöse Beschwerden"],
     shortDescription:
       "Zunächst gefährliche Ursachen priorisieren: ACS, Lungenembolie, Aortendissektion, Pneumothorax, Perikarditis/Myokarditis, Ösophagusruptur.",
     redFlags: [
@@ -1084,13 +939,6 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "tamponade",
       "spontane-koronararteriendissektion"
     ],
-    piavCategories: [
-      "vaskulaer-kardiovaskulaer",
-      "infektion",
-      "trauma",
-      "psychosomatisch-psychiatrisch",
-      "toxisch-medikamentoes"
-    ],
     specialties: [
       "kardiologie",
       "pneumologie",
@@ -1105,40 +953,17 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "Röntgen/POCUS je nach Verdacht",
       "nicht vorschnell auf muskuloskelettal oder psychosomatisch festlegen"
     ],
-    tags: [
-      "Thoraxschmerz",
-      "Brustschmerz",
-      "ACS",
-      "Lungenembolie",
-      "Aortendissektion",
-      "Pneumothorax",
-      "Panik"
-    ],
-    sources: [
-      { title: "ESC Guidelines", url: "https://www.escardio.org/Guidelines", type: "leitlinie" },
-      {
-        title: "MSD Manual Professional",
-        url: "https://www.msdmanuals.com/professional",
-        type: "manual"
-      }
-    ]
+    tags: ["Thoraxschmerz", "Brustschmerz", "ACS", "Lungenembolie", "Aortendissektion", "Pneumothorax", "Panik", "Angina pectoris"],
+    sources: [evidence.chest, evidence.pe]
   },
   {
     id: "nierenschwaeche-egfr-abfall",
+    lastSourceReview: "2026-12-20",
     title: "eGFR-Abfall / erhöhte Kreatininwerte",
     kind: "labor",
-    synonyms: [
-      "eGFR niedrig",
-      "Kreatinin erhöht",
-      "Niereninsuffizienz",
-      "Nierenschwäche",
-      "AKI",
-      "CKD",
-      "akutes Nierenversagen",
-      "chronische Nierenkrankheit"
-    ],
+    synonyms: ["eGFR niedrig", "Kreatinin erhöht", "Niereninsuffizienz", "Nierenschwäche"],
     shortDescription:
-      "Wichtig ist die Trennung AKI vs. CKD, prärenal/intrarenal/postrenal sowie Begleitbefunde wie Proteinurie, Hämaturie, Hypertonie und Medikamente.",
+      "Bei rascher Kreatininänderung ist die berechnete eGFR unzuverlässig. Akute und chronische Verläufe anhand von Vorwerten, Kreatininverlauf und Urinausscheidung abgrenzen.",
     redFlags: [
       "rasch fallende eGFR",
       "Oligurie/Anurie",
@@ -1153,7 +978,8 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "diabetische-nephropathie",
       "hypertensive-nephropathie",
       "praerenales-aki-exsikkose",
-      "medikamentoes-nephrotoxisch"
+      "medikamentoes-nephrotoxisch",
+      "dehydratation-exsikkose"
     ],
     importantCauseIds: [
       "akutes-nierenversagen",
@@ -1168,15 +994,6 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "thrombotische-mikroangiopathie",
       "myelomniere"
     ],
-    piavCategories: [
-      "endokrin-metabolisch",
-      "toxisch-medikamentoes",
-      "autoimmun",
-      "vaskulaer-kardiovaskulaer",
-      "neoplastisch",
-      "infektion",
-      "angeboren"
-    ],
     specialties: [
       "nephrologie",
       "diabetologie",
@@ -1186,24 +1003,15 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "rheumatologie"
     ],
     suggestedBasicWorkup: [
-      "Vorwerte prüfen: AKI vs. CKD",
-      "Medikamente: NSAR, ACE-Hemmer/ARB-Kontext, Diuretika, SGLT2, Kontrastmittel, Antibiotika",
+      "Kreatininverlauf und Urinausscheidung beurteilen",
+      "Medikamente und zeitlichen Zusammenhang prüfen. Ein Kreatininanstieg unter Therapie beweist keine direkte Nephrotoxizität.",
       "Volumenstatus",
       "Urinstatus/Sediment, ACR/PCR",
       "Elektrolyte, Säure-Basen-Status bei schwerem Verlauf",
-      "Sonographie Nieren/Harnwege bei postrenalem Verdacht"
+      "Bei unklarer akuter Nierenschädigung oder Verdacht auf Obstruktion Harnwege dringend sonografisch abklären."
     ],
-    tags: [
-      "eGFR",
-      "Kreatinin",
-      "AKI",
-      "CKD",
-      "Proteinurie",
-      "Hämaturie",
-      "Hyperkaliämie",
-      "postrenal"
-    ],
-    sources: [
+    tags: ["eGFR", "Kreatinin", "AKI", "CKD", "Proteinurie", "Hämaturie", "Hyperkaliämie", "postrenal", "akutes Nierenversagen", "chronische Nierenkrankheit"],
+    sources: [evidence.gfr, evidence.aki,
       {
         title: "NICE NG203: Chronic kidney disease",
         url: "https://www.nice.org.uk/guidance/ng203",
@@ -1223,6 +1031,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
   },
   {
     id: "synkope-kollaps",
+    lastSourceReview: "2026-12-20",
     title: "Synkope / Kollaps / Präsynkope",
     kind: "symptom",
     synonyms: [
@@ -1237,7 +1046,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "plötzlicher Bewusstseinsverlust"
     ],
     shortDescription:
-      "Kurzzeitiger Bewusstseinsverlust oder Beinahe-Synkope verlangt zuerst die Trennung von benigner Reflexsynkope, orthostatischer Ursache, Arrhythmie, struktureller Herzerkrankung, Blutung, Lungenembolie und neurologischen Mimics.",
+      "Synkope ist ein kurzer Bewusstseinsverlust durch vorübergehende zerebrale Minderperfusion mit spontaner Erholung. Präsynkope ohne Bewusstseinsverlust sowie Alternativen wie epileptischer Anfall oder panikbedingte Beschwerden abgrenzen.",
     redFlags: [
       "Synkope unter Belastung oder im Liegen",
       "Thoraxschmerz, Dyspnoe oder Palpitationen vor Synkope",
@@ -1251,8 +1060,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "vasovagale-synkope",
       "orthostatische-hypotonie",
       "medikamentoes-induzierte-hypotonie",
-      "dehydratation-exsikkose",
-      "angststoerung-panikattacken"
+      "dehydratation-exsikkose"
     ],
     importantCauseIds: [
       "tachyarrhythmie-bradyarrhythmie",
@@ -1264,16 +1072,12 @@ const symptomEntrySeeds: SymptomEntry[] = [
     rareButImportantCauseIds: [
       "aortendissektion",
       "subarachnoidalblutung",
-      "epileptischer-anfall",
-      "ektopische-schwangerschaft"
+      "ektopische-schwangerschaft",
+      "rupturiertes-aortenaneurysma",
+      "tamponade",
+      "ventrikulaere-tachykardie"
     ],
-    piavCategories: [
-      "vaskulaer-kardiovaskulaer",
-      "toxisch-medikamentoes",
-      "endokrin-metabolisch",
-      "psychosomatisch-psychiatrisch",
-      "neoplastisch"
-    ],
+    mimicCauseIds: ["angststoerung-panikattacken", "epileptischer-anfall"],
     specialties: ["allgemeinmedizin", "innere-medizin", "kardiologie", "neurologie"],
     suggestedBasicWorkup: [
       "Ereignis genau rekonstruieren: Position, Belastung, Prodromi, Dauer, Erholung, Verletzung",
@@ -1281,10 +1085,10 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "12-Kanal-EKG",
       "Medikamente, Volumenstatus, Blutungszeichen und Schwangerschaftsmöglichkeit prüfen",
       "Blutbild, Elektrolyte, Glukose, Kreatinin je nach Kontext",
-      "bei kardialen Red Flags: zeitnahe Notfall-/kardiologische Abklärung"
+      "Bei Instabilität oder Verdacht auf kardiale Synkope sofort notfallmedizinisch beurteilen."
     ],
-    tags: ["Synkope", "Kollaps", "Ohnmacht", "Arrhythmie", "Orthostase", "Reflexsynkope", "Herz"],
-    sources: [
+    tags: ["Synkope", "Kollaps", "Ohnmacht", "Eileiterschwangerschaft", "Arrhythmie", "Orthostase", "Reflexsynkope", "Herz"],
+    sources: [evidence.pregnancy, evidence.aneurysm,
       {
         title: "AAFP: Syncope Evaluation and Differential Diagnosis",
         url: "https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html",
@@ -1304,18 +1108,10 @@ const symptomEntrySeeds: SymptomEntry[] = [
   },
   {
     id: "akuter-bauchschmerz",
+    lastSourceReview: "2026-12-20",
     title: "Akuter Bauchschmerz / akutes Abdomen",
     kind: "symptom",
-    synonyms: [
-      "Bauchschmerz",
-      "Bauchschmerzen",
-      "Abdominalschmerz",
-      "akutes Abdomen",
-      "Unterbauchschmerz",
-      "Oberbauchschmerz",
-      "Flankenschmerz",
-      "Kolik"
-    ],
+    synonyms: ["Bauchschmerz", "Bauchschmerzen", "Abdominalschmerz", "Unterbauchschmerz", "Oberbauchschmerz", "Kolik"],
     shortDescription:
       "Akuter Bauchschmerz ist breit und zeitkritisch: häufig gastroenterologisch, biliär, urologisch oder gynäkologisch, aber vaskuläre und chirurgische Ursachen müssen früh erkannt werden.",
     redFlags: [
@@ -1324,8 +1120,9 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "starker progredienter Schmerz",
       "Schmerz plus Synkope",
       "Blut im Stuhl oder Hämatemesis",
-      "positiver Schwangerschaftstest",
-      "Immunsuppression oder hohes Alter mit diskreter Symptomatik"
+      "positiver Schwangerschaftstest und Schmerzen: ektope Schwangerschaft, etwa Eileiterschwangerschaft, bedenken",
+      "Immunsuppression oder hohes Alter mit diskreter Symptomatik",
+      "Bauch- oder Rückenschmerz mit Kollaps: Blutung, insbesondere Aneurysmaruptur oder bei möglicher Schwangerschaft ektope Schwangerschaft, sofort abklären."
     ],
     commonCauseIds: [
       "gastroenteritis-intraabdominelle-infektion",
@@ -1335,25 +1132,19 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "pyelonephritis-harnwegsinfekt"
     ],
     importantCauseIds: [
-      "akutes-abdomen",
       "pankreatitis",
       "ileus",
       "gastrointestinale-blutung",
-      "ektopische-schwangerschaft"
+      "ektopische-schwangerschaft",
+      "akute-cholezystitis",
+      "akute-cholangitis",
+      "reflux-gastritis-ulcus"
     ],
     rareButImportantCauseIds: [
       "mesenterialischaemie",
       "aortendissektion",
       "rupturiertes-aortenaneurysma",
       "nebenniereninsuffizienz"
-    ],
-    piavCategories: [
-      "infektion",
-      "vaskulaer-kardiovaskulaer",
-      "endokrin-metabolisch",
-      "toxisch-medikamentoes",
-      "neoplastisch",
-      "trauma"
     ],
     specialties: ["allgemeinmedizin", "innere-medizin", "gastroenterologie", "urologie", "gynaekologie"],
     suggestedBasicWorkup: [
@@ -1363,8 +1154,8 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "BB, CRP, Elektrolyte, Kreatinin, Leberwerte, Lipase, Urinstatus je nach Kontext",
       "Sonographie/CT abhängig von Lokalisation, Alter, Red Flags und Setting"
     ],
-    tags: ["Bauchschmerz", "akutes Abdomen", "Appendizitis", "Cholezystitis", "Pankreatitis", "Mesenterialischämie"],
-    sources: [
+    tags: ["Bauchschmerz", "akutes Abdomen", "Appendizitis", "Cholezystitis", "Pankreatitis", "Mesenterialischämie", "Flankenschmerz"],
+    sources: [evidence.pregnancy, evidence.aneurysm,
       {
         title: "AAFP: Acute Abdominal Pain in Adults",
         url: "https://www.aafp.org/pubs/afp/issues/2023/0600/acute-abdominal-pain-adults.html",
@@ -1386,15 +1177,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
     id: "fieber-unklarer-genese",
     title: "Fieber unklarer Genese / prolongiertes Fieber",
     kind: "syndrom",
-    synonyms: [
-      "Fieber unklarer Genese",
-      "FUO",
-      "prolongiertes Fieber",
-      "unklares Fieber",
-      "Fieber ohne Fokus",
-      "B-Symptomatik",
-      "Nachtschweiß"
-    ],
+    synonyms: ["Fieber unklarer Genese", "FUO", "prolongiertes Fieber", "unklares Fieber", "Fieber ohne Fokus"],
     shortDescription:
       "Prolongiertes oder unklares Fieber wird ätiologisch breit gedacht: Infektionen, Neoplasien, nichtinfektiöse Entzündung/Autoimmunität, Medikamente und seltene sonstige Ursachen.",
     redFlags: [
@@ -1427,7 +1210,6 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "castleman-erkrankung",
       "medikamentenfieber"
     ],
-    piavCategories: ["infektion", "neoplastisch", "autoimmun", "toxisch-medikamentoes"],
     specialties: ["allgemeinmedizin", "innere-medizin", "infektiologie", "rheumatologie", "onkologie"],
     suggestedBasicWorkup: [
       "Fieber objektivieren und Verlauf dokumentieren",
@@ -1436,7 +1218,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "BB mit Differenzial, CRP/BSG, Leber-/Nierenwerte, Urinstatus, Blutkulturen je nach Setting",
       "Bildgebung und Spezialdiagnostik fokussiert nach Befunden"
     ],
-    tags: ["FUO", "Fieber", "Infektion", "Malignom", "Rheumatologie", "Medikamentenfieber", "Nachtschweiß"],
+    tags: ["FUO", "Fieber", "Infektion", "Malignom", "Rheumatologie", "Medikamentenfieber", "Nachtschweiß", "B-Symptomatik"],
     sources: [
       {
         title: "NEJM: Fever of Unknown Origin",
@@ -1459,17 +1241,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
     id: "anaemie",
     title: "Anämie / niedriges Hämoglobin",
     kind: "labor",
-    synonyms: [
-      "Anämie",
-      "Anaemie",
-      "Blutarmut",
-      "Hämoglobin niedrig",
-      "Hb niedrig",
-      "Eisenmangel",
-      "mikrozytär",
-      "makrozytär",
-      "normozytär"
-    ],
+    synonyms: ["Anämie", "Anaemie", "Blutarmut", "Hämoglobin niedrig", "Hb niedrig", "mikrozytär", "makrozytär", "normozytär"],
     shortDescription:
       "Anämie ist ein Befund mit breiter Ätiologie. MCV, Retikulozyten, Eisenstatus, Entzündung, Nierenfunktion, Blutungshinweise und B-Symptomatik strukturieren die Abklärung.",
     redFlags: [
@@ -1500,7 +1272,6 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "thrombotische-mikroangiopathie",
       "paroxysmale-naechtliche-haemoglobinurie"
     ],
-    piavCategories: ["neoplastisch", "endokrin-metabolisch", "autoimmun", "infektion", "angeboren", "toxisch-medikamentoes"],
     specialties: ["allgemeinmedizin", "innere-medizin", "gastroenterologie", "nephrologie", "onkologie"],
     suggestedBasicWorkup: [
       "BB mit MCV/RDW und Retikulozyten",
@@ -1530,17 +1301,10 @@ const symptomEntrySeeds: SymptomEntry[] = [
   },
   {
     id: "hyperkaliaemie",
+    lastSourceReview: "2026-12-20",
     title: "Hyperkaliämie",
     kind: "labor",
-    synonyms: [
-      "Hyperkaliämie",
-      "Hyperkaliaemie",
-      "Kalium hoch",
-      "K hoch",
-      "erhöhtes Kalium",
-      "zu viel Kalium",
-      "spitze T-Wellen"
-    ],
+    synonyms: ["Hyperkaliämie", "Hyperkaliaemie", "Kalium hoch", "K hoch", "erhöhtes Kalium", "zu viel Kalium"],
     shortDescription:
       "Erhöhtes Kalium kann prärenal/renal, medikamentös, durch Zellzerfall, Azidose oder Pseudohyperkaliämie entstehen. Dringlichkeit richtet sich nach Höhe, Dynamik, EKG und Risikokontext.",
     redFlags: [
@@ -1570,17 +1334,16 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "periodische-paralyse",
       "verbrennung-gewebszerfall"
     ],
-    piavCategories: ["endokrin-metabolisch", "toxisch-medikamentoes", "trauma", "neoplastisch", "angeboren"],
     specialties: ["innere-medizin", "nephrologie", "kardiologie", "endokrinologie", "allgemeinmedizin"],
     suggestedBasicWorkup: [
-      "Wert plausibilisieren und Pseudohyperkaliämie ausschließen",
-      "EKG bei relevant erhöhter, symptomatischer oder dynamischer Hyperkaliämie",
+      "Bei stark erhöhtem oder rasch steigendem Kalium, Symptomen oder EKG-Veränderungen sofortige Notfallbeurteilung. Ein normales EKG entwarnt nicht.",
+      "EKG und erforderliche Kontrollmessung parallel veranlassen. Die Prüfung auf Pseudohyperkaliämie darf die Notfallversorgung nicht verzögern.",
       "Kreatinin/eGFR, Bikarbonat/BGA, Glukose/Ketone je nach Kontext",
       "Medikamente prüfen: ACE-Hemmer/ARB, MRA, NSAID, Trimethoprim, Kaliumpräparate",
       "Zellzerfall, Hämolyse, Rhabdomyolyse, Tumorlyse und Nebenniereninsuffizienz mitdenken"
     ],
-    tags: ["Hyperkaliämie", "Kalium", "EKG", "CKD", "AKI", "RAAS", "Spironolacton", "Rhabdomyolyse"],
-    sources: [
+    tags: ["Hyperkaliämie", "Kalium", "EKG", "CKD", "AKI", "RAAS", "Spironolacton", "Rhabdomyolyse", "spitze T-Wellen"],
+    sources: [evidence.potassium,
       {
         title: "AAFP: Potassium Disorders",
         url: "https://www.aafp.org/pubs/afp/issues/2023/0100/potassium-disorders-hypokalemia-hyperkalemia.html",
@@ -1600,6 +1363,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
   },
   {
     id: "schwindel-vertigo",
+    lastSourceReview: "2026-12-20",
     title: "Schwindel / Vertigo / Benommenheit",
     kind: "symptom",
     synonyms: [
@@ -1618,7 +1382,7 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "neue fokale neurologische Defizite",
       "Dysarthrie, Doppelbilder, Dysphagie, Ataxie",
       "neuer starker Kopf- oder Nackenschmerz",
-      "anhaltender akuter vestibulärer Schwindel mit Gangunfähigkeit",
+      "anhaltender akuter vestibulärer Schwindel mit Gangunfähigkeit oder neuer Hörminderung",
       "Synkope, Thoraxschmerz oder Palpitationen",
       "Antikoagulation oder relevantes Trauma"
     ],
@@ -1638,29 +1402,22 @@ const symptomEntrySeeds: SymptomEntry[] = [
       "hypoglykaemie"
     ],
     rareButImportantCauseIds: [
-      "vertebralisdissektion",
       "kleinhirnblutung",
       "wernicke-enzephalopathie",
-      "kohlenmonoxidvergiftung"
-    ],
-    piavCategories: [
-      "vaskulaer-kardiovaskulaer",
-      "toxisch-medikamentoes",
-      "infektion",
-      "trauma",
-      "endokrin-metabolisch",
-      "psychosomatisch-psychiatrisch"
+      "kohlenmonoxidvergiftung",
+      "halsarteriendissektion"
     ],
     specialties: ["allgemeinmedizin", "innere-medizin", "neurologie", "kardiologie"],
     suggestedBasicWorkup: [
-      "Timing, Trigger und Verlauf klären",
-      "Neurologischer Status, Gangbild, Nystagmus; HINTS nur bei passendem akutem vestibulärem Syndrom und Expertise",
+      "Dauer, Auslöser, neurologischen Status, Stand, Gang und Hörveränderungen erfassen.",
+      "HINTS nur beim passenden akuten vestibulären Syndrom mit Nystagmus und entsprechender Schulung. Ohne Nystagmus besonders die Gangunsicherheit beurteilen.",
+      "Bei zentralem oder unklarem Befund im akuten vestibulären Syndrom sofortige Schlaganfallabklärung.",
       "Orthostase, Puls, Blutdruck, EKG bei Präsynkope/Palpitationen",
       "Glukose, BB, Elektrolyte je nach Kontext",
       "Medikamente, Alkohol/Substanzen und Trauma erfassen"
     ],
-    tags: ["Schwindel", "Vertigo", "BPPV", "HINTS", "Schlaganfall", "Orthostase", "Medikamente"],
-    sources: [
+    tags: ["Schwindel", "Vertigo", "Vertebralisdissektion", "BPPV", "HINTS", "Schlaganfall", "Orthostase", "Medikamente", "Akutes vestibuläres Syndrom", "AVS"],
+    sources: [evidence.grace, evidence.vertigo, evidence.co,
       {
         title: "AAFP: Dizziness Evaluation and Management",
         url: "https://www.aafp.org/pubs/afp/issues/2023/0500/dizziness.html",
@@ -1677,7 +1434,53 @@ const symptomEntrySeeds: SymptomEntry[] = [
         type: "review"
       }
     ]
+  },
+  {
+    id: "akutes-vestibulaeres-syndrom",
+    title: "Akutes vestibuläres Syndrom (AVS)",
+    kind: "syndrom",
+    synonyms: ["AVS", "Akutes vestibuläres Syndrom", "Akuter Dauerschwindel"],
+    shortDescription: "Akut einsetzender anhaltender Schwindel, oft mit Übelkeit und Gangunsicherheit. Das Syndrom beschreibt den Verlauf, nicht die Ursache. Einen Schlaganfall frühzeitig abgrenzen.",
+    redFlags: ["Neue neurologische Ausfälle, Hörminderung oder schwere Stand- und Gangunsicherheit", "Zentraler oder unklarer Befund: sofortige Schlaganfallabklärung"],
+    commonCauseIds: ["vestibularisneuritis"],
+    importantCauseIds: ["schlaganfall-tia"],
+    rareButImportantCauseIds: ["kleinhirnblutung"],
+    specialties: ["neurologie", "hno", "innere-medizin"],
+    suggestedBasicWorkup: [
+      "Zeitverlauf und Auslöser klären. Kurze, lageabhängige Attacken sind ein anderes Muster.",
+      "HINTS nur bei passendem AVS mit Nystagmus und entsprechender Schulung. Ohne Nystagmus besonders Stand und Gang beurteilen.",
+      "Augenbewegungen, Gehör und neurologischen Status beurteilen. Bei akutem Verdacht nicht auf eine Mindestdauer der Beschwerden warten."
+    ],
+    tags: ["Schwindel", "HINTS", "Nystagmus", "Gangunsicherheit"],
+    sources: [evidence.grace, evidence.vertigo, statPearls("NBK541076", "Cerebellar Hemorrhage", "2026-03-22")],
+    lastSourceReview: "2026-12-20"
+  },
+  {
+    id: "bewusstseinsstoerung",
+    title: "Akute Bewusstseinsstörung",
+    kind: "befund",
+    shortDescription: "Neu aufgetretene Bewusstseinsstörungen erfordern sofortige Notfallbeurteilung. Metabolische, toxische, neurologische und infektiöse Ursachen parallel bedenken.",
+    synonyms: ["Bewusstseinstrübung", "Vigilanzminderung", "Bewusstlosigkeit", "Koma", "Somnolenz"],
+    redFlags: ["Gefährdeter Atemweg oder abnorme Atmung", "Neue Lähmung oder Krampfanfall", "Schockzeichen oder Fieber mit Bewusstseinsstörung"],
+    suggestedBasicWorkup: ["Sofort Vitalfunktionen und Glukose beurteilen.", "Beginn, neurologischen Status, Trauma, Medikamente und mögliche gemeinsame Exposition erfragen."],
+    commonCauseIds: ["hypoglykaemie", "drogen-intoxikation"],
+    importantCauseIds: ["schlaganfall-tia", "sepsis", "hhs", "diabetische-ketoazidose", "hyponatriaemie", "schaedel-hirn-trauma"],
+    rareButImportantCauseIds: ["kohlenmonoxidvergiftung", "wernicke-enzephalopathie", "kleinhirnblutung"],
+    specialties: ["allgemeinmedizin", "innere-medizin", "neurologie"],
+    tags: ["Glukose", "HHS", "CO"],
+    sources: [statPearls("NBK538529", "Unconscious Patient", "2023-10-29"), evidence.crises, evidence.co, evidence.sepsis],
+    lastSourceReview: "2026-12-20"
   }
 ];
 
-export const symptomEntries: SymptomEntry[] = [...symptomEntrySeeds, ...podcastFindings].filter(entry => entry.reviewStatus !== "draft").map(prepareContent);
+export const symptomEntries: SymptomEntry[] = [...symptomEntrySeeds, ...podcastFindings]
+  .filter(entry => entry.reviewStatus !== "draft")
+  .map(entry => {
+    const ids = [...entry.commonCauseIds, ...entry.importantCauseIds, ...entry.rareButImportantCauseIds, ...(entry.mimicCauseIds ?? [])];
+    const linked = ids.flatMap(id => causeById.get(id) ?? []);
+    return prepareContent({
+      ...entry,
+      piavCategories: [...new Set(linked.map(cause => cause.category).filter(id => id !== "zusatz"))],
+      specialties: [...new Set([...entry.specialties, ...linked.flatMap(cause => cause.specialties)])]
+    });
+  });

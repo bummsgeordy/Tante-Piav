@@ -1,14 +1,14 @@
 import { PodcastLinks } from "../components/PodcastLinks";
 import { memo, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, ExternalLink } from "lucide-react";
-import { causeById } from "../data/causes";
+import { causeSelection } from "../utils/causeSelection";
 import { symptomEntries } from "../data/symptoms";
 import { SearchBar } from "../components/SearchBar";
 import type { Cause, CauseCategory } from "../types/medical";
 import type { SymptomEntry, SymptomKind } from "../types/symptom";
 import { getCategoryLabel } from "../utils/getCategoryLabel";
 import { getSearchSuggestions } from "../utils/searchSuggestions";
-import { searchSymptoms } from "../utils/searchSymptoms";
+import { findSymptoms } from "../utils/searchSymptoms";
 
 interface SymptomsPageProps {
   query: string;
@@ -36,10 +36,18 @@ export function SymptomsPage({
   onSelectCategory,
   onSelectSymptom
 }: SymptomsPageProps) {
-  const [expandedKinds, setExpandedKinds] = useState<Set<SymptomKind>>(() => new Set());
+  const [manualKinds, setManualKinds] = useState<Set<SymptomKind>>(() => new Set());
   const [expandedSymptomIds, setExpandedSymptomIds] = useState<Set<string>>(() => new Set());
   const deferredQuery = useDeferredValue(query);
-  const visibleSymptoms = useMemo(() => searchSymptoms(symptomEntries, deferredQuery), [deferredQuery]);
+  const { results: visibleSymptoms, labels } = useMemo(() => findSymptoms(symptomEntries, deferredQuery), [deferredQuery]);
+  const [searchKinds, setSearchKinds] = useState<{ query: string; kinds: Set<SymptomKind> }>();
+  const expandedKinds = deferredQuery.trim()
+    ? searchKinds?.query === deferredQuery ? searchKinds.kinds : new Set(visibleSymptoms.map(s => s.kind))
+    : manualKinds;
+  const setExpandedKinds = (kinds: Set<SymptomKind>) => {
+    if (deferredQuery.trim()) setSearchKinds({ query: deferredQuery, kinds });
+    else setManualKinds(kinds);
+  };
   const suggestions = useMemo(() => getSearchSuggestions(deferredQuery), [deferredQuery]);
   const grouped = useMemo(() => {
     const map = new Map<SymptomKind, SymptomEntry[]>();
@@ -56,7 +64,7 @@ export function SymptomsPage({
     const frame = window.requestAnimationFrame(() => {
       const selectedEntry = symptomEntries.find((entry) => entry.id === selectedSymptomId);
       if (selectedEntry) {
-        setExpandedKinds((current) => new Set([...current, selectedEntry.kind]));
+        setManualKinds((current) => new Set([...current, selectedEntry.kind]));
         setExpandedSymptomIds((current) => new Set([...current, selectedEntry.id]));
       }
       window.requestAnimationFrame(() => {
@@ -71,7 +79,9 @@ export function SymptomsPage({
 
   const focusResults = () => {
     window.setTimeout(() => {
-      document.getElementById("symptom-results")?.scrollIntoView({
+      const results = document.getElementById("symptom-results");
+      results?.focus({ preventScroll: true });
+      results?.scrollIntoView({
         behavior: "smooth",
         block: "start"
       });
@@ -83,23 +93,20 @@ export function SymptomsPage({
     focusResults();
   };
 
-  const visibleKinds = kindGroups
+  const orderedKinds = deferredQuery.trim() ? [...kindGroups].sort((a, b) =>
+    visibleSymptoms.findIndex(s => s.kind === a.kind) - visibleSymptoms.findIndex(s => s.kind === b.kind)
+  ) : kindGroups;
+  const visibleKinds = orderedKinds
     .filter((group) => (grouped.get(group.kind) ?? []).length > 0)
     .map((group) => group.kind);
   const visibleSymptomIds = visibleSymptoms.map((entry) => entry.id);
   const hasExpandedKinds = visibleKinds.some((kind) => expandedKinds.has(kind));
-  const hasAnyExpandedContent = hasExpandedKinds || expandedSymptomIds.size > 0;
+  const hasAnyExpandedContent = hasExpandedKinds && visibleSymptomIds.some(id => expandedSymptomIds.has(id));
 
   const toggleKind = (kind: SymptomKind) => {
-    setExpandedKinds((current) => {
-      const next = new Set(current);
-      if (next.has(kind)) {
-        next.delete(kind);
-      } else {
-        next.add(kind);
-      }
-      return next;
-    });
+    const next = new Set(expandedKinds);
+    if (!next.delete(kind)) next.add(kind);
+    setExpandedKinds(next);
   };
 
   const expandAllKinds = () => {
@@ -161,6 +168,7 @@ export function SymptomsPage({
       <section
         className="mx-auto grid max-w-7xl gap-3 px-3 py-3 sm:px-5 lg:px-6"
         id="symptom-results"
+        tabIndex={-1}
       >
         {visibleKinds.length > 0 ? (
           <div className="flex flex-wrap justify-end gap-2">
@@ -182,7 +190,7 @@ export function SymptomsPage({
         ) : null}
 
         {visibleKinds.length === 0 && <p role="status">Keine passenden Symptome oder Befunde.</p>}
-        {kindGroups.map((group) => {
+        {orderedKinds.map((group) => {
           const entries = grouped.get(group.kind) ?? [];
           if (entries.length === 0) {
             return null;
@@ -228,6 +236,7 @@ export function SymptomsPage({
                     {entries.map((entry) => (
                       <SymptomMatrixCard
                         entry={entry}
+                        matchLabel={labels.get(entry)}
                         isExpanded={expandedSymptomIds.has(entry.id)}
                         isActive={entry.id === selectedSymptomId}
                         key={entry.id}
@@ -250,6 +259,7 @@ export function SymptomsPage({
 
 const SymptomMatrixCard = memo(function SymptomMatrixCard({
   entry,
+  matchLabel,
   isExpanded,
   isActive,
   onSelectCause,
@@ -258,6 +268,7 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
   onToggle
 }: {
   entry: SymptomEntry;
+  matchLabel?: string;
   isExpanded: boolean;
   isActive: boolean;
   onSelectCause: (cause: Cause) => void;
@@ -295,6 +306,7 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
             </span>
             <span className="mt-0.5 block break-words text-base font-bold leading-5 text-clinical-ink">
               {entry.title}
+              {matchLabel && <span className="text-xs font-medium text-clinical-accent"> · {matchLabel}</span>}
             </span>
             <span className="mt-1 line-clamp-2 block text-sm leading-5 text-clinical-muted">
               {entry.shortDescription}
@@ -346,6 +358,10 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
               title="seltener, aber wichtig"
             />
           </div>
+          {entry.mimicCauseIds?.length ? (
+            <CauseColumn causeIds={entry.mimicCauseIds} title="Abgrenzen: ähnliche Krankheitsbilder"
+              onSelectCause={onSelectCause} onSelectCategory={onSelectCategory} />
+          ) : null}
 
           <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.32fr)]">
             <section className="rounded-md border border-clinical-line bg-clinical-surface p-2.5">
@@ -375,7 +391,9 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
                   </button>
                 ))}
               </div>
-              <p className="mt-3 text-xs text-clinical-muted">Version {entry.contentVersion} · Fachprüfung ausstehend</p>
+              <p className="mt-3 text-xs text-clinical-muted">Version {entry.contentVersion}
+                {entry.lastSourceReview && ` · Quellenabgleich: ${entry.lastSourceReview}`} · {entry.reviewStatus === "clinician-reviewed" && entry.clinicalReview
+                  ? `Fachprüfung: ${entry.clinicalReview.reviewer} (${entry.clinicalReview.reviewedAt})` : "Fachprüfung ausstehend"}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {entry.sources.map((source) => (
                   <a
@@ -409,19 +427,15 @@ function CauseColumn({
   onSelectCategory: (category: CauseCategory) => void;
   title: string;
 }) {
+  const { items, note } = causeSelection(causeIds);
   return (
     <section className="rounded-md border border-clinical-line p-2.5">
       <h4 className="text-xs font-semibold uppercase tracking-wide text-clinical-muted">
         {title}
       </h4>
       <div className="mt-2 grid gap-1.5">
-        {!causeIds.some(id => causeById.has(id)) && (
-          <p className="text-sm text-clinical-muted">Noch keine ausgearbeitete Karte. Kein Ausschluss.</p>
-        )}
-        {causeIds.map((id) => {
-          const cause = causeById.get(id);
-          if (!cause) return null;
-
+        {note && <p className="text-sm text-clinical-muted">{note}</p>}
+        {items.map((cause) => {
           return (
             <div className="rounded-md bg-clinical-surface p-2" key={cause.id}>
               <button

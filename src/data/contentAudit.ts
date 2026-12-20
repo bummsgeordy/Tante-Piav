@@ -16,9 +16,13 @@ function published(entry: Cause | SymptomEntry) {
     status: "published",
     reviewStatus: entry.reviewStatus,
     priority: "urgency" in entry ? entry.urgency : entry.kind,
+    contentVersion: entry.contentVersion,
+    clinicalReview: entry.clinicalReview,
+    emergencyWhen: "urgency" in entry ? entry.emergencyWhen : undefined,
     clinicalReviewPending: entry.reviewStatus !== "clinician-reviewed",
     evidenceNotes: entry.evidenceNotes ?? [],
     lastSourceReview: entry.lastSourceReview,
+    sources: entry.sources.map(({ title, url, accessedAt }) => ({ title, url, accessedAt })),
     sourceCount: entry.sources.length
   };
 }

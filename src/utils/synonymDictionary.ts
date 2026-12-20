@@ -1,35 +1,16 @@
-export const synonymDictionary = {
-  hypertonie: [
-    "arterielle Hypertonie",
-    "Bluthochdruck",
-    "hoher Blutdruck",
-    "schwer einstellbarer Blutdruck",
-    "therapieresistente Hypertonie"
-  ],
-  dyspnoe: ["Luftnot", "Atemnot", "Kurzatmigkeit", "Belastungsdyspnoe"],
-  oedem: ["Ödem", "Ödeme", "Oedem", "Oedeme", "Wassereinlagerung", "Beinödeme", "geschwollene Beine"],
-  uebelkeit: ["Übelkeit", "Uebelkeit", "Nausea", "Brechreiz", "Erbrechen", "Vomitus"],
-  palpitationen: ["Herzrasen", "Tachykardie", "Herzstolpern", "Pulsrasen", "Arrhythmie"],
-  proteinurie: ["Albuminurie", "Mikroalbuminurie", "Makroalbuminurie", "Eiweiß im Urin", "Eiweiss im Urin", "ACR"],
-  nierenschwaeche: ["Nierenschwäche", "Niereninsuffizienz", "eGFR", "Kreatinin", "AKI", "CKD"],
-  muedigkeit: ["Müdigkeit", "Fatigue", "Erschöpfung", "Leistungsknick", "Schwäche"],
-  gewichtsverlust: ["Gewichtsabnahme", "ungewollte Gewichtsabnahme", "Kachexie", "B-Symptomatik"],
-  thoraxschmerz: ["Brustschmerz", "Brustdruck", "retrosternaler Schmerz", "Angina pectoris"],
-  hyperkalzaemie: ["Hyperkalzämie", "Calcium hoch", "Kalzium hoch", "Ca hoch"],
-  hyponatriaemie: ["Hyponatriämie", "Natrium niedrig", "niedriges Natrium", "Na niedrig", "SIADH"],
-  hyperkaliaemie: ["Hyperkaliämie", "Kalium hoch", "K hoch", "erhöhtes Kalium", "spitze T-Wellen"],
-  anaemie: ["Anämie", "Anaemie", "Blutarmut", "Hämoglobin niedrig", "Hb niedrig", "Eisenmangel"],
-  synkope: ["Kollaps", "Ohnmacht", "Bewusstlosigkeit", "Präsynkope", "Praesynkope", "Blackout"],
-  bauchschmerz: ["Abdominalschmerz", "akutes Abdomen", "Unterbauchschmerz", "Oberbauchschmerz", "Kolik"],
-  fieber: ["FUO", "Fieber unklarer Genese", "unklares Fieber", "prolongiertes Fieber", "Nachtschweiß"],
-  schwindel: ["Vertigo", "Dizziness", "Benommenheit", "Drehschwindel", "Schwankschwindel", "Gangunsicherheit"],
-  diabetes: ["Zucker", "Blutzucker", "Hyperglykämie", "Hypoglykämie", "HbA1c"],
-  schilddruese: ["Schilddrüse", "TSH", "Hyperthyreose", "Hypothyreose", "Basedow", "Hashimoto"]
-} satisfies Record<string, string[]>;
-
-export const dictionarySynonymGroups = Object.entries(synonymDictionary).map(
-  ([canonical, synonyms]) => [canonical, ...synonyms]
-);
+// Only equivalent forms belong here. Differential diagnoses are linked in the data.
+export const abbreviations = new Map([
+  ["le", "Lungenembolie"], ["tia", "Transitorische ischämische Attacke"],
+  ["aki", "Akute Nierenschädigung"], ["ckd", "Chronische Nierenkrankheit"],
+  ["hhs", "Hyperosmolares hyperglykämisches Syndrom"], ["acs", "Akutes Koronarsyndrom"],
+  ["siadh", "Syndrom der inadäquaten Antidiurese"], ["dka", "Diabetische Ketoazidose"],
+  ["avs", "Akutes vestibuläres Syndrom"], ["aaa", "Bauchaortenaneurysma"],
+  ["eug", "Extrauteringravidität"], ["vt", "Ventrikuläre Tachykardie"],
+  ["co", "Kohlenmonoxid"], ["fuo", "Fieber unklarer Genese"],
+  ["hno", "Hals-Nasen-Ohren-Heilkunde"], ["hints", "HINTS"],
+  ["hiv", "HIV"], ["bppv", "Benigner paroxysmaler Lagerungsschwindel"],
+  ["tvt", "Tiefe Venenthrombose"], ["khk", "Koronare Herzkrankheit"]
+]);
 
 export const canonicalSearchReplacements: Record<string, string> = {
   bluthochdruck: "hypertonie",
@@ -67,8 +48,7 @@ export const canonicalSearchReplacements: Record<string, string> = {
   "hb niedrig": "anaemie",
   ohnmacht: "synkope",
   abdominalschmerz: "bauchschmerz",
-  fuo: "fieber",
-  "unklares fieber": "fieber",
+  "unklares fieber": "fieber unklarer genese",
   vertigo: "schwindel",
   dizziness: "schwindel",
   drehschwindel: "schwindel",

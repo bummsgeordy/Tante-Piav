@@ -1,3 +1,4 @@
+import { evidence, statPearls } from "./evidence";
 import type { Cause } from "../types/medical";
 import { references } from "./podcastSources";
 
@@ -124,7 +125,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Plötzlicher Bauchschmerz", "Vorhofflimmern oder Schock"],
     redFlags: ["Starker Schmerz bei geringem Tastbefund", "Peritonismus"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.mesenterialischaemie]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK431068", "Acute Mesenteric Ischemia", "2026-05-13"), references.mesenterialischaemie]
   },
   {
     id: "tuberkulose", title: "Tuberkulose",
@@ -139,6 +141,9 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "siadh", title: "Syndrom der inadäquaten Antidiurese",
+    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Schwere neurologische Symptome bei Hyponatriämie, etwa Krampfanfall oder Bewusstseinsstörung.",
+    relatedCauses: ["zns-erkrankung-siadh", "malignom-siadh", "cerebral-salt-wasting"],
     category: "endokrin-metabolisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["nephrologie", "endokrinologie"],
     shortDescription: "Wasserretention führt zu hypotoner Hyponatriämie. Cortisolmangel und andere Ursachen müssen abgegrenzt werden.",
@@ -146,7 +151,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Klinische Euvolämie", "Unangemessen konzentrierter Urin"],
     redFlags: ["Krampfanfall", "Somnolenz", "Akuter Natriumabfall"],
     relatedSymptoms: [], tags: ["SIADH"], hasMajorRedFlags: true,
-    sources: [references.siadh]
+    sources: [evidence.siadh, evidence.sodium]
   },
   {
     id: "primaerer-hyperparathyreoidismus", title: "Primärer Hyperparathyreoidismus",
@@ -224,7 +229,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Flankenschmerz", "Hämaturie und Proteinurie"],
     redFlags: ["Akuter Nierenfunktionsverlust", "Verdacht auf Lungenembolie"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.nierenvenenthrombose]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK536971", "Renal Vein Thrombosis", "2023-06-12"), references.nierenvenenthrombose]
   },
   {
     id: "niereninfarkt", title: "Niereninfarkt",
@@ -235,7 +241,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Abrupter Flankenschmerz", "Hämaturie", "LDH-Anstieg"],
     redFlags: ["Anurie", "Akuter Dauerschmerz mit Embolierisiko"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.niereninfarkt]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK582139", "Renal Infarction", "2024-03-10"), references.niereninfarkt]
   },
   {
     id: "adpkd", title: "Autosomal-dominante polyzystische Nierenkrankheit",
@@ -412,7 +419,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Schmerzhafte Hepatomegalie", "Neuer Aszites"],
     redFlags: ["Akute Leberinsuffizienz", "Rasch zunehmender Aszites"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.buddChiari]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK558941", "Budd-Chiari Syndrome", "2025-04-06"), references.buddChiari]
   },
   {
     id: "melanom", title: "Malignes Melanom",
@@ -525,7 +533,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Fieber", "Kopfschmerzen", "Nackensteife"],
     redFlags: ["Bewusstseinstrübung", "Petechien", "Krampfanfall"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.meningitis]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK459360", "Meningitis", "2026-02-15"), references.meningitis]
   },
   {
     id: "osteomalazie", title: "Osteomalazie / Rachitis",
@@ -584,6 +593,8 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "hypokaliaemie", title: "Hypokaliämie",
+    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Ausgeprägte Hypokaliämie, Arrhythmie, deutliche EKG-Veränderung oder Lähmung.",
     category: "endokrin-metabolisch", frequency: "haeufig", urgency: "zeitnah",
     specialties: ["nephrologie", "kardiologie"],
     shortDescription: "Niedriges Kalium kann auf Verluste oder eine Verschiebung in die Zellen zurückgehen.",
@@ -591,7 +602,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Muskelschwäche", "Diuretika", "Hypertonie als Hinweis auf Mineralokortikoidwirkung"],
     redFlags: ["Arrhythmie", "Lähmung", "Deutliche EKG-Veränderung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.hypokaliaemie]
+    sources: [references.hypokaliaemie, evidence.hypokalemia]
   },
   {
     id: "renovaskulaere-hypertonie", title: "Renovaskuläre Hypertonie",
@@ -680,7 +691,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Reiseanamnese", "Schüttelfrost", "Thrombozytopenie"],
     redFlags: ["Vigilanzminderung", "Hypoglykämie", "Organversagen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.malaria]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK551711", "Malaria", "2026-10-08"), references.malaria]
   },
   {
     id: "glykogenose", title: "Glykogenspeicherkrankheiten",
@@ -735,7 +747,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Überwärmung", "Erguss und ausgeprägter passiver Bewegungsschmerz"],
     redFlags: ["Rasch zunehmender Schmerz", "Systemische Infektzeichen"],
     relatedSymptoms: [], tags: ["Bakterielle Gelenkentzündung"], hasMajorRedFlags: true,
-    sources: [references.septischeArthritis]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK538176", "Septic Arthritis", "2023-07-03"), references.septischeArthritis]
   },
   {
     id: "men-2", title: "Multiple endokrine Neoplasie Typ 2",
@@ -857,7 +870,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Fieber oder Nachtschweiß", "Neues Herzgeräusch", "Positive Blutkulturen"],
     redFlags: ["Emboliezeichen", "Sepsis", "Neue Herzinsuffizienz"],
     relatedSymptoms: [], tags: ["Herzklappenentzündung"], hasMajorRedFlags: true,
-    sources: [references.endokarditis]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK557641", "Infective Endocarditis", "2026-10-05"), references.endokarditis]
   },
   {
     id: "myokarditis", title: "Myokarditis",
@@ -912,7 +926,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Unverhältnismäßig starker Schmerz", "Rasche Ausdehnung"],
     redFlags: ["Blasen oder Nekrosen", "Kreislaufinstabilität", "Verdacht ist zeitkritisch"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.nekrotisierendeFasziitis]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK430756", "Necrotizing Fasciitis", "2023-02-21"), references.nekrotisierendeFasziitis]
   },
   {
     id: "thrombophlebitis", title: "Oberflächliche Venenthrombose",
@@ -993,15 +1008,17 @@ export const podcastCauses: Cause[] = [
     sources: [references.diabetischeNeuropathie]
   },
   {
-    id: "choledocholithiasis", title: "Gallengangsstein und Cholangitis",
+    id: "choledocholithiasis", title: "Gallengangsstein / Choledocholithiasis",
+    lastSourceReview: "2026-12-20",
+    relatedCauses: ["akute-cholangitis", "akute-cholezystitis", "gallensteine-cholezystitis", "pankreatitis"],
     category: "zusatz", frequency: "relevant", urgency: "zeitnah",
     specialties: ["gastroenterologie"],
-    shortDescription: "Ein Gallengangsstein kann den Abfluss stören. Kommt eine akute Cholangitis hinzu, besteht ein Notfall.",
+    shortDescription: "Ein Stein im Gallengang kann Cholestase, Pankreatitis oder eine akute Cholangitis auslösen. Entzündungszeichen erfordern sofortige Abklärung.",
     examples: ["Choledocholithiasis", "Steinabgang"],
     typicalClues: ["Kolikartiger Oberbauchschmerz", "Cholestatische Laborwerte"],
     redFlags: ["Fieber mit Ikterus", "Hypotonie", "Verwirrtheit"],
     relatedSymptoms: [], tags: ["Gallenstein", "Gallengangsstein"], hasMajorRedFlags: true,
-    sources: [references.choledocholithiasis]
+    sources: [references.choledocholithiasis, evidence.tokyo]
   },
   {
     id: "karzinoidsyndrom", title: "Karzinoidsyndrom",
@@ -1046,7 +1063,8 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Abwehrspannung", "Kreislaufinstabilität", "Sepsisverdacht"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["akuter-bauchschmerz"],
-    sources: [references.milzinfarkt]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK430902", "Splenic Infarcts", "2023-07-17"), references.milzinfarkt]
   },
   {
     id: "halsarteriendissektion", title: "Dissektion einer Halsarterie",
@@ -1057,7 +1075,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Plötzlicher ungewohnter Schmerz", "Horner-Syndrom"],
     redFlags: ["Fokaler Ausfall", "Akute Sehstörung", "Akute Gangunsicherheit"],
     relatedSymptoms: [], tags: ["Karotisdissektion", "Vertebralisdissektion"], hasMajorRedFlags: true,
-    sources: [references.halsarteriendissektion]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK441827", "Vertebral Artery Dissection", "2025-04-06"), references.halsarteriendissektion]
   },
   {
     id: "agranulozytose", title: "Arzneimittelbedingte Agranulozytose",
@@ -1068,7 +1087,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Schleimhautulzera", "Infektzeichen unter Risikomedikation"],
     redFlags: ["Fieber oder Schüttelfrost", "Halsschmerzen unter Metamizol", "Sepsiszeichen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.agranulozytose]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK559275", "Agranulocytosis", "2023-05-23"), references.agranulozytose]
   },
   {
     id: "dermatomyositis", title: "Dermatomyositis",
@@ -1216,10 +1236,12 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Schock", "Herzrhythmusstörung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["diarrhoe-akut"],
-    sources: [references.arsen]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK541125", "Arsenic Toxicity", "2026-09-08")]
   },
   {
     id: "wolfram-syndrom", title: "Wolfram-Syndrom",
+    lastSourceReview: "2026-12-20",
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["diabetologie", "neurologie"],
     shortDescription: "Eine WFS1-assoziierte Erkrankung kann frühen Diabetes mit Optikusatrophie verbinden.",
@@ -1252,7 +1274,8 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Schock", "Bewusstseinsstörung", "Sepsis"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["hypotonie"],
-    sources: [references.nebennierenblutung]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK555911", "Adrenal Hemorrhage", "2023-03-20")]
   },
   {
     id: "ovarialkarzinom", title: "Ovarialkarzinom",
@@ -1311,7 +1334,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Fieber mit neuen Haut- oder Organbefunden", "Herzklappeninfektion"],
     redFlags: ["Neurologische Ausfälle", "Ischämiezeichen", "Sepsis"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.septischeEmbolie]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK549827", "Septic Embolism", "2026-03-29")]
   },
   {
     id: "laktoseintoleranz", title: "Laktoseintoleranz",
@@ -1334,7 +1358,8 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Krampfanfall", "Vigilanzminderung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["fieber-akut", "kopfschmerzen"],
-    sources: [references.enzephalitis]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK470162", "Viral Encephalitis", "2023-08-08"), references.enzephalitis]
   },
   {
     id: "tumorlyse-syndrom", title: "Tumorlysesyndrom",
@@ -1345,7 +1370,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Kalium und Phosphat erhöht", "Harnsäureanstieg"],
     redFlags: ["Oligurie", "Arrhythmie", "Krampfanfall"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.tumorlyseSyndrom]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK518985", "Tumor Lysis Syndrome", "2024-10-05"), references.tumorlyseSyndrom]
   },
   {
     id: "pcos", title: "Polyzystisches Ovarsyndrom",
@@ -1402,7 +1428,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Neuer Kopfschmerz ab 50", "Kieferclaudicatio"],
     redFlags: ["Vorübergehender oder anhaltender Sehverlust", "Doppelbilder"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.riesenzellarteriitis]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK459376", "Giant Cell Arteritis (Temporal Arteritis)", "2024-05-02"), references.riesenzellarteriitis]
   },
   {
     id: "salzverlust-tubulopathien", title: "Bartter- und Gitelman-Syndrom",
@@ -1458,7 +1485,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Flankenschmerz nach Trauma", "Hämaturie"],
     redFlags: ["Schock", "Aktive Blutung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.nierentrauma]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK532896", "Kidney Trauma", "2023-07-17"), references.nierentrauma]
   },
   {
     id: "borreliose", title: "Lyme-Borreliose",
@@ -1548,7 +1576,8 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Synkope", "Schock", "Peritonismus"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["akuter-bauchschmerz"],
-    sources: [references.milztrauma]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK430920", "Splenic Trauma", "2025-06-02"), references.milztrauma]
   },
   {
     id: "nephrogener-diabetes-insipidus", title: "Renaler Diabetes insipidus",
@@ -1575,15 +1604,17 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "diabetische-ketoazidose", title: "Diabetische Ketoazidose",
+    relatedCauses: ["hhs", "diabetes-mellitus-entgleisung"],
     category: "endokrin-metabolisch", frequency: "relevant", urgency: "notfall",
     specialties: ["diabetologie"],
     shortDescription: "Insulinmangel führt zu Ketonkörperbildung und Azidose. Der Blutzucker muss nicht stark erhöht sein.",
     examples: ["DKA", "Euglykämische Ketoazidose"],
     typicalClues: ["Erbrechen", "Bauchschmerz", "Tiefe Atmung"],
     redFlags: ["Bewusstseinsstörung", "Exsikkose", "Ketonämie mit Azidose"],
-    relatedSymptoms: [], tags: ["DKA"], hasMajorRedFlags: true,
+    relatedSymptoms: [], tags: ["DKA", "Ketoazidose"], hasMajorRedFlags: true,
     symptomEntryIds: ["uebelkeit-erbrechen"],
-    sources: [references.diabetischeKetoazidose]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK560723", "Adult Diabetic Ketoacidosis", "2025-11-30"), references.diabetischeKetoazidose, evidence.crises]
   },
   {
     id: "lebermetastasen", title: "Lebermetastasen",
@@ -1825,7 +1856,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Plötzliches Steckenbleiben beim Essen", "Schluckschmerz"],
     redFlags: ["Unfähigkeit Speichel zu schlucken", "Stridor", "Knopfzelle"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.fremdkoerperOesophagus]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK482131", "Esophageal Foreign Body", "2026-07-05"), references.fremdkoerperOesophagus]
   },
   {
     id: "mundhoehlenkarzinom", title: "Mundhöhlenkarzinom",
@@ -1849,7 +1881,8 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Hypoxämie", "Bewusstseinsstörung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["dyspnoe-luftnot"],
-    sources: [references.fettembolie]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK499885", "Fat Embolism and Fat Embolism Syndrome", "2026-09-13"), references.fettembolie]
   },
   {
     id: "subakromiales-syndrom", title: "Subakromiales Schmerzsyndrom",
@@ -1887,6 +1920,8 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "diabetischer-fussinfekt", title: "Diabetische Fußinfektion",
+    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Ischämie, Nekrose, Verdacht auf tiefe Infektion oder Zeichen einer Sepsis.",
     category: "infektion", frequency: "relevant", urgency: "zeitnah",
     specialties: ["diabetologie", "infektiologie"],
     shortDescription: "Eine infizierte Fußwunde kann bei Neuropathie trotz tiefer Gewebebeteiligung wenig schmerzen.",
@@ -1894,10 +1929,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Rötung", "Überwärmung", "Eitrige Sekretion"],
     redFlags: ["Ischämie", "Nekrose", "Sepsis"],
     relatedSymptoms: [], tags: ["Diabetischer Fuß"], hasMajorRedFlags: true,
-    sources: [references.diabetischerFussinfekt]
+    sources: [references.diabetischerFussinfekt, evidence.foot, statPearls("NBK441914", "Diabetic Foot Infections", "2025-04-11")]
   },
   {
     id: "diuretika", title: "Diuretika und Elektrolytverluste",
+    lastSourceReview: "2026-12-20",
+    relatedCauses: ["thiazid-induzierte-hyponatriaemie", "hypokaliaemie"],
     category: "toxisch-medikamentoes", frequency: "haeufig", urgency: "zeitnah",
     specialties: ["innere-medizin", "nephrologie"],
     shortDescription: "Diuretika erhöhen die Urinmenge. Je nach Substanz können Volumenmangel oder Elektrolytstörungen auftreten.",
@@ -1905,7 +1942,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Zeitlicher Bezug zur Medikation", "Orthostase", "Natrium- oder Kaliumabfall"],
     redFlags: ["Synkope", "Arrhythmie", "Bewusstseinstrübung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.diuretika]
+    sources: [statPearls("NBK532918", "Thiazide Diuretics", "2025-07-06"), evidence.hypokalemia]
   },
   {
     id: "medikamentoes-induzierte-oedeme", title: "Medikamentös bedingte Ödeme",
@@ -1942,6 +1979,9 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "hypoglykaemie", title: "Hypoglykämie",
+    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Bei Diabetes definiert die notwendige Fremdhilfe wegen geistiger oder körperlicher Beeinträchtigung eine schwere hypoglykämische Episode unabhängig vom dokumentierten Messwert."],
+    emergencyWhen: "Schwere Beeinträchtigung mit notwendiger Fremdhilfe, Krampfanfall oder Bewusstlosigkeit. Nicht auf eine vollständige Whipple-Trias warten.",
     category: "endokrin-metabolisch", frequency: "haeufig", urgency: "zeitnah",
     specialties: ["diabetologie"],
     shortDescription: "Adrenerge Beschwerden allein beweisen keine Unterzuckerung. Glukosewert, Symptome und Besserung nach Normalisierung zusammen beurteilen.",
@@ -1949,7 +1989,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Schwitzen und Zittern", "Neuroglykopenie", "Whipple-Trias"],
     redFlags: ["Bewusstlosigkeit", "Krampfanfall", "Fehlende Selbsthilfefähigkeit"],
     relatedSymptoms: [], tags: ["Unterzuckerung"], hasMajorRedFlags: true,
-    sources: [references.hypoglykaemie]
+    sources: [references.hypoglykaemie, evidence.hypo]
   },
   {
     id: "steroid-hyperglykaemie", title: "Glukokortikoidbedingte Hyperglykämie",
@@ -2079,6 +2119,7 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "praetibiales-myxoedem", title: "Prätibiales Myxödem",
+    lastSourceReview: "2026-12-20",
     category: "autoimmun", frequency: "selten", urgency: "ambulant",
     specialties: ["endokrinologie", "dermatologie"],
     shortDescription: "Bei Morbus Basedow kann eine umschriebene Hautverdickung vor allem an den Schienbeinen auftreten.",
@@ -2109,7 +2150,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Pilzmahlzeit", "Verzögert einsetzende Brechdurchfälle"],
     redFlags: ["Schon Verdacht auf Amatoxine zeitkritisch", "Gerinnungsstörung", "Verwirrtheit"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.pilzgift]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK431052", "Amatoxin Mushroom Toxicity", "2026-10-08"), references.pilzgift]
   },
   {
     id: "pankreopriver-diabetes", title: "Pankreopriver Diabetes",
@@ -2159,7 +2201,7 @@ export const podcastCauses: Cause[] = [
   {
     id: "altersschwerhoerigkeit", title: "Altersschwerhörigkeit",
     category: "zusatz", frequency: "haeufig", urgency: "ambulant",
-    specialties: ["allgemeinmedizin"],
+    specialties: ["hno", "allgemeinmedizin"],
     shortDescription: "Der Hörverlust entwickelt sich meist beidseitig und schleichend. Plötzliche Hörminderung erfordert eine andere Einordnung.",
     examples: ["Presbyakusis"],
     typicalClues: ["Sprachverstehen bei Hintergrundgeräuschen erschwert", "Hochtonverlust"],
@@ -2194,6 +2236,8 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "angina-pectoris-khk", title: "Koronare Herzkrankheit / Angina pectoris",
+    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Neu aufgetretener, zunehmender oder anhaltender Ruheschmerz mit Verdacht auf akutes Koronarsyndrom.",
     category: "vaskulaer-kardiovaskulaer", frequency: "haeufig", urgency: "zeitnah",
     specialties: ["kardiologie"],
     shortDescription: "Eine eingeschränkte koronare Durchblutung kann bei Belastung Brustenge oder Luftnot verursachen. Neu auftretende oder zunehmende Symptome können akut sein.",
@@ -2201,10 +2245,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Belastungsbezogene Beschwerden", "Kardiovaskuläre Risikofaktoren"],
     redFlags: ["Anhaltender Ruheschmerz", "Kaltschweißigkeit", "Kreislaufinstabilität"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.anginaPectorisKhk]
+    sources: [references.anginaPectorisKhk, evidence.chest]
   },
   {
     id: "vorhofflimmern", title: "Vorhofflimmern",
+    relatedCauses: ["vorhofflattern", "tachyarrhythmie-bradyarrhythmie"],
     category: "vaskulaer-kardiovaskulaer", frequency: "haeufig", urgency: "zeitnah",
     specialties: ["kardiologie"],
     shortDescription: "Unkoordinierte elektrische Vorhofaktivität kann zu unregelmäßigem Puls und erhöhtem Embolierisiko führen. Die Diagnose erfordert einen Rhythmusnachweis.",
@@ -2256,7 +2301,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Kopfschmerz mit Erbrechen", "Bewusstseinsveränderung"],
     redFlags: ["Neue Pupillendifferenz", "Vigilanzabfall", "Auffällige Atmung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.intrakranielleDrucksteigerung]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK482119", "Increased Intracranial Pressure", "2025-09-14"), references.intrakranielleDrucksteigerung]
   },
   {
     id: "epileptischer-anfall", title: "Epileptischer Anfall",
@@ -2267,7 +2313,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Fremdbeobachtete stereotype Abläufe", "Nachfolgende Verwirrtheit"],
     redFlags: ["Anhaltender Krampfanfall", "Fehlendes Erwachen zwischen Anfällen", "Erstereignis"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.epileptischerAnfall]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK430765", "Seizure", "2026-09-13"), references.epileptischerAnfall]
   },
   {
     id: "interstitielle-nephritis", title: "Tubulointerstitielle Nephritis",
@@ -2290,7 +2337,8 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Heftiger Brustschmerz nach Würgen oder Eingriff", "Subkutanes Emphysem möglich"],
     redFlags: ["Schon der Verdacht ist zeitkritisch", "Atemnot", "Schock"],
     relatedSymptoms: [], tags: ["Boerhaave"], hasMajorRedFlags: true,
-    sources: [references.oesophagusruptur]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK430808", "Boerhaave Syndrome", "2023-12-04"), references.oesophagusruptur]
   },
   {
     id: "myasthenia-gravis", title: "Myasthenia gravis",
@@ -2347,7 +2395,8 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Brustschmerz", "Hyperthermie", "Krampfanfall"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["palpitationen-tachykardie", "brustschmerz", "schwitzen"],
-    sources: [references.kokain]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK430976", "Cocaine Toxicity", "2023-06-08"), references.kokain]
   },
   {
     id: "lithium-induzierter-diabetes-insipidus", title: "Lithiumbedingte Vasopressinresistenz",
@@ -2418,7 +2467,8 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Schon der akute Verdacht erfordert dringende Entlastung und fachliche Abklärung", "Wunde oder Fieber"],
     relatedSymptoms: [], tags: ["Charcotfuß", "Neuroarthropathie"], hasMajorRedFlags: true,
     symptomEntryIds: ["heisser-fuss"],
-    sources: [references.charcotFuss, references.niceDiabetischerFuss]
+    lastSourceReview: "2026-12-20",
+    sources: [statPearls("NBK470164", "Charcot Neuropathic Osteoarthropathy", "2026-01-31"), references.charcotFuss, references.niceDiabetischerFuss, evidence.charcot]
   },
   {
     id: "roeteln", title: "Röteln",

@@ -1,5 +1,5 @@
 import { ExternalLink } from "lucide-react";
-import { causes } from "../data/causes";
+import { causeSelection } from "../utils/causeSelection";
 import type { Cause, PiavCategory } from "../types/medical";
 import type { SymptomEntry } from "../types/symptom";
 import { getCategoryLabel, getSpecialtyLabel } from "../utils/getCategoryLabel";
@@ -30,7 +30,7 @@ export function SymptomDetail({ entry, onSelectCause, onSelectCategory }: Sympto
         <aside className="rounded-md border border-red-100 bg-red-50 p-2.5">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-red-800">Red Flags</h3>
           <ul className="mt-1 list-disc space-y-1 pl-4 text-xs leading-5 text-red-900">
-            {entry.redFlags.slice(0, 6).map((flag) => (
+            {entry.redFlags.map((flag) => (
               <li key={flag}>{flag}</li>
             ))}
           </ul>
@@ -54,6 +54,9 @@ export function SymptomDetail({ entry, onSelectCause, onSelectCategory }: Sympto
           title="Selten, aber nicht verpassen"
         />
       </div>
+      {entry.mimicCauseIds?.length ? (
+        <CauseBucket causeIds={entry.mimicCauseIds} onSelectCause={onSelectCause} title="Abgrenzen: ähnliche Krankheitsbilder" />
+      ) : null}
 
       <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.35fr)]">
         <section className="rounded-md border border-clinical-line bg-clinical-surface p-3">
@@ -121,14 +124,13 @@ function CauseBucket({
   onSelectCause: (cause: Cause) => void;
   title: string;
 }) {
-  const matchedCauses = causeIds
-    .map((id) => causeById.get(id))
-    .filter((cause): cause is Cause => Boolean(cause));
+  const { items: matchedCauses, note } = causeSelection(causeIds);
 
   return (
     <section className="rounded-md border border-clinical-line p-3">
       <h3 className="text-sm font-semibold text-clinical-ink">{title}</h3>
-      {matchedCauses.length > 0 ? (
+      {note && <p className="mt-2 text-sm text-clinical-muted">{note}</p>}
+      {matchedCauses.length > 0 && (
         <div className="mt-2 grid gap-1.5">
           {matchedCauses.map((cause) => (
             <button
@@ -141,13 +143,7 @@ function CauseBucket({
             </button>
           ))}
         </div>
-      ) : (
-        <p className="mt-2 text-sm leading-6 text-clinical-muted">
-          Noch keine verknüpften Ursachen im MVP-Datensatz.
-        </p>
       )}
     </section>
   );
 }
-
-const causeById = new Map(causes.map((cause) => [cause.id, cause]));

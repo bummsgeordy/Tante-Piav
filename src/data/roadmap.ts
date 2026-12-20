@@ -30,7 +30,7 @@ export const roadmap: RoadmapPhase[] = [
     title: "Red-Flags-Filter",
     items: [
       "Eigener Filter für Ursachen mit Red Flags",
-      "Filter Notfall / zeitkritisch",
+      "Weitere Notfallkonstellationen fachlich prüfen und im Filter ergänzen",
       "Visuelle Hervorhebung gefährlicher Konstellationen",
       "Optionale Red-Flags-Übersichtsseite",
       "Fachgebietsübergreifende Red-Flag-Suche"

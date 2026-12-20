@@ -38,8 +38,9 @@ Podcast autorisiert oder klinisch freigegeben.
 
 ### Abgleich mit den medizinischen Karten
 
-Der Abgleich ergänzt 217 Ursachen und 47 Symptome bzw. Befunde. Zusammen mit den
-bestehenden Karten stehen 299 Ursachen und 66 Symptome/Befunde zur Verfügung.
+Der ursprüngliche Podcastabgleich ergänzte 217 Ursachen und 47 Symptome bzw. Befunde.
+Mit dem [redaktionellen Abgleich vom 20.12.2026](docs/medizinische-pruefung.md) stehen
+insgesamt 365 Ursachen und 68 Symptome, Befunde und Syndrome zur Verfügung.
 51 Folgen haben redaktionelle Kartenbezüge. Der Trailer und der tiermedizinische Fall
 in Folge 32 bleiben als Lernnotizen erhalten, ohne Zuordnung zu humanmedizinischen Karten.
 
@@ -146,10 +147,12 @@ Medizinische Inhalte liegen getrennt vom UI-Code in `src/data/`.
 - `src/data/categories.ts`: TANTE-PIAV-Hauptstruktur
 - `src/data/causes.ts`: strukturierte Ursachen
 - `src/data/additionalCauses.ts`: ergänzende Causes und Erweiterungen bestehender Causes
+- `src/data/clinicalCauses.ts`: individuell ausgearbeitete Ergänzungen mit Fachquellen
+- `src/data/evidence.ts`: Leitlinien, Konsenspapiere und StatPearls-Kapitel mit Stand
 - `src/data/criticalCauseSeeds.ts`: individuell ausgearbeitete, zeitkritische Ergänzungen
 - `src/data/contentReview.ts`: Version und Prüfstatus medizinischer Inhalte
 - `src/data/contentAudit.ts`: maschinenlesbares Inventar sichtbarer und ausgeblendeter Inhalte
-- `src/data/referencedCauseCompletions.ts`: nicht veröffentlichte Referenzentwürfe
+- `src/data/referencedCauseCompletions.ts`: Inventar der früheren Referenz-IDs, kein Kartengenerator
 - `src/data/symptoms.ts`: symptom-, befund- und labororientierte Einstiegsebene
 - `src/data/podcastFeed.json`: lokaler Stand der Folgennummern, Titel, Daten, Laufzeiten und Originallinks
 - `src/data/podcast.ts`: Lernnotizen, Fallausgänge, Kategorien, Fachhinweise und Synthese
@@ -180,6 +183,11 @@ export type Frequency = "haeufig" | "relevant" | "selten";
 export type Urgency = "ambulant" | "zeitnah" | "notfall";
 ```
 
+Im Filter **Notfall** erscheinen Einträge mit `urgency: "notfall"` und ausdrücklich
+gepflegte Notfallverläufe (`emergencyWhen`). Bei letzteren steht „Notfall bei Warnzeichen“;
+die Detailkarte nennt die Konstellation. Der Filter ist keine Triage und kein Ausschlusstest.
+Aus dem bloßen Vorhandensein einer Red Flag wird keine Dringlichkeit abgeleitet.
+
 `relatedSymptoms`, `tags`, `searchBoostTerms`, `symptomEntryIds`, `practicalNotes` und `mdxSlug` sind bewusst vorbereitet, damit Ursachen datenbasiert suchbar bleiben und später ausführlichere MDX-Detailseiten ergänzt werden können.
 
 ### Prüfstatus medizinischer Inhalte
@@ -195,6 +203,12 @@ Ein Quellenlink allein belegt keine Prüfung. Ohne individuell dokumentierten Ab
 weisen die ausgearbeiteten Karten auf die ausstehende Fachprüfung hin und erhalten
 kein pauschales Prüfdatum. Die Inhaltsversion ist kein Freigabedatum. Noch nicht ausgearbeitete Referenzen bleiben im Entwurfsinventar und sind nicht als Karten sichtbar. Die Tests prüfen IDs, Quellenangaben und Rückverweise, nicht die klinische Richtigkeit.
 
+Bei inhaltlichen Änderungen Abgleich und Freigabe erneut bewerten. `lastSourceReview`
+bezeichnet den redaktionellen Quellenabgleich, `accessedAt` den Zugriff auf eine
+Quelle oder ihre lokale Ausgabe. Für `clinician-reviewed` sind Name, Datum und
+übereinstimmende Inhaltsversion in `clinicalReview` Pflicht. Eine klinische Freigabe
+liegt für diesen Stand nicht vor.
+
 ### Symptomorientierte Datenebene
 
 `SymptomEntry` beschreibt häufige Symptome, Befunde, Laborwerte und Vitalparameter. Ein Eintrag enthält Synonyme, Red Flags, eine mögliche erste Orientierung, verknüpfte TANTE-PIAV-Kategorien und drei Ursache-Gruppen:
@@ -203,7 +217,17 @@ kein pauschales Prüfdatum. Die Inhaltsversion ist kein Freigabedatum. Noch nich
 - wichtige Ursachen
 - selten, aber nicht verpassen
 
+Ähnlich wirkende Krankheitsbilder lassen sich mit `mimicCauseIds` getrennt
+verknüpfen. Eine leere Spalte schließt keine Erkrankung aus. Ein Verweis auf einen
+Entwurf in einer veröffentlichten Auswahl lässt die Datenprüfung fehlschlagen.
+
 Die Suche durchsucht Causes und SymptomEntries. Umlaute, Bindestriche, Groß-/Kleinschreibung und einfache deutsche Schreibvarianten werden über `normalizeSearchTerm.ts`, `synonymDictionary.ts`, SymptomEntry-Synonyme, Tags und `searchBoostTerms` abgefangen, z. B. `Hypertonie / hoher Blutdruck`, `Dyspnoe / Luftnot / Atemnot`, `Ödeme / Oedeme / Wassereinlagerung`, `Übelkeit / Uebelkeit / Nausea`.
+
+Kürzel wie `TIA`, `AKI`, `LE` und `HHS` werden als vollständige Wörter oder über
+ihre Langform gesucht. Die Treffer sind nach Suchbezug gruppiert, nicht nach
+Erkrankungswahrscheinlichkeit. Nur echte Benennungsvarianten gehören in
+`synonyms`; Kontextbegriffe in `tags`. Verwandte Karten, reine Quellenfunde und
+ähnliche Schreibweisen werden gekennzeichnet.
 
 Die Seite `Symptome` gruppiert Einträge nach Symptom, Labor, Vitalparameter, Syndrom und Befund. Jeder Eintrag zeigt Ursachen in drei Spalten: häufig, wichtig / nicht verpassen und seltener, aber wichtig. Verknüpfte Causes öffnen die Cause-Detailkarte; TANTE-PIAV-Kategorien springen zurück in die App-Übersicht.
 
@@ -263,7 +287,7 @@ Produktionsansicht. Sie ersetzen keine inhaltliche Prüfung durch Fachpersonen.
 ### Phase 3: Red-Flags-Filter
 
 - eigener Filter für Ursachen mit Red Flags
-- Filter `Notfall / zeitkritisch`
+- zusätzliche Notfallkonstellationen fachlich prüfen und im bestehenden Filter ergänzen
 - visuelle Hervorhebung gefährlicher Konstellationen
 - optional eigene Red-Flags-Übersichtsseite
 - Möglichkeit, Red Flags fachgebietsübergreifend zu durchsuchen

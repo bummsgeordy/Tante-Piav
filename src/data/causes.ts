@@ -3,72 +3,13 @@ import type { Cause, SourceLink } from "../types/medical";
 import { additionalCauseSeeds } from "./additionalCauses";
 import { prepareContent } from "./contentReview";
 import { criticalCauseSeeds } from "./criticalCauseSeeds";
-
-const awmf: SourceLink = {
-  title: "AWMF Leitlinienregister",
-  url: "https://register.awmf.org/",
-  type: "leitlinie"
-};
-const nice: SourceLink = {
-  title: "NICE Clinical Knowledge Summaries",
-  url: "https://cks.nice.org.uk/",
-  type: "manual"
-};
-const msd: SourceLink = {
-  title: "MSD Manual Professional",
-  url: "https://www.msdmanuals.com/professional",
-  type: "manual"
-};
-const rki: SourceLink = {
-  title: "Robert Koch-Institut",
-  url: "https://www.rki.de/",
-  type: "sonstiges"
-};
-const who: SourceLink = {
-  title: "World Health Organization",
-  url: "https://www.who.int/",
-  type: "sonstiges"
-};
-const esc: SourceLink = {
-  title: "ESC Guidelines",
-  url: "https://www.escardio.org/Guidelines",
-  type: "leitlinie",
-  usage: "link-only"
-};
-const ada: SourceLink = {
-  title: "ADA Standards of Care",
-  url: "https://diabetesjournals.org/care/issue",
-  type: "leitlinie"
-};
-const endocrineSociety: SourceLink = {
-  title: "Endocrine Society Guidelines",
-  url: "https://www.endocrine.org/clinical-practice-guidelines",
-  type: "leitlinie"
-};
-const ddg: SourceLink = {
-  title: "Deutsche Diabetes Gesellschaft",
-  url: "https://www.deutsche-diabetes-gesellschaft.de/",
-  type: "sonstiges"
-};
-const dge: SourceLink = {
-  title: "Deutsche Gesellschaft für Endokrinologie",
-  url: "https://www.endokrinologie.net/",
-  type: "sonstiges"
-};
-const dgk: SourceLink = {
-  title: "Deutsche Gesellschaft für Kardiologie",
-  url: "https://dgk.org/",
-  type: "sonstiges"
-};
-const dgn: SourceLink = {
-  title: "Deutsche Gesellschaft für Neurologie",
-  url: "https://dgn.org/",
-  type: "sonstiges"
-};
+import { clinicalCauses } from "./clinicalCauses";
+import { evidence, statPearls } from "./evidence";
 
 const baseCauses: Cause[] = [
   {
     id: "sturz-prellung-fraktur",
+    relatedCauses: ["nicht-akzidentelles-trauma"],
     title: "Sturz, Prellung, Fraktur",
     category: "trauma",
     frequency: "haeufig",
@@ -80,12 +21,13 @@ const baseCauses: Cause[] = [
     typicalClues: ["Trauma-Ereignis", "Druckschmerz", "Belastungsschmerz", "Hämatom"],
     redFlags: ["Fehlstellung", "Durchblutungs- oder Sensibilitätsstörung", "Offene Fraktur"],
     relatedSymptoms: ["Schmerz", "Schwellung", "Bewegungseinschränkung", "Synkope"],
-    sources: [awmf, msd],
+    sources: [statPearls("NBK551678", "Fracture Healing Overview", "2026-09-14"), statPearls("NBK470338", "Blunt Force Trauma", "2023-08-07")],
     tags: ["sturz", "fraktur", "prellung", "orthopädie", "unfall"],
     hasMajorRedFlags: true
   },
   {
     id: "schaedel-hirn-trauma",
+    lastSourceReview: "2026-12-20",
     title: "Schädel-Hirn-Trauma",
     category: "trauma",
     frequency: "relevant",
@@ -98,12 +40,13 @@ const baseCauses: Cause[] = [
     redFlags: ["Bewusstseinsstörung", "Neurologisches Defizit", "Antikoagulation", "Krampfanfall"],
     relatedSymptoms: ["Kopfschmerz", "Schwindel", "Erbrechen", "Verwirrtheit"],
     relatedCauses: ["schlaganfall-tia", "drogen-intoxikation"],
-    sources: [awmf, dgn, msd],
+    sources: [statPearls("NBK557861", "Traumatic Brain Injury", "2025-02-17")],
     tags: ["sht", "kopfverletzung", "blutung", "trauma"],
     hasMajorRedFlags: true
   },
   {
     id: "thoraxtrauma",
+    lastSourceReview: "2026-12-20",
     title: "Thoraxtrauma",
     category: "trauma",
     frequency: "relevant",
@@ -116,12 +59,13 @@ const baseCauses: Cause[] = [
     redFlags: ["Atemnot", "Hypotonie", "Zyanose", "Instabiler Thorax"],
     relatedSymptoms: ["Thoraxschmerz", "Dyspnoe", "Husten", "Synkope"],
     relatedCauses: ["lungenembolie", "akutes-koronarsyndrom"],
-    sources: [awmf, msd],
+    sources: [statPearls("NBK482194", "Thoracic Trauma", "2026-02-15")],
     tags: ["thorax", "pneumothorax", "rippenfraktur", "atemnot"],
     hasMajorRedFlags: true
   },
   {
     id: "abdominaltrauma",
+    lastSourceReview: "2026-12-20",
     title: "Abdominaltrauma",
     category: "trauma",
     frequency: "relevant",
@@ -134,7 +78,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Kreislaufinstabilität", "Peritonismus", "Synkope", "Makrohämaturie"],
     relatedSymptoms: ["Bauchschmerz", "Schwindel", "Hämaturie", "Übelkeit"],
     relatedCauses: ["pyelonephritis-harnwegsinfekt"],
-    sources: [awmf, msd],
+    sources: [statPearls("NBK431087", "Blunt Abdominal Trauma", "2026-10-23")],
     tags: ["bauchtrauma", "blutung", "milz", "leber", "hämaturie"],
     hasMajorRedFlags: true
   },
@@ -152,7 +96,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Sepsiszeichen", "Starke Blutung", "Akutes Abdomen", "Neurologisches Defizit"],
     relatedSymptoms: ["Fieber", "Bauchschmerz", "Blutung", "Schmerz"],
     relatedCauses: ["arzneimittelnebenwirkung", "sepsis"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK570638", "Medical Error Prevention and Root Cause Analysis", "2026-01-31"), statPearls("NBK526057", "Iatrogenic Pneumothorax", "2024-03-09")],
     tags: ["iatrogen", "eingriff", "komplikation", "postoperativ"],
     hasMajorRedFlags: true
   },
@@ -170,7 +114,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Thyreotoxische Krise", "Schwere Bradykardie", "Augenschmerz bei Orbitopathie"],
     relatedSymptoms: ["Müdigkeit", "Gewichtsverlust", "Palpitationen", "Schwindel"],
     relatedCauses: ["schilddruesenfunktionsstoerungen", "angststoerung-panikattacken"],
-    sources: [awmf, endocrineSociety, dge],
+    sources: [statPearls("NBK459262", "Hashimoto Thyroiditis", "2026-02-06"), statPearls("NBK448195", "Graves Disease", "2023-06-20")],
     tags: ["schilddrüse", "hashimoto", "basedow", "tsh", "autoimmun"],
     hasMajorRedFlags: true
   },
@@ -188,7 +132,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Akut rotes heißes Einzelgelenk", "Fieber", "Neurologische Zeichen bei HWS-Beteiligung"],
     relatedSymptoms: ["Gelenkschmerz", "Müdigkeit", "Fieber", "Gewichtsverlust"],
     relatedCauses: ["sepsis"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK441999", "Rheumatoid Arthritis", "2023-05-25")],
     tags: ["rheuma", "arthritis", "autoimmun", "gelenke"],
     hasMajorRedFlags: true
   },
@@ -206,7 +150,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Akute Nierenfunktionseinschränkung", "Krampfanfall", "Thrombose", "Schwere Zytopenie"],
     relatedSymptoms: ["Müdigkeit", "Ausschlag", "Gelenkschmerz", "Fieber"],
     relatedCauses: ["genetische-nierenerkrankungen"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK535405", "Systemic Lupus Erythematosus", "2026-09-14")],
     tags: ["sle", "lupus", "proteinurie", "autoimmun"],
     hasMajorRedFlags: true
   },
@@ -224,7 +168,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Schwere Dehydratation", "Ausgeprägter Gewichtsverlust", "Blut im Stuhl"],
     relatedSymptoms: ["Bauchschmerz", "Gewichtsverlust", "Anämie", "Müdigkeit"],
     relatedCauses: ["gastroenteritis-intraabdominelle-infektion", "kolorektales-karzinom"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK441900", "Celiac Disease", "2026-09-13")],
     tags: ["zöliakie", "gluten", "malabsorption", "anämie"],
     hasMajorRedFlags: false
   },
@@ -242,7 +186,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Ketoazidose", "Erbrechen", "Kussmaul-Atmung", "Bewusstseinseintrübung"],
     relatedSymptoms: ["Polyurie/Polydipsie", "Gewichtsverlust", "Müdigkeit", "Bauchschmerz"],
     relatedCauses: ["diabetes-hypoglykaemie-hyperglykaemie", "substanzbezogene-stoerungen"],
-    sources: [ada, ddg, awmf],
+    sources: [statPearls("NBK507713", "Type 1 Diabetes", "2026-11-02")],
     tags: ["diabetes", "lada", "autoantikörper", "ketoazidose"],
     hasMajorRedFlags: true
   },
@@ -260,7 +204,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Hämoptysen", "Obere Einflussstauung", "Neurologische Ausfälle", "Ruhdyspnoe"],
     relatedSymptoms: ["Dyspnoe", "Gewichtsverlust", "Thoraxschmerz", "Husten"],
     relatedCauses: ["atemwegsinfekt-pneumonie", "lungenembolie"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK482357", "Lung Cancer", "2023-05-08")],
     tags: ["lungenkrebs", "karzinom", "hämoptyse", "tumor"],
     hasMajorRedFlags: true
   },
@@ -273,12 +217,12 @@ const baseCauses: Cause[] = [
     specialties: ["gastroenterologie", "onkologie", "allgemeinmedizin"],
     shortDescription:
       "Kolorektale Tumoren können Blutungen, Anämie, Stuhlgangsänderungen und abdominelle Beschwerden auslösen.",
-    examples: ["Kolonkarzinom", "Rektumkarzinom", "Hereditäres Tumorsyndrom"],
+    examples: ["Kolonkarzinom", "Rektumkarzinom"],
     typicalClues: ["Eisenmangelanämie", "Blut im Stuhl", "Neue Stuhlgewohnheitsänderung"],
     redFlags: ["Ileuszeichen", "Starke Blutung", "Ungewollter Gewichtsverlust"],
     relatedSymptoms: ["Anämie", "Bauchschmerz", "Gewichtsverlust", "Müdigkeit"],
-    relatedCauses: ["zoeliakie"],
-    sources: [awmf, nice, msd],
+    relatedCauses: ["zoeliakie", "hereditaere-tumorsyndrome"],
+    sources: [statPearls("NBK470380", "Colon Cancer", "2025-02-27")],
     tags: ["darmkrebs", "anämie", "okkultes blut", "tumor"],
     hasMajorRedFlags: true
   },
@@ -296,7 +240,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Neu aufgetretener harter Knoten", "Entzündliche Brustveränderung", "Knochenschmerz mit Schwäche"],
     relatedSymptoms: ["Brustschmerz", "Gewichtsverlust", "Knochenschmerz", "Müdigkeit"],
     relatedCauses: ["haematologische-neoplasien"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK482286", "Breast Cancer", "2024-02-25")],
     tags: ["brustkrebs", "mamma", "knoten", "tumor"],
     hasMajorRedFlags: true
   },
@@ -314,7 +258,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Akuter Harnverhalt", "Querschnittsymptome", "Starke Knochenschmerzen"],
     relatedSymptoms: ["Rückenschmerz", "Miktionsbeschwerden", "Gewichtsverlust", "Müdigkeit"],
     relatedCauses: ["genetische-nierenerkrankungen", "haematologische-neoplasien"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK470550", "Prostate Cancer", "2024-10-04")],
     tags: ["prostata", "psa", "urologie", "tumor"],
     hasMajorRedFlags: true
   },
@@ -332,7 +276,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Blastenverdacht", "Schwere Zytopenie", "Hyperkalzämie", "Sepsiszeichen"],
     relatedSymptoms: ["Fieber unklarer Genese", "Anämie", "Gewichtsverlust", "Hyperkalzämie"],
     relatedCauses: ["sepsis", "kolorektales-karzinom"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK560490", "Leukemia", "2023-01-17"), statPearls("NBK560826", "Lymphoma", "2023-07-17")],
     tags: ["leukämie", "lymphom", "myelom", "b-symptome"],
     hasMajorRedFlags: true
   },
@@ -350,7 +294,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Anaphylaxie", "Stevens-Johnson-Syndrom", "Schwere Hypoglykämie", "Akutes Nierenversagen"],
     relatedSymptoms: ["Schwindel", "Husten", "Müdigkeit", "Exanthem"],
     relatedCauses: ["polypharmazie-interaktionen", "niereninsuffizienz-uraemie"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK599521", "Adverse Drug Reactions", "2024-01-10")],
     tags: ["nebenwirkung", "medikament", "pharmakologie", "toxisch"],
     hasMajorRedFlags: true
   },
@@ -368,7 +312,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Synkope", "Delir", "Blutung", "Rhythmusstörung"],
     relatedSymptoms: ["Schwindel", "Synkope", "Verwirrtheit", "Blutung"],
     relatedCauses: ["arzneimittelnebenwirkung", "elektrolytstoerungen"],
-    sources: [nice, msd, awmf],
+    sources: [statPearls("NBK532953", "Polypharmacy", "2024-02-12")],
     tags: ["polypharmazie", "interaktion", "qt", "delir"],
     hasMajorRedFlags: true
   },
@@ -386,12 +330,13 @@ const baseCauses: Cause[] = [
     redFlags: ["Delirium tremens", "Krampfanfall", "Gastrointestinale Blutung", "Suizidalität"],
     relatedSymptoms: ["Schwindel", "Bauchschmerz", "Müdigkeit", "Verwirrtheit"],
     relatedCauses: ["substanzbezogene-stoerungen", "depression"],
-    sources: [awmf, nice, who],
+    sources: [statPearls("NBK557381", "Ethanol Toxicity", "2026-09-27"), statPearls("NBK436003", "Alcohol Use Disorder - Screening, Evaluation, and Management", "2024-03-16")],
     tags: ["alkohol", "entzug", "leber", "sucht"],
     hasMajorRedFlags: true
   },
   {
     id: "drogen-intoxikation",
+    lastSourceReview: "2026-12-20",
     title: "Drogen / Intoxikation",
     category: "toxisch-medikamentoes",
     frequency: "relevant",
@@ -404,7 +349,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Atemdepression", "Hyperthermie", "Krampfanfall", "Koma"],
     relatedSymptoms: ["Verwirrtheit", "Synkope", "Dyspnoe", "Agitation"],
     relatedCauses: ["substanzbezogene-stoerungen", "schaedel-hirn-trauma"],
-    sources: [msd, nice, who],
+    sources: [statPearls("NBK470415", "Opioid Toxicity", "2025-01-22"), statPearls("NBK538482", "3,4-Methylenedioxymethamphetamine (MDMA) Toxicity", "2024-01-17")],
     tags: ["intoxikation", "drogen", "opioide", "notfall"],
     hasMajorRedFlags: true
   },
@@ -421,13 +366,15 @@ const baseCauses: Cause[] = [
     typicalClues: ["Arbeitsplatzbezug", "Mehrere Betroffene", "Besserung im Urlaub", "Expositionsanamnese"],
     redFlags: ["CO-Verdacht", "Bewusstseinsstörung", "Schwere Dyspnoe", "Neurologische Defizite"],
     relatedSymptoms: ["Kopfschmerz", "Dyspnoe", "Schwindel", "Exanthem"],
-    relatedCauses: ["bronchialkarzinom", "atemwegsinfekt-pneumonie"],
-    sources: [who, msd, awmf],
+    relatedCauses: ["bronchialkarzinom", "atemwegsinfekt-pneumonie", "kohlenmonoxidvergiftung"],
+    sources: [evidence.co, statPearls("NBK557888", "Carbon Monoxide Poisoning", "2026-06-18")],
     tags: ["toxine", "beruf", "umwelt", "co", "asbest"],
     hasMajorRedFlags: true
   },
   {
     id: "diabetes-hypoglykaemie-hyperglykaemie",
+    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Fremdhilfebedürftige Hypoglykämie oder Verdacht auf Ketoazidose bzw. hyperosmolares Syndrom.",
     title: "Diabetes mellitus / Hypoglykämie / Hyperglykämie",
     category: "endokrin-metabolisch",
     frequency: "haeufig",
@@ -439,8 +386,8 @@ const baseCauses: Cause[] = [
     typicalClues: ["Polyurie", "Polydipsie", "Messbare Glukoseabweichung", "Infekte"],
     redFlags: ["Ketoazidose", "Schwere Hypoglykämie", "Bewusstseinsstörung", "Dehydratation"],
     relatedSymptoms: ["Polyurie/Polydipsie", "Müdigkeit", "Gewichtsverlust", "Verwirrtheit"],
-    relatedCauses: ["typ-1-diabetes-lada", "mody"],
-    sources: [ada, ddg, awmf],
+    relatedCauses: ["typ-1-diabetes-lada", "mody", "hhs", "diabetische-ketoazidose", "hypoglykaemie"],
+    sources: [evidence.hypo, evidence.crises, statPearls("NBK534841", "Hypoglycemia", "2022-12-26"), statPearls("NBK482142", "Hyperosmolar Hyperglycemic Syndrome", "2023-08-12")],
     tags: ["diabetes", "hypoglykämie", "hyperglykämie", "hba1c"],
     hasMajorRedFlags: true
   },
@@ -458,7 +405,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Thyreotoxische Krise", "Myxödemkoma", "Vorhofflimmern mit Instabilität"],
     relatedSymptoms: ["Müdigkeit", "Palpitationen", "Gewichtsverlust", "Schwindel"],
     relatedCauses: ["autoimmunthyreoiditis-basedow", "angststoerung-panikattacken"],
-    sources: [dge, endocrineSociety, awmf],
+    sources: [statPearls("NBK519536", "Hypothyroidism", "2024-02-18"), statPearls("NBK537053", "Hyperthyroidism", "2023-03-19")],
     tags: ["tsh", "schilddrüse", "hypothyreose", "hyperthyreose"],
     hasMajorRedFlags: true
   },
@@ -476,12 +423,14 @@ const baseCauses: Cause[] = [
     redFlags: ["Krampfanfall", "Rhythmusstörung", "Schwere Hyperkaliämie", "Bewusstseinsstörung"],
     relatedSymptoms: ["Hyponatriämie", "Hyperkalzämie", "Müdigkeit", "Verwirrtheit"],
     relatedCauses: ["niereninsuffizienz-uraemie", "polypharmazie-interaktionen"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK541123", "Electrolytes", "2023-07-24")],
     tags: ["natrium", "kalium", "calcium", "elektrolyte"],
     hasMajorRedFlags: true
   },
   {
     id: "nebenniereninsuffizienz-cushing",
+    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Verdacht auf Nebennierenkrise, etwa bei Hypotonie mit Erbrechen oder Schock.",
     title: "Nebenniereninsuffizienz / Cushing-Syndrom",
     category: "endokrin-metabolisch",
     frequency: "relevant",
@@ -494,12 +443,14 @@ const baseCauses: Cause[] = [
     redFlags: ["Addison-Krise", "Schock", "Schwere Hyponatriämie", "Sepsisverdacht"],
     relatedSymptoms: ["Müdigkeit", "Gewichtsverlust", "Hyponatriämie", "Schwindel"],
     relatedCauses: ["autoimmunthyreoiditis-basedow", "elektrolytstoerungen"],
-    sources: [endocrineSociety, dge, msd],
+    sources: [statPearls("NBK499968", "Adrenal Crisis", "2025-02-15"), statPearls("NBK441832", "Adrenal Insufficiency", "2023-08-17"), statPearls("NBK448184", "Cushing Disease", "2023-02-27")],
     tags: ["cortisol", "addison", "cushing", "nebennieren"],
     hasMajorRedFlags: true
   },
   {
     id: "niereninsuffizienz-uraemie",
+    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Lungenödem, schwere Elektrolytstörung oder Anurie.",
     title: "Niereninsuffizienz / Urämie",
     category: "endokrin-metabolisch",
     frequency: "haeufig",
@@ -512,7 +463,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Hyperkaliämie", "Lungenödem", "Urämische Perikarditis", "Anurie"],
     relatedSymptoms: ["Müdigkeit", "Dyspnoe", "Hyperkaliämie", "Anämie"],
     relatedCauses: ["genetische-nierenerkrankungen", "polypharmazie-interaktionen"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK441859", "Uremia", "2024-03-29"), statPearls("NBK441896", "Acute Kidney Injury", "2026-08-17")],
     tags: ["niere", "urämie", "kreatinin", "hyperkaliämie"],
     hasMajorRedFlags: true
   },
@@ -530,7 +481,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Erster Thoraxschmerz", "Synkope", "Neurologisches Defizit", "Suizidalität"],
     relatedSymptoms: ["Thoraxschmerz", "Dyspnoe", "Schwindel", "Palpitationen"],
     relatedCauses: ["akutes-koronarsyndrom", "schilddruesenfunktionsstoerungen"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK430973", "Panic Disorder", "2023-08-06")],
     tags: ["angst", "panik", "hyperventilation", "psychiatrie"],
     hasMajorRedFlags: true
   },
@@ -548,7 +499,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Suizidalität", "Psychotische Symptome", "Nicht essen oder trinken", "Delirverdacht"],
     relatedSymptoms: ["Müdigkeit", "Gewichtsverlust", "Schlafstörung", "Schmerz"],
     relatedCauses: ["alkohol", "haematologische-neoplasien"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK559078", "Major Depressive Disorder", "2023-04-10")],
     tags: ["depression", "suizid", "müdigkeit", "psychiatrie"],
     hasMajorRedFlags: true
   },
@@ -566,7 +517,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Neue fokale Defizite", "Fieber", "Ungewollter Gewichtsverlust", "Akute Verschlechterung"],
     relatedSymptoms: ["Bauchschmerz", "Kopfschmerz", "Schwindel", "Müdigkeit"],
     relatedCauses: ["kolorektales-karzinom", "systemischer-lupus-erythematodes"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK532253", "Somatic Symptom Disorder", "2026-09-17")],
     tags: ["psychosomatik", "funktionell", "belastung", "somatisch"],
     hasMajorRedFlags: false
   },
@@ -584,7 +535,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Bradykardie", "Synkope", "Schwere Hypokaliämie", "Suizidalität"],
     relatedSymptoms: ["Gewichtsverlust", "Schwindel", "Synkope", "Elektrolytstörung"],
     relatedCauses: ["elektrolytstoerungen", "depression"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK459148", "Anorexia Nervosa", "2023-08-28")],
     tags: ["essstörung", "anorexie", "bulimie", "gewicht"],
     hasMajorRedFlags: true
   },
@@ -602,7 +553,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Entzugskrampf", "Atemdepression", "Suizidalität", "Delir"],
     relatedSymptoms: ["Schlafstörung", "Schwindel", "Verwirrtheit", "Bauchschmerz"],
     relatedCauses: ["alkohol", "drogen-intoxikation"],
-    sources: [awmf, nice, who],
+    sources: [statPearls("NBK549783", "Drug Addiction", "2024-01-10")],
     tags: ["sucht", "substanz", "entzug", "psychiatrie"],
     hasMajorRedFlags: true
   },
@@ -620,7 +571,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Hypoxie", "Tachypnoe", "Sepsiszeichen", "Immunsuppression"],
     relatedSymptoms: ["Fieber unklarer Genese", "Dyspnoe", "Thoraxschmerz", "Husten"],
     relatedCauses: ["bronchialkarzinom", "lungenembolie"],
-    sources: [awmf, rki, nice],
+    sources: [statPearls("NBK430749", "Community-Acquired Pneumonia", "2026-10-05")],
     tags: ["pneumonie", "husten", "infekt", "fieber"],
     hasMajorRedFlags: true
   },
@@ -638,7 +589,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Sepsiszeichen", "Schwangerschaft", "Immunsuppression", "Nierenstau"],
     relatedSymptoms: ["Fieber", "Flankenschmerz", "Bauchschmerz", "Schwindel"],
     relatedCauses: ["niereninsuffizienz-uraemie", "sepsis"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK519537", "Acute Pyelonephritis", "2024-02-28")],
     tags: ["harnwegsinfekt", "pyelonephritis", "urosepsis", "dysurie"],
     hasMajorRedFlags: true
   },
@@ -656,7 +607,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Peritonismus", "Blutige Diarrhoe", "Dehydratation", "Sepsiszeichen"],
     relatedSymptoms: ["Bauchschmerz", "Fieber", "Erbrechen", "Diarrhoe"],
     relatedCauses: ["abdominaltrauma"],
-    sources: [awmf, rki, nice],
+    sources: [statPearls("NBK459328", "Acute Abdomen", "2025-02-15"), statPearls("NBK518995", "Viral Gastroenteritis", "2025-05-04")],
     tags: ["gastroenteritis", "appendizitis", "divertikulitis", "bauch"],
     hasMajorRedFlags: true
   },
@@ -674,25 +625,26 @@ const baseCauses: Cause[] = [
     redFlags: ["Disproportionaler Schmerz", "Blasen/Nekrosen", "Systemtoxizität", "Rasche Ausbreitung"],
     relatedSymptoms: ["Fieber", "Exanthem", "Schmerz", "Schwellung"],
     relatedCauses: ["diabetes-hypoglykaemie-hyperglykaemie", "sepsis"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK549770", "Cellulitis", "2025-12-13")],
     tags: ["erysipel", "abszess", "haut", "fasziitis"],
     hasMajorRedFlags: true
   },
   {
     id: "sepsis",
+    lastSourceReview: "2026-12-20",
     title: "Sepsis",
     category: "infektion",
     frequency: "relevant",
     urgency: "notfall",
     specialties: ["innere-medizin", "infektiologie", "allgemeinmedizin"],
     shortDescription:
-      "Lebensbedrohliche Organdysfunktion durch Infektion, oft mit unspezifischem Beginn und hoher Zeitkritik.",
+      "Lebensbedrohliche Organdysfunktion durch eine fehlregulierte Reaktion auf eine Infektion. Ein erhöhtes Laktat allein beweist keine Sepsis.",
     examples: ["Pneumogene Sepsis", "Urosepsis", "Abdominelle Sepsis"],
     typicalClues: ["Infektfokus", "Tachykardie", "Tachypnoe", "Hypotonie", "Verwirrtheit"],
     redFlags: ["Schock", "Laktaterhöhung", "Organversagen", "Bewusstseinsstörung"],
     relatedSymptoms: ["Fieber unklarer Genese", "Schwindel", "Dyspnoe", "Verwirrtheit"],
     relatedCauses: ["pyelonephritis-harnwegsinfekt", "atemwegsinfekt-pneumonie"],
-    sources: [awmf, who, rki],
+    sources: [evidence.sepsis, statPearls("NBK430939", "Septic Shock", "2026-11-02")],
     tags: ["sepsis", "schock", "infektion", "notfall"],
     hasMajorRedFlags: true
   },
@@ -710,7 +662,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Thoraxschmerz", "Früher Myokardinfarkt", "Neurologisches Defizit"],
     relatedSymptoms: ["Thoraxschmerz", "Synkope", "Schlaganfallzeichen", "Belastungsdyspnoe"],
     relatedCauses: ["akutes-koronarsyndrom", "schlaganfall-tia"],
-    sources: [esc, awmf, dgk],
+    sources: [statPearls("NBK556009", "Familial Hypercholesterolemia", "2022-09-26")],
     tags: ["ldl", "familiär", "cholesterin", "kardiovaskulär"],
     hasMajorRedFlags: true
   },
@@ -728,7 +680,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Ausgeprägte Hyperglykämie", "Ketoazidoseverdacht", "Schwangerschaftskontext"],
     relatedSymptoms: ["Polyurie/Polydipsie", "Müdigkeit", "Gewichtsverlust"],
     relatedCauses: ["diabetes-hypoglykaemie-hyperglykaemie", "typ-1-diabetes-lada"],
-    sources: [ddg, ada, msd],
+    sources: [statPearls("NBK532900", "Maturity Onset Diabetes in the Young", "2023-08-14")],
     tags: ["mody", "monogen", "diabetes", "genetik"],
     hasMajorRedFlags: false
   },
@@ -746,7 +698,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Synkope bei Belastung", "Zyanose", "Akute Herzinsuffizienz", "Arrhythmie"],
     relatedSymptoms: ["Dyspnoe", "Synkope", "Palpitationen", "Müdigkeit"],
     relatedCauses: ["herzinsuffizienz", "tachyarrhythmie-bradyarrhythmie"],
-    sources: [esc, dgk, msd],
+    sources: [statPearls("NBK470330", "Ventricular Septal Defect", "2024-10-16")],
     tags: ["herzfehler", "angeboren", "zyanose", "herzgeräusch"],
     hasMajorRedFlags: true
   },
@@ -764,7 +716,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Intrakranielle Blutung", "Lungenembolie", "Schwere Blutung", "Schwangerschaftskomplikation"],
     relatedSymptoms: ["Blutung", "Anämie", "Dyspnoe", "Beinschwellung"],
     relatedCauses: ["lungenembolie"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK470265", "Hemophilia A", "2026-09-08")],
     tags: ["gerinnung", "hämophilie", "thrombophilie", "blutung"],
     hasMajorRedFlags: true
   },
@@ -782,12 +734,13 @@ const baseCauses: Cause[] = [
     redFlags: ["Rascher Kreatininanstieg", "Maligne Hypertonie", "Makrohämaturie mit Schmerzen"],
     relatedSymptoms: ["Hypertonie", "Hämaturie", "Müdigkeit", "Flankenschmerz"],
     relatedCauses: ["niereninsuffizienz-uraemie", "systemischer-lupus-erythematodes"],
-    sources: [awmf, nice, msd],
+    sources: [statPearls("NBK532934", "Autosomal Dominant Polycystic Kidney Disease", "2024-03-20")],
     tags: ["niere", "genetik", "adpkd", "alport"],
     hasMajorRedFlags: true
   },
   {
     id: "akutes-koronarsyndrom",
+    lastSourceReview: "2026-12-20",
     title: "Akutes Koronarsyndrom",
     category: "vaskulaer-kardiovaskulaer",
     frequency: "haeufig",
@@ -800,30 +753,34 @@ const baseCauses: Cause[] = [
     redFlags: ["Anhaltender Thoraxschmerz", "Kreislaufinstabilität", "ST-Hebung", "Synkope"],
     relatedSymptoms: ["Thoraxschmerz", "Dyspnoe", "Synkope", "Übelkeit"],
     relatedCauses: ["familiaere-hypercholesterinaemie", "lungenembolie"],
-    sources: [esc, dgk, awmf],
+    sources: [evidence.chest, statPearls("NBK459157", "Acute Coronary Syndrome", "2026-07-05")],
     tags: ["acs", "herzinfarkt", "thoraxschmerz", "notfall"],
     hasMajorRedFlags: true
   },
   {
     id: "schlaganfall-tia",
+    lastSourceReview: "2026-12-20",
+    searchBoostTerms: ["AVS", "Akutes vestibuläres Syndrom", "Transitorische ischämische Attacke"],
     title: "Schlaganfall / TIA",
     category: "vaskulaer-kardiovaskulaer",
     frequency: "haeufig",
     urgency: "notfall",
     specialties: ["neurologie", "allgemeinmedizin", "kardiologie"],
     shortDescription:
-      "Akute fokale neurologische Ausfälle durch Ischämie oder Blutung sind hoch zeitkritisch und müssen sofort erkannt werden.",
+      "Plötzliche fokale Ausfälle können auf Ischämie oder Blutung hinweisen. Auch vollständig zurückgebildete Ausfälle sind bei Verdacht auf eine transitorische ischämische Attacke (TIA) ein Notfall.",
     examples: ["Ischämischer Schlaganfall", "TIA", "Intrazerebrale Blutung"],
     typicalClues: ["FAST-Zeichen", "Akute Sprachstörung", "Hemiparese", "Gesichtsfeldstörung"],
     redFlags: ["Akutes neurologisches Defizit", "Bewusstseinsstörung", "Starker Vernichtungskopfschmerz"],
     relatedSymptoms: ["Schwindel", "Kopfschmerz", "Sprachstörung", "Lähmung"],
     relatedCauses: ["schaedel-hirn-trauma", "tachyarrhythmie-bradyarrhythmie"],
-    sources: [dgn, awmf, nice],
+    sources: [evidence.tia, statPearls("NBK535369", "Acute Stroke - Evaluation and Management", "2026-09-14"), statPearls("NBK459143", "Transient Ischemic Attack", "2026-06-17")],
     tags: ["schlaganfall", "tia", "fast", "neurologie"],
     hasMajorRedFlags: true
   },
   {
     id: "lungenembolie",
+    lastSourceReview: "2026-12-20",
+    searchBoostTerms: ["LE", "Lungenarterienembolie"],
     title: "Lungenembolie",
     category: "vaskulaer-kardiovaskulaer",
     frequency: "relevant",
@@ -836,12 +793,14 @@ const baseCauses: Cause[] = [
     redFlags: ["Synkope", "Hypotonie", "Hypoxie", "Rechtsherzbelastung"],
     relatedSymptoms: ["Dyspnoe", "Thoraxschmerz", "Synkope", "Beinschwellung"],
     relatedCauses: ["angeborene-gerinnungsstoerungen"],
-    sources: [esc, awmf, msd],
+    sources: [evidence.pe, statPearls("NBK560551", "Acute Pulmonary Embolism", "2024-12-11")],
     tags: ["lungenembolie", "thrombose", "dyspnoe", "notfall"],
     hasMajorRedFlags: true
   },
   {
     id: "herzinsuffizienz",
+    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Akute Ruhedyspnoe, Lungenödem oder Schockzeichen.",
     title: "Herzinsuffizienz",
     category: "vaskulaer-kardiovaskulaer",
     frequency: "haeufig",
@@ -854,7 +813,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Lungenödem", "Ruhedyspnoe", "Hypotonie", "Zyanose"],
     relatedSymptoms: ["Dyspnoe", "Müdigkeit", "Beinschwellung", "Gewichtszunahme"],
     relatedCauses: ["akutes-koronarsyndrom", "tachyarrhythmie-bradyarrhythmie"],
-    sources: [esc, dgk, awmf],
+    sources: [statPearls("NBK430873", "Heart Failure (Congestive Heart Failure)", "2025-02-26")],
     tags: ["herzinsuffizienz", "ödeme", "dyspnoe", "ntprobnp"],
     hasMajorRedFlags: true
   },
@@ -872,7 +831,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Akut kaltes blasses Bein", "Ruheschmerz", "Nekrose", "Neurologischer Ausfall"],
     relatedSymptoms: ["Beinschmerz", "Wunde", "Taubheit", "Kalte Extremität"],
     relatedCauses: ["diabetes-hypoglykaemie-hyperglykaemie", "familiaere-hypercholesterinaemie"],
-    sources: [esc, dgk, awmf],
+    sources: [statPearls("NBK430745", "Peripheral Arterial Disease", "2026-10-09")],
     tags: ["pavk", "claudicatio", "ischämie", "gefäße"],
     hasMajorRedFlags: true
   }
@@ -898,6 +857,7 @@ const mergeCause = (base: Cause, addition: Partial<Cause>): Cause => ({
   relatedCauses: mergeStringLists(base.relatedCauses, addition.relatedCauses),
   tags: mergeStringLists(base.tags, addition.tags),
   sources: mergeSources(base.sources, addition.sources),
+  synonyms: mergeStringLists(base.synonyms, addition.synonyms),
   searchBoostTerms: mergeStringLists(base.searchBoostTerms, addition.searchBoostTerms),
   symptomEntryIds: mergeStringLists(base.symptomEntryIds, addition.symptomEntryIds),
   practicalNotes: mergeStringLists(base.practicalNotes, addition.practicalNotes)
@@ -939,6 +899,7 @@ const mergedCauses = causeAugmentations.reduce<Cause[]>((items, seed) => {
   return items;
 }, baseCauses);
 
-export const causes = [...mergedCauses, ...podcastCauses].filter(item => item.reviewStatus !== "draft").map(prepareContent);
+const allCauses = [...mergedCauses, ...podcastCauses, ...clinicalCauses];
+export const causes = allCauses.filter(item => item.reviewStatus !== "draft").map(prepareContent);
 export const causeById = new Map(causes.map(cause => [cause.id, cause]));
-export const unpublishedCauses = mergedCauses.filter(item => item.reviewStatus === "draft");
+export const unpublishedCauses = allCauses.filter(item => item.reviewStatus === "draft");

@@ -22,7 +22,8 @@ export const filterCauses = (causes: Cause[], filters: CauseFilters) =>
     if (filters.frequency !== "all" && cause.frequency !== filters.frequency) {
       return false;
     }
-    if (filters.urgency !== "all" && cause.urgency !== filters.urgency) {
+    const conditionalEmergency = filters.urgency === "notfall" && cause.emergencyWhen;
+    if (filters.urgency !== "all" && cause.urgency !== filters.urgency && !conditionalEmergency) {
       return false;
     }
     if (filters.redFlagsOnly && !cause.hasMajorRedFlags) {

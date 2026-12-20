@@ -2,10 +2,13 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import type { Cause } from "../types/medical";
 import type { CauseGroup } from "../data/categories";
 import type { SymptomEntry } from "../types/symptom";
+import type { MatchLabel } from "../utils/searchIndex";
 import { CauseCard } from "./CauseCard";
 
 interface GroupedCauseListProps {
   categories: CauseGroup[];
+  emergencies: boolean;
+  labels: Map<Cause, MatchLabel>;
   causesByCategory: Map<string, Cause[]>;
   expandedCategoryIds: Set<string>;
   onCollapseAll: () => void;
@@ -17,6 +20,8 @@ interface GroupedCauseListProps {
 
 export function GroupedCauseList({
   categories,
+  emergencies,
+  labels,
   causesByCategory,
   expandedCategoryIds,
   onCollapseAll,
@@ -28,6 +33,10 @@ export function GroupedCauseList({
   const isCategoryExpanded = (category: CauseGroup) => expandedCategoryIds.has(category.id);
 
   const hasExpandedCategory = categories.some(isCategoryExpanded);
+
+  if (!categories.length) {
+    return <p role="status" className="py-3 text-sm">Keine passenden Ursachen. Suche oder Filter ändern. Ein fehlender Treffer schließt keine Erkrankung aus.</p>;
+  }
 
   return (
     <div className="grid min-w-0 gap-2.5">
@@ -98,6 +107,8 @@ export function GroupedCauseList({
                         {categoryCauses.map((cause) => (
                           <CauseCard
                             cause={cause}
+                            matchLabel={labels.get(cause)}
+                            conditional={emergencies && Boolean(cause.emergencyWhen)}
                             key={cause.id}
                             onSelect={onSelectCause}
                             onSelectSymptom={onSelectSymptom}

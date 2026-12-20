@@ -59,6 +59,11 @@ export function FilterPanel({ filters, onFiltersChange }: FilterPanelProps) {
           </select>
         </label>
       </div>
+      {filters.urgency === "notfall" && (
+        <p className="mt-2 text-xs text-clinical-muted">
+          Auch mögliche Notfallverläufe sind enthalten. Die Details nennen die Warnzeichen.
+        </p>
+      )}
     </aside>
   );
 }

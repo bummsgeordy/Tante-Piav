@@ -20,7 +20,8 @@ export type ReviewStatus =
 
 export interface ContentReviewMeta {
   reviewStatus: ReviewStatus;
-  lastSourceReview: string;
+  lastSourceReview?: string;
+  clinicalReview?: { reviewer: string; reviewedAt: string; contentVersion: string };
   contentVersion: string;
   evidenceNotes?: string[];
 }
@@ -43,6 +44,7 @@ export type Specialty =
   | "urologie"
   | "dermatologie"
   | "orthopaedie"
+  | "hno"
   | "infektiologie";
 
 export interface SourceLink {
@@ -53,12 +55,13 @@ export interface SourceLink {
   usage?: "open-reference" | "link-only";
 }
 
-export interface Cause {
+export interface Cause extends Partial<ContentReviewMeta> {
   id: string;
   title: string;
   category: CauseCategory;
   frequency: Frequency;
   urgency: Urgency;
+  emergencyWhen?: string;
   specialties: Specialty[];
   shortDescription: string;
   examples: string[];
@@ -70,13 +73,10 @@ export interface Cause {
   tags: string[];
   hasMajorRedFlags: boolean;
   mdxSlug?: string;
+  synonyms?: string[];
   searchBoostTerms?: string[];
   symptomEntryIds?: string[];
   practicalNotes?: string[];
-  reviewStatus?: ReviewStatus;
-  lastSourceReview?: string;
-  contentVersion?: string;
-  evidenceNotes?: string[];
 }
 
 export interface Category {

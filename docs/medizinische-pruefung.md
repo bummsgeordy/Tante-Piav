@@ -1,10 +1,36 @@
 # Medizinischer Abgleich vom 20.12.2026
 
-**Redaktioneller Stand 2026.12.20, keine ärztliche Fachfreigabe.** Schwerpunkt sind
+**Redaktioneller Stand 2026.12.20.2, keine ärztliche Fachfreigabe.** Schwerpunkt sind
 Warnzeichen und Differenzialdiagnosen bei Erwachsenen. Keine systematische
 Leitlinienauswertung, Therapieanleitung oder pädiatrische Vollprüfung.
 
-## Was geändert wurde
+## Zweite Prüfrunde
+
+Für die noch offenen 224 Ursachen und 49 Symptom- und Befundkarten wurden gezielt
+Abschnitte aus 264 verschiedenen Kapiteln der lokalen StatPearls-Ausgabe herangezogen.
+Kapitel können mehr als eine Karte betreffen. Die Auswahl der Abschnitte richtete
+sich nach der Fragestellung der Karte, etwa charakteristischen Hinweisen oder
+Warnzeichen. Kapitelstand und Bookshelf-Link stehen bei den Quellen, der Schwerpunkt
+unter `evidenceNotes`. Für ausgewählte Fragestellungen wurden zusätzlich aktuelle
+Leitlinien und andere Fachpublikationen herangezogen. Nicht jede Karte wurde mit
+einer eigenen Leitlinie abgeglichen.
+
+Beispiele für Korrekturen und ergänzende Quellen:
+
+- Insulinmangel: Ketoazidose als mögliche Folge statt als Ursache eingeordnet,
+  Zeitpunkt und Kontext der C-Peptid-Bestimmung präzisiert
+  ([ADA/EASD 2026, C-Peptide Measurement](https://diabetesjournals.org/care/article/49/12/2124/172498/The-Management-of-Type-1-Diabetes-in-Adults-The)).
+- Akutes Fieber von klassischem Fieber unklarer Genese abgegrenzt; bei
+  Malariarisiko keine Wartefrist aus der Definition ableiten
+  ([FUO-Übersicht](https://academic.oup.com/cid/article/82/6/909/8726777),
+  [CDC Yellow Book](https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/malaria.html)).
+- Müdigkeit: Basisdiagnostik und anlassbezogene Zusatzuntersuchungen getrennt
+  ([DEGAM](https://register.awmf.org/assets/guidelines/053-002l_S3_Muedigkeit_2023-01_01.pdf)).
+- Nierenzysten: Zystenleber nicht als Ursache von Nierenzysten gelistet;
+  Begleitbefunde und Familienanamnese beim Verdacht auf ADPKD berücksichtigt
+  ([KDIGO 2025](https://kdigo.org/wp-content/uploads/2025/01/KDIGO-2025-ADPKD-Guideline_Executive-Summary.pdf)).
+
+## Bestand nach beiden Prüfrunden
 
 - 365 Ursachen statt 299. Von 65 offenen IDs wurden 61 ausgearbeitet, darunter
   Vorhofflattern getrennt vom vorhandenen Vorhofflimmern. Die übrigen vier
@@ -12,13 +38,13 @@ Leitlinienauswertung, Therapieanleitung oder pädiatrische Vollprüfung.
   zur Präeklampsie und zur Dissektion einer Halsarterie. Hinzu kommen fünf neue
   Karten: akute Cholangitis, akute Cholezystitis, HHS, Hörsturz und Migräne.
 - 68 Symptom- und Befundkarten statt 66: neu sind akute Bewusstseinsstörung und
-  akutes vestibuläres Syndrom. 687 Verweise aus den drei Diagnosespalten sowie
+  akutes vestibuläres Syndrom. 693 Verweise aus den drei Diagnosespalten sowie
   zwei getrennte Abgrenzungen bei Synkope führen zu sichtbaren Karten.
   Die Listen sind bewusst selektiv. Auch eine technisch vollständige Verlinkung
   belegt keine vollständige Differenzialdiagnose.
 - Bei unklarer Ätiologie bleibt „Weitere Perspektiven“ neben dem Akronym bestehen.
   Beispielsweise sind Ileus und Hämolyse nicht pauschal vaskulär bzw. autoimmun.
-- Der Filter unterscheidet 68 Notfallkarten und 33 Karten mit ausdrücklich
+- Der Filter unterscheidet 68 Notfallkarten und 69 Karten mit ausdrücklich
   beschriebenen Notfallverläufen. Grunddringlichkeit und Warnkonstellation
   sind unabhängig von der Anzahl der Warnzeichen.
 - Podcastbezüge sind Hinweise auf Gesprächsthemen, keine Evidenz oder Bestätigung
@@ -44,16 +70,17 @@ und lokale Arbeitsnotizen sind nicht Teil der Veröffentlichung.
 
 ## Prüfgrenzen und nächste Freigabe
 
-- Für 141 Ursachen und 19 Befunde ist ein gezielter redaktioneller Abgleich dokumentiert.
+- Damit ist für 365 Ursachen und 68 Befunde ein gezielter redaktioneller Abgleich dokumentiert.
   Der Umfang variiert je Karte; bei Notfällen lag der Schwerpunkt auf Klinik und
-  Warnzeichen. Bei StatPearls wurden für 166 verlinkte Kapitel Titel, Bookshelf-ID
+  Warnzeichen. In der ersten Runde (141 Ursachen und 19 Befunde) wurden für
+  166 verlinkte StatPearls-Kapitel Titel, Bookshelf-ID
   und Kapitelstand mit der lokalen Ausgabe abgeglichen. Der klinische Einstieg
   ist meist „History and Physical“, bei Arzneimitteln auch „Adverse Effects“.
   Der Kapitelstand ist weder das Zugriffsdatum noch ein Nachweis der Aktualität
   jeder Einzelaussage. Nicht jede externe URL wurde live getestet.
 - Vor klinischer Verwendung: Notfallmedizin, Gynäkologie, HNO/Neurologie,
   Endokrinologie und Nephrologie sollen die jeweiligen Warnzeichen, Grenzen und
-  Dringlichkeiten fachlich gegenlesen. Danach weitere Karten einzeln prüfen.
+  Dringlichkeiten fachlich gegenlesen. Alle Karten benötigen weiterhin eine individuelle Fachprüfung.
   Keine automatische Freigabe durch Datenprüfungen, Podcastbezug oder Quellenlink.
 - Pro Karte erst ID und Fundstelle prüfen, dann die Aussage im Behandlungskontext
   abgleichen und offene Punkte als `evidenceNotes` dokumentieren. Eine tatsächliche

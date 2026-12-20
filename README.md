@@ -4,6 +4,13 @@ Statische, schnelle und übersichtliche Web-App als medizinische Gedankenstütze
 
 Die App richtet sich an Ärztinnen, Ärzte und medizinisch Lernende. Sie ist kein Lehrbuch, sondern eine klinisch nutzbare Denkhilfe: Ursachen werden entlang der ätiologischen Hauptstruktur sortiert, können lokal durchsucht und nach Fachgebiet, Häufigkeit und Dringlichkeit gefiltert werden. Zusätzlich gibt es eine eigene Seite für die symptom- und befundorientierte Einstiegsebene.
 
+Die [Startseite](https://piav.engert.me/) führt über vier Beispiele direkt zu den
+[Symptomen und Befunden](https://piav.engert.me/#symptoms). Die [App](https://piav.engert.me/#app)
+zeigt dieselben Ursachen nach TANTE PIAV. [Podcast](https://piav.engert.me/#podcast)
+und [Über](https://piav.engert.me/#about) ergänzen die Navigation. Ein externer
+[Rechner für Testgüte und Wahrscheinlichkeiten](https://likelihood.engert.me/) vertieft
+die Einordnung von Testergebnissen.
+
 ## Würdigung und Attribution
 
 Das Akronym TANTE PIAV wurde durch Dres. Ingo Krenz und Andreas Klinge im Podcast Denkfabrik Medizin bekannt gemacht und didaktisch ausgearbeitet. Dieses Projekt versteht sich als ergänzende, offene Gedankenstütze und als Dank an die Kollegen und ihren Podcast. Es ist ein unabhängiges Open-Source-Projekt und kein offizielles Angebot, kein Auftrag und keine Veröffentlichung des Podcasts. Es ersetzt keine ärztliche Beurteilung, keine Leitlinie und keine individuelle Diagnostik- oder Therapieentscheidung.
@@ -15,7 +22,7 @@ Das Akronym TANTE PIAV wurde durch Dres. Ingo Krenz und Andreas Klinge im Podcas
 
 ## Podcast und Gesamtliste
 
-Stand 19.12.2026: Der [RSS-Feed von Denkfabrik Medizin](https://denkfabrik-medizin.podigee.io/feed/mp3)
+Stand 20.12.2026: Der [RSS-Feed von Denkfabrik Medizin](https://denkfabrik-medizin.podigee.io/feed/mp3)
 enthielt die Folgen 1 bis 52 und einen Trailer. Unter **Podcast → Folgen** gibt es zu jedem Eintrag
 eine eigene Lernnotiz, einen Link zum Original und eine ausklappbare Fallauflösung bzw. ein Fazit.
 Die Suche berücksichtigt auch die Auflösung. Zeitmarken sind Näherungen und können je nach
@@ -132,7 +139,7 @@ GitHub Actions führt vor jeder Veröffentlichung zusätzlich den Sicherheits-Au
 
 ## PWA und Offline-Nutzung
 
-Phase 1 der Roadmap ist umgesetzt: Die App enthält ein Web App Manifest,
+Die App enthält ein Web App Manifest,
 PWA-Icons, einen Service Worker und einen kompakten Offline-Hinweis in der UI.
 Nach dem ersten erfolgreichen Online-Laden bleiben die gespeicherten statischen
 Inhalte auch offline nutzbar. Die Offline-Funktion ersetzt keine fachliche
@@ -163,7 +170,6 @@ Medizinische Inhalte liegen getrennt vom UI-Code in `src/data/`.
 - `src/utils/podcastSearch.ts`: lokale Suche in Lernnotizen, Krankheitsbildern, Symptomen und Suchvarianten
 - `src/data/sourceRegistry.ts`: zentrale, wiederverwendbare Quellenlinks
 - `src/data/specialties.ts`: Fachgebietsfilter
-- `src/data/roadmap.ts`: Roadmap-Daten
 
 Zentrale Typen liegen in `src/types/medical.ts` und `src/types/symptom.ts`.
 
@@ -199,9 +205,12 @@ Cause- und Symptom-Datensätze können folgende Prüfstatus tragen:
 - `clinical-review-pending`: klinische Fachprüfung steht aus
 - `clinician-reviewed`: nur nach dokumentierter Prüfung durch medizinisch qualifizierte Personen
 
-Ein Quellenlink allein belegt keine Prüfung. Ohne individuell dokumentierten Abgleich
-weisen die ausgearbeiteten Karten auf die ausstehende Fachprüfung hin und erhalten
-kein pauschales Prüfdatum. Die Inhaltsversion ist kein Freigabedatum. Noch nicht ausgearbeitete Referenzen bleiben im Entwurfsinventar und sind nicht als Karten sichtbar. Die Tests prüfen IDs, Quellenangaben und Rückverweise, nicht die klinische Richtigkeit.
+Für alle 433 Karten ist ein gezielter redaktioneller Abgleich dokumentiert. In der
+zweiten Runde wurden 224 Ursachen und 49 Symptom- und Befundkarten mit ausgewählten
+Abschnitten aus StatPearls und thematisch passenden Leitlinien bzw. Fachquellen
+abgeglichen. `evidenceNotes` nennt den jeweiligen Schwerpunkt. Das ist weder eine
+Vollprüfung jeder Einzelaussage noch eine ärztliche Freigabe. Die Tests prüfen IDs,
+Quellenangaben und Rückverweise, nicht die klinische Richtigkeit.
 
 Bei inhaltlichen Änderungen Abgleich und Freigabe erneut bewerten. `lastSourceReview`
 bezeichnet den redaktionellen Quellenabgleich, `accessedAt` den Zugriff auf eine
@@ -265,42 +274,6 @@ Automatische Datenprüfungen sichern eindeutige IDs, vollständige Referenzen,
 HTTPS-Quellen, Prüfmetadaten und den Ausschluss generischer Entwürfe aus der
 Produktionsansicht. Sie ersetzen keine inhaltliche Prüfung durch Fachpersonen.
 
-## Roadmap
-
-### Phase 1: PWA-Modus / offline nutzbar ✅
-
-- Service Worker
-- Web App Manifest
-- Offline-Caching der statischen Inhalte
-- Installierbarkeit auf Smartphone/Desktop
-- Offline-Hinweis in der UI
-- keine externen Laufzeit-Abhängigkeiten, damit Offline-Modus sinnvoll funktioniert
-
-### Phase 2: Mehr Symptome, Befunde und Erkrankungen einpflegen
-
-- neue Podcastfälle mit den Symptomkarten verknüpfen und Fallauflösungen gegenhören
-- weitere häufige Beratungsanlässe und Leitsymptome einpflegen
-- mehr krankheits- und befundbezogene Suchbegriffe ergänzen
-- Synonyme, Umgangssprache und deutsche Schreibvarianten ausbauen
-- medizinische Inhalte quellenbasiert fachlich prüfen
-
-### Phase 3: Red-Flags-Filter
-
-- eigener Filter für Ursachen mit Red Flags
-- zusätzliche Notfallkonstellationen fachlich prüfen und im bestehenden Filter ergänzen
-- visuelle Hervorhebung gefährlicher Konstellationen
-- optional eigene Red-Flags-Übersichtsseite
-- Möglichkeit, Red Flags fachgebietsübergreifend zu durchsuchen
-
-### Phase 4: Export als PDF/Markdown
-
-- Export einzelner Kategorien als Markdown
-- Export einzelner Ursachen als Markdown
-- Export der aktuellen Such-/Filteransicht als Markdown
-- später PDF-Export über Browser-Print oder Library
-- saubere Druckansicht per CSS
-- möglichst keine schwere PDF-Library im MVP
-
 ## Contributions
 
 Beiträge sind willkommen, sollten aber medizinisch sorgfältig und quellenbasiert erfolgen.
@@ -330,7 +303,6 @@ Empfohlene Commit Messages:
 - `add search and filters`
 - `add attribution and disclaimer`
 - `add GitHub Pages deployment`
-- `add roadmap`
 - `add symptom and findings data layer`
 
 ## Lizenz

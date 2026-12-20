@@ -394,6 +394,9 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
               <p className="mt-3 text-xs text-clinical-muted">Version {entry.contentVersion}
                 {entry.lastSourceReview && ` · Quellenabgleich: ${entry.lastSourceReview}`} · {entry.reviewStatus === "clinician-reviewed" && entry.clinicalReview
                   ? `Fachprüfung: ${entry.clinicalReview.reviewer} (${entry.clinicalReview.reviewedAt})` : "Fachprüfung ausstehend"}</p>
+              {entry.evidenceNotes?.length ? (
+                <p className="mt-1 text-xs text-clinical-muted">Prüfschwerpunkt: {entry.evidenceNotes.join(" · ")}</p>
+              ) : null}
               <div className="mt-2 flex flex-wrap gap-2">
                 {entry.sources.map((source) => (
                   <a

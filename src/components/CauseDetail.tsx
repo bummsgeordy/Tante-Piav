@@ -115,6 +115,11 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
             <p className="mt-1 text-xs leading-5 text-clinical-muted">
               Version {cause.contentVersion}. Keine individuelle Empfehlung.
             </p>
+            {cause.evidenceNotes?.length ? (
+              <p className="text-xs leading-5 text-clinical-muted">
+                Prüfschwerpunkt: {cause.evidenceNotes.join(" · ")}
+              </p>
+            ) : null}
           </div>
           <ReviewStatus cause={cause} />
         </div>

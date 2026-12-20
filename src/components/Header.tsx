@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Podcast } from "lucide-react";
+import { Layers, Podcast } from "lucide-react";
 import type { PageId } from "../types/navigation";
 
 interface HeaderProps {
@@ -8,11 +8,11 @@ interface HeaderProps {
 }
 
 const navItems: Array<{ id: PageId; label: string }> = [
-  { id: "home", label: "App" },
+  { id: "home", label: "Startseite" },
   { id: "symptoms", label: "Symptome" },
+  { id: "app", label: "App" },
   { id: "podcast", label: "Podcast" },
-  { id: "about", label: "Über" },
-  { id: "roadmap", label: "Roadmap" }
+  { id: "about", label: "Über" }
 ];
 
 const headerImageSrc = `${import.meta.env.BASE_URL}tante-piav-header.png`;
@@ -58,7 +58,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
     >
       <div className="mx-auto grid max-w-7xl gap-2 px-3 py-1 md:grid-cols-[minmax(0,1fr)_auto] md:items-center sm:px-5 lg:gap-4 lg:px-6">
         <button
-          aria-label="Zur App-Startseite"
+          aria-label="Zur Startseite"
           className="min-w-0 justify-self-stretch md:justify-self-start"
           onClick={() => onNavigate("home")}
           type="button"
@@ -77,7 +77,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           {navItems.map((item) => (
             <button
               aria-current={currentPage === item.id ? "page" : undefined}
-              className={`inline-flex min-h-10 items-center gap-1 rounded-md px-1 text-[13px] min-[370px]:px-1.5 sm:px-3 sm:text-sm font-medium transition ${
+              className={`inline-flex min-h-11 items-center gap-1 rounded-md px-0.5 text-[13px] min-[370px]:px-1.5 sm:px-3 sm:text-sm font-medium transition ${
                 currentPage === item.id
                   ? "bg-clinical-ink text-white"
                   : "text-clinical-text hover:bg-slate-100"
@@ -86,6 +86,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
               onClick={() => onNavigate(item.id)}
               type="button"
             >
+              {item.id === "app" && <Layers aria-hidden="true" size={16} className="hidden sm:block" />}
               {item.id === "podcast" && <Podcast aria-hidden="true" size={16} className="hidden sm:block" />}
               {item.label}
             </button>

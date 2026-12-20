@@ -4,6 +4,11 @@ import type { Cause } from "../types/medical";
 export const additionalCauseSeeds: Partial<Cause>[] = [
   {
     id: "essenzielle-hypertonie",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Diagnosesicherung und sekundäre Ursachen"],
+    practicalNotes: [
+      "Eine akute Organschädigung kennzeichnet den hypertensiven Notfall, nicht allein die Höhe des Messwerts. Bei Hinweisen auf sekundäre Ursachen die Einordnung als essenziell überprüfen."
+    ],
     title: "Essenzielle arterielle Hypertonie",
     category: "vaskulaer-kardiovaskulaer",
     frequency: "haeufig",
@@ -20,6 +25,8 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     tags: ["Hypertonie", "Blutdruck", "kardiovaskulär"],
     hasMajorRedFlags: true,
     sources: [
+      evidence.bp,
+      statPearls("NBK539859", "Essential Hypertension", "2026-10-23"),
       {
         title: "Nationale VersorgungsLeitlinie Hypertonie",
         url: "https://www.leitlinien.de/themen/hypertonie",
@@ -36,6 +43,11 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "primaerer-hyperaldosteronismus",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Aldosteron, Renin und Kalium"],
+    practicalNotes: [
+      "Auch bei normalem Kalium möglich. Die Endocrine Society schlägt 2025 ein Screening bei Hypertonie vor; Durchführbarkeit und Einfluss der Medikation berücksichtigen."
+    ],
     title: "Primärer Hyperaldosteronismus",
     category: "endokrin-metabolisch",
     frequency: "relevant",
@@ -52,21 +64,20 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     tags: ["Hyperaldosteronismus", "Conn", "sekundäre Hypertonie", "Hypokaliämie"],
     hasMajorRedFlags: true,
     sources: [
+      evidence.aldosterone,
+      statPearls("NBK499983", "Hyperaldosteronism", "2025-06-24"),
       {
         title: "NCBI Bookshelf: Secondary Hypertension",
         url: "https://www.ncbi.nlm.nih.gov/books/NBK544305/",
         type: "review"
-      },
-      {
-        title: "Endocrine Society: Primary Aldosteronism Guideline 2025",
-        url: "https://www.endocrine.org/clinical-practice-guidelines/primary-aldosteronism-2",
-        type: "leitlinie",
-        usage: "open-reference"
       }
     ]
   },
   {
     id: "phaeochromozytom-paragangliom",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Anfallsartige Hypertonie"],
+    emergencyWhen: "Hypertensive Krise mit akuter Organschädigung, bedrohlicher Tachyarrhythmie oder Schock.",
     title: "Phäochromozytom / Paragangliom",
     category: "endokrin-metabolisch",
     frequency: "selten",
@@ -82,10 +93,12 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Katecholamine", "Metanephrine", "paroxysmale Hypertonie", "Schwitzen"],
     tags: ["Phäochromozytom", "Paragangliom", "Hypertonie", "Palpitationen"],
     hasMajorRedFlags: true,
-    sources: [statPearls("NBK589700", "Pheochromocytoma", "2024-11-07")]
+    sources: [evidence.bp, statPearls("NBK589700", "Pheochromocytoma", "2024-11-07")]
   },
   {
     id: "chronische-niereninsuffizienz",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Chronizität, eGFR und Albuminurie"],
     title: "Chronische Nierenkrankheit / CKD",
     category: "endokrin-metabolisch",
     frequency: "haeufig",
@@ -102,16 +115,12 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     tags: ["CKD", "Niereninsuffizienz", "Albuminurie", "Hypertonie", "Diabetes"],
     hasMajorRedFlags: true,
     sources: [
+      evidence.ckd,
+      statPearls("NBK535404", "Chronic Kidney Disease", "2024-07-31"),
       {
         title: "National Kidney Foundation: Kriterien für CKD",
         url: "https://www.kidney.org/what-criteria-ckd",
         type: "sonstiges"
-      },
-      {
-        title: "KDIGO 2024 CKD Guideline",
-        url: "https://kdigo.org/guidelines/ckd-evaluation-and-management/",
-        type: "leitlinie",
-        usage: "open-reference"
       },
       {
         title: "NICE NG203: Chronic kidney disease",
@@ -136,6 +145,9 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "hypothyreose",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Kälteintoleranz und zentrale Differenzialdiagnose"],
+    emergencyWhen: "Verdacht auf Myxödemkoma bei schwerer Hypothyreose mit Vigilanzminderung und Hypothermie.",
     title: "Hypothyreose",
     category: "endokrin-metabolisch",
     frequency: "haeufig",
@@ -151,13 +163,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["TSH hoch", "fT4 niedrig", "Hashimoto", "Unterfunktion"],
     tags: ["Hypothyreose", "Hashimoto", "Müdigkeit", "Gewichtszunahme", "Hyponatriämie"],
     hasMajorRedFlags: true,
-    sources: [
-      {
-        title: "NICE CKS: Hypothyroidism",
-        url: "https://cks.nice.org.uk/topics/hypothyroidism/",
-        type: "leitlinie"
-      }
-    ]
+    sources: [evidence.thyroid, statPearls("NBK519536", "Hypothyroidism", "2024-02-18")]
   },
   {
     id: "hyperthyreose",
@@ -182,6 +188,8 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "cushing-syndrom",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Glukokortikoide und klinische Zeichen"],
     title: "Cushing-Syndrom / Glukokortikoidexzess",
     category: "endokrin-metabolisch",
     frequency: "selten",
@@ -198,15 +206,11 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     tags: ["Cushing", "Cortisol", "Hypertonie", "Diabetes", "Gewichtszunahme"],
     hasMajorRedFlags: true,
     sources: [
+      statPearls("NBK551526", "Hypercortisolism (Cushing Syndrome)", "2025-11-28"),
       {
         title: "NIDDK: Cushing's Syndrome",
         url: "https://www.niddk.nih.gov/health-information/endocrine-diseases/cushings-syndrome",
         type: "manual"
-      },
-      {
-        title: "Endocrine Society Clinical Practice Guidelines",
-        url: "https://www.endocrine.org/clinical-practice-guidelines",
-        type: "leitlinie"
       }
     ]
   },
@@ -255,6 +259,11 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "vasovagale-synkope",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Prodromi und kardiale Warnzeichen"],
+    practicalNotes: [
+      "Synkope während körperlicher Belastung oder bei kardialen Warnzeichen nicht vorschnell als vasovagal einordnen. Dringende kardiovaskuläre Abklärung."
+    ],
     title: "Vasovagale / Reflexsynkope",
     category: "vaskulaer-kardiovaskulaer",
     frequency: "haeufig",
@@ -262,7 +271,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     specialties: ["allgemeinmedizin", "innere-medizin", "kardiologie"],
     shortDescription:
       "Häufige, meist benigne Synkopenform durch Reflexantwort mit Vasodilatation und/oder Bradykardie.",
-    examples: ["Synkope bei Schmerz", "Synkope nach langem Stehen", "Situative Synkope"],
+    examples: ["Reflexsynkope bei Schmerz", "Reflexsynkope nach langem Stehen"],
     typicalClues: ["Prodromi", "Übelkeit", "Schweißigkeit", "Auslöser", "rasche Erholung"],
     redFlags: ["fehlende Prodromi", "Belastungssynkope", "Synkope im Liegen", "Herzerkrankung"],
     relatedSymptoms: ["synkope-kollaps", "Schwindel", "Übelkeit"],
@@ -271,12 +280,16 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     tags: ["Synkope", "Reflex", "vasovagal", "orthostatisch"],
     hasMajorRedFlags: true,
     sources: [
+      evidence.syncope,
+      statPearls("NBK470277", "Vasovagal Episode", "2023-07-17"),
       { title: "AAFP: Syncope Evaluation", url: "https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html", type: "review" },
       { title: "MSD Manual Professional: Syncope", url: "https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/syncope", type: "manual" }
     ]
   },
   {
     id: "orthostatische-hypotonie",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Lagewechsel und Volumenmangel"],
     title: "Orthostatische Hypotonie",
     category: "vaskulaer-kardiovaskulaer",
     frequency: "haeufig",
@@ -293,6 +306,8 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     tags: ["Orthostase", "Hypotonie", "Schwindel", "Synkope"],
     hasMajorRedFlags: true,
     sources: [
+      evidence.syncope,
+      statPearls("NBK448192", "Orthostatic Hypotension", "2025-01-17"),
       { title: "AAFP: Syncope Evaluation", url: "https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html", type: "review" },
       { title: "AAFP: Dizziness Evaluation", url: "https://www.aafp.org/pubs/afp/issues/2023/0500/dizziness.html", type: "review" }
     ]
@@ -321,6 +336,8 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "aortenstenose-strukturelle-herzerkrankung",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Belastungssynkope bei Aortenstenose"],
     title: "Aortenstenose / strukturelle Herzerkrankung",
     category: "vaskulaer-kardiovaskulaer",
     frequency: "relevant",
@@ -336,7 +353,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Aortenstenose", "Herzgeräusch", "HOCM", "Kardiomyopathie"],
     tags: ["Aortenstenose", "Herzerkrankung", "Synkope", "Herzgeräusch"],
     hasMajorRedFlags: true,
-    sources: [statPearls("NBK557628", "Aortic Stenosis", "2023-04-16")]
+    sources: [evidence.syncope, statPearls("NBK557628", "Aortic Stenosis", "2023-04-16")]
   },
   {
     id: "gastrointestinale-blutung",
@@ -442,6 +459,9 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "eisenmangelanaemie",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Ferritin und Transferrinsättigung"],
+    practicalNotes: ["Entzündung kann Ferritin erhöhen und einen Eisenmangel verdecken. Transferrinsättigung und Entzündungszeichen mitbeurteilen."],
     title: "Eisenmangelanämie",
     category: "endokrin-metabolisch",
     frequency: "haeufig",
@@ -458,19 +478,24 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     tags: ["Eisenmangel", "Anämie", "Ferritin", "GI-Blutung"],
     hasMajorRedFlags: true,
     sources: [
+      evidence.renalAnemia,
+      statPearls("NBK560876", "Iron Deficiency and Microcytic Hypochromic Anemia", "2026-02-21"),
       { title: "NEJM: Iron-Deficiency Anemia", url: "https://www.nejm.org/doi/full/10.1056/NEJMra1401038", type: "review" },
       { title: "MSD Manual Professional: Iron Deficiency Anemia", url: "https://www.msdmanuals.com/professional/hematology-and-oncology/anemias-caused-by-deficient-erythropoiesis/iron-deficiency-anemia", type: "manual" }
     ]
   },
   {
     id: "vitamin-b12-folatmangel",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Neurologie auch ohne Anämie"],
+    practicalNotes: ["Neue Gangunsicherheit oder neurologische Ausfälle zeitkritisch abklären. Ein normales MCV schließt Vitamin-B12-Mangel nicht aus."],
     title: "Vitamin-B12- oder Folatmangel",
     category: "endokrin-metabolisch",
     frequency: "relevant",
     urgency: "ambulant",
     specialties: ["allgemeinmedizin", "innere-medizin", "gastroenterologie", "neurologie"],
     shortDescription:
-      "Megaloblastäre Anämie durch B12- oder Folatmangel; B12-Mangel kann neurologische Symptome verursachen.",
+      "Vitamin-B12- und Folatmangel können eine megaloblastäre Anämie verursachen. Neurologische Folgen eines B12-Mangels sind auch ohne Anämie oder Makrozytose möglich.",
     examples: ["perniziöse Anämie", "Malabsorption", "vegane Ernährung", "Medikamente"],
     typicalClues: ["Makrozytose", "Glossitis", "Parästhesien", "Gangunsicherheit"],
     redFlags: ["neurologische Ausfälle", "Panzytopenie", "schwere Anämie"],
@@ -479,10 +504,20 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["B12", "Folat", "makrozytär", "perniziöse Anämie", "Megaloblasten"],
     tags: ["B12", "Folat", "Anämie", "Neurologie"],
     hasMajorRedFlags: true,
-    sources: [{ title: "MSD Manual Professional: Evaluation of Anemia", url: "https://www.msdmanuals.com/professional/hematology-and-oncology/approach-to-the-patient-with-anemia/evaluation-of-anemia", type: "manual" }]
+    sources: [
+      evidence.b12,
+      statPearls("NBK441923", "Vitamin B12 Deficiency", "2024-09-10"),
+      statPearls("NBK535377", "Folic Acid Deficiency", "2025-06-25"),
+      { title: "MSD Manual Professional: Evaluation of Anemia", url: "https://www.msdmanuals.com/professional/hematology-and-oncology/approach-to-the-patient-with-anemia/evaluation-of-anemia", type: "manual" }
+    ]
   },
   {
     id: "anaemie-chronische-entzuendung-ckd",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Entzündung und Eisenverfügbarkeit"],
+    practicalNotes: [
+      "Hohe oder normale Ferritinwerte allein schließen eine eingeschränkte Eisenverfügbarkeit nicht aus. Bei CKD auch die Transferrinsättigung beurteilen."
+    ],
     title: "Anämie bei chronischer Entzündung oder CKD",
     category: "endokrin-metabolisch",
     frequency: "haeufig",
@@ -499,6 +534,8 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     tags: ["Anämie", "CKD", "Entzündung", "Ferritin"],
     hasMajorRedFlags: true,
     sources: [
+      evidence.renalAnemia,
+      statPearls("NBK539871", "Anemia of Chronic Kidney Disease", "2024-07-23"),
       { title: "AAFP: Anemia in Older Adults", url: "https://www.aafp.org/pubs/afp/issues/2018/1001/p437.html", type: "review" },
       { title: "KDIGO Guidelines", url: "https://kdigo.org/guidelines/", type: "leitlinie" }
     ]

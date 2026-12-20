@@ -7,8 +7,11 @@ import { defaultFilters } from "./utils/filterCauses";
 import type { Cause, CauseFilters, CauseCategory } from "./types/medical";
 import type { SymptomEntry } from "./types/symptom";
 import type { PageId } from "./types/navigation";
-import { HomePage } from "./pages/HomePage";
+import { StartPage } from "./pages/StartPage";
 
+const HomePage = lazy(() =>
+  import("./pages/HomePage").then((module) => ({ default: module.HomePage }))
+);
 const PodcastPage = lazy(() => import("./pages/PodcastPage"));
 
 const AboutPage = lazy(() =>
@@ -17,16 +20,13 @@ const AboutPage = lazy(() =>
 const CauseDetailPage = lazy(() =>
   import("./pages/CauseDetailPage").then((module) => ({ default: module.CauseDetailPage }))
 );
-const RoadmapPage = lazy(() =>
-  import("./pages/RoadmapPage").then((module) => ({ default: module.RoadmapPage }))
-);
 const SymptomsPage = lazy(() =>
   import("./pages/SymptomsPage").then((module) => ({ default: module.SymptomsPage }))
 );
 
 function pageFromHash(): PageId {
   const id = window.location.hash.slice(1);
-  return id === "podcast" || id === "symptoms" || id === "about" || id === "roadmap" ? id : "home";
+  return id === "podcast" || id === "symptoms" || id === "about" || id === "app" ? id : "home";
 }
 
 export default function App() {
@@ -58,6 +58,10 @@ export default function App() {
   }, [selectedCause]);
 
   const navigate = useCallback((nextPage: PageId) => {
+    if (nextPage === "home") {
+      setQuery("");
+      setFilters(defaultFilters);
+    }
     setSelectedCause(null);
     setTargetCategory(null);
     setSelectedSymptomId(null);
@@ -103,7 +107,7 @@ export default function App() {
     setQuery("");
     setFilters(defaultFilters);
     setTargetCategory(category);
-    setPage("home");
+    setPage("app");
   }, []);
 
   const closeCauseDetail = useCallback(() => {
@@ -125,8 +129,14 @@ export default function App() {
             <PodcastPage onSelectCause={selectCause} comparison={comparison} onSelectSymptom={selectSymptom} onSelectCategory={selectCategory} />
           ) : page === "about" ? (
             <AboutPage />
-          ) : page === "roadmap" ? (
-            <RoadmapPage />
+          ) : page === "home" ? (
+            <StartPage
+              onNavigate={navigate}
+              onExplore={(symptomId) => {
+                navigate("symptoms");
+                setSelectedSymptomId(symptomId);
+              }}
+            />
           ) : page === "symptoms" ? (
             <SymptomsPage
               onQueryChange={setQuery}

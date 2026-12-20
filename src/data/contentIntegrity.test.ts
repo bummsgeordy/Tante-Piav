@@ -72,7 +72,8 @@ describe("medizinische Datenintegrität", () => {
       const urls = card.sources.map(s => s.url.replace(/\/$/, ""));
       expect(unique(urls), card.id).toBe(true);
       expect(urls.some(url => !generalPortals.has(url)), card.id).toBe(true);
-      if (card.lastSourceReview) expect(card.lastSourceReview).toMatch(date);
+      expect(card.lastSourceReview, card.id).toMatch(date);
+      expect(card.sources.some(s => s.accessedAt && !generalPortals.has(s.url.replace(/\/$/, ""))), card.id).toBe(true);
       if (card.reviewStatus === "clinician-reviewed") {
         expect(card.clinicalReview?.reviewer.trim(), card.id).toBeTruthy();
         expect(card.clinicalReview?.reviewedAt).toMatch(date);
@@ -87,9 +88,27 @@ describe("medizinische Datenintegrität", () => {
       if (card.urgency === "notfall") expect(card.emergencyWhen, card.id).toBeUndefined();
       else if (!card.emergencyWhen) continue;
       expect(card.hasMajorRedFlags && card.redFlags.length > 0, card.id).toBe(true);
-      expect(card.lastSourceReview, card.id).toMatch(date);
-      expect(card.sources.some(s => s.accessedAt && !generalPortals.has(s.url.replace(/\/$/, ""))), card.id).toBe(true);
     }
+  });
+
+  it("verwechselt weder Komplikationen noch Begleitbefunde mit Ursachen", () => {
+    const diagnoses = (id: string) => {
+      const entry = symptomEntries.find(s => s.id === id);
+      if (!entry) throw new Error(`Fehlender Befund: ${id}`);
+      return [...entry.commonCauseIds, ...entry.importantCauseIds, ...entry.rareButImportantCauseIds];
+    };
+    expect(diagnoses("insulinmangel")).not.toContain("diabetische-ketoazidose");
+    expect(diagnoses("uebelkeit-erbrechen")).toContain("diabetische-ketoazidose");
+    expect(diagnoses("nierenzysten")).not.toContain("zystenleber");
+    expect(diagnoses("nierenzysten")).toContain("adpkd");
+  });
+
+  it("bewahrt zeitkritische Warnhinweise bei Fieber und Harnstau", () => {
+    for (const id of ["fieber-akut", "fieber-unklarer-genese"]) {
+      const fever = symptomEntries.find(s => s.id === id);
+      expect(fever?.redFlags.join(" "), id).toMatch(/Malaria/i);
+    }
+    expect(causeById.get("postrenale-obstruktion")?.emergencyWhen).toMatch(/infizierter Harnstau/);
   });
 
   it("verwendet für sichtbare Inhalte ausschließlich HTTPS-Quellen", () => {

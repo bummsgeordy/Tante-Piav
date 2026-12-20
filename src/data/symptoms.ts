@@ -86,6 +86,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "proteinurie",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Persistenz, ACR und Begleitbefunde"],
     title: "Proteinurie / Albuminurie",
     kind: "labor",
     synonyms: [
@@ -136,7 +138,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "rheumatologie"
     ],
     suggestedBasicWorkup: [
-      "Urinstatus wiederholen und quantifizieren: ACR/PCR",
+      "Albuminurie bevorzugt per Albumin-Kreatinin-Quotient (ACR) erfassen. Bei Erwachsenen außerhalb der Schwangerschaft mäßig erhöhte Werte im ersten Morgenurin bestätigen.",
+      "Bei Verdacht auf nicht albuminäre Proteinurie ergänzend Gesamtprotein bzw. gezielte Proteindiagnostik erwägen.",
       "eGFR/Kreatinin, Elektrolyte, Albumin, Lipide",
       "Blutdruck und Diabetesstatus prüfen",
       "Sediment/Hämaturie beachten",
@@ -150,17 +153,11 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Glomerulonephritis",
       "nephrotisches Syndrom"
     ],
-    sources: [evidence.preeclampsia,
-      {
-        title: "NCBI Bookshelf: Proteinuria",
-        url: "https://www.ncbi.nlm.nih.gov/books/NBK564390/",
-        type: "review"
-      },
-      {
-        title: "KDIGO 2024 CKD Guideline",
-        url: "https://www.kidney-international.org/article/S0085-2538(23)00766-4/fulltext",
-        type: "leitlinie"
-      },
+    sources: [
+      evidence.ckd,
+      evidence.diabeticKidney,
+      statPearls("NBK564390", "Proteinuria", "2023-09-04"),
+      evidence.preeclampsia,
       {
         title: "NICE NG203: Chronic kidney disease assessment and management",
         url: "https://www.nice.org.uk/guidance/ng203",
@@ -170,11 +167,13 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "gewichtsabnahme",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Kachexie als Teilaspekt; Tumorwarnzeichen"],
     title: "Ungewollte Gewichtsabnahme",
     kind: "symptom",
     synonyms: ["Gewichtsverlust", "ungewollter Gewichtsverlust", "Gewichtsabnahme"],
     shortDescription:
-      "Breite Differenzialdiagnose aus Malignität, GI-Erkrankungen, endokrinen Ursachen, Infektionen, psychischen Erkrankungen, Medikamenten und sozialen/funktionellen Faktoren.",
+      "Ungewollte Gewichtsabnahme ist nicht automatisch Kachexie. Neben Tumoren auch gastrointestinale, endokrine, infektiöse, psychische, medikamentöse und soziale Ursachen berücksichtigen.",
     redFlags: [
       "B-Symptomatik mit Nachtschweiß oder Fieber",
       "rascher oder progredienter Gewichtsverlust",
@@ -225,11 +224,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     tags: ["Gewichtsverlust", "B-Symptomatik", "Malignom", "Hyperthyreose", "Depression", "Malabsorption", "Infektion", "Kachexie", "Sarkopenie", "Appetitverlust"],
     sources: [
-      {
-        title: "BMJ Best Practice: Assessment of unintentional weight loss",
-        url: "https://bestpractice.bmj.com/topics/en-gb/548",
-        type: "review"
-      },
+      evidence.cancer,
+      statPearls("NBK430977", "Anorexia and Cachexia", "2025-01-19"),
       {
         title: "PMC: Approach to weight loss in adults",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11182459/",
@@ -244,6 +240,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "gewichtszunahme-oedeme",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Verteilung, Verlauf und Thrombose"],
     title: "Gewichtszunahme / Ödeme / Wassereinlagerung",
     kind: "symptom",
     synonyms: [
@@ -301,7 +299,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Gewicht, Blutdruck, Herz-/Lungenbefund, Halsvenen, Aszites",
       "Kreatinin/eGFR, Elektrolyte, Albumin, Leberwerte, TSH",
       "Urinstatus/ACR, BNP/NT-proBNP je nach Kontext",
-      "bei einseitiger Schwellung: Thromboseabklärung"
+      "Bei neu aufgetretener einseitiger Schwellung Thromboseverdacht noch am selben Tag abklären. Bei akuter Luftnot sofortige Notfallbeurteilung."
     ],
     tags: [
       "Ödeme",
@@ -313,16 +311,14 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Cushing",
       "Amlodipin"
     ],
-    sources: [evidence.preeclampsia,
+    sources: [
+      evidence.veins,
+      statPearls("NBK554452", "Peripheral Edema", "2025-04-05"),
+      evidence.preeclampsia,
       {
         title: "MSD Manual Professional: Edema",
         url: "https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/edema",
         type: "manual"
-      },
-      {
-        title: "NCBI Bookshelf: Peripheral Edema",
-        url: "https://www.ncbi.nlm.nih.gov/books/NBK554452/",
-        type: "review"
       },
       {
         title: "NIDDK: Cushing's Syndrome",
@@ -333,6 +329,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "dyspnoe-luftnot",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Akute Atemnot und Embolieverdacht"],
     title: "Dyspnoe / Luftnot / Atemnot",
     kind: "symptom",
     synonyms: [
@@ -389,12 +387,9 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "allgemeinmedizin"
     ],
     suggestedBasicWorkup: [
-      "Vitalparameter, SpO2, Atemarbeit, Auskultation",
-      "EKG",
-      "Blutbild, CRP, Elektrolyte, Kreatinin, ggf. BGA",
-      "BNP/NT-proBNP, Troponin, D-Dimer nach klinischer Wahrscheinlichkeit",
-      "Röntgen-Thorax oder Sonographie je nach Setting",
-      "Notfallzeichen priorisieren"
+      "Zuerst Atemweg, Atmung, Kreislauf, Bewusstsein, Atemarbeit und SpO₂ prüfen. Bei Instabilität sofortige Notfallversorgung.",
+      "Auskultation und EKG, Labor und Bildgebung nach Befund.",
+      "Bei Verdacht auf Lungenembolie die klinische Wahrscheinlichkeit einschätzen. Bei hoher Wahrscheinlichkeit nicht auf einen D-Dimer-Ausschluss setzen."
     ],
     tags: [
       "Dyspnoe",
@@ -407,6 +402,9 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Anämie"
     ],
     sources: [
+      evidence.asthma,
+      evidence.pe,
+      statPearls("NBK499965", "Dyspnea", "2025-12-13"),
       {
         title: "PMC: The Differential Diagnosis of Dyspnea",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5247680/",
@@ -416,16 +414,13 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
         title: "AAFP: Chronic Dyspnea Diagnosis and Evaluation",
         url: "https://www.aafp.org/pubs/afp/issues/2020/0501/p542.html",
         type: "review"
-      },
-      {
-        title: "BMJ Best Practice: Assessment of dyspnoea",
-        url: "https://bestpractice.bmj.com/topics/en-gb/862",
-        type: "review"
       }
     ]
   },
   {
     id: "uebelkeit-erbrechen",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Gastroenteritis als Beispiel; Entgleisung"],
     title: "Übelkeit / Erbrechen",
     kind: "symptom",
     synonyms: [
@@ -444,7 +439,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Bluterbrechen",
       "Peritonismus",
       "starke Kopfschmerzen oder neurologische Ausfälle",
-      "Schwangerschaft",
+      "Schwangerschaft mit Dehydratation, Blutung oder Bauchschmerz",
       "Thoraxschmerz oder ACS-Verdacht",
       "DKA-/HHS-Verdacht",
       "schwere Elektrolytstörung"
@@ -466,7 +461,9 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "hyperkalzaemie",
       "reflux-gastritis-ulcus",
       "ektopische-schwangerschaft",
-      "akute-cholezystitis"
+      "akute-cholezystitis",
+      "hhs",
+      "pankreatitis"
     ],
     rareButImportantCauseIds: [
       "nebenniereninsuffizienz",
@@ -503,11 +500,9 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Medikamente"
     ],
     sources: [
-      {
-        title: "BMJ Best Practice: Assessment of nausea and vomiting in adults",
-        url: "https://bestpractice.bmj.com/topics/en-gb/631",
-        type: "review"
-      },
+      evidence.crises,
+      evidence.pregnancy,
+      statPearls("NBK518995", "Viral Gastroenteritis", "2025-05-04"),
       {
         title: "RACGP: Nausea and vomiting in adults",
         url: "https://www.racgp.org.au/getattachment/4476e8a7-5254-4205-a118-a009f5b52bf2/attachment.aspx",
@@ -517,11 +512,13 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "palpitationen-tachykardie",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Arrhythmieverdacht und EKG"],
     title: "Palpitationen / Tachykardie",
     kind: "symptom",
     synonyms: ["Palpitationen", "Herzrasen", "Tachykardie", "Herzstolpern", "Pulsrasen", "unregelmäßiger Puls"],
     shortDescription:
-      "Häufig Arrhythmie, Extrasystolie, Angst/Panik, Substanzen oder systemischer Stress; endokrin besonders Hyperthyreose und Phäochromozytom mitdenken.",
+      "Palpitationen beschreiben wahrgenommenen Herzschlag, auch bei normaler Frequenz. Eine Tachykardie ist ein Messbefund. Rhythmus, Medikamente und systemische Auslöser prüfen.",
     redFlags: [
       "Synkope oder Präsynkope",
       "Thoraxschmerz",
@@ -570,6 +567,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     tags: ["Palpitationen", "Herzrasen", "Vorhofflimmern", "Hyperthyreose", "Panikattacke", "Phäochromozytom", "Arrhythmie"],
     sources: [
+      evidence.syncope,
+      statPearls("NBK585054", "Evaluation of Suspected Cardiac Arrhythmia", "2023-08-17"),
       {
         title: "PMC: Approach to palpitations in primary care",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11321539/",
@@ -732,6 +731,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "hyperkalzaemie",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["PTH und Calcium"],
     title: "Hyperkalzämie",
     kind: "labor",
     synonyms: [
@@ -753,12 +754,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "stark erhöhtes Calcium",
       "Hyperkalzämie plus Gewichtsverlust oder B-Symptomatik"
     ],
-    commonCauseIds: [
-      "primaerer-hyperparathyreoidismus",
-      "malignomassoziierte-hyperkalzaemie",
-      "thiazid-lithium-hyperkalzaemie",
-      "vitamin-d-intoxikation"
-    ],
+    commonCauseIds: ["primaerer-hyperparathyreoidismus", "malignomassoziierte-hyperkalzaemie", "thiazid-lithium-hyperkalzaemie"],
     importantCauseIds: [
       "multiples-myelom",
       "sarkoidose-granulomatoese-erkrankung",
@@ -766,11 +762,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "hyperthyreose",
       "nebenniereninsuffizienz"
     ],
-    rareButImportantCauseIds: [
-      "familiaere-hypokalziurische-hyperkalzaemie",
-      "tertiaerer-hyperparathyreoidismus",
-      "milch-alkali-syndrom"
-    ],
+    rareButImportantCauseIds: ["familiaere-hypokalziurische-hyperkalzaemie", "tertiaerer-hyperparathyreoidismus", "milch-alkali-syndrom", "vitamin-d-intoxikation"],
     specialties: [
       "endokrinologie",
       "nephrologie",
@@ -779,7 +771,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "allgemeinmedizin"
     ],
     suggestedBasicWorkup: [
-      "albuminkorrigiertes Calcium oder ionisiertes Calcium prüfen",
+      "Calciumerhöhung bestätigen und Albumin berücksichtigen. Bei unklarer Bindung oder gestörtem Säure-Basen-Haushalt ionisiertes Calcium bestimmen.",
       "PTH zur PTH-abhängigen vs. PTH-unabhängigen Einordnung",
       "Kreatinin/eGFR, Phosphat, Vitamin D",
       "Medikamente: Thiazide, Lithium, Calcium/Vitamin-D-Präparate",
@@ -796,6 +788,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Sarkoidose"
     ],
     sources: [
+      statPearls("NBK430714", "Hypercalcemia", "2024-05-07"),
       {
         title: "NCBI Bookshelf: Primary Hyperparathyroidism",
         url: "https://www.ncbi.nlm.nih.gov/books/NBK441895/",
@@ -815,6 +808,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "muedigkeit-leistungsknick",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Anämie und gestufte Basisdiagnostik"],
     title: "Müdigkeit / Leistungsknick",
     kind: "symptom",
     synonyms: [
@@ -869,11 +864,10 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "onkologie"
     ],
     suggestedBasicWorkup: [
-      "Zeitverlauf, Schlaf, Belastung, Stimmung, Medikamente, Substanzen",
-      "BB, Ferritin/Transferrinsättigung je nach Kontext, CRP/BSG",
-      "TSH, Glukose/HbA1c, Kreatinin/eGFR, Leberwerte, Elektrolyte, Calcium",
-      "bei Red Flags gezielte weiterführende Diagnostik",
-      "Depression/Angst/Suizidalität aktiv ansprechen"
+      "Verlauf, Schlaf, Belastung, Stimmung, Medikamente und Substanzen erfragen.",
+      "Bei primär ungeklärter Müdigkeit: großes Blutbild, Glukose, BSG oder CRP, Transaminasen oder γ-GT und TSH.",
+      "Weitere Werte wie Ferritin, Elektrolyte oder Kreatinin abhängig von Anamnese und Befund.",
+      "Bei Warnzeichen gezielt weiter abklären. Depression, Angst und Suizidalität aktiv ansprechen."
     ],
     tags: [
       "Müdigkeit",
@@ -886,6 +880,9 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Nebenniereninsuffizienz"
     ],
     sources: [
+      evidence.fatigue,
+      evidence.depression,
+      statPearls("NBK499994", "Anemia", "2026-07-05"),
       {
         title: "PMC: Fatigue as the Chief Complaint",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8579431/",
@@ -895,11 +892,6 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
         title: "AAFP: Fatigue: An Overview",
         url: "https://www.aafp.org/pubs/afp/issues/2008/1115/p1173.html",
         type: "review"
-      },
-      {
-        title: "NICE CKS: Hypothyroidism",
-        url: "https://cks.nice.org.uk/topics/hypothyroidism/",
-        type: "leitlinie"
       }
     ]
   },
@@ -1175,41 +1167,35 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "fieber-unklarer-genese",
-    title: "Fieber unklarer Genese / prolongiertes Fieber",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Klassische FUO versus akutes Fieber"],
+    title: "Fieber unklarer Genese (FUO)",
     kind: "syndrom",
-    synonyms: ["Fieber unklarer Genese", "FUO", "prolongiertes Fieber", "unklares Fieber", "Fieber ohne Fokus"],
+    synonyms: ["Fieber unklarer Genese", "FUO", "prolongiertes Fieber", "unklares Fieber"],
     shortDescription:
-      "Prolongiertes oder unklares Fieber wird ätiologisch breit gedacht: Infektionen, Neoplasien, nichtinfektiöse Entzündung/Autoimmunität, Medikamente und seltene sonstige Ursachen.",
+      "Klassische FUO bei immunkompetenten Erwachsenen: wiederholt mindestens 38,3 °C über mehr als drei Wochen ohne Erklärung trotz strukturierter Basisdiagnostik. Akutes Fieber ohne Fokus ist davon zu unterscheiden.",
     redFlags: [
       "Sepsiszeichen oder Kreislaufinstabilität",
       "Immunsuppression",
       "neurologische Symptome oder Meningismus",
       "neue Herzgeräusche oder Emboliezeichen",
       "B-Symptomatik mit Lymphadenopathie",
-      "Reiserückkehr mit schwerem Krankheitsgefühl"
+      "Fieber nach Aufenthalt in einem Malariagebiet: Malaria sofort ausschließen, nicht den FUO-Zeitraum abwarten."
     ],
-    commonCauseIds: [
-      "atemwegsinfekt-pneumonie",
-      "pyelonephritis-harnwegsinfekt",
-      "gastroenteritis-intraabdominelle-infektion",
-      "arzneimittelnebenwirkung",
-      "haut-weichteilinfektion"
-    ],
+    commonCauseIds: ["chronische-infektion", "abszess", "medikamentenfieber"],
     importantCauseIds: [
       "endokarditis",
       "tuberkulose",
       "haematologische-neoplasien",
       "systemischer-lupus-erythematodes",
       "systemische-vaskulitis",
-      "vaskulitis-polymyalgia-rheumatica"
-    ],
-    rareButImportantCauseIds: [
-      "adult-onset-still-disease",
+      "vaskulitis-polymyalgia-rheumatica",
+      "riesenzellarteriitis",
       "hiv",
       "osteomyelitis",
-      "castleman-erkrankung",
-      "medikamentenfieber"
+      "lymphom"
     ],
+    rareButImportantCauseIds: ["adult-onset-still-disease", "castleman-erkrankung", "familiaeres-mittelmeerfieber"],
     specialties: ["allgemeinmedizin", "innere-medizin", "infektiologie", "rheumatologie", "onkologie"],
     suggestedBasicWorkup: [
       "Fieber objektivieren und Verlauf dokumentieren",
@@ -1220,6 +1206,9 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     tags: ["FUO", "Fieber", "Infektion", "Malignom", "Rheumatologie", "Medikamentenfieber", "Nachtschweiß", "B-Symptomatik"],
     sources: [
+      evidence.fever,
+      evidence.malaria,
+      statPearls("NBK532265", "Fever of Unknown Origin", "2023-08-14"),
       {
         title: "NEJM: Fever of Unknown Origin",
         url: "https://www.nejm.org/doi/full/10.1056/NEJMra2111003",
@@ -1229,16 +1218,13 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
         title: "AAFP: Fever of Unknown Origin in Adults",
         url: "https://www.aafp.org/pubs/afp/issues/2022/0200/p137.html",
         type: "review"
-      },
-      {
-        title: "NCBI Bookshelf: Fever of Unknown Origin",
-        url: "https://www.ncbi.nlm.nih.gov/books/NBK532265/",
-        type: "review"
       }
     ]
   },
   {
     id: "anaemie",
+    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Retikulozyten und Mangelzustände"],
     title: "Anämie / niedriges Hämoglobin",
     kind: "labor",
     synonyms: ["Anämie", "Anaemie", "Blutarmut", "Hämoglobin niedrig", "Hb niedrig", "mikrozytär", "makrozytär", "normozytär"],
@@ -1275,13 +1261,16 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     specialties: ["allgemeinmedizin", "innere-medizin", "gastroenterologie", "nephrologie", "onkologie"],
     suggestedBasicWorkup: [
       "BB mit MCV/RDW und Retikulozyten",
-      "Ferritin, Transferrinsättigung, CRP; B12/Folat je nach MCV/Kontext",
+      "Ferritin, Transferrinsättigung und CRP; B12- und Folatmangel nach Klinik prüfen, nicht allein anhand des MCV.",
       "Kreatinin/eGFR, Leberwerte, Hämolyseparameter bei Verdacht",
       "Blutungsanamnese, Menstruation, GI-Symptome, Ernährung und Medikamente",
       "bei Eisenmangel ohne plausible Ursache GI-/gynäkologische Blutungsquelle prüfen"
     ],
     tags: ["Anämie", "Hb", "Eisenmangel", "B12", "Folat", "GI-Blutung", "CKD", "Myelodysplasie"],
     sources: [
+      evidence.renalAnemia,
+      evidence.b12,
+      statPearls("NBK499994", "Anemia", "2026-07-05"),
       {
         title: "MSD Manual Professional: Evaluation of Anemia",
         url: "https://www.msdmanuals.com/professional/hematology-and-oncology/approach-to-the-patient-with-anemia/evaluation-of-anemia",

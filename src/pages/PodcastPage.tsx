@@ -48,7 +48,7 @@ export default function PodcastPage({ onSelectCategory, onSelectSymptom, onSelec
         </a>
       </div>
       <p className="text-sm leading-5 text-clinical-muted">
-        Krenz und Klinge · Stand: 19.12.2026 · Unabhängige Lernnotizen aus automatischen Transkripten.
+        Krenz und Klinge · Stand: 20.12.2026 · Unabhängige Lernnotizen aus automatischen Transkripten.
         Die Auswahl ist unvollständig und nicht fachlich freigegeben.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-2 border-b border-clinical-line pb-3">

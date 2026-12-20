@@ -28,6 +28,8 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
   url.search = "";
+  // All hash routes share the same cached HTML document.
+  url.hash = "";
   const index = new URL("index.html", scope).href;
   const target = url.href === scope ? index : url.href;
   if (!assets.has(target)) return;

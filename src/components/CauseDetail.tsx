@@ -1,5 +1,6 @@
 import { PodcastLinks } from "./PodcastLinks";
-import { CircleCheck, Clock3, ExternalLink } from "lucide-react";
+import { ArrowUpRight, CircleCheck, Clock3, ExternalLink } from "lucide-react";
+import { likelihoodLinks } from "../data/likelihoodLinks";
 import { causeById } from "../data/causes";
 import type { Cause } from "../types/medical";
 import type { SymptomEntry } from "../types/symptom";
@@ -23,6 +24,7 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
     .map((id) => causeById.get(id))
     .filter((item): item is Cause => Boolean(item));
   const linkedSymptoms = getLinkedSymptomsForCause(cause);
+  const topics = likelihoodLinks(cause.id);
 
   return (
     <section className="rounded-lg border border-clinical-line bg-white p-4 shadow-soft sm:p-5">
@@ -31,7 +33,7 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
           <p className="text-xs font-semibold uppercase text-clinical-accent">
             Kurzüberblick · {getCategoryLabel(cause.category)}
           </p>
-          <h2 className="mt-1 text-2xl font-bold text-clinical-ink">{cause.title}</h2>
+          <h2 className="mt-1 text-xl font-bold text-clinical-ink [hyphens:auto] [overflow-wrap:anywhere] sm:text-2xl">{cause.title}</h2>
           <p className="mt-2 max-w-3xl leading-7 text-clinical-muted">
             {cause.shortDescription}
           </p>
@@ -63,6 +65,32 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
         Häufigkeit und Dringlichkeit sind grobe, kontextabhängige Orientierungen und keine
         patientenbezogene Risikoeinschätzung.
       </p>
+
+      {topics.length > 0 && (
+        <section className="mt-5 border-y border-clinical-line py-3" aria-label="Passende Themen in LikelihoodMD">
+          <h3 className="flex items-center gap-2 font-semibold text-clinical-ink">
+            <img src={`${import.meta.env.BASE_URL}likelihood.svg`} alt="" width="22" height="22" />
+            Verdacht prüfen mit LikelihoodMD
+          </h3>
+          <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+            {topics.map(({ href, kind, label }) => (
+              <li key={href} className="min-w-0 only:col-span-full">
+                <a className="flex h-full items-center justify-between gap-2 rounded-md bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-800 hover:bg-blue-100 focus-visible:outline-blue-800"
+                  href={href} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">
+                  <span className="min-w-0 [overflow-wrap:anywhere]">
+                    <span className="block text-xs font-medium text-clinical-muted">
+                      {kind === "untersuchung" ? "Körperliche Untersuchung" : "Diagnostische Tests"}
+                    </span>
+                    {label}
+                    <span className="sr-only"> (öffnet in neuem Tab)</span>
+                  </span>
+                  <ArrowUpRight size={18} className="shrink-0" aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <div className="mt-6 grid gap-5 lg:grid-cols-2">
         <DetailList title="Typische Beispiele" items={cause.examples} />

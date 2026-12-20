@@ -20,10 +20,11 @@ export function StartPage({ onNavigate, onExplore }: StartPageProps) {
       <div className="start-lead">
         <div className="start-wrap">
           <div className="start-intro">
-            <div className="start-subject"><GitFork size={19} aria-hidden />Schritt 1 · Vom Symptom zur Verdachtsdiagnose</div>
             <h1>Welche Ursachen kommen infrage?</h1>
-            <p>Du beginnst mit einem <strong>Symptom</strong> wie Atemnot. Mit TANTE PIAV gehst du mögliche Ursachen durch, bevor du dich auf eine Verdachtsdiagnose festlegst.</p>
-            <p>Die neun Ursachengruppen kenne ich aus dem Podcast <a href="https://denkfabrikmedizin.de/">Denkfabrik Medizin</a> von Dr. Ingo Krenz und Dr. Andreas Klinge. Daraus habe ich diese unabhängige Kartensammlung entwickelt.</p>
+            <p>Als niedergelassener Internist, Endokrinologe und Diabetologe frage ich mich oft: Was könnte die Beschwerden meiner Patientinnen und Patienten noch erklären? Gerade wenn eine Diagnose naheliegt, hilft mir ein zweiter Blick.</p>
+            <p>Im Podcast <a href="https://denkfabrikmedizin.de/">Denkfabrik Medizin</a> stellen Dr. Ingo Krenz und Dr. Andreas Klinge mit TANTE PIAV neun Ursachengruppen vor. Um sie in der Praxis schnell durchgehen zu können, habe ich diese unabhängige Kartensammlung entwickelt. <a href="#about">Mehr über das Projekt</a></p>
+            <div className="start-subject"><GitFork size={19} aria-hidden />Schritt 1 · Vom Symptom zur Verdachtsdiagnose</div>
+            <p>Du beginnst mit einem <strong>Symptom</strong> wie Atemnot. Welche Ursachen passen dazu? Welche Alternativen solltest du bedenken, bevor du dich auf eine Verdachtsdiagnose festlegst?</p>
             <div className="start-actions">
               <button type="button" className="start-action" onClick={() => onNavigate("symptoms")}>
                 <Search size={19} aria-hidden /> Symptome und Befunde
@@ -69,14 +70,14 @@ export function StartPage({ onNavigate, onExplore }: StartPageProps) {
               <div><strong>Symptom</strong>Atemnot</div>
             </div>
             <div className="path-step" data-tool="piav" aria-current="step">
-              <span>TANTE PIAV</span><small>Hier bist du</small>
+              <span><img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="20" height="20" />TANTE PIAV</span><small>Hier bist du</small>
             </div>
             <div className="path-stop">
               <HeartPulse size={19} aria-hidden />
               <div><strong>Verdachtsdiagnose</strong>Herzinsuffizienz?</div>
             </div>
             <a className="path-step" data-tool="likelihood" href="https://likelihood.engert.me/" referrerPolicy="no-referrer">
-              <span>LikelihoodMD <ArrowUpRight size={19} aria-hidden /></span>
+              <span><img src={`${import.meta.env.BASE_URL}likelihood.svg`} alt="" width="20" height="20" />LikelihoodMD <ArrowUpRight size={19} aria-hidden /></span>
             </a>
             <div className="path-stop">
               <ClipboardCheck size={19} aria-hidden />

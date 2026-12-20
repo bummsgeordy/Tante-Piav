@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChartNoAxesCombined, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import type { PageId } from "../types/navigation";
 
 interface HeaderProps {
@@ -12,7 +12,6 @@ const navItems: Array<{ id: PageId; label: string }> = [
   { id: "symptoms", label: "Symptome" },
   { id: "app", label: "App" },
   { id: "podcast", label: "Podcast" },
-  { id: "about", label: "Über" }
 ];
 
 export function Header({ currentPage, onNavigate }: HeaderProps) {
@@ -84,7 +83,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
     else onNavigate(id);
   }
 
-  const currentLabel = navItems.find(item => item.id === currentPage)?.label;
+  const currentLabel = navItems.find(item => item.id === currentPage)?.label ?? "Menü";
   return (
     <header className="site-header ready z-[45]" data-tool="piav" ref={headerRef}>
       <nav aria-label="Hauptnavigation">
@@ -112,7 +111,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           </div>
           <a className="site-partner" href="https://likelihood.engert.me/" title="Verdachtsdiagnose prüfen: Was ändert ein Befund?"
             referrerPolicy="no-referrer" onClick={() => setOpen(false)}>
-            <ChartNoAxesCombined size={18} aria-hidden="true" /> LikelihoodMD <ArrowUpRight size={18} aria-hidden="true" />
+            <img src={`${import.meta.env.BASE_URL}likelihood.svg`} alt="" width="20" height="20" /> LikelihoodMD <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         </div>
       </nav>

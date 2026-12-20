@@ -17,6 +17,7 @@ function offlineRelease(): Plugin {
       const files = [
         "index.html", "manifest.webmanifest", "pwa-icon-192.png",
         "pwa-icon-512.png", "tante-piav-header.png", "favicon.svg",
+        "favicon.ico", "favicon-32.png", "likelihood.svg",
         ...Object.keys(bundle).filter(file => file.startsWith("assets/")).sort()
       ];
       const hash = createHash("sha256").update(worker);

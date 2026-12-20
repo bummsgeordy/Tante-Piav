@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
+import { InstallHelp } from "./components/InstallHelp";
 import { OfflineBanner } from "./components/OfflineBanner";
 import { UpdateBanner } from "./components/UpdateBanner";
 import { defaultFilters } from "./utils/filterCauses";
@@ -121,8 +122,15 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-clinical-text">
       <Header currentPage={page} onNavigate={navigate} />
+      <InstallHelp />
       <OfflineBanner />
       <UpdateBanner />
+      {(page === "home" || (page === "app" && !selectedSymptomId)) && (
+        <div className={page === "home" ? "comic-strip" : "comic-strip compact"}>
+          <img src={`${import.meta.env.BASE_URL}tante-piav-header.png`} width={1773} height={406}
+            alt="TANTE PIAV: Die neun Buchstaben stehen für neun Ursachengruppen." />
+        </div>
+      )}
       <div className="flex-1">
         <Suspense fallback={<PageLoader />}>
           {page === "podcast" ? (

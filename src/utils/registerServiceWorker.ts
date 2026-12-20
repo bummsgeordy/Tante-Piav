@@ -12,21 +12,23 @@ export function registerServiceWorker() {
     const serviceWorkerUrl = `${import.meta.env.BASE_URL}service-worker.js`;
 
     try {
-      const registration = await navigator.serviceWorker.register(serviceWorkerUrl);
+      const registration = await navigator.serviceWorker.register(serviceWorkerUrl, { updateViaCache: "none" });
       activeRegistration = registration;
 
       if (registration.waiting && navigator.serviceWorker.controller) {
         announceUpdate();
       }
 
-      registration.addEventListener("updatefound", () => {
+      function watchInstall() {
         const worker = registration.installing;
         worker?.addEventListener("statechange", () => {
           if (worker.state === "installed" && navigator.serviceWorker.controller) {
             announceUpdate();
           }
         });
-      });
+      }
+      watchInstall();
+      registration.addEventListener("updatefound", watchInstall);
 
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible" && navigator.onLine) {

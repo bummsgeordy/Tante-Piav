@@ -24,16 +24,14 @@ export function StartPage({ onNavigate, onExplore }: StartPageProps) {
             <h1>Welche Ursachen kommen infrage?</h1>
             <p>Als Internist, Endokrinologe und Diabetologe frage ich mich oft: Was könnte die Beschwerden noch erklären? Gerade wenn eine Diagnose naheliegt, hilft mir ein zweiter Blick.</p>
             <p>Im Podcast <a href="https://denkfabrikmedizin.de/">Denkfabrik Medizin</a> stellen Dr. Ingo Krenz und Dr. Andreas Klinge mit <strong>TANTE PIAV</strong> neun Ursachengruppen vor. Daraus habe ich diese unabhängige Kartensammlung entwickelt.</p>
-            <button type="button" className="start-action" onClick={() => onNavigate("symptoms")}>
-              <Search size={19} aria-hidden /> Symptome und Befunde
-            </button>
-          </div>
-          <div className="start-visual">
-            <img src={`${import.meta.env.BASE_URL}tante-piav-header.png`} width={1773} height={406}
-              alt="TANTE PIAV: Die neun Buchstaben stehen für neun Ursachengruppen." />
-            <button type="button" className="start-preview" onClick={() => onNavigate("app")}>
-              Alle neun Gruppen erkunden <ArrowRight size={19} aria-hidden />
-            </button>
+            <div className="start-actions">
+              <button type="button" className="start-action" onClick={() => onNavigate("symptoms")}>
+                <Search size={19} aria-hidden /> Symptome und Befunde
+              </button>
+              <button type="button" className="start-preview" onClick={() => onNavigate("app")}>
+                Alle neun Gruppen erkunden <ArrowRight size={19} aria-hidden />
+              </button>
+            </div>
           </div>
         </div>
       </div>

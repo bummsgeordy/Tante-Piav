@@ -110,7 +110,7 @@ npm install
 
 ## Entwicklung
 
-Seitenkopf und Startlayout liegen in `src/diagnostic-brand.css` und `src/diagnostic-start.css`. Änderungen in beiden Repositories (TANTE PIAV und [LikelihoodMD](https://github.com/bummsgeordy/LikelihoodMD/tree/main/src)) identisch halten. Die lokalen Kopien erlauben unabhängige Builds und Offline-Nutzung ohne externe Stylesheets.
+Seitenkopf und Startlayout (`src/diagnostic-brand.css`, `src/diagnostic-start.css`) sowie Installationshilfe (`src/installGuide*`, `src/installHelp*`) in beiden Repositories (TANTE PIAV und [LikelihoodMD](https://github.com/bummsgeordy/LikelihoodMD/tree/main/src)) identisch halten. Lokale Kopien erlauben unabhängige Builds ohne externe Abhängigkeit zur Laufzeit.
 
 ```bash
 npm run dev
@@ -141,10 +141,9 @@ GitHub Actions führt vor jeder Veröffentlichung zusätzlich den Sicherheits-Au
 
 ## PWA und Offline-Nutzung
 
-Die App enthält ein Web App Manifest,
-PWA-Icons, einen Service Worker und einen kompakten Offline-Hinweis in der UI.
-Nach dem ersten erfolgreichen Online-Laden bleiben die gespeicherten statischen
-Inhalte auch offline nutzbar. Die Offline-Funktion ersetzt keine fachliche
+Beim ersten Besuch von [TANTE PIAV](https://piav.engert.me/) zeigt **Als App speichern** die passende Anleitung oder eine direkte Installationsoption. Die Geräteauswahl lässt sich korrigieren. Auch nach dem Ausblenden bleibt die Installation über das Browsermenü möglich, etwa in Safari über „Teilen“ auf dem iPhone oder „Ablage“ auf dem Mac.
+
+Die App über das neue Symbol einmal online vollständig laden. Danach funktionieren Suche und Karten offline; externe Quellen und Podcasts benötigen Internet. Die Offline-Funktion ersetzt keine fachliche
 Aktualitätsprüfung der medizinischen Inhalte. Liegt eine neue App-Version vor,
 erscheint ein Aktualisierungshinweis; der Service Worker verwaltet ausschließlich
 Cache-Einträge mit dem projektspezifischen Präfix `tante-piav-pwa-`.

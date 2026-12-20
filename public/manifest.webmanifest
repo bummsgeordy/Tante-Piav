@@ -1,25 +1,39 @@
 {
   "name": "TANTE PIAV",
   "short_name": "TANTE PIAV",
+  "lang": "de",
+  "id": "./",
+  "categories": ["medical", "education"],
   "description": "Offene Differentialdiagnosen-Gedankenstütze nach TANTE PIAV.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#087371",
-  "orientation": "portrait-primary",
+  "orientation": "any",
+  "shortcuts": [
+    { "name": "Symptome und Befunde", "url": "./#symptoms" },
+    { "name": "Ursachengruppen", "url": "./#app" },
+    { "name": "Podcast", "url": "./#podcast" }
+  ],
   "icons": [
     {
       "src": "./pwa-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./pwa-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

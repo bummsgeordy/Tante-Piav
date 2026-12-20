@@ -36,6 +36,6 @@ self.addEventListener("fetch", event => {
 
   // Never mix HTML from a waiting release with older cached chunks.
   event.respondWith(caches.open(version)
-    .then(cache => cache.match(target))
+    .then(cache => cache.match(target, { ignoreVary: true }))
     .then(response => response || fetch(request)));
 });

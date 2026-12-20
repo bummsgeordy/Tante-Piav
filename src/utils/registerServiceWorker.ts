@@ -10,6 +10,11 @@ export function registerServiceWorker() {
 
   window.addEventListener("load", async () => {
     const serviceWorkerUrl = new URL("service-worker.js", document.baseURI);
+    const installed = matchMedia("(display-mode: standalone)").matches ||
+      (navigator as Navigator & { standalone?: boolean }).standalone;
+    if (installed && navigator.storage?.persist) {
+      void navigator.storage.persist().catch(() => { /* Best-effort storage still works. */ });
+    }
 
     try {
       const registration = await navigator.serviceWorker.register(serviceWorkerUrl, { updateViaCache: "none" });

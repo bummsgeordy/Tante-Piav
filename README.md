@@ -163,7 +163,9 @@ GitHub Actions führt vor jeder Veröffentlichung zusätzlich den Sicherheits-Au
 
 Beim ersten Besuch von [TANTE PIAV](https://piav.engert.me/) zeigt **Als App speichern** die passende Anleitung oder eine direkte Installationsoption. Die Geräteauswahl lässt sich korrigieren. Auch nach dem Ausblenden bleibt die Installation über das Browsermenü möglich, etwa in Safari über „Teilen“ auf dem iPhone oder „Ablage“ auf dem Mac.
 
-Die App über das neue Symbol einmal online vollständig laden. Danach funktionieren Suche und Karten offline; externe Quellen und Podcasts benötigen Internet. Die Offline-Funktion ersetzt keine fachliche
+Auf dem iPhone **jede App über ihr eigenes Symbol einmal online vollständig laden**. Safari und die installierten Apps haben getrennte Speicher. Wer Querverweise auch in Safari nutzen möchte, öffnet beide Seiten dort ebenfalls einmal online. Zum Testen WLAN ausschalten, Flugmodus aktivieren und die App über das Symbol neu öffnen.
+
+Suche, Karten und Episodenübersicht funktionieren offline. Externe Quellen und Podcast-Audio benötigen Internet. Die öffentlichen App-Dateien werden je Version zusätzlich in IndexedDB gesichert. Nach dem Löschen der Websitedaten die App erneut online laden. Die Offline-Funktion ersetzt keine fachliche
 Aktualitätsprüfung der medizinischen Inhalte. Liegt eine neue App-Version vor,
 erscheint ein Aktualisierungshinweis; der Service Worker verwaltet ausschließlich
 Cache-Einträge mit dem projektspezifischen Präfix `tante-piav-pwa-`.

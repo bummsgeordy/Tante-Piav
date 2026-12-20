@@ -11,6 +11,15 @@ import { findEpisodes, podcastSymptoms } from "../utils/podcastSearch";
 const seconds = (value: string) => value.split(":").reduce((s, v) => 60*s + Number(v), 0);
 
 describe("Denkfabrik Medizin", () => {
+  it("zeigt beim Öffnen und nach dem Leeren alle Folgen einschließlich Trailer", () => {
+    for (const query of ["", "  ", "…"]) {
+      expect(findEpisodes(query)).toEqual(episodes);
+      expect(findEpisodes(query, "TANTE PIAV")).toEqual(episodes.filter(e => e.format === "TANTE PIAV"));
+    }
+    expect(findEpisodes("xyzkeinTreffer")).toEqual([]);
+    expect(findEpisodes("Folge 0")[0].format).toBe("Trailer");
+  });
+
   it("hat pro Folge einschließlich Trailer genau eine redaktionelle Notiz", () => {
     expect(episodes.map(e => e.number)).toEqual(Array.from({ length: episodes.length }, (_, i) => i));
     expect(episodes.map(e => e.number)).toEqual(Object.keys(notes).map(Number));

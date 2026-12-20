@@ -32,7 +32,7 @@ const index = episodes.map(episode => ({
 
 export function findEpisodes(query: string, format: Episode["format"] | "Alle" = "Alle") {
   const number = /^(?:folge\s*|#)?(\d+)$/i.exec(query.trim());
-  const matches = normalizeSearchTerm(query).split(" ").map(searchMatcher);
+  const matches = normalizeSearchTerm(query).split(" ").filter(Boolean).map(searchMatcher);
   return index.filter(({ episode, text }) =>
     (format === "Alle" || format === episode.format) &&
     (number ? episode.number === Number(number[1]) : matches.every(match => match(text)))

@@ -25,6 +25,7 @@ export function StartPage({ onNavigate, onExplore }: StartPageProps) {
             <p>Im Podcast <a href="https://denkfabrikmedizin.de/">Denkfabrik Medizin</a> stellen Dr. Ingo Krenz und Dr. Andreas Klinge mit TANTE PIAV neun Ursachengruppen vor. Um sie in der Praxis schnell durchgehen zu können, habe ich diese unabhängige Kartensammlung entwickelt. <a href="#about">Mehr über das Projekt</a></p>
             <div className="start-subject"><GitFork size={19} aria-hidden />Schritt 1 · Vom Symptom zur Verdachtsdiagnose</div>
             <p>Du beginnst mit einem <strong>Symptom</strong> wie Atemnot. Welche Ursachen passen dazu? Welche Alternativen solltest du bedenken, bevor du dich auf eine Verdachtsdiagnose festlegst?</p>
+            <p><strong>Schritt 2:</strong> Wie lässt sich dein Verdacht bestätigen oder die Erkrankung ausschließen? <a href="https://likelihood.engert.me/" referrerPolicy="no-referrer">LikelihoodMD</a> zeigt, was die körperliche Untersuchung und bei Bedarf ein weiterer Test zur Klärung beitragen.</p>
             <div className="start-actions">
               <button type="button" className="start-action" onClick={() => onNavigate("symptoms")}>
                 <Search size={19} aria-hidden /> Symptome und Befunde
@@ -64,6 +65,7 @@ export function StartPage({ onNavigate, onExplore }: StartPageProps) {
         </section>
         <section className="start-section path-section" aria-labelledby="path-title">
           <h2 id="path-title">Zwei Werkzeuge, ein Diagnoseweg</h2>
+          <p className="path-example">Bei Atemnot vermute ich zum Beispiel eine Herzinsuffizienz. Was höre ich beim Abhören des Herzens? Welche Frage könnte ein zusätzlicher Labortest noch klären?</p>
           <div className="diagnostic-path">
             <div className="path-stop">
               <Activity size={19} aria-hidden />

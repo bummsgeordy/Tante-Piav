@@ -15,6 +15,10 @@ export function AboutPage() {
       </section>
       <AttributionBox />
       <section>
+        <h2>Wie die App entsteht</h2>
+        <p>Die Idee für diese App, ihre Ausgestaltung und die Prüfung der Inhalte liegen bei mir. Bei der Programmierung unterstützt mich Codex von OpenAI.</p>
+      </section>
+      <section>
         <h2>Warum ich das teile</h2>
         <p>Diese Kartensammlung ist mein privates, nicht kommerzielles Projekt. Hier teile ich meine Überlegungen und Arbeitsergebnisse mit allen, die sich für diagnostisches Denken interessieren. Die Seite ist kein journalistisches Angebot und bietet keine individuelle medizinische Beratung.</p>
         <p>Ich freue mich über Rückmeldungen, gerade wenn dir eine mögliche Ursache fehlt oder eine Karte missverständlich ist.</p>

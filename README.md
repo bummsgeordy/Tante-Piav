@@ -24,7 +24,8 @@ Das Akronym TANTE PIAV wurde durch Dres. Ingo Krenz und Andreas Klinge im Podcas
 
 Stand 20.12.2026: Der [RSS-Feed von Denkfabrik Medizin](https://denkfabrik-medizin.podigee.io/feed/mp3)
 enthielt die Folgen 1 bis 52 und einen Trailer. Unter **Podcast → Folgen** gibt es zu jedem Eintrag
-eine eigene Lernnotiz, einen Link zum Original und eine ausklappbare Fallauflösung bzw. ein Fazit.
+Thema, Format und einen direkten Link zum Anhören. Wo vorhanden, stehen Symptome und Zahl der
+Ursachengruppen in der Übersicht. Die ausklappbaren Lernnotizen enthalten den Denkweg und die Fallauflösung bzw. ein Fazit.
 Die Suche berücksichtigt auch die Auflösung. Zeitmarken sind Näherungen und können je nach
 Ausgabe der Audiodatei abweichen.
 

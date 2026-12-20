@@ -48,8 +48,7 @@ export default function PodcastPage({ onSelectCategory, onSelectSymptom, onSelec
         </a>
       </div>
       <p className="text-sm leading-5 text-clinical-muted">
-        Krenz und Klinge · Stand: 20.12.2026 · Unabhängige Lernnotizen aus automatischen Transkripten.
-        Die Auswahl ist unvollständig und nicht fachlich freigegeben.
+        Dr. Ingo Krenz und Dr. Andreas Klinge · Stand: 20.12.2026
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-2 border-b border-clinical-line pb-3">
         <div className="flex rounded-md bg-slate-100 p-1" role="group" aria-label="Ansicht">
@@ -88,8 +87,8 @@ export default function PodcastPage({ onSelectCategory, onSelectSymptom, onSelec
       ) : (
         <>
           <p className="py-3 text-sm text-clinical-muted">
-            „TANTE PIAV“ markiert Folgen mit einem ausdrücklichen Durchgang.
-            Bei „Fall“ stammt die Zuordnung zum Schema von uns. Zeitmarken sind Näherungswerte.
+            <strong>TANTE PIAV:</strong> im Podcast durchgegangen. <strong>Fall:</strong> von mir nachträglich zugeordnet.
+            Lernnotizen aus automatischen Transkripten, ohne fachliche Freigabe. Zeitmarken sind Näherungen.
           </p>
           {results.map(episode => (
             <EpisodeRow key={episode.number} episode={episode} onOpen={openEpisode} onSelectCategory={onSelectCategory}
@@ -106,28 +105,37 @@ function EpisodeRow({ episode, onSelectCategory, onSelectSymptom, onSelectCause,
 }) {
   const { followUp } = episode;
   const note = contextNotes[episode.number];
-  const hasList = Object.keys(episode.axes).length > 0;
+  const groupCount = Object.keys(episode.axes).length;
+  const hasList = groupCount > 0;
   const symptoms = episode.symptoms.flatMap(id => podcastSymptoms.get(id) ?? []);
+  const name = episode.number ? `Folge ${episode.number}` : "Trailer";
   return (
-    <details id={`episode-${episode.number}`} className="podcast-anchor border-b border-clinical-line">
-      <summary className="podcast-summary flex items-center gap-3 py-3 hover:bg-clinical-surface">
+    <article className="relative border-b border-clinical-line">
+    <details id={`episode-${episode.number}`} className="podcast-anchor">
+      <summary className="podcast-summary flex items-start gap-2 py-3 pr-16 hover:bg-clinical-surface sm:gap-3 sm:pr-36">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-clinical-surface font-bold tabular-nums text-clinical-accent">
-          <span className="sr-only">Folge </span>{episode.number || "Intro"}
+          {episode.number ? <span><span className="sr-only">Folge </span>{episode.number}</span> : <Headphones size={18} aria-hidden />}
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-bold text-clinical-ink">{episode.topic}</span>
           <span className="block text-sm text-clinical-muted">
             <strong className="text-clinical-accent">{episode.format}</strong> · {episode.title}
           </span>
+          {(symptoms.length > 0 || hasList) && (
+            <span className="mt-1 block text-sm text-clinical-muted">
+              {symptoms.length > 0 && <span className="block">
+                {symptoms.slice(0, 2).map(entry => entry.title).join(", ")}
+                {symptoms.length > 2 && ` + ${symptoms.length - 2} weitere`}
+              </span>}
+              {hasList && <span className="font-semibold">{groupCount} {groupCount === 1 ? "Ursachengruppe" : "Ursachengruppen"}</span>}
+            </span>
+          )}
         </span>
         <ChevronRight className="shrink-0 text-clinical-muted" size={18} aria-hidden />
       </summary>
       <div className="pb-4 text-sm leading-6 sm:pl-[3.25rem]">
         <div className="flex flex-wrap items-center gap-x-4 text-clinical-muted">
           <span>{dateFormatter.format(new Date(episode.date))} · {episode.duration}</span>
-          <a className={linkStyle} href={episode.url} target="_blank" rel="noopener noreferrer">
-            Folge anhören <ExternalLink size={14} aria-hidden />
-          </a>
         </div>
         <p className="max-w-3xl">{episode.summary}</p>
         {hasList && (
@@ -201,6 +209,11 @@ function EpisodeRow({ episode, onSelectCategory, onSelectSymptom, onSelectCause,
         )}
       </div>
     </details>
+    <a className="absolute right-0 top-2 inline-flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-md bg-teal-50 px-1 text-xs font-semibold text-clinical-accent hover:underline sm:flex-row sm:gap-1.5 sm:px-3 sm:text-sm"
+      href={episode.url} target="_blank" rel="noopener noreferrer" aria-label={`${name} anhören: ${episode.title} (neuer Tab)`}>
+      <Headphones size={16} aria-hidden /> Anhören <ExternalLink size={14} className="hidden sm:block" aria-hidden />
+    </a>
+    </article>
   );
 }
 

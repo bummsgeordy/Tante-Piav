@@ -2,12 +2,11 @@ import { useEffect, useState } from "react";
 import { CONTENT_VERSION } from "../data/contentReview";
 
 export function OfflineBanner() {
-  const [isOffline, setIsOffline] = useState(() =>
-    typeof navigator !== "undefined" ? !navigator.onLine : false
-  );
+  const [isOffline, setIsOffline] = useState(false);
 
   useEffect(() => {
     const updateStatus = () => setIsOffline(!navigator.onLine);
+    updateStatus();
 
     window.addEventListener("online", updateStatus);
     window.addEventListener("offline", updateStatus);

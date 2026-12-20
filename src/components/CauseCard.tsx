@@ -1,4 +1,5 @@
 import { memo, useMemo } from "react";
+import { SiteLink } from "./SiteLink";
 import { ChevronRight } from "lucide-react";
 import type { Cause } from "../types/medical";
 import type { SymptomEntry } from "../types/symptom";
@@ -38,14 +39,13 @@ function CauseCardComponent({ cause, conditional, matchLabel, onSelect, onSelect
                 Symptome/Befunde
               </span>
               {linkedSymptoms.map((entry) => (
-                <button
+                <SiteLink page="symptoms" symptomId={entry.id}
                   className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-clinical-accent hover:bg-teal-100"
                   key={entry.id}
-                  onClick={() => onSelectSymptom?.(entry)}
-                  type="button"
+                  onNavigate={onSelectSymptom && (() => onSelectSymptom(entry))}
                 >
                   {entry.title}
-                </button>
+                </SiteLink>
               ))}
             </div>
           ) : null}

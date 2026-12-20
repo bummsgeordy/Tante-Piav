@@ -12,9 +12,9 @@
   "theme_color": "#087371",
   "orientation": "any",
   "shortcuts": [
-    { "name": "Symptome und Befunde", "url": "./#symptoms" },
-    { "name": "Ursachengruppen", "url": "./#app" },
-    { "name": "Podcast", "url": "./#podcast" }
+    { "name": "Symptome und Befunde", "url": "./symptome/" },
+    { "name": "Ursachengruppen", "url": "./schema/" },
+    { "name": "Podcast", "url": "./podcast/" }
   ],
   "icons": [
     {

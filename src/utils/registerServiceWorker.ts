@@ -9,7 +9,7 @@ export function registerServiceWorker() {
   }
 
   window.addEventListener("load", async () => {
-    const serviceWorkerUrl = `${import.meta.env.BASE_URL}service-worker.js`;
+    const serviceWorkerUrl = new URL("service-worker.js", document.baseURI);
 
     try {
       const registration = await navigator.serviceWorker.register(serviceWorkerUrl, { updateViaCache: "none" });

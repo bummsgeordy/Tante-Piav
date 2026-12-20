@@ -1,5 +1,4 @@
 import { guides, installGuide } from "./installGuide";
-import "./installHelp.css";
 
 interface InstallEvent extends Event {
   prompt(): Promise<{ outcome: "accepted" | "dismissed" }>;

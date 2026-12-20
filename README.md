@@ -5,9 +5,9 @@ Statische, schnelle und übersichtliche Web-App als medizinische Gedankenstütze
 Die App richtet sich an Ärztinnen, Ärzte und medizinisch Lernende. Sie ist kein Lehrbuch, sondern eine klinisch nutzbare Denkhilfe: Ursachen werden entlang der ätiologischen Hauptstruktur sortiert, können lokal durchsucht und nach Fachgebiet, Häufigkeit und Dringlichkeit gefiltert werden. Zusätzlich gibt es eine eigene Seite für die symptom- und befundorientierte Einstiegsebene.
 
 Die [Startseite](https://piav.engert.me/) führt über vier Beispiele direkt zu den
-[Symptomen und Befunden](https://piav.engert.me/#symptoms). Die [App](https://piav.engert.me/#app)
-zeigt dieselben Ursachen nach TANTE PIAV. [Podcast](https://piav.engert.me/#podcast)
-und [Über](https://piav.engert.me/#about) ergänzen die Navigation.
+[Symptomen und Befunden](https://piav.engert.me/symptome/). Die [App](https://piav.engert.me/schema/)
+zeigt dieselben Ursachen nach TANTE PIAV. [Podcast](https://piav.engert.me/podcast/)
+und [Über](https://piav.engert.me/ueber/) ergänzen die Navigation.
 
 Unter **Klinisch denken** ergänzen sich zwei Werkzeuge: TANTE PIAV führt vom Symptom zur Verdachtsdiagnose. [LikelihoodMD](https://likelihood.engert.me/) zeigt, wie stark Befunde den Verdacht stützen oder entkräften. Ob das zur Diagnose oder zum Ausschluss reicht, ist klinisch zu beurteilen. Beim Projektwechsel werden keine Eingaben übertragen.
 
@@ -126,6 +126,25 @@ npm run build
 ```
 
 Der Build erzeugt `dist/`. Dieser Ordner wird nicht versioniert, weil GitHub Pages aus GitHub Actions deployt.
+
+### Direktlinks und Auffindbarkeit
+
+Für die Hauptseiten und alle veröffentlichten Symptom- und Befundkarten erstellt der Build
+jeweils eine eigene `index.html`. Beispiel: [Atemnot](https://piav.engert.me/symptome/dyspnoe/).
+Die Übersicht „Symptome und Befunde A–Z“ verlinkt alle Karten. Wer die Adresse einer
+aufgeklappten Karte teilt, öffnet beim Empfänger direkt die Einzelansicht. Die App übernimmt
+das ausgewählte Symptom beim Ansichtswechsel. Freitext und Filter werden nicht in die URL geschrieben.
+Alte Lesezeichen wie `#app`, `#symptoms`, `#podcast` und `#about` bleiben mit JavaScript nutzbar.
+
+- `src/utils/routes.ts`: stabile Pfade, Titel, Beschreibungen und kanonische Domain. Veröffentlichte IDs und Kurzpfade beibehalten, auch wenn sich der Kartentitel ändert.
+- `src/prerender.tsx`: rendert dieselben React-Ansichten wie im Browser. Karten benötigen Quellen und ein dokumentiertes Abgleichdatum. Das ist keine ärztliche Freigabe.
+- `vite.config.ts`: schreibt die Seiten, `sitemap.xml` und `robots.txt` und nimmt die HTML-Dateien in die Offline-Version auf. Kein Serverprozess auf GitHub Pages erforderlich.
+
+Mit `npm run build` und `npm run preview` die statischen Seiten testen, auch direkt
+und ohne JavaScript. Der Entwicklungsserver rendert die Seiten erst im Browser.
+Nach dem Deployment die [Sitemap](https://piav.engert.me/sitemap.xml) in der
+[Google Search Console](https://search.google.com/search-console/) einreichen und
+einzelne Direktlinks über die URL-Prüfung kontrollieren.
 
 ## Qualitätsprüfungen
 

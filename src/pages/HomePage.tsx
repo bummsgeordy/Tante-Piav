@@ -51,7 +51,7 @@ export function HomePage({
     () => new Set(targetCategory ? [targetCategory] : [])
   );
   const [searchExpansion, setSearchExpansion] = useState<{key: string; ids: Set<CauseCategory>} | null>(null);
-  const [headerHeight, setHeaderHeight] = useState(getHeaderHeight);
+  const [headerHeight, setHeaderHeight] = useState(68);
   const navigationTargetRef = useRef<PiavCategory | null>(null);
   const navigationUnlockTimerRef = useRef<number | null>(null);
   const deferredQuery = useDeferredValue(query);
@@ -262,6 +262,13 @@ export function HomePage({
       >
         <div className={`mx-auto grid max-w-7xl gap-3 px-3 py-3 sm:px-5 lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.8fr)] lg:items-start lg:pr-6 ${symptom ? "lg:pl-28" : "lg:pl-6"}`}>
           <div className="grid gap-3 lg:relative">
+            {symptom ? <h1 className="sr-only">{symptom.title}: Ursachen nach TANTE PIAV</h1> : <div>
+              <h1 className="text-xl font-bold text-clinical-ink">Das TANTE-PIAV-Schema</h1>
+              <p className="mt-1 text-sm leading-5 text-clinical-muted">
+                Jeder Buchstabe steht für eine Ursachengruppe. Gehe die neun Gruppen
+                für ein Symptom durch, um weitere Differenzialdiagnosen zu finden.
+              </p>
+            </div>}
             <SearchBar
               onQueryChange={onQueryChange}
               onSuggestionSelect={selectSuggestion}
@@ -279,7 +286,7 @@ export function HomePage({
             />}
           </div>
 
-          <div className="grid min-w-0 gap-5">
+          <div className="requires-js grid min-w-0 gap-5">
             <FilterPanel filters={filters} onFiltersChange={onFiltersChange} />
             {!symptom && resultGroups.length > 0 && <section className="hidden px-1 lg:block">
               <h2 className="flex items-center gap-2 pb-2 text-base font-semibold text-clinical-ink">
@@ -306,7 +313,7 @@ export function HomePage({
 
       <section
         aria-live="polite"
-        className="mx-auto grid max-w-7xl grid-cols-1 gap-3 px-3 py-3 sm:px-5 lg:grid-cols-[4.5rem_minmax(0,1fr)] lg:gap-4 lg:px-6"
+        className="requires-js mx-auto grid max-w-7xl grid-cols-1 gap-3 px-3 py-3 sm:px-5 lg:grid-cols-[4.5rem_minmax(0,1fr)] lg:gap-4 lg:px-6"
         id="causes"
         tabIndex={-1}
       >

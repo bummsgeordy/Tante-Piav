@@ -9,6 +9,8 @@ import type { Cause, CauseFilters, CauseCategory } from "./types/medical";
 import type { SymptomEntry } from "./types/symptom";
 import type { PageId } from "./types/navigation";
 import { StartPage } from "./pages/StartPage";
+import { legacyPage, pageMeta, type Route } from "./utils/routes";
+import { readRoute, setPageMeta, writeRoute } from "./utils/navigation";
 
 const HomePage = lazy(() =>
   import("./pages/HomePage").then((module) => ({ default: module.HomePage }))
@@ -25,24 +27,26 @@ const SymptomsPage = lazy(() =>
   import("./pages/SymptomsPage").then((module) => ({ default: module.SymptomsPage }))
 );
 
-function pageFromHash(): PageId {
-  const id = window.location.hash.slice(1);
-  return id === "podcast" || id === "symptoms" || id === "about" || id === "app" ? id : "home";
-}
-
-export default function App() {
-  const [page, setPage] = useState<PageId>(pageFromHash);
+export default function App({ initialRoute }: { initialRoute: Route }) {
+  const [route, setRoute] = useState(initialRoute);
+  const { page, symptomId: selectedSymptomId } = route;
+  const [inline, setInline] = useState(false);
+  const focusedId = page === "symptoms" && !inline ? selectedSymptomId : null;
   const [comparison, setComparison] = useState("");
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState<CauseFilters>(defaultFilters);
   const [selectedCause, setSelectedCause] = useState<Cause | null>(null);
-  const [selectedSymptomId, setSelectedSymptomId] = useState<string | null>(null);
   const [targetCategory, setTargetCategory] = useState<CauseCategory | null>(null);
   const returnScrollY = useRef(0);
   const returnFocusElement = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
+  }, [page, focusedId]);
+
+  useEffect(() => {
+    // The lazy SymptomsPage supplies its own card titles from the medical dataset.
+    if (page !== "symptoms") setPageMeta(pageMeta(page));
   }, [page]);
 
   useEffect(() => {
@@ -58,28 +62,48 @@ export default function App() {
     };
   }, [selectedCause]);
 
-  const navigate = useCallback((nextPage: PageId) => {
-    const keepSymptom = (nextPage === "app" || nextPage === "symptoms") && selectedSymptomId !== null;
-    if (nextPage === "home" || (nextPage !== page && keepSymptom)) setQuery("");
-    if (nextPage === "home" || (nextPage !== page && nextPage === "app")) setFilters(defaultFilters);
+  const showRoute = useCallback((next: Route) => {
+    setRoute(next);
+    setInline(false);
+    setQuery("");
+    setFilters(defaultFilters);
     setSelectedCause(null);
     setTargetCategory(null);
-    if (!keepSymptom) setSelectedSymptomId(null);
     setComparison("");
-    setPage(nextPage);
-  }, [page, selectedSymptomId]);
+  }, []);
+
+  const goTo = useCallback((page: PageId, symptomId: string | null = null) => {
+    const next = { page, symptomId };
+    writeRoute(next);
+    showRoute(next);
+  }, [showRoute]);
+
+  const navigate = (next: PageId) => {
+    const switchView = (next === "app" && page === "symptoms") || (next === "symptoms" && page === "app");
+    goTo(next, switchView ? selectedSymptomId : null);
+    if (switchView && !selectedSymptomId) setQuery(query);
+    if (next === page) window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  const selectInline = (symptomId: string | null) => {
+    if (symptomId === selectedSymptomId) return;
+    const next = { page, symptomId };
+    // Accordion changes update the shareable address without filling the back stack.
+    writeRoute(next, true);
+    setInline(true);
+    setRoute(next);
+  };
 
   useEffect(() => {
-    const handleHash = () => navigate(pageFromHash());
+    const restore = () => showRoute(readRoute());
+    const handleHash = () => { if (legacyPage(location.hash)) restore(); };
+    window.addEventListener("popstate", restore);
     window.addEventListener("hashchange", handleHash);
-    return () => window.removeEventListener("hashchange", handleHash);
-  }, [navigate]);
-
-  useEffect(() => {
-    if (page !== pageFromHash()) {
-      window.history.pushState(null, "", page === "home" ? window.location.pathname : `#${page}`);
-    }
-  }, [page]);
+    return () => {
+      window.removeEventListener("popstate", restore);
+      window.removeEventListener("hashchange", handleHash);
+    };
+  }, [showRoute]);
 
   const compareCases = (topic: string) => {
     navigate("podcast");
@@ -96,20 +120,13 @@ export default function App() {
   }, [selectedCause]);
 
   const selectSymptom = useCallback((entry: SymptomEntry) => {
-    setSelectedCause(null);
-    setQuery("");
-    setSelectedSymptomId(entry.id);
-    setPage("symptoms");
-  }, []);
+    goTo("symptoms", entry.id);
+  }, [goTo]);
 
   const selectCategory = useCallback((category: CauseCategory, symptomId?: string) => {
-    setSelectedCause(null);
-    setSelectedSymptomId(symptomId ?? null);
-    setQuery("");
-    setFilters(defaultFilters);
+    goTo("app", symptomId);
     setTargetCategory(category);
-    setPage("app");
-  }, []);
+  }, [goTo]);
 
   const closeCauseDetail = useCallback(() => {
     setSelectedCause(null);
@@ -121,13 +138,13 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-clinical-text">
-      <Header currentPage={page} onNavigate={navigate} />
+      <Header currentPage={page} symptomId={selectedSymptomId} onNavigate={navigate} />
       <InstallHelp />
       <OfflineBanner />
       <UpdateBanner />
       {(page === "home" || (page === "app" && !selectedSymptomId)) && (
         <div className={page === "home" ? "comic-strip" : "comic-strip compact"}>
-          <img src={`${import.meta.env.BASE_URL}tante-piav-header.png`} width={1773} height={406}
+          <img src="./tante-piav-header.png" width={1773} height={406}
             alt="TANTE PIAV: Die neun Buchstaben stehen für neun Ursachengruppen." />
         </div>
       )}
@@ -140,17 +157,15 @@ export default function App() {
           ) : page === "home" ? (
             <StartPage
               onNavigate={navigate}
-              onExplore={(symptomId) => {
-                navigate("symptoms");
-                setSelectedSymptomId(symptomId);
-              }}
+              onExplore={(symptomId) => goTo("symptoms", symptomId)}
             />
           ) : page === "symptoms" ? (
             <SymptomsPage
-              onActiveChange={setSelectedSymptomId}
+              focused={!!focusedId}
+              onNavigate={navigate}
+              onActiveChange={selectInline}
               onSearchCauses={(term) => {
-                navigate("app");
-                setSelectedSymptomId(null);
+                goTo("app");
                 setQuery(term);
               }}
               onQueryChange={setQuery}
@@ -163,7 +178,7 @@ export default function App() {
           ) : (
             <HomePage
               symptomId={selectedSymptomId}
-              onClearSymptom={() => setSelectedSymptomId(null)}
+              onClearSymptom={() => selectInline(null)}
               onCompare={compareCases}
               targetCategory={targetCategory}
               filters={filters}

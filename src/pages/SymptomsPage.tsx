@@ -1,6 +1,9 @@
 import { PodcastLinks } from "../components/PodcastLinks";
-import { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronDown, ChevronRight, ExternalLink } from "lucide-react";
+import { memo, useDeferredValue, useEffect, useMemo, useState } from "react";
+import { ChevronDown, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { SiteLink } from "../components/SiteLink";
+import { pageMeta } from "../utils/routes";
+import { setPageMeta } from "../utils/navigation";
 import { causeSelection } from "../utils/causeSelection";
 import { symptomById, symptomEntries } from "../data/symptoms";
 import { causes } from "../data/causes";
@@ -17,6 +20,8 @@ import { findSymptoms } from "../utils/searchSymptoms";
 interface SymptomsPageProps {
   query: string;
   selectedSymptomId: string | null;
+  focused: boolean;
+  onNavigate: (page: "app" | "symptoms") => void;
   onActiveChange: (id: string | null) => void;
   onSearchCauses: (term: string) => void;
   onQueryChange: (query: string) => void;
@@ -34,7 +39,38 @@ const kindGroups: Array<{ kind: SymptomKind; title: string }> = [
 ];
 
 
-export function SymptomsPage({
+const alphabetical = [...symptomEntries].sort((a, b) => a.title.localeCompare(b.title, "de"));
+
+export function SymptomsPage(props: SymptomsPageProps) {
+  const { selectedSymptomId, focused, onNavigate, onSelectCategory, onSelectCause, onSelectSymptom } = props;
+  const entry = selectedSymptomId ? symptomById.get(selectedSymptomId) : undefined;
+  useEffect(() => {
+    setPageMeta(pageMeta("symptoms", entry));
+  }, [entry]);
+
+  if (!focused || !entry) return <SymptomOverview {...props} />;
+
+  return (
+    <main className="mx-auto max-w-7xl px-3 pb-6 sm:px-5 lg:px-6">
+      <nav aria-label="Symptomansicht" className="flex flex-wrap items-center justify-between gap-x-3 py-1 text-sm font-semibold text-clinical-accentDark">
+        <SiteLink page="symptoms" onNavigate={() => onNavigate("symptoms")} className="inline-flex min-h-11 items-center gap-1 hover:underline" aria-label="Alle Symptome und Befunde">
+          <ChevronLeft size={17} aria-hidden />Alle Symptome<span className="hidden sm:inline"> und Befunde</span>
+        </SiteLink>
+        <SiteLink page="app" onNavigate={() => onNavigate("app")} className="inline-flex min-h-11 items-center gap-1 hover:underline">
+          <span className="hidden sm:inline">Ursachen nach </span>TANTE PIAV<ChevronRight size={17} aria-hidden />
+        </SiteLink>
+      </nav>
+      <h1 className="text-2xl font-bold text-clinical-ink">{entry.title}</h1>
+      <p className="mb-3 mt-1 text-sm leading-5 text-clinical-muted">
+        Differenzialdiagnosen zur Orientierung. Auswahl unvollständig, keine Rangfolge. Bitte fachlich prüfen.
+      </p>
+      <SymptomMatrixCard entry={entry} isExpanded isActive={false}
+        onSelectCategory={onSelectCategory} onSelectCause={onSelectCause} onSelectSymptom={onSelectSymptom} />
+    </main>
+  );
+}
+
+function SymptomOverview({
   query,
   selectedSymptomId,
   onActiveChange,
@@ -46,7 +82,6 @@ export function SymptomsPage({
 }: SymptomsPageProps) {
   const [manualKinds, setManualKinds] = useState<Set<SymptomKind>>(() => new Set());
   const [expandedSymptomIds, setExpandedSymptomIds] = useState<Set<string>>(() => new Set());
-  const manualSelection = useRef<string | null>(null);
   const deferredQuery = useDeferredValue(query);
   const { results: visibleSymptoms, labels } = useMemo(() => findSymptoms(symptomEntries, deferredQuery), [deferredQuery]);
   const [searchKinds, setSearchKinds] = useState<{ query: string; kinds: Set<SymptomKind> }>();
@@ -66,28 +101,6 @@ export function SymptomsPage({
     visibleSymptoms.forEach((entry) => map.get(entry.kind)?.push(entry));
     return map;
   }, [visibleSymptoms]);
-
-  useEffect(() => {
-    if (!selectedSymptomId || manualSelection.current === selectedSymptomId) {
-      manualSelection.current = null;
-      return;
-    }
-
-    let frame = window.requestAnimationFrame(() => {
-      const selectedEntry = symptomById.get(selectedSymptomId);
-      if (selectedEntry) {
-        setManualKinds((current) => new Set([...current, selectedEntry.kind]));
-        setExpandedSymptomIds((current) => new Set([...current, selectedEntry.id]));
-      }
-      frame = window.requestAnimationFrame(() => {
-        const target = document.getElementById(`symptom-${selectedSymptomId}`);
-        target?.scrollIntoView({ block: "start" });
-        target?.querySelector("button")?.focus({ preventScroll: true });
-      });
-    });
-
-    return () => window.cancelAnimationFrame(frame);
-  }, [selectedSymptomId]);
 
   const focusResults = () => {
     window.setTimeout(() => {
@@ -116,13 +129,12 @@ export function SymptomsPage({
     const selection = exact.length === 1 ? exact[0]
       : matches.length === 1 ? matches[0]
       : !exact.length && topics.length === 1 ? topics[0] : null;
-    changeQuery(value);
+    onQueryChange(value);
+    onActiveChange(selection?.id ?? null);
     if (selection) {
-      manualSelection.current = selection.id;
       setSearchKinds({ query: value, kinds: new Set(matches.map(entry => entry.kind)) });
       setExpandedSymptomIds(new Set([selection.id]));
-      onActiveChange(selection.id);
-    }
+    } else setSearchKinds(undefined);
     focusResults();
   };
 
@@ -164,7 +176,6 @@ export function SymptomsPage({
 
   const toggleSymptomEntry = (entry: SymptomEntry) => {
     if (!expandedSymptomIds.has(entry.id)) {
-      manualSelection.current = entry.id;
       onActiveChange(entry.id);
     } else if (entry.id === selectedSymptomId) {
       onActiveChange(null);
@@ -187,12 +198,11 @@ export function SymptomsPage({
           <div>
             <h1 className="text-2xl font-bold text-clinical-ink">Symptome & Befunde</h1>
             <p className="mt-1 max-w-3xl text-sm leading-6 text-clinical-muted">
-              Symptom-, Befund- und Laborzugang als Denkhilfe. Die Einträge sind nicht
-              vollständig und müssen fachlich geprüft werden.
+              Mögliche Ursachen für Beschwerden, Laborwerte und Befunde. Die Auswahl ist
+              unvollständig und muss fachlich geprüft werden.
             </p>
             <p className="mt-1 text-xs leading-5 text-clinical-muted">
-              Die Gruppen häufig, wichtig und selten sind kontextabhängige Denkachsen, keine
-              absolute Wahrscheinlichkeitsrangfolge.
+              Was häufig, wichtig oder selten ist, hängt vom klinischen Kontext ab.
             </p>
           </div>
           <SearchBar
@@ -212,16 +222,33 @@ export function SymptomsPage({
         tabIndex={-1}
       >
         {visibleKinds.length > 0 ? (
-          <div className="flex flex-wrap justify-end gap-2">
+          <div className="flex flex-wrap items-start gap-2">
+            {!query && (
+              <details className="mr-auto basis-full sm:basis-auto sm:flex-1">
+                <summary className="w-fit cursor-pointer py-2 text-sm font-semibold text-clinical-accentDark hover:underline">
+                  Symptome und Befunde A–Z
+                </summary>
+                <ul className="mt-1 columns-1 rounded-lg border border-clinical-line bg-white px-3 py-2 text-sm sm:columns-2 xl:columns-3">
+                  {alphabetical.map(entry => (
+                    <li key={entry.id} className="break-inside-avoid">
+                      <SiteLink page="symptoms" symptomId={entry.id} onNavigate={() => onSelectSymptom(entry)}
+                        className="flex min-h-10 items-center py-1 font-medium text-clinical-accentDark hover:underline">
+                        {entry.title}
+                      </SiteLink>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
             <button
-              className="rounded-md border border-clinical-line bg-white px-3 py-2 text-sm font-semibold text-clinical-text shadow-sm hover:border-clinical-accent hover:text-clinical-accent"
+              className="requires-js rounded-md border border-clinical-line bg-white px-3 py-2 text-sm font-semibold text-clinical-text shadow-sm hover:border-clinical-accent hover:text-clinical-accent"
               onClick={hasExpandedKinds ? collapseAllKinds : expandAllKinds}
               type="button"
             >
               {hasExpandedKinds ? "Oberthemen einklappen" : "Oberthemen ausklappen"}
             </button>
             <button
-              className="rounded-md border border-clinical-line bg-white px-3 py-2 text-sm font-semibold text-clinical-text shadow-sm hover:border-clinical-accent hover:text-clinical-accent"
+              className="requires-js rounded-md border border-clinical-line bg-white px-3 py-2 text-sm font-semibold text-clinical-text shadow-sm hover:border-clinical-accent hover:text-clinical-accent"
               onClick={hasAnyExpandedContent ? collapseAll : expandAll}
               type="button"
             >
@@ -247,7 +274,7 @@ export function SymptomsPage({
           const contentId = `symptom-kind-${group.kind}`;
 
           return (
-            <section className="rounded-lg border border-clinical-line bg-white p-2.5 shadow-sm" key={group.kind}>
+            <section className="requires-js rounded-lg border border-clinical-line bg-white p-2.5 shadow-sm" key={group.kind}>
               <header className="flex items-start justify-between gap-2">
                 <button
                   aria-controls={contentId}
@@ -321,7 +348,7 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
   onSelectCause: (cause: Cause) => void;
   onSelectCategory: (category: CauseCategory, symptomId?: string) => void;
   onSelectSymptom: (entry: SymptomEntry) => void;
-  onToggle: (entry: SymptomEntry) => void;
+  onToggle?: (entry: SymptomEntry) => void;
 }) {
   const contentId = `symptom-${entry.id}-content`;
   const jumpToCategory = (category: CauseCategory) => onSelectCategory(category, entry.id);
@@ -333,7 +360,7 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
       }`}
       id={`symptom-${entry.id}`}
     >
-      <header className="flex items-start justify-between gap-2">
+      {onToggle && <header className="flex items-start justify-between gap-2">
         <button
           aria-controls={contentId}
           aria-expanded={isExpanded}
@@ -361,23 +388,23 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
             </span>
           </span>
         </button>
-        <button
+        <SiteLink page="symptoms" symptomId={entry.id}
           className="shrink-0 rounded-full bg-clinical-surface px-2.5 py-1 text-xs font-semibold text-clinical-muted hover:bg-teal-50 hover:text-clinical-accent"
-          onClick={() => onSelectSymptom(entry)}
-          type="button"
+          onNavigate={() => onSelectSymptom(entry)}
+          aria-label={`Fokus: ${entry.title}`}
         >
           Fokus
-        </button>
-      </header>
+        </SiteLink>
+      </header>}
 
       {isExpanded ? (
-        <div className="clinical-expand-content" id={contentId}>
-          <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.32fr)]">
+        <div className={onToggle ? "clinical-expand-content" : undefined} id={contentId}>
+          <div className={`grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.6fr)] ${onToggle ? "mt-3" : ""}`}>
             <p className="text-sm leading-6 text-clinical-muted">{entry.shortDescription}</p>
             <aside className="rounded-md border border-red-100 bg-red-50 p-2.5">
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-red-800">
-                Red Flags
-              </h4>
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-red-800">
+                Warnzeichen (Red Flags)
+              </h2>
               <p className="mt-1 text-xs leading-5 text-red-900">
                 {entry.redFlags.join(" · ")}
               </p>
@@ -413,9 +440,9 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
 
           <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.32fr)]">
             <section className="rounded-md border border-clinical-line bg-clinical-surface p-2.5">
-              <h4 className="text-sm font-semibold text-clinical-ink">
+              <h2 className="text-sm font-semibold text-clinical-ink">
                 Mögliche erste Orientierung
-              </h4>
+              </h2>
               <p className="mt-1 text-xs leading-5 text-clinical-muted">
                 Kontextabhängig und unvollständig; keine individuelle Diagnostikempfehlung.
               </p>
@@ -426,7 +453,7 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
               </ul>
             </section>
             <section className="rounded-md border border-clinical-line p-2.5">
-              <h4 className="text-sm font-semibold text-clinical-ink">TANTE-PIAV-Bezug</h4>
+              <h2 className="text-sm font-semibold text-clinical-ink">TANTE-PIAV-Bezug</h2>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {entry.piavCategories.map((category) => (
                   <button
@@ -439,7 +466,8 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
                   </button>
                 ))}
               </div>
-              <p className="mt-3 text-xs text-clinical-muted">Version {entry.contentVersion}
+              <h2 className="mt-3 text-sm font-semibold text-clinical-ink">Quellen und Datenstand</h2>
+              <p className="mt-1 text-xs text-clinical-muted">Version {entry.contentVersion}
                 {entry.lastSourceReview && ` · Quellenabgleich: ${entry.lastSourceReview}`} · {entry.reviewStatus === "clinician-reviewed" && entry.clinicalReview
                   ? `Fachprüfung: ${entry.clinicalReview.reviewer} (${entry.clinicalReview.reviewedAt})` : "Fachprüfung ausstehend"}</p>
               {entry.evidenceNotes?.length ? (
@@ -481,9 +509,9 @@ function CauseColumn({
   const { items, note } = causeSelection(causeIds);
   return (
     <section className="rounded-md border border-clinical-line p-2.5">
-      <h4 className="text-xs font-semibold uppercase tracking-wide text-clinical-muted">
+      <h2 className="text-xs font-semibold uppercase tracking-wide text-clinical-muted">
         {title}
-      </h4>
+      </h2>
       <div className="mt-2 grid gap-1.5">
         {note && <p className="text-sm text-clinical-muted">{note}</p>}
         {items.map((cause) => {

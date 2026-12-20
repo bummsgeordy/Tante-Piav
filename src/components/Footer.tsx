@@ -1,5 +1,6 @@
 import { ExternalLink, MessageSquare } from "lucide-react";
 import type { PageId } from "../types/navigation";
+import { SiteLink } from "./SiteLink";
 
 interface FooterProps {
   onNavigate: (page: PageId) => void;
@@ -19,7 +20,7 @@ export function Footer({ onNavigate }: FooterProps) {
       </div>
       <div className="project-links">
         <strong>TANTE PIAV</strong>
-        <button type="button" onClick={onAbout}>Über das Projekt</button>
+        <SiteLink page="about" onNavigate={onAbout}>Über das Projekt</SiteLink>
         <a href="https://denkfabrikmedizin.de/" target="_blank" rel="noopener noreferrer">Denkfabrik Medizin <ExternalLink size={16} aria-hidden /></a>
         <a href="https://github.com/bummsgeordy/Tante-Piav" target="_blank" rel="noopener noreferrer">Open Source auf GitHub <ExternalLink size={16} aria-hidden /></a>
         <a href="https://github.com/bummsgeordy/Tante-Piav/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT-Lizenz</a>

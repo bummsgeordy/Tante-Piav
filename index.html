@@ -2,17 +2,12 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
+    <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Vom Symptom zur Verdachtsdiagnose: Mit TANTE PIAV mögliche Ursachen von Beschwerden und Befunden in neun Gruppen erkunden."
-    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_DE" />
     <meta property="og:site_name" content="TANTE PIAV" />
-    <meta property="og:url" content="https://piav.engert.me/" />
-    <meta property="og:title" content="Vom Symptom zur Verdachtsdiagnose" />
-    <meta property="og:description" content="Welche Ursachen kommen infrage? Mit TANTE PIAV mögliche Erklärungen für Beschwerden und Befunde in neun Gruppen erkunden." />
     <meta property="og:image" content="https://piav.engert.me/tante-piav-vorschau.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1942" />
@@ -30,8 +25,19 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./pwa-icon-192.png" />
     <title>TANTE PIAV</title>
+    <noscript>
+      <style>
+        html .site-header.ready { position: static; }
+        .site-header.ready nav { flex-wrap: wrap; }
+        html .site-header.ready .site-menu, form[role="search"], html .requires-js { display: none; }
+        main button { pointer-events: none; }
+        .site-header.ready #sitePanel { display: flex; flex-wrap: wrap; position: static; padding: 0; box-shadow: none; }
+        .site-header.ready #sitePanel #siteLinks { display: flex; flex-wrap: wrap; }
+      </style>
+    </noscript>
   </head>
   <body>
+    <noscript><p class="p-2 text-center text-sm">Die Karten sind über <a class="underline" href="./symptome/">Symptome und Befunde A–Z</a> erreichbar. Suche, Filter und interaktive Details benötigen JavaScript.</p></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

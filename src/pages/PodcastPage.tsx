@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SiteLink } from "../components/SiteLink";
 import { ChevronRight, ExternalLink, Headphones, ListTree, Search, X } from "lucide-react";
 import { categories } from "../data/categories";
 import { contextNotes, formats, prompts, reasoningSteps, type Episode } from "../data/podcast";
@@ -50,7 +51,7 @@ export default function PodcastPage({ onSelectCategory, onSelectSymptom, onSelec
       <p className="text-sm leading-5 text-clinical-muted">
         Dr. Ingo Krenz und Dr. Andreas Klinge · Stand: 20.12.2026
       </p>
-      <div className="mt-4 flex flex-wrap items-center gap-2 border-b border-clinical-line pb-3">
+      <div className="requires-js mt-4 flex flex-wrap items-center gap-2 border-b border-clinical-line pb-3">
         <div className="flex rounded-md bg-slate-100 p-1" role="group" aria-label="Ansicht">
           {["Folgen", "Gesamtliste"].map((label, index) => {
             const active = synthesis === (index === 1);
@@ -180,8 +181,8 @@ function EpisodeRow({ episode, onSelectCategory, onSelectSymptom, onSelectCause,
         {symptoms.length > 0 && (
           <div className="mt-2 flex flex-wrap items-center gap-x-4">
             <strong>Symptome & Befunde</strong>
-            {symptoms.map(entry => <button key={entry.id} className={linkStyle}
-              onClick={() => onSelectSymptom(entry)}>{entry.title} <ChevronRight size={14} aria-hidden /></button>)}
+            {symptoms.map(entry => <SiteLink page="symptoms" symptomId={entry.id} key={entry.id} className={linkStyle}
+              onNavigate={() => onSelectSymptom(entry)}>{entry.title} <ChevronRight size={14} aria-hidden /></SiteLink>)}
           </div>
         )}
         {episode.causeIds.length > 0 && (

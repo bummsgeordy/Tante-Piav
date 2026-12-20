@@ -4,6 +4,7 @@ import { likelihoodLinks } from "../data/likelihoodLinks";
 import { causeById } from "../data/causes";
 import type { Cause } from "../types/medical";
 import type { SymptomEntry } from "../types/symptom";
+import { SiteLink } from "./SiteLink";
 import {
   getCategoryLabel,
   getFrequencyLabel,
@@ -69,7 +70,7 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
       {topics.length > 0 && (
         <section className="mt-5 border-y border-clinical-line py-3" aria-label="Passende Themen in LikelihoodMD">
           <h3 className="flex items-center gap-2 font-semibold text-clinical-ink">
-            <img src={`${import.meta.env.BASE_URL}likelihood.svg`} alt="" width="22" height="22" />
+            <img src="./likelihood.svg" alt="" width="22" height="22" />
             Verdacht prüfen mit LikelihoodMD
           </h3>
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -124,13 +125,13 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
           </h3>
           <div className="mt-2 flex flex-wrap gap-2">
             {linkedSymptoms.map((entry) => (
-              <button
+              <SiteLink page="symptoms" symptomId={entry.id}
                 className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-clinical-accent"
                 key={entry.id}
-                type="button" onClick={() => onSelectSymptom(entry)}
+                onNavigate={() => onSelectSymptom(entry)}
               >
                 {entry.title}
-              </button>
+              </SiteLink>
             ))}
           </div>
         </section>

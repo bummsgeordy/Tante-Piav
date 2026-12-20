@@ -474,7 +474,7 @@ export const podcastFindings: SymptomEntry[] = [
     sources: [evidence.migraine, evidence.preeclampsia, evidence.co, references.kopfschmerzen]
   }),
   finding({
-    id: "muskelschwaeche", title: "Schwäche / Kraftverlust", kind: "symptom",
+    id: "muskelschwaeche", title: "Muskelschwäche / Kraftverlust", kind: "symptom",
     lastSourceReview: "2026-12-20",
     evidenceNotes: ["Kraftmuster und akute Paresen"],
     synonyms: ["Kraftlosigkeit", "Muskelschwäche", "Parese", "Proximale Schwäche"],

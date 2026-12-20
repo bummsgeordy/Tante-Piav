@@ -6,6 +6,8 @@ import type { MatchLabel } from "../utils/searchIndex";
 import { CauseCard } from "./CauseCard";
 
 interface GroupedCauseListProps {
+  compact: boolean;
+  hasContext: boolean;
   categories: CauseGroup[];
   emergencies: boolean;
   labels: Map<Cause, MatchLabel>;
@@ -19,6 +21,8 @@ interface GroupedCauseListProps {
 }
 
 export function GroupedCauseList({
+  compact,
+  hasContext,
   categories,
   emergencies,
   labels,
@@ -35,7 +39,7 @@ export function GroupedCauseList({
   const hasExpandedCategory = categories.some(isCategoryExpanded);
 
   if (!categories.length) {
-    return <p role="status" className="py-3 text-sm">Keine passenden Ursachen. Suche oder Filter ändern. Ein fehlender Treffer schließt keine Erkrankung aus.</p>;
+    return null;
   }
 
   return (
@@ -57,12 +61,14 @@ export function GroupedCauseList({
 
         return (
           <section
-            className="min-w-0 scroll-mt-[calc(var(--app-header-height)+3.75rem)] rounded-lg border border-clinical-line bg-white p-2.5 shadow-sm lg:scroll-mt-[calc(var(--app-header-height)+2rem)]"
+            className={`min-w-0 rounded-lg border border-clinical-line bg-white p-2.5 shadow-sm ${hasContext
+              ? "scroll-mt-[calc(var(--app-header-height)+9rem)] lg:scroll-mt-[calc(var(--app-header-height)+6rem)]"
+              : "scroll-mt-[calc(var(--app-header-height)+3.75rem)] lg:scroll-mt-[calc(var(--app-header-height)+2rem)]"}`}
             data-category-id={category.id}
             id={`section-${category.id}`}
             key={category.id}
           >
-            <header className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+            <header className={`flex min-w-0 gap-2 sm:flex-row sm:items-start sm:justify-between ${compact ? "items-center" : "flex-col"}`}>
               <button
                 aria-controls={contentId}
                 aria-expanded={isExpanded}
@@ -81,9 +87,9 @@ export function GroupedCauseList({
                   <span className="block break-words text-lg font-bold leading-6 text-clinical-ink">
                     {category.title}
                   </span>
-                  <span className="block break-words text-sm leading-5 text-clinical-muted">
+                  {!compact && <span className="block break-words text-sm leading-5 text-clinical-muted">
                     {category.description}
-                  </span>
+                  </span>}
                 </span>
               </button>
               <button

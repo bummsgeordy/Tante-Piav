@@ -58,16 +58,15 @@ export default function App() {
   }, [selectedCause]);
 
   const navigate = useCallback((nextPage: PageId) => {
-    if (nextPage === "home") {
-      setQuery("");
-      setFilters(defaultFilters);
-    }
+    const keepSymptom = (nextPage === "app" || nextPage === "symptoms") && selectedSymptomId !== null;
+    if (nextPage === "home" || (nextPage !== page && keepSymptom)) setQuery("");
+    if (nextPage === "home" || (nextPage !== page && nextPage === "app")) setFilters(defaultFilters);
     setSelectedCause(null);
     setTargetCategory(null);
-    setSelectedSymptomId(null);
+    if (!keepSymptom) setSelectedSymptomId(null);
     setComparison("");
     setPage(nextPage);
-  }, []);
+  }, [page, selectedSymptomId]);
 
   useEffect(() => {
     const handleHash = () => navigate(pageFromHash());
@@ -102,8 +101,9 @@ export default function App() {
     setPage("symptoms");
   }, []);
 
-  const selectCategory = useCallback((category: CauseCategory) => {
+  const selectCategory = useCallback((category: CauseCategory, symptomId?: string) => {
     setSelectedCause(null);
+    setSelectedSymptomId(symptomId ?? null);
     setQuery("");
     setFilters(defaultFilters);
     setTargetCategory(category);
@@ -139,6 +139,12 @@ export default function App() {
             />
           ) : page === "symptoms" ? (
             <SymptomsPage
+              onActiveChange={setSelectedSymptomId}
+              onSearchCauses={(term) => {
+                navigate("app");
+                setSelectedSymptomId(null);
+                setQuery(term);
+              }}
               onQueryChange={setQuery}
               onSelectCategory={selectCategory}
               onSelectCause={selectCause}
@@ -148,6 +154,8 @@ export default function App() {
             />
           ) : (
             <HomePage
+              symptomId={selectedSymptomId}
+              onClearSymptom={() => setSelectedSymptomId(null)}
               onCompare={compareCases}
               targetCategory={targetCategory}
               filters={filters}

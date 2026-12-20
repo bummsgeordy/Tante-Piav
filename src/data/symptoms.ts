@@ -1,5 +1,5 @@
 import { evidence, statPearls } from "./evidence";
-import { causeById } from "./causes";
+import { symptomCauses } from "../utils/causeSelection";
 import { podcastFindings } from "./podcastSymptoms";
 import type { SymptomEntry } from "../types/symptom";
 import { prepareContent } from "./contentReview";
@@ -565,7 +565,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "TSH, Blutbild, Elektrolyte, Kreatinin",
       "Langzeit-EKG/Event-Recorder je nach Häufigkeit"
     ],
-    tags: ["Palpitationen", "Herzrasen", "Vorhofflimmern", "Hyperthyreose", "Panikattacke", "Phäochromozytom", "Arrhythmie"],
+    tags: ["Palpitationen", "Herzrasen", "Vorhofflimmern", "Hyperthyreose", "Panikattacke", "Phäochromozytom", "Arrhythmie", "Herzrhythmusstörungen"],
     sources: [
       evidence.syncope,
       statPearls("NBK585054", "Evaluation of Suspected Cardiac Arrhythmia", "2023-08-17"),
@@ -1465,11 +1465,12 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
 export const symptomEntries: SymptomEntry[] = [...symptomEntrySeeds, ...podcastFindings]
   .filter(entry => entry.reviewStatus !== "draft")
   .map(entry => {
-    const ids = [...entry.commonCauseIds, ...entry.importantCauseIds, ...entry.rareButImportantCauseIds, ...(entry.mimicCauseIds ?? [])];
-    const linked = ids.flatMap(id => causeById.get(id) ?? []);
+    const linked = symptomCauses(entry);
     return prepareContent({
       ...entry,
       piavCategories: [...new Set(linked.map(cause => cause.category).filter(id => id !== "zusatz"))],
       specialties: [...new Set([...entry.specialties, ...linked.flatMap(cause => cause.specialties)])]
     });
   });
+
+export const symptomById = new Map(symptomEntries.map(entry => [entry.id, entry]));

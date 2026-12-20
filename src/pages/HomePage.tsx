@@ -3,6 +3,9 @@ import { categories, causeGroups } from "../data/categories";
 import { ChevronRight, Headphones } from "lucide-react";
 import { comparisons } from "../data/podcastComparisons";
 import { causes } from "../data/causes";
+import { symptomById } from "../data/symptoms";
+import { symptomCauses } from "../utils/causeSelection";
+import { NoSearchResults } from "../components/NoSearchResults";
 import type { Cause, CauseFilters, CauseCategory, PiavCategory } from "../types/medical";
 import type { SymptomEntry } from "../types/symptom";
 import {
@@ -14,10 +17,12 @@ import { GroupedCauseList } from "../components/GroupedCauseList";
 import { SearchBar } from "../components/SearchBar";
 import { SearchContextBar } from "../components/SearchContextBar";
 import { defaultFilters, filterCauses } from "../utils/filterCauses";
-import { getSearchSuggestions } from "../utils/searchSuggestions";
+import { getAlternatives, getSearchSuggestions } from "../utils/searchSuggestions";
 import { findCauses } from "../utils/searchCauses";
 
 interface HomePageProps {
+  symptomId: string | null;
+  onClearSymptom: () => void;
   onCompare: (topic: string) => void;
   targetCategory: CauseCategory | null;
   query: string;
@@ -29,6 +34,8 @@ interface HomePageProps {
 }
 
 export function HomePage({
+  symptomId,
+  onClearSymptom,
   onCompare,
   targetCategory,
   query,
@@ -49,20 +56,21 @@ export function HomePage({
   const navigationUnlockTimerRef = useRef<number | null>(null);
   const deferredQuery = useDeferredValue(query);
   const activeFilterCount = getActiveFilterCount(filters);
-  const hasActiveSearchContext = deferredQuery.trim().length > 0 || activeFilterCount > 0;
-
-  const search = useMemo(() => findCauses(causes, deferredQuery), [deferredQuery]);
+  const symptom = symptomId ? symptomById.get(symptomId) : undefined;
+  const hasActiveSearchContext = !!symptom || deferredQuery.trim().length > 0 || activeFilterCount > 0;
+  const scope = useMemo(() => symptom ? symptomCauses(symptom) : causes, [symptom]);
+  const filtered = useMemo(() => activeFilterCount ? filterCauses(scope, filters) : scope, [activeFilterCount, scope, filters]);
+  const search = useMemo(() => findCauses(filtered, deferredQuery), [filtered, deferredQuery]);
   const visibleCauses = useMemo(() => {
-    const results = filterCauses(search.results, filters);
-    return deferredQuery.trim() ? results : sortByClinicalPriority(results);
-  }, [deferredQuery, filters, search]);
+    return deferredQuery.trim() || symptom ? search.results : sortByClinicalPriority(search.results);
+  }, [deferredQuery, symptom, search]);
 
   const resultGroups = useMemo(() => {
     if (!hasActiveSearchContext) return causeGroups;
     const ids = [...new Set(visibleCauses.map(cause => cause.category))];
     const groups = causeGroups.filter(group => ids.includes(group.id));
-    return deferredQuery.trim() ? groups.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id)) : groups;
-  }, [visibleCauses, hasActiveSearchContext, deferredQuery]);
+    return deferredQuery.trim() && !symptom ? groups.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id)) : groups;
+  }, [visibleCauses, hasActiveSearchContext, deferredQuery, symptom]);
   const available = useMemo(() => new Set(resultGroups.map(group => group.id)), [resultGroups]);
 
   const currentCategory = available.has(activeCategory) ? activeCategory : resultGroups[0]?.id;
@@ -75,8 +83,9 @@ export function HomePage({
     return grouped;
   }, [visibleCauses]);
 
-  const suggestions = useMemo(() => getSearchSuggestions(deferredQuery), [deferredQuery]);
-  const expansionKey = JSON.stringify([deferredQuery, filters]);
+  const suggestions = useMemo(() => getSearchSuggestions(deferredQuery, 8, filtered), [deferredQuery, filtered]);
+  const alternatives = useMemo(() => visibleCauses.length ? [] : getAlternatives(deferredQuery, filtered), [visibleCauses, deferredQuery, filtered]);
+  const expansionKey = JSON.stringify([symptomId, deferredQuery, filters]);
   const openIds = hasActiveSearchContext
     ? searchExpansion?.key === expansionKey ? searchExpansion.ids
       : new Set(visibleCauses.map(cause => cause.category))
@@ -231,6 +240,7 @@ export function HomePage({
   };
 
   const clearSearchAndFilters = () => {
+    onClearSymptom();
     onQueryChange("");
     onFiltersChange(defaultFilters);
     window.setTimeout(() => {
@@ -239,6 +249,7 @@ export function HomePage({
   };
 
   const selectSuggestion = (suggestion: string) => {
+    setSearchExpansion(null);
     onQueryChange(suggestion);
     focusResults();
   };
@@ -249,28 +260,28 @@ export function HomePage({
         className="overflow-hidden border-b border-clinical-line bg-clinical-surface"
         id="app-start"
       >
-        <div className="mx-auto grid max-w-7xl gap-3 px-3 py-3 sm:px-5 lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.8fr)] lg:items-start lg:px-6">
+        <div className={`mx-auto grid max-w-7xl gap-3 px-3 py-3 sm:px-5 lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.8fr)] lg:items-start lg:pr-6 ${symptom ? "lg:pl-28" : "lg:pl-6"}`}>
           <div className="grid gap-3 lg:relative">
             <SearchBar
               onQueryChange={onQueryChange}
               onSuggestionSelect={selectSuggestion}
-              onSubmit={focusResults}
+              onSubmit={() => selectSuggestion(query)}
               query={query}
               resultCount={visibleCauses.length}
-              suggestions={suggestions}
+              suggestions={query === deferredQuery ? suggestions : []}
+              label={symptom ? "In der Auswahl suchen" : "Suche"}
             />
-            <CollapsibleAcronymNav
+            {!symptom && resultGroups.length > 0 && <CollapsibleAcronymNav
               activeCategory={currentCategory}
               available={available}
               categories={categories}
               onSelect={scrollToCategory}
-            />
-            <div aria-hidden="true" className="h-px" id="acronym-nav-collapse-sentinel" />
+            />}
           </div>
 
           <div className="grid min-w-0 gap-5">
             <FilterPanel filters={filters} onFiltersChange={onFiltersChange} />
-            <section className="hidden px-1 lg:block">
+            {!symptom && resultGroups.length > 0 && <section className="hidden px-1 lg:block">
               <h2 className="flex items-center gap-2 pb-2 text-base font-semibold text-clinical-ink">
                 <Headphones size={18} aria-hidden className="text-clinical-accent" />
                 Fälle aus dem Podcast vergleichen
@@ -287,9 +298,10 @@ export function HomePage({
                   </button>
                 ))}
               </div>
-            </section>
+            </section>}
           </div>
         </div>
+        <div aria-hidden="true" className="h-px" id="acronym-nav-collapse-sentinel" />
       </section>
 
       <section
@@ -303,7 +315,7 @@ export function HomePage({
             activeCategory={currentCategory}
             available={available}
             categories={categories}
-            isVisible={isAcronymCollapsed}
+            isVisible={available.size > 0 && (!!symptom || isAcronymCollapsed)}
             onSelect={scrollToCategory}
             variant="desktop"
           />
@@ -314,20 +326,34 @@ export function HomePage({
             activeCategory={currentCategory}
             available={available}
             categories={categories}
-            isVisible={isAcronymCollapsed}
+            isVisible={available.size > 0 && isAcronymCollapsed}
             onSelect={scrollToCategory}
             variant="mobile"
           />
 
           <SearchContextBar
+            symptom={symptom?.title}
             activeFilterCount={activeFilterCount}
             onClear={clearSearchAndFilters}
             query={query}
             resultCount={visibleCauses.length}
-            totalCount={causes.length}
+            totalCount={scope.length}
           />
 
+          {!visibleCauses.length && query === deferredQuery && (
+            <NoSearchResults query={query} alternatives={alternatives} onSelect={selectSuggestion}
+              filtered={!!symptom || activeFilterCount > 0}
+              action={activeFilterCount ? {
+                label: "Filter zurücksetzen",
+                onClick: () => onFiltersChange(defaultFilters)
+              } : symptom && findCauses(causes, deferredQuery).results.length ? {
+                label: "In allen Ursachen suchen",
+                onClick: onClearSymptom
+              } : undefined} />
+          )}
           <GroupedCauseList
+            compact={!!symptom}
+            hasContext={hasActiveSearchContext}
             categories={resultGroups}
             labels={search.labels}
             emergencies={filters.urgency === "notfall"}

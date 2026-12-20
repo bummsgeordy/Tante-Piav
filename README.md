@@ -235,10 +235,19 @@ Die Suche durchsucht Causes und SymptomEntries. Umlaute, Bindestriche, Groß-/Kl
 Kürzel wie `TIA`, `AKI`, `LE` und `HHS` werden als vollständige Wörter oder über
 ihre Langform gesucht. Die Treffer sind nach Suchbezug gruppiert, nicht nach
 Erkrankungswahrscheinlichkeit. Nur echte Benennungsvarianten gehören in
-`synonyms`; Kontextbegriffe in `tags`. Verwandte Karten, reine Quellenfunde und
-ähnliche Schreibweisen werden gekennzeichnet.
+`synonyms`; Kontextbegriffe in `tags`. Verwandte Karten und reine Quellenfunde werden
+gekennzeichnet. Bei Fragen wie „Welche DD bei Luftnot?“ und Tippfehlern bietet
+„Meintest du …?“ passende Suchbegriffe zur Auswahl an. Ähnliche Schreibweisen
+werden nicht automatisch als Treffer gewertet. Vorschläge werden gegen den jeweiligen
+Kartenbestand einschließlich aktiver Filter geprüft. Gibt es nur Ursachentreffer,
+führt ein Link von der Symptomseite in die App.
 
-Die Seite `Symptome` gruppiert Einträge nach Symptom, Labor, Vitalparameter, Syndrom und Befund. Jeder Eintrag zeigt Ursachen in drei Spalten: häufig, wichtig / nicht verpassen und seltener, aber wichtig. Verknüpfte Causes öffnen die Cause-Detailkarte; TANTE-PIAV-Kategorien springen zurück in die App-Übersicht.
+Die Seite **Symptome** gruppiert Einträge nach Symptom, Labor, Vitalparameter,
+Syndrom und Befund. Eine einzeln geöffnete oder über „Fokus“ ausgewählte Karte
+wird markiert. **App** zeigt danach genau die Ursachen der drei Spalten
+„häufig“, „wichtig / nicht verpassen“ und „seltener, aber wichtig“ in TANTE-PIAV-Reihenfolge.
+Kategorien in der Karte führen direkt zum jeweiligen Abschnitt. Abgrenzungen
+(`mimicCauseIds`) bleiben getrennt. „Alle Ursachen“ hebt die Auswahl auf.
 
 ## Quellen
 

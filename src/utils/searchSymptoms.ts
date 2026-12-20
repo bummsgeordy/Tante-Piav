@@ -5,18 +5,18 @@ import { createSearch } from "./searchIndex";
 
 export const findSymptoms = createSearch<SymptomEntry>(entry => ({
   aliases: entry.synonyms,
+  topics: entry.tags,
   content: [
     entry.kind, entry.shortDescription, ...entry.redFlags, ...entry.suggestedBasicWorkup,
     ...entry.piavCategories.map(getCategoryLabel)
   ],
   related: [
-    ...entry.tags,
     ...[...entry.commonCauseIds, ...entry.importantCauseIds, ...entry.rareButImportantCauseIds, ...(entry.mimicCauseIds ?? [])]
       .flatMap(id => {
         const cause = causeById.get(id);
-        return cause ? [cause.title, ...(cause.synonyms ?? [])] : [];
+        return cause ? [cause.title, ...(cause.synonyms ?? []), ...(cause.searchBoostTerms ?? [])] : [];
       })
   ]
-}), 6);
+}));
 
 export const searchSymptoms = (entries: SymptomEntry[], query: string) => findSymptoms(entries, query).results;

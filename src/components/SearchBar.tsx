@@ -2,6 +2,7 @@ import { Search, X } from "lucide-react";
 import type { SearchSuggestion } from "../utils/searchSuggestions";
 
 interface SearchBarProps {
+  label?: string;
   query: string;
   onQueryChange: (query: string) => void;
   onSubmit: () => void;
@@ -11,6 +12,7 @@ interface SearchBarProps {
 }
 
 export function SearchBar({
+  label = "Suche",
   query,
   onQueryChange,
   onSubmit,
@@ -31,10 +33,10 @@ export function SearchBar({
     >
       <div className="mb-1.5 flex items-center justify-between gap-3">
         <label className="block text-sm font-semibold text-clinical-ink" htmlFor="cause-search">
-          Suche
+          {label}
         </label>
         {typeof resultCount === "number" ? (
-          <span className="text-xs font-semibold text-clinical-muted">
+          <span className="shrink-0 text-xs font-semibold text-clinical-muted">
             {resultCount} Treffer
           </span>
         ) : null}

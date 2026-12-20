@@ -6,6 +6,7 @@ export function searchMatcher(term: string) {
   const meaning = abbreviations.get(term);
   // Multiword diagnoses start on a word boundary (ventricular vs supraventricular).
   if (term.includes(" ")) return (text: string) => (" " + text).includes(" " + term);
+  if (!meaning && term.length <= 2) return (text: string) => (" " + text + " ").includes(" " + term + " ");
   if (!meaning) return (text: string) => text.includes(term);
   const expanded = normalizeSearchTerm(meaning);
   return (text: string) => {

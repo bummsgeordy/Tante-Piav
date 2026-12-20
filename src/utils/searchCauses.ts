@@ -13,6 +13,6 @@ export const findCauses = createSearch<Cause>(cause => ({
     ...cause.relatedSymptoms,
     ...getLinkedSymptomsForCause(cause).flatMap(entry => [entry.title, ...entry.synonyms])
   ]
-}), 12);
+}));
 
 export const searchCauses = (causes: Cause[], query: string) => findCauses(causes, query).results;

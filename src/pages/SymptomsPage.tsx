@@ -1,21 +1,27 @@
 import { PodcastLinks } from "../components/PodcastLinks";
-import { memo, useDeferredValue, useEffect, useMemo, useState } from "react";
+import { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, ChevronRight, ExternalLink } from "lucide-react";
 import { causeSelection } from "../utils/causeSelection";
-import { symptomEntries } from "../data/symptoms";
+import { symptomById, symptomEntries } from "../data/symptoms";
+import { causes } from "../data/causes";
+import { NoSearchResults } from "../components/NoSearchResults";
 import { SearchBar } from "../components/SearchBar";
 import type { Cause, CauseCategory } from "../types/medical";
 import type { SymptomEntry, SymptomKind } from "../types/symptom";
 import { getCategoryLabel } from "../utils/getCategoryLabel";
-import { getSearchSuggestions } from "../utils/searchSuggestions";
+import { getAlternatives, getSearchSuggestions } from "../utils/searchSuggestions";
+import { normalizeSearchTerm } from "../utils/normalizeSearchTerm";
+import { findCauses } from "../utils/searchCauses";
 import { findSymptoms } from "../utils/searchSymptoms";
 
 interface SymptomsPageProps {
   query: string;
   selectedSymptomId: string | null;
+  onActiveChange: (id: string | null) => void;
+  onSearchCauses: (term: string) => void;
   onQueryChange: (query: string) => void;
   onSelectCause: (cause: Cause) => void;
-  onSelectCategory: (category: CauseCategory) => void;
+  onSelectCategory: (category: CauseCategory, symptomId?: string) => void;
   onSelectSymptom: (entry: SymptomEntry) => void;
 }
 
@@ -31,6 +37,8 @@ const kindGroups: Array<{ kind: SymptomKind; title: string }> = [
 export function SymptomsPage({
   query,
   selectedSymptomId,
+  onActiveChange,
+  onSearchCauses,
   onQueryChange,
   onSelectCause,
   onSelectCategory,
@@ -38,6 +46,7 @@ export function SymptomsPage({
 }: SymptomsPageProps) {
   const [manualKinds, setManualKinds] = useState<Set<SymptomKind>>(() => new Set());
   const [expandedSymptomIds, setExpandedSymptomIds] = useState<Set<string>>(() => new Set());
+  const manualSelection = useRef<string | null>(null);
   const deferredQuery = useDeferredValue(query);
   const { results: visibleSymptoms, labels } = useMemo(() => findSymptoms(symptomEntries, deferredQuery), [deferredQuery]);
   const [searchKinds, setSearchKinds] = useState<{ query: string; kinds: Set<SymptomKind> }>();
@@ -48,7 +57,9 @@ export function SymptomsPage({
     if (deferredQuery.trim()) setSearchKinds({ query: deferredQuery, kinds });
     else setManualKinds(kinds);
   };
-  const suggestions = useMemo(() => getSearchSuggestions(deferredQuery), [deferredQuery]);
+  const suggestions = useMemo(() => getSearchSuggestions(deferredQuery, 8, symptomEntries), [deferredQuery]);
+  const alternatives = useMemo(() => visibleSymptoms.length ? [] : getAlternatives(deferredQuery, symptomEntries), [visibleSymptoms, deferredQuery]);
+  const causeCount = useMemo(() => visibleSymptoms.length ? 0 : findCauses(causes, deferredQuery).results.length, [visibleSymptoms, deferredQuery]);
   const grouped = useMemo(() => {
     const map = new Map<SymptomKind, SymptomEntry[]>();
     kindGroups.forEach((group) => map.set(group.kind, []));
@@ -57,17 +68,18 @@ export function SymptomsPage({
   }, [visibleSymptoms]);
 
   useEffect(() => {
-    if (!selectedSymptomId) {
+    if (!selectedSymptomId || manualSelection.current === selectedSymptomId) {
+      manualSelection.current = null;
       return;
     }
 
-    const frame = window.requestAnimationFrame(() => {
-      const selectedEntry = symptomEntries.find((entry) => entry.id === selectedSymptomId);
+    let frame = window.requestAnimationFrame(() => {
+      const selectedEntry = symptomById.get(selectedSymptomId);
       if (selectedEntry) {
         setManualKinds((current) => new Set([...current, selectedEntry.kind]));
         setExpandedSymptomIds((current) => new Set([...current, selectedEntry.id]));
       }
-      window.requestAnimationFrame(() => {
+      frame = window.requestAnimationFrame(() => {
         const target = document.getElementById(`symptom-${selectedSymptomId}`);
         target?.scrollIntoView({ block: "start" });
         target?.querySelector("button")?.focus({ preventScroll: true });
@@ -88,8 +100,29 @@ export function SymptomsPage({
     }, 0);
   };
 
-  const selectSuggestion = (suggestion: string) => {
-    onQueryChange(suggestion);
+  const changeQuery = (value: string) => {
+    setSearchKinds(undefined);
+    onActiveChange(null);
+    onQueryChange(value);
+  };
+
+  const submitSearch = (value: string) => {
+    const term = normalizeSearchTerm(value);
+    const matches = term ? findSymptoms(symptomEntries, value).results : [];
+    const exact = matches.filter(entry =>
+      [entry.title, ...entry.synonyms].some(name => normalizeSearchTerm(name) === term)
+    );
+    const topics = matches.filter(entry => entry.tags.some(tag => normalizeSearchTerm(tag) === term));
+    const selection = exact.length === 1 ? exact[0]
+      : matches.length === 1 ? matches[0]
+      : !exact.length && topics.length === 1 ? topics[0] : null;
+    changeQuery(value);
+    if (selection) {
+      manualSelection.current = selection.id;
+      setSearchKinds({ query: value, kinds: new Set(matches.map(entry => entry.kind)) });
+      setExpandedSymptomIds(new Set([selection.id]));
+      onActiveChange(selection.id);
+    }
     focusResults();
   };
 
@@ -101,11 +134,12 @@ export function SymptomsPage({
     .map((group) => group.kind);
   const visibleSymptomIds = visibleSymptoms.map((entry) => entry.id);
   const hasExpandedKinds = visibleKinds.some((kind) => expandedKinds.has(kind));
-  const hasAnyExpandedContent = hasExpandedKinds && visibleSymptomIds.some(id => expandedSymptomIds.has(id));
+  const hasAnyExpandedContent = visibleSymptoms.some(entry => expandedKinds.has(entry.kind) && expandedSymptomIds.has(entry.id));
 
   const toggleKind = (kind: SymptomKind) => {
     const next = new Set(expandedKinds);
     if (!next.delete(kind)) next.add(kind);
+    if (selectedSymptomId && !next.has(kind) && symptomById.get(selectedSymptomId)?.kind === kind) onActiveChange(null);
     setExpandedKinds(next);
   };
 
@@ -114,6 +148,7 @@ export function SymptomsPage({
   };
 
   const collapseAllKinds = () => {
+    onActiveChange(null);
     setExpandedKinds(new Set());
   };
 
@@ -123,11 +158,17 @@ export function SymptomsPage({
   };
 
   const collapseAll = () => {
-    setExpandedKinds(new Set());
+    collapseAllKinds();
     setExpandedSymptomIds(new Set());
   };
 
   const toggleSymptomEntry = (entry: SymptomEntry) => {
+    if (!expandedSymptomIds.has(entry.id)) {
+      manualSelection.current = entry.id;
+      onActiveChange(entry.id);
+    } else if (entry.id === selectedSymptomId) {
+      onActiveChange(null);
+    }
     setExpandedSymptomIds((current) => {
       const next = new Set(current);
       if (next.has(entry.id)) {
@@ -155,12 +196,12 @@ export function SymptomsPage({
             </p>
           </div>
           <SearchBar
-            onQueryChange={onQueryChange}
-            onSuggestionSelect={selectSuggestion}
-            onSubmit={focusResults}
+            onQueryChange={changeQuery}
+            onSuggestionSelect={submitSearch}
+            onSubmit={() => submitSearch(query)}
             query={query}
             resultCount={visibleSymptoms.length}
-            suggestions={suggestions}
+            suggestions={query === deferredQuery ? suggestions : []}
           />
         </div>
       </section>
@@ -189,7 +230,13 @@ export function SymptomsPage({
           </div>
         ) : null}
 
-        {visibleKinds.length === 0 && <p role="status">Keine passenden Symptome oder Befunde.</p>}
+        {visibleKinds.length === 0 && query === deferredQuery && (
+          <NoSearchResults query={query} alternatives={alternatives} onSelect={submitSearch}
+            action={causeCount ? {
+              label: `${causeCount} ${causeCount === 1 ? "Ursache" : "Ursachen"} in der App anzeigen`,
+              onClick: () => onSearchCauses(query)
+            } : undefined} />
+        )}
         {orderedKinds.map((group) => {
           const entries = grouped.get(group.kind) ?? [];
           if (entries.length === 0) {
@@ -272,11 +319,12 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
   isExpanded: boolean;
   isActive: boolean;
   onSelectCause: (cause: Cause) => void;
-  onSelectCategory: (category: CauseCategory) => void;
+  onSelectCategory: (category: CauseCategory, symptomId?: string) => void;
   onSelectSymptom: (entry: SymptomEntry) => void;
   onToggle: (entry: SymptomEntry) => void;
 }) {
   const contentId = `symptom-${entry.id}-content`;
+  const jumpToCategory = (category: CauseCategory) => onSelectCategory(category, entry.id);
 
   return (
     <article
@@ -341,19 +389,19 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
           <div className="mt-3 grid gap-2 lg:grid-cols-3">
             <CauseColumn
               causeIds={entry.commonCauseIds}
-              onSelectCategory={onSelectCategory}
+              onSelectCategory={jumpToCategory}
               onSelectCause={onSelectCause}
               title="häufig"
             />
             <CauseColumn
               causeIds={entry.importantCauseIds}
-              onSelectCategory={onSelectCategory}
+              onSelectCategory={jumpToCategory}
               onSelectCause={onSelectCause}
               title="wichtig / nicht verpassen"
             />
             <CauseColumn
               causeIds={entry.rareButImportantCauseIds}
-              onSelectCategory={onSelectCategory}
+              onSelectCategory={jumpToCategory}
               onSelectCause={onSelectCause}
               title="seltener, aber wichtig"
             />
@@ -384,7 +432,7 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
                   <button
                     className="rounded-full bg-teal-50 px-2.5 py-1 text-xs font-semibold text-clinical-accent hover:bg-teal-100"
                     key={category}
-                    onClick={() => onSelectCategory(category)}
+                    onClick={() => jumpToCategory(category)}
                     type="button"
                   >
                     {getCategoryLabel(category)}

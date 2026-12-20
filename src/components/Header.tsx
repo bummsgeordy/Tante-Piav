@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import { Layers, Podcast } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, ChartNoAxesCombined, ChevronDown } from "lucide-react";
 import type { PageId } from "../types/navigation";
 
 interface HeaderProps {
@@ -15,9 +15,9 @@ const navItems: Array<{ id: PageId; label: string }> = [
   { id: "about", label: "Über" }
 ];
 
-const headerImageSrc = `${import.meta.env.BASE_URL}tante-piav-header.png`;
-
 export function Header({ currentPage, onNavigate }: HeaderProps) {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -51,48 +51,71 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
     };
   }, []);
 
-  return (
-    <header
-      className="sticky top-0 z-30 border-b border-clinical-line bg-white"
-      ref={headerRef}
-    >
-      <div className="mx-auto grid max-w-7xl gap-2 px-3 py-1 md:grid-cols-[minmax(0,1fr)_auto] md:items-center sm:px-5 lg:gap-4 lg:px-6">
-        <button
-          aria-label="Zur Startseite"
-          className="min-w-0 justify-self-stretch md:justify-self-start"
-          onClick={() => onNavigate("home")}
-          type="button"
-        >
-          <img
-            alt="Projektinterne TANTE-PIAV-Illustration"
-            className="h-20 w-full object-contain object-center md:object-left sm:h-24 lg:h-28"
-            src={headerImageSrc}
-          />
-        </button>
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = (event: Event) => {
+      if (!headerRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const close = () => setOpen(false);
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        close();
+        toggle.current?.focus();
+      }
+    };
+    document.addEventListener("click", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", escape);
+    window.addEventListener("hashchange", close);
+    window.addEventListener("pageshow", close);
+    return () => {
+      document.removeEventListener("click", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", escape);
+      window.removeEventListener("hashchange", close);
+      window.removeEventListener("pageshow", close);
+    };
+  }, [open]);
 
-        <nav
-          aria-label="Hauptnavigation"
-          className="flex flex-wrap items-center justify-between gap-y-1 md:justify-end lg:gap-1"
-        >
-          {navItems.map((item) => (
-            <button
-              aria-current={currentPage === item.id ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center gap-1 rounded-md px-0.5 text-[13px] min-[370px]:px-1.5 sm:px-3 sm:text-sm font-medium transition ${
-                currentPage === item.id
-                  ? "bg-clinical-ink text-white"
-                  : "text-clinical-text hover:bg-slate-100"
-              }`}
-              key={item.id}
-              onClick={() => onNavigate(item.id)}
-              type="button"
-            >
-              {item.id === "app" && <Layers aria-hidden="true" size={16} className="hidden sm:block" />}
-              {item.id === "podcast" && <Podcast aria-hidden="true" size={16} className="hidden sm:block" />}
-              {item.label}
-            </button>
-          ))}
-        </nav>
-      </div>
+  function go(id: PageId) {
+    if (open) toggle.current?.focus();
+    setOpen(false);
+    if (id === currentPage) window.scrollTo({ top: 0, behavior: "instant" });
+    else onNavigate(id);
+  }
+
+  const currentLabel = navItems.find(item => item.id === currentPage)?.label;
+  return (
+    <header className="site-header ready z-[45]" data-tool="piav" ref={headerRef}>
+      <nav aria-label="Hauptnavigation">
+        <button type="button" className="site-home" aria-label="TANTE PIAV" title="Zur Startseite"
+          onClick={() => go("home")}>
+          <img alt="" src={`${import.meta.env.BASE_URL}favicon.svg`} width="38" height="38" />
+          <span><small>Klinisch denken</small>TANTE PIAV</span>
+        </button>
+        <button type="button" className="site-menu" aria-controls="sitePanel" aria-expanded={open}
+          aria-label={`Navigation: ${currentLabel}`} ref={toggle} onClick={() => setOpen(!open)}>
+          {currentLabel}<ChevronDown size={18} aria-hidden="true" />
+        </button>
+        <div className="site-panel" id="sitePanel">
+          <div id="siteLinks">
+            {navItems.map(item => (
+              <button
+                aria-current={currentPage === item.id ? "page" : undefined}
+                key={item.id}
+                onClick={() => go(item.id)}
+                type="button"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <a className="site-partner" href="https://likelihood.engert.me/" title="Testgüte und Wahrscheinlichkeiten"
+            referrerPolicy="no-referrer" onClick={() => setOpen(false)}>
+            <ChartNoAxesCombined size={18} aria-hidden="true" /> LikelihoodMD <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        </div>
+      </nav>
     </header>
   );
 }

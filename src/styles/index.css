@@ -5,7 +5,8 @@
 :root {
   color: #213547;
   background: #ffffff;
-  --app-header-height: 96px;
+  --app-header-height: var(--site-height, 68px);
+  font-family: var(--diagnostic-font);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;

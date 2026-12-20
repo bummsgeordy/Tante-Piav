@@ -16,7 +16,7 @@ function offlineRelease(): Plugin {
       const worker = readFileSync(path, "utf8");
       const files = [
         "index.html", "manifest.webmanifest", "pwa-icon-192.png",
-        "pwa-icon-512.png", "tante-piav-header.png",
+        "pwa-icon-512.png", "tante-piav-header.png", "favicon.svg",
         ...Object.keys(bundle).filter(file => file.startsWith("assets/")).sort()
       ];
       const hash = createHash("sha256").update(worker);

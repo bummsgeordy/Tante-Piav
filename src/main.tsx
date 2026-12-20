@@ -4,6 +4,7 @@ import App from "./App";
 import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import { registerServiceWorker } from "./utils/registerServiceWorker";
 import "./styles/index.css";
+import "./diagnostic-brand.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

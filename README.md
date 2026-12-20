@@ -7,9 +7,9 @@ Die App richtet sich an Ärztinnen, Ärzte und medizinisch Lernende. Sie ist kei
 Die [Startseite](https://piav.engert.me/) führt über vier Beispiele direkt zu den
 [Symptomen und Befunden](https://piav.engert.me/#symptoms). Die [App](https://piav.engert.me/#app)
 zeigt dieselben Ursachen nach TANTE PIAV. [Podcast](https://piav.engert.me/#podcast)
-und [Über](https://piav.engert.me/#about) ergänzen die Navigation. Ein externer
-[Rechner für Testgüte und Wahrscheinlichkeiten](https://likelihood.engert.me/) vertieft
-die Einordnung von Testergebnissen.
+und [Über](https://piav.engert.me/#about) ergänzen die Navigation.
+
+Unter **Klinisch denken** ergänzen sich zwei Werkzeuge: TANTE PIAV sammelt mögliche Ursachen eines Symptoms. [LikelihoodMD](https://likelihood.engert.me/) zeigt, wie ein Befund die Wahrscheinlichkeit einer vermuteten Erkrankung verändert. Der Wechsel im Seitenkopf überträgt keine Eingaben.
 
 ## Würdigung und Attribution
 
@@ -109,6 +109,8 @@ npm install
 ```
 
 ## Entwicklung
+
+Seitenkopf und Startlayout liegen in `src/diagnostic-brand.css` und `src/diagnostic-start.css`. Änderungen in beiden Repositories (TANTE PIAV und [LikelihoodMD](https://github.com/bummsgeordy/LikelihoodMD/tree/main/src)) identisch halten. Die lokalen Kopien erlauben unabhängige Builds und Offline-Nutzung ohne externe Stylesheets.
 
 ```bash
 npm run dev

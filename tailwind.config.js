@@ -5,13 +5,13 @@ export default {
     extend: {
       colors: {
         clinical: {
-          ink: "#14213d",
-          text: "#213547",
+          ink: "#14243c",
+          text: "#273e54",
           muted: "#5d6b7a",
-          line: "#d8e0e8",
+          line: "#d7e1ea",
           surface: "#f7fafc",
-          accent: "#167a7f",
-          accentDark: "#0f5f64",
+          accent: "#087371",
+          accentDark: "#095b59",
           warning: "#b45309",
           danger: "#b91c1c"
         }

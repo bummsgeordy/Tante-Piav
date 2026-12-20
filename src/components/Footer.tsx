@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, MessageSquare } from "lucide-react";
 import type { PageId } from "../types/navigation";
 
 interface FooterProps {
@@ -6,38 +6,23 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate }: FooterProps) {
+  function onAbout() {
+    onNavigate("about");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
   return (
-    <footer className="border-t border-clinical-line bg-clinical-ink text-white">
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 text-sm sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-        <p className="font-semibold">TANTE PIAV</p>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <button
-            className="text-slate-100 hover:text-white"
-            onClick={() => onNavigate("about")}
-            type="button"
-          >
-            Über
-          </button>
-          <a
-            className="inline-flex items-center gap-2 text-slate-100 hover:text-white"
-            href="https://denkfabrikmedizin.de/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Denkfabrik Medizin
-            <ExternalLink aria-hidden="true" size={15} />
-          </a>
-          <a
-            className="inline-flex items-center gap-2 text-slate-100 hover:text-white"
-            href="https://github.com/bummsgeordy/Tante-Piav"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Open Source auf GitHub
-            <ExternalLink aria-hidden="true" size={15} />
-          </a>
-          <span className="text-slate-300">MIT</span>
-        </div>
+    <footer className="project-footer" data-tool="piav">
+      <div className="project-feedback">
+        <p>Fehler entdeckt oder eine Idee zur Verbesserung?</p>
+        <a href="https://github.com/bummsgeordy/Tante-Piav/issues/new" target="_blank" rel="noopener noreferrer"><MessageSquare size={16} aria-hidden />Schreib mir auf GitHub</a>
+        <small>Bitte keine Patientendaten veröffentlichen.</small>
+      </div>
+      <div className="project-links">
+        <strong>TANTE PIAV</strong>
+        <button type="button" onClick={onAbout}>Über das Projekt</button>
+        <a href="https://denkfabrikmedizin.de/" target="_blank" rel="noopener noreferrer">Denkfabrik Medizin <ExternalLink size={16} aria-hidden /></a>
+        <a href="https://github.com/bummsgeordy/Tante-Piav" target="_blank" rel="noopener noreferrer">Open Source auf GitHub <ExternalLink size={16} aria-hidden /></a>
+        <a href="https://github.com/bummsgeordy/Tante-Piav/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT-Lizenz</a>
       </div>
     </footer>
   );

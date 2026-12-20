@@ -110,7 +110,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
               </button>
             ))}
           </div>
-          <a className="site-partner" href="https://likelihood.engert.me/" title="Testgüte und Wahrscheinlichkeiten"
+          <a className="site-partner" href="https://likelihood.engert.me/" title="Verdachtsdiagnose prüfen: Was ändert ein Befund?"
             referrerPolicy="no-referrer" onClick={() => setOpen(false)}>
             <ChartNoAxesCombined size={18} aria-hidden="true" /> LikelihoodMD <ArrowUpRight size={18} aria-hidden="true" />
           </a>

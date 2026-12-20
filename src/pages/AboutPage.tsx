@@ -4,33 +4,26 @@ import { CONTENT_VERSION } from "../data/contentReview";
 
 export function AboutPage() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="max-w-3xl">
-        <h1 className="text-3xl font-bold text-clinical-ink">
-          Über das Projekt
-        </h1>
-        <p className="mt-4 text-lg leading-8 text-clinical-muted">
-          tante-piav ist ein unabhängiges, nicht-kommerzielles
-          Open-Source-Webprojekt für GitHub Pages. Es soll Ärztinnen, Ärzten und
-          medizinisch Lernenden helfen, bei Beschwerden, Befunden und
-          medizinischen Phänomenen typische Ursachen strukturiert mitzudenken.
-        </p>
-      </div>
-
-      <div className="mt-8 grid gap-4">
-        <AttributionBox />
-        <DisclaimerBox />
-        <section className="rounded-lg border border-clinical-line bg-clinical-surface p-4">
-          <h2 className="text-lg font-semibold text-clinical-ink">Datenstand und Prüfung</h2>
-          <p className="mt-2 text-sm leading-6 text-clinical-muted">
-            Inhaltsversion {CONTENT_VERSION}. Quellenlinks allein belegen keine Einzelprüfung.
-            Sichtbare Karten wurden redaktionell mit Quellen verknüpft. Eine klinische
-            Fachprüfung durch qualifizierte Personen steht aus, sofern eine Karte nicht
-            ausdrücklich anders gekennzeichnet ist. Automatisch erzeugte Entwürfe sind in
-            Suche und App-Ansicht ausgeblendet.
-          </p>
-        </section>
-      </div>
+    <main className="project-about" data-tool="piav">
+      <h1>Über das Projekt</h1>
+      <p>Ich bin niedergelassener Facharzt für Innere Medizin mit den Schwerpunkten Endokrinologie und Diabetologie. Wenn mir im Gespräch gleich eine Diagnose einfällt, frage ich mich: Was könnte die Beschwerden noch erklären? Was würde ich übersehen, wenn ich bei meiner ersten Idee bleibe?</p>
+      <p>Ich habe <strong>TANTE PIAV</strong> als Kartensammlung für meinen Praxisalltag entwickelt, um meine eigenen diagnostischen Schritte zu verbessern. Die neun Ursachengruppen helfen mir, auch an Erklärungen zu denken, die mir nicht sofort einfallen.</p>
+      <section>
+        <h2>Vom Symptom zur Verdachtsdiagnose</h2>
+        <p>Bei Atemnot gehe ich zum Beispiel verschiedene Ursachen durch. Welche davon zur Vorgeschichte und zu den Befunden passt, beurteile ich selbst. Die Reihenfolge der Karten sagt nichts darüber aus, welche Erkrankung im Einzelfall am wahrscheinlichsten ist.</p>
+        <p>Wenn ich eine konkrete Erkrankung vermute, hilft mir <a href="https://likelihood.engert.me/" referrerPolicy="no-referrer">LikelihoodMD</a> beim nächsten Schritt: Wie stark spricht ein Befund für oder gegen meine Verdachtsdiagnose?</p>
+      </section>
+      <AttributionBox />
+      <section>
+        <h2>Warum ich das teile</h2>
+        <p>Diese Kartensammlung ist mein privates, nicht kommerzielles Projekt. Hier teile ich meine Überlegungen und Arbeitsergebnisse mit allen, die sich für diagnostisches Denken interessieren. Die Seite ist kein journalistisches Angebot und bietet keine individuelle medizinische Beratung.</p>
+        <p>Ich freue mich über Rückmeldungen, gerade wenn dir eine mögliche Ursache fehlt oder eine Karte missverständlich ist.</p>
+      </section>
+      <section>
+        <h2>Datenstand und Prüfung</h2>
+        <p>Inhaltsversion {CONTENT_VERSION}. Die sichtbaren Karten sind mit Quellen verknüpft. Eine klinische Fachprüfung steht aus, sofern sie nicht ausdrücklich auf einer Karte vermerkt ist. Automatisch erzeugte Entwürfe sind in der Suche und in der App ausgeblendet.</p>
+      </section>
+      <DisclaimerBox />
     </main>
   );
 }

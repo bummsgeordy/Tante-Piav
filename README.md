@@ -9,7 +9,7 @@ Die [Startseite](https://piav.engert.me/) führt über vier Beispiele direkt zu 
 zeigt dieselben Ursachen nach TANTE PIAV. [Podcast](https://piav.engert.me/#podcast)
 und [Über](https://piav.engert.me/#about) ergänzen die Navigation.
 
-Unter **Klinisch denken** ergänzen sich zwei Werkzeuge: TANTE PIAV sammelt mögliche Ursachen eines Symptoms. [LikelihoodMD](https://likelihood.engert.me/) zeigt, wie ein Befund die Wahrscheinlichkeit einer vermuteten Erkrankung verändert. Der Wechsel im Seitenkopf überträgt keine Eingaben.
+Unter **Klinisch denken** ergänzen sich zwei Werkzeuge: TANTE PIAV führt vom Symptom zur Verdachtsdiagnose. [LikelihoodMD](https://likelihood.engert.me/) zeigt, wie stark Befunde den Verdacht stützen oder entkräften. Ob das zur Diagnose oder zum Ausschluss reicht, ist klinisch zu beurteilen. Beim Projektwechsel werden keine Eingaben übertragen.
 
 ## Würdigung und Attribution
 

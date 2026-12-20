@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, ChevronRight, GitFork, Layers, MessageSquare, Podcast, Search } from "lucide-react";
+import { Activity, ArrowRight, ArrowUpRight, ChevronRight, ClipboardCheck, GitFork, HeartPulse, Layers, Podcast, Search } from "lucide-react";
 import type { PageId } from "../types/navigation";
 import "../diagnostic-start.css";
 
@@ -20,10 +20,10 @@ export function StartPage({ onNavigate, onExplore }: StartPageProps) {
       <div className="start-lead">
         <div className="start-wrap">
           <div className="start-intro">
-            <div className="start-subject"><GitFork size={19} aria-hidden />Differenzialdiagnosen</div>
+            <div className="start-subject"><GitFork size={19} aria-hidden />Schritt 1 · Vom Symptom zur Verdachtsdiagnose</div>
             <h1>Welche Ursachen kommen infrage?</h1>
-            <p>Als Internist, Endokrinologe und Diabetologe frage ich mich oft: Was könnte die Beschwerden noch erklären? Gerade wenn eine Diagnose naheliegt, hilft mir ein zweiter Blick.</p>
-            <p>Im Podcast <a href="https://denkfabrikmedizin.de/">Denkfabrik Medizin</a> stellen Dr. Ingo Krenz und Dr. Andreas Klinge mit <strong>TANTE PIAV</strong> neun Ursachengruppen vor. Daraus habe ich diese unabhängige Kartensammlung entwickelt.</p>
+            <p>Du beginnst mit einem <strong>Symptom</strong> wie Atemnot. Mit TANTE PIAV gehst du mögliche Ursachen durch, bevor du dich auf eine Verdachtsdiagnose festlegst.</p>
+            <p>Die neun Ursachengruppen kenne ich aus dem Podcast <a href="https://denkfabrikmedizin.de/">Denkfabrik Medizin</a> von Dr. Ingo Krenz und Dr. Andreas Klinge. Daraus habe ich diese unabhängige Kartensammlung entwickelt.</p>
             <div className="start-actions">
               <button type="button" className="start-action" onClick={() => onNavigate("symptoms")}>
                 <Search size={19} aria-hidden /> Symptome und Befunde
@@ -61,18 +61,29 @@ export function StartPage({ onNavigate, onExplore }: StartPageProps) {
             </button>
           </div>
         </section>
-        <p className="start-note">Wie verändert ein Befund die Wahrscheinlichkeit einer Diagnose?{" "}
-          <a href="https://likelihood.engert.me/" referrerPolicy="no-referrer">
-            Testgüte mit LikelihoodMD erkunden <ArrowUpRight size={19} aria-hidden />
-          </a>
-        </p>
-        <p className="mb-6 border-t border-clinical-line pt-4 text-sm leading-6">
-          Fehler entdeckt oder eine Idee zur Verbesserung?{" "}
-          <a href="https://github.com/bummsgeordy/Tante-Piav/issues/new" className="inline-flex items-center gap-1">
-            <MessageSquare size={15} aria-hidden /> Schreib mir auf GitHub.
-          </a>{" "}
-          Bitte ohne Patientendaten.
-        </p>
+        <section className="start-section path-section" aria-labelledby="path-title">
+          <h2 id="path-title">Zwei Werkzeuge, ein Diagnoseweg</h2>
+          <div className="diagnostic-path">
+            <div className="path-stop">
+              <Activity size={19} aria-hidden />
+              <div><strong>Symptom</strong>Atemnot</div>
+            </div>
+            <div className="path-step" data-tool="piav" aria-current="step">
+              <span>TANTE PIAV</span><small>Hier bist du</small>
+            </div>
+            <div className="path-stop">
+              <HeartPulse size={19} aria-hidden />
+              <div><strong>Verdachtsdiagnose</strong>Herzinsuffizienz?</div>
+            </div>
+            <a className="path-step" data-tool="likelihood" href="https://likelihood.engert.me/" referrerPolicy="no-referrer">
+              <span>LikelihoodMD <ArrowUpRight size={19} aria-hidden /></span>
+            </a>
+            <div className="path-stop">
+              <ClipboardCheck size={19} aria-hidden />
+              <div><strong>Diagnose oder Ausschluss</strong>Reichen die Befunde aus?</div>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
   );

@@ -33,7 +33,7 @@ async function documentFor(page: Route["page"], entry?: SymptomEntry) {
     <meta property="og:description" content={description} />
   </>);
   const markup = await render({ page, symptomId: entry?.id ?? null });
-  return { path, canonical, head, markup };
+  return { page, path, canonical, head, markup };
 }
 
 export const documents = await Promise.all([

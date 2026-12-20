@@ -1,16 +1,35 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { defineConfig, runnerImport, type Plugin } from "vite";
+import { defineConfig, runnerImport, type Plugin, type Rolldown } from "vite";
 import react from "@vitejs/plugin-react";
+import type { PageId } from "./src/types/navigation";
 
-async function buildPages(dir: string) {
+// Fetch the current view and its static imports alongside the shell, not all routes.
+function preloadView(bundle: Rolldown.OutputBundle, page: PageId, template: string) {
+  if (page === "home") return "";
+  const views = { symptoms: "SymptomsPage", app: "HomePage", podcast: "PodcastPage", about: "AboutPage" };
+  const view = Object.values(bundle).find(chunk => chunk.type === "chunk" &&
+    chunk.facadeModuleId?.endsWith(`/pages/${views[page]}.tsx`));
+  if (!view) throw new Error(`Seitenmodul fehlt: ${page}`);
+  const files = new Set<string>();
+  function collect(file: string) {
+    const chunk = bundle[file];
+    if (chunk?.type !== "chunk" || files.has(file) || template.includes(`"./${file}"`)) return;
+    files.add(file);
+    chunk.imports.forEach(collect);
+  }
+  collect(view.fileName);
+  return [...files].map(file => `<link rel="modulepreload" crossorigin href="./${file}" />`).join("");
+}
+
+async function buildPages(dir: string, bundle: Rolldown.OutputBundle) {
   const template = readFileSync(join(dir, "index.html"), "utf8");
   const { module: { documents, sitemapUrl } } = await runnerImport<typeof import("./src/prerender")>(
     "./src/prerender.tsx", { configFile: false }
   );
   const files = new Set<string>();
-  for (const { path, head, markup } of documents) {
+  for (const { page, path, head, markup } of documents) {
     const file = path + "index.html";
     if (files.has(file) || !/^(?:[a-z0-9-]+\/)*$/.test(path)) {
       throw new Error(`Ungültiger oder doppelter Seitenpfad: ${path}`);
@@ -18,7 +37,7 @@ async function buildPages(dir: string) {
     const base = "../".repeat(path.split("/").length - 1) || "./";
     const html = template
       .replace('<base href="/"', `<base href="${base}"`)
-      .replace("<title>TANTE PIAV</title>", () => head)
+      .replace("<title>TANTE PIAV</title>", () => head + preloadView(bundle, page, template))
       .replace('<div id="root"></div>', () => `<div id="root" data-path="${path}">${markup}</div>`);
     if (!html.includes(head) || !html.includes(markup) || !html.includes(`<base href="${base}"`)) {
       throw new Error(`HTML-Vorlage unvollständig: ${file}`);
@@ -48,7 +67,7 @@ function offlineRelease(): Plugin {
       const path = join(dir, "service-worker.js");
       const worker = readFileSync(path, "utf8");
       const files = [
-        ...await buildPages(dir), "manifest.webmanifest", "pwa-icon-192.png",
+        ...await buildPages(dir, bundle), "manifest.webmanifest", "pwa-icon-192.png",
         "pwa-icon-512.png", "tante-piav-header.png", "favicon.svg",
         "favicon.ico", "favicon-32.png", "likelihood.svg",
         ...Object.keys(bundle).filter(file => file.startsWith("assets/")).sort()

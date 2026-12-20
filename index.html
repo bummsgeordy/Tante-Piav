@@ -37,6 +37,21 @@
     </noscript>
   </head>
   <body>
+    <script>
+      // The static card can be visible before its lazy React view is ready.
+      (() => {
+        let pending;
+        function remember(event) {
+          pending = event.target.closest("main button[type=button]");
+          if (pending) event.stopPropagation();
+        }
+        document.addEventListener("click", remember, true);
+        document.addEventListener("piav:interactive", () => {
+          document.removeEventListener("click", remember, true);
+          if (pending?.isConnected) pending.click();
+        }, { once: true });
+      })();
+    </script>
     <noscript><p class="p-2 text-center text-sm">Die Karten sind über <a class="underline" href="./symptome/">Symptome und Befunde A–Z</a> erreichbar. Suche, Filter und interaktive Details benötigen JavaScript.</p></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

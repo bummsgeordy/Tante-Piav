@@ -27,6 +27,14 @@ const SymptomsPage = lazy(() =>
   import("./pages/SymptomsPage").then((module) => ({ default: module.SymptomsPage }))
 );
 
+// Mount inside Suspense: the surrounding shell can hydrate before the page.
+function PageReady() {
+  useEffect(() => {
+    document.dispatchEvent(new Event("piav:interactive"));
+  }, []);
+  return null;
+}
+
 export default function App({ initialRoute }: { initialRoute: Route }) {
   const [route, setRoute] = useState(initialRoute);
   const { page, symptomId: selectedSymptomId } = route;
@@ -189,6 +197,7 @@ export default function App({ initialRoute }: { initialRoute: Route }) {
               query={query}
             />
           )}
+          <PageReady />
         </Suspense>
       </div>
       {selectedCause ? (

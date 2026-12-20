@@ -24,6 +24,11 @@ describe("Themenwechsel zu LikelihoodMD", () => {
     ]);
     expect(hashes("steroid-nebenniereninsuffizienz")).toEqual(["#frage=steroid-recovery"]);
     expect(hashes("appendizitis")).toEqual(["#untersuchung=appendizitis"]);
+    expect(hashes("schilddruesenfunktionsstoerungen")).toEqual([
+      "#untersuchung=hypothyreose", "#untersuchung=hyperthyreose", "#erkrankung=schilddrusenfunktionsstorung"
+    ]);
+    expect(hashes("diabetischer-fussinfekt")).toEqual(["#untersuchung=diabetischer-fuss"]);
+    expect(likelihoodLinks("diabetischer-fussinfekt")[0].label).toContain("Osteomyelitis");
     expect(hashes("avp-defizienz-zentraler-diabetes-insipidus")).toEqual([]);
     expect(hashes("unbekannt")).toEqual([]);
   });

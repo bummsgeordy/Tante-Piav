@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { documents, sitemapUrl } from "./prerender";
+import { documents, legacyRedirects, sitemapUrl } from "./prerender";
 import { symptomEntries } from "./data/symptoms";
 import { legacyPage, pagePath, pages, parseRoute, siteOrigin } from "./utils/routes";
 
@@ -22,11 +22,31 @@ describe("Statische Seiten und Navigation", () => {
       titles.add(title!);
       expect(markup.match(/<h1[ >]/g), path).toHaveLength(1);
       expect(markup).not.toContain("Ansicht wird geladen");
-      for (const [, target] of markup.matchAll(/<a [^>]*href="\.\/([^"]*)"/g)) {
-        expect(byPath.has(target), `${path} → ${target}`).toBe(true);
-      }
     }
     expect(titles.size).toBe(documents.length);
+  });
+
+  it("löst interne Links direkt von jeder Unterseite ohne HTML-Basispfad auf", () => {
+    for (const { canonical, markup } of documents) {
+      for (const [, href] of markup.matchAll(/<a [^>]*href="([^"]*)"/g)) {
+        const target = new URL(href, canonical);
+        if (target.origin !== siteOrigin) continue;
+        expect(href, canonical).toBe(target.pathname);
+        expect(byPath.has(target.pathname.slice(1)), `${canonical} → ${href}`).toBe(true);
+      }
+    }
+  });
+
+  it("leitet alte verschachtelte Pfade direkt um und überschreibt keine Seiten", () => {
+    expect(legacyRedirects.get("symptome/symptome/dyspnoe/")).toBe("symptome/dyspnoe/");
+    expect(legacyRedirects.get("podcast/symptome/muedigkeit/")).toBe("symptome/muedigkeit/");
+    expect(legacyRedirects.get("symptome/oedeme/schema/")).toBe("schema/");
+    expect(legacyRedirects.get("ueber/ueber/")).toBe("ueber/");
+    expect(legacyRedirects.get("schema/symptome/")).toBe("symptome/");
+    for (const [from, to] of legacyRedirects) {
+      expect(byPath.has(from)).toBe(false);
+      expect(byPath.has(to)).toBe(true);
+    }
   });
 
   it("verlinkt jede sichtbare Karte und rendert Inhalte vor dem ersten Skriptaufruf", () => {
@@ -35,7 +55,7 @@ describe("Statische Seiten und Navigation", () => {
       const path = pagePath("symptoms", entry.id);
       expect(parseRoute(path)).toEqual({ page: "symptoms", symptomId: entry.id });
       expect(parseRoute(path + "index.html")).toEqual(parseRoute(path));
-      expect(overview).toContain(`href="./${path}"`);
+      expect(overview).toContain(`href="/${path}"`);
       const { markup } = byPath.get(path)!;
       expect(markup).toContain(`id="symptom-${entry.id}-content"`);
       expect(markup).toContain("Quellenabgleich:");
@@ -47,7 +67,7 @@ describe("Statische Seiten und Navigation", () => {
   it("erhält die vier Praxisbeispiele und die bisherigen Lesezeichen", () => {
     const home = byPath.get("")!.markup;
     for (const slug of ["dyspnoe", "muedigkeit", "brustschmerz", "oedeme"]) {
-      expect(home).toContain(`href="./symptome/${slug}/"`);
+      expect(home).toContain(`href="/symptome/${slug}/"`);
     }
     for (const page of pages) {
       expect(legacyPage("#" + page)).toBe(page);

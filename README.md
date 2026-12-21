@@ -136,6 +136,11 @@ aufgeklappten Karte teilt, öffnet beim Empfänger direkt die Einzelansicht. Die
 das ausgewählte Symptom beim Ansichtswechsel. Freitext und Filter werden nicht in die URL geschrieben.
 Alte Lesezeichen wie `#app`, `#symptoms`, `#podcast` und `#about` bleiben mit JavaScript nutzbar.
 
+Interne Links beginnen am Stamm der Website und funktionieren auch ohne `<base>` und JavaScript.
+Für die früher von Bing gemeldeten verschachtelten Pfade (z. B. `/symptome/symptome/dyspnoe/`)
+erzeugt der Build statische HTML-Sofortweiterleitungen auf die jeweilige Originalseite.
+Diese Weiterleitungen gehören weder zur Sitemap noch zum Offline-Paket.
+
 - `src/utils/routes.ts`: stabile Pfade, Titel, Beschreibungen und kanonische Domain. Veröffentlichte IDs und Kurzpfade beibehalten, auch wenn sich der Kartentitel ändert.
 - `src/prerender.tsx`: rendert dieselben React-Ansichten wie im Browser. Karten benötigen Quellen und ein dokumentiertes Abgleichdatum. Das ist keine ärztliche Freigabe.
 - `vite.config.ts`: schreibt die Seiten, `sitemap.xml` und `robots.txt` und nimmt die HTML-Dateien in die Offline-Version auf. Kein Serverprozess auf GitHub Pages erforderlich.

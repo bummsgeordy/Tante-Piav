@@ -10,9 +10,6 @@ import "./diagnostic-start.css";
 import "./styles/index.css";
 import "./diagnostic-brand.css";
 
-// Resolve once before pushState can change how a relative base is interpreted.
-const base = document.querySelector("base")!;
-base.href = document.baseURI;
 const root = document.getElementById("root")!;
 const initialRoute = readRoute();
 const app = (

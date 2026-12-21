@@ -9,7 +9,7 @@ export function registerServiceWorker() {
   }
 
   window.addEventListener("load", async () => {
-    const serviceWorkerUrl = new URL("service-worker.js", document.baseURI);
+    const serviceWorkerUrl = import.meta.env.BASE_URL + "service-worker.js";
     const installed = matchMedia("(display-mode: standalone)").matches ||
       (navigator as Navigator & { standalone?: boolean }).standalone;
     if (installed && navigator.storage?.persist) {

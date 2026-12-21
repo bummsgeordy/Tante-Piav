@@ -70,7 +70,7 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
       {topics.length > 0 && (
         <section className="mt-5 border-y border-clinical-line py-3" aria-label="Passende Themen in LikelihoodMD">
           <h3 className="flex items-center gap-2 font-semibold text-clinical-ink">
-            <img src="./likelihood.svg" alt="" width="22" height="22" />
+            <img src={import.meta.env.BASE_URL + "likelihood.svg"} alt="" width="22" height="22" />
             Verdacht prüfen mit LikelihoodMD
           </h3>
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">

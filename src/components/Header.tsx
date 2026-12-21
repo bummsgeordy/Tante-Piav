@@ -93,7 +93,7 @@ export function Header({ currentPage, symptomId, onNavigate }: HeaderProps) {
       <nav aria-label="Hauptnavigation">
         <SiteLink page="home" className="site-home" aria-label="TANTE PIAV" title="Zur Startseite"
           onNavigate={() => go("home")}>
-          <img alt="" src="./favicon.svg" width="38" height="38" />
+          <img alt="" src={import.meta.env.BASE_URL + "favicon.svg"} width="38" height="38" />
           <span><small>Klinisch denken</small>TANTE PIAV</span>
         </SiteLink>
         <button type="button" className="site-menu" aria-controls="sitePanel" aria-expanded={open}
@@ -116,7 +116,7 @@ export function Header({ currentPage, symptomId, onNavigate }: HeaderProps) {
           </div>
           <a className="site-partner" href="https://likelihood.engert.me/" title="Verdachtsdiagnose prüfen: Was ändert ein Befund?"
             referrerPolicy="no-referrer" onClick={() => setOpen(false)}>
-            <img src="./likelihood.svg" alt="" width="20" height="20" /> LikelihoodMD <ArrowUpRight size={18} aria-hidden="true" />
+            <img src={import.meta.env.BASE_URL + "likelihood.svg"} alt="" width="20" height="20" /> LikelihoodMD <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         </div>
       </nav>

@@ -66,14 +66,14 @@ export function StartPage({ onNavigate, onExplore }: StartPageProps) {
               <div><strong>Symptom</strong>Atemnot</div>
             </div>
             <div className="path-step" data-tool="piav" aria-current="step">
-              <span><img src="./favicon.svg" alt="" width="20" height="20" />TANTE PIAV</span><small>Hier bist du</small>
+              <span><img src={import.meta.env.BASE_URL + "favicon.svg"} alt="" width="20" height="20" />TANTE PIAV</span><small>Hier bist du</small>
             </div>
             <div className="path-stop">
               <HeartPulse size={19} aria-hidden />
               <div><strong>Verdachtsdiagnose</strong>Herzinsuffizienz?</div>
             </div>
             <a className="path-step" data-tool="likelihood" href="https://likelihood.engert.me/" referrerPolicy="no-referrer">
-              <span><img src="./likelihood.svg" alt="" width="20" height="20" />LikelihoodMD <ArrowUpRight size={19} aria-hidden /></span>
+              <span><img src={import.meta.env.BASE_URL + "likelihood.svg"} alt="" width="20" height="20" />LikelihoodMD <ArrowUpRight size={19} aria-hidden /></span>
             </a>
             <div className="path-stop">
               <ClipboardCheck size={19} aria-hidden />

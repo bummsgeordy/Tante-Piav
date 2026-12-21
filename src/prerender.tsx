@@ -2,7 +2,7 @@ import { PassThrough } from "node:stream";
 import { renderToPipeableStream, renderToStaticMarkup } from "react-dom/server";
 import App from "./App";
 import { symptomEntries } from "./data/symptoms";
-import { pageMeta, pagePath, pages, siteOrigin, type Route } from "./utils/routes";
+import { examples, pageMeta, pagePath, pages, siteOrigin, type Route } from "./utils/routes";
 import type { SymptomEntry } from "./types/symptom";
 
 // Wait for the same lazy views that the browser uses, never publish a loading skeleton.
@@ -46,3 +46,18 @@ export const documents = await Promise.all([
   })
 ]);
 export const sitemapUrl = `${siteOrigin}/sitemap.xml`;
+
+// Some crawlers appended the old "./..." links to these pages instead of the HTML base.
+// Only serve known destinations; never shadow a published page or catch arbitrary 404s.
+const published = new Set(documents.map(doc => doc.path));
+const navigation = pages.map(page => pagePath(page));
+const examplePaths = examples.map(({ id }) => pagePath("symptoms", id));
+export const legacyRedirects = new Map<string, string>();
+for (const parent of [...navigation, ...examplePaths]) {
+  const links = parent === pagePath("symptoms") || parent === pagePath("podcast")
+    ? published : navigation;
+  for (const target of links) {
+    const from = parent + target;
+    if (published.has(parent) && !published.has(from)) legacyRedirects.set(from, target);
+  }
+}

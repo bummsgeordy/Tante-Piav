@@ -2,7 +2,6 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:type" content="website" />
@@ -15,15 +14,15 @@
     <meta property="og:image:alt" content="TANTE PIAV: Neun illustrierte Buchstaben stehen für die neun Ursachengruppen." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#087371" />
-    <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="icon" href="./favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="TANTE PIAV" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="./pwa-icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/pwa-icon-192.png" />
     <title>TANTE PIAV</title>
     <noscript>
       <style>
@@ -52,7 +51,7 @@
         }, { once: true });
       })();
     </script>
-    <noscript><p class="p-2 text-center text-sm">Die Karten sind über <a class="underline" href="./symptome/">Symptome und Befunde A–Z</a> erreichbar. Suche, Filter und interaktive Details benötigen JavaScript.</p></noscript>
+    <noscript><p class="p-2 text-center text-sm">Die Karten sind über <a class="underline" href="%BASE_URL%symptome/">Symptome und Befunde A–Z</a> erreichbar. Suche, Filter und interaktive Details benötigen JavaScript.</p></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

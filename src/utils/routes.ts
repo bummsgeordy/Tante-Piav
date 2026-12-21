@@ -33,6 +33,10 @@ export function pagePath(page: PageId, symptomId?: string | null) {
   return paths[page];
 }
 
+export function pageHref(page: PageId, symptomId?: string | null) {
+  return import.meta.env.BASE_URL + pagePath(page, symptomId);
+}
+
 export function parseRoute(path: string): Route | null {
   const clean = path.replace(/(^|\/)index\.html$/, "$1");
   const page = pages.find(id => paths[id] === clean);

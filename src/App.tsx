@@ -152,7 +152,7 @@ export default function App({ initialRoute }: { initialRoute: Route }) {
       <UpdateBanner />
       {(page === "home" || (page === "app" && !selectedSymptomId)) && (
         <div className={page === "home" ? "comic-strip" : "comic-strip compact"}>
-          <img src="./tante-piav-header.png" width={1773} height={406}
+          <img src={import.meta.env.BASE_URL + "tante-piav-header.png"} width={1773} height={406}
             alt="TANTE PIAV: Die neun Buchstaben stehen für neun Ursachengruppen." />
         </div>
       )}

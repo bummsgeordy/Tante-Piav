@@ -1,4 +1,4 @@
-import { legacyPage, pageMeta, pagePath, parseRoute, type Route } from "./routes";
+import { legacyPage, pageHref, pageMeta, parseRoute, type Route } from "./routes";
 
 export function readRoute(): Route {
   const legacy = legacyPage(location.hash);
@@ -7,7 +7,7 @@ export function readRoute(): Route {
     writeRoute(route, true);
     return route;
   }
-  const root = new URL(document.baseURI).pathname;
+  const root = import.meta.env.BASE_URL;
   const route = parseRoute(location.pathname.slice(root.length));
   if (!route) return { page: "home", symptomId: null };
   // Keep the App's filter for back/forward without publishing search terms in URLs.
@@ -18,7 +18,7 @@ export function readRoute(): Route {
 }
 
 export function writeRoute(route: Route, replace = false) {
-  const url = new URL(pagePath(route.page, route.symptomId), document.baseURI);
+  const url = new URL(pageHref(route.page, route.symptomId), location.origin);
   const state = route.page === "app" ? { symptomId: route.symptomId } : null;
   if (replace || url.pathname === location.pathname) history.replaceState(state, "", url);
   else history.pushState(state, "", url);

@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { categories, causeGroups } from "../data/categories";
 import { ChevronRight, Headphones } from "lucide-react";
 import { comparisons } from "../data/podcastComparisons";
@@ -6,7 +6,7 @@ import { causes } from "../data/causes";
 import { symptomById } from "../data/symptoms";
 import { symptomCauses } from "../utils/causeSelection";
 import { NoSearchResults } from "../components/NoSearchResults";
-import type { Cause, CauseFilters, CauseCategory, PiavCategory } from "../types/medical";
+import type { Cause, CauseFilters, CauseCategory } from "../types/medical";
 import type { SymptomEntry } from "../types/symptom";
 import {
   CollapsedAcronymRail,
@@ -17,6 +17,7 @@ import { GroupedCauseList } from "../components/GroupedCauseList";
 import { SearchBar } from "../components/SearchBar";
 import { SearchContextBar } from "../components/SearchContextBar";
 import { defaultFilters, filterCauses } from "../utils/filterCauses";
+import { getFrequencyLabel, getSpecialtyLabel, getUrgencyLabel } from "../utils/getCategoryLabel";
 import { getAlternatives, getSearchSuggestions } from "../utils/searchSuggestions";
 import { findCauses } from "../utils/searchCauses";
 
@@ -52,14 +53,16 @@ export function HomePage({
   );
   const [searchExpansion, setSearchExpansion] = useState<{key: string; ids: Set<CauseCategory>} | null>(null);
   const [headerHeight, setHeaderHeight] = useState(68);
-  const navigationTargetRef = useRef<PiavCategory | null>(null);
-  const navigationUnlockTimerRef = useRef<number | null>(null);
   const deferredQuery = useDeferredValue(query);
-  const activeFilterCount = getActiveFilterCount(filters);
+  const activeFilters = [
+    filters.specialty !== "all" && getSpecialtyLabel(filters.specialty),
+    filters.frequency !== "all" && getFrequencyLabel(filters.frequency),
+    filters.urgency !== "all" && getUrgencyLabel(filters.urgency)
+  ].filter(Boolean).join(" · ");
   const symptom = symptomId ? symptomById.get(symptomId) : undefined;
-  const hasActiveSearchContext = !!symptom || deferredQuery.trim().length > 0 || activeFilterCount > 0;
+  const hasActiveSearchContext = !!symptom || deferredQuery.trim().length > 0 || !!activeFilters;
   const scope = useMemo(() => symptom ? symptomCauses(symptom) : causes, [symptom]);
-  const filtered = useMemo(() => activeFilterCount ? filterCauses(scope, filters) : scope, [activeFilterCount, scope, filters]);
+  const filtered = useMemo(() => activeFilters ? filterCauses(scope, filters) : scope, [activeFilters, scope, filters]);
   const search = useMemo(() => findCauses(filtered, deferredQuery), [filtered, deferredQuery]);
   const visibleCauses = useMemo(() => {
     return deferredQuery.trim() || symptom ? search.results : sortByClinicalPriority(search.results);
@@ -72,6 +75,7 @@ export function HomePage({
     return deferredQuery.trim() && !symptom ? groups.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id)) : groups;
   }, [visibleCauses, hasActiveSearchContext, deferredQuery, symptom]);
   const available = useMemo(() => new Set(resultGroups.map(group => group.id)), [resultGroups]);
+  const showRail = available.size > 1;
 
   const currentCategory = available.has(activeCategory) ? activeCategory : resultGroups[0]?.id;
   const causesByCategory = useMemo(() => {
@@ -95,16 +99,27 @@ export function HomePage({
     else setExpandedCategoryIds(ids);
   };
 
+  // Only an incoming search jumps on mount. Typing in this page keeps the field in place.
+  const [jump, setJump] = useState<{ id: string; instant?: boolean } | null>(() => {
+    if (targetCategory) return { id: `section-${targetCategory}`, instant: true };
+    return query.trim() ? { id: "causes", instant: true } : null;
+  });
   useEffect(() => {
-    if (!targetCategory) return;
+    if (!jump || query !== deferredQuery) return;
     const frame = requestAnimationFrame(() => {
-      const section = document.getElementById(`section-${targetCategory}`);
-      section?.scrollIntoView({ block: "start" });
-      section?.querySelector("button")?.focus({ preventScroll: true });
+      const target = document.getElementById(jump.id);
+      if (!target) return;
+      const focus = jump.id.startsWith("section-") ? target.querySelector("button") : target;
+      focus?.focus({ preventScroll: true });
+      const longJump = Math.abs(target.getBoundingClientRect().top) > window.innerHeight * 2;
+      // When all results fit, show the complete controls instead of a clipped filter row.
+      const shortList = jump.id === "causes" && target.offsetHeight + getHeaderHeight() < window.innerHeight;
+      const anchor = shortList ? document.getElementById("app-start") : target;
+      anchor?.scrollIntoView({ block: "start", behavior: jump.instant || longJump ? "instant" : "auto" });
+      setJump(null);
     });
     return () => cancelAnimationFrame(frame);
-  }, [targetCategory]);
-
+  }, [jump, deferredQuery, query]);
   useEffect(() => {
     const updateHeaderHeight = (event: Event) => {
       const measured = (event as CustomEvent<number>).detail ?? getHeaderHeight();
@@ -119,106 +134,53 @@ export function HomePage({
   }, []);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (navigationTargetRef.current) {
-          setActiveCategory(navigationTargetRef.current);
-          return;
+    const sections = resultGroups.map(group => document.getElementById(`section-${group.id}`))
+      .filter((node): node is HTMLElement => node !== null);
+    if (!sections.length) return;
+    let observer: IntersectionObserver;
+    function observe() {
+      observer?.disconnect();
+      // A section becomes current when its heading reaches the unobscured reading area.
+      // Keep all intersecting sections: an observer callback contains only changes.
+      const offset = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 12;
+      const bottom = Math.max(0, document.documentElement.clientHeight - offset);
+      const visible = new Set<Element>();
+      observer = new IntersectionObserver((entries, current) => {
+        if (observer !== current) return;
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
         }
-
-        const isAtDocumentEnd =
-          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-        if (isAtDocumentEnd && resultGroups.length) {
-          setActiveCategory(resultGroups[resultGroups.length - 1].id);
-          return;
-        }
-
-        const visibleEntries = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        const category = visibleEntries[0]?.target.getAttribute("data-category-id");
-        if (category) {
-          setActiveCategory(category as CauseCategory);
-        }
-      },
-      {
-        root: null,
-        rootMargin: `-${headerHeight + 72}px 0px -45% 0px`,
-        threshold: [0, 0.08, 0.2, 0.45]
-      }
-    );
-
-    resultGroups.forEach((category) => {
-      const section = document.getElementById(`section-${category.id}`);
-      if (section) {
-        observer.observe(section);
-      }
-    });
-
-    return () => observer.disconnect();
-  }, [headerHeight, resultGroups]);
+        const active = sections.filter(section => visible.has(section)).at(-1);
+        setActiveCategory((active?.dataset.categoryId as CauseCategory | undefined) ?? resultGroups[0].id);
+      }, { rootMargin: `0px 0px -${bottom}px 0px` });
+      sections.forEach(section => observer.observe(section));
+    }
+    observe();
+    window.addEventListener("resize", observe);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", observe);
+    };
+  }, [headerHeight, resultGroups, hasActiveSearchContext]);
 
   useEffect(() => {
-    let observer: IntersectionObserver | null = null;
-
-    const observeSentinel = () => {
-      observer?.disconnect();
-      const sentinel = document.getElementById("acronym-nav-collapse-sentinel");
-      if (!sentinel) {
-        return;
-      }
-
-      observer = new IntersectionObserver(
-        ([entry]) => {
-          setIsAcronymCollapsed(!entry.isIntersecting);
-        },
-        {
-          root: null,
-          rootMargin: `-${headerHeight + 8}px 0px 100000px 0px`,
-          threshold: 0
-        }
-      );
-      observer.observe(sentinel);
-    };
-
-    observeSentinel();
-    return () => {
-      observer?.disconnect();
-    };
+    // Observe the whole in-flow area. A one-pixel sentinel can be skipped on a jump.
+    const sentinel = document.getElementById("app-start");
+    if (!sentinel) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsAcronymCollapsed(entry.boundingClientRect.bottom < headerHeight + 8);
+    }, { rootMargin: `-${headerHeight + 8}px 0px 0px 0px` });
+    observer.observe(sentinel);
+    return () => observer.disconnect();
   }, [headerHeight]);
 
-  const scrollToCategory = (category: PiavCategory) => {
-    navigationTargetRef.current = category;
-    setActiveCategory(category);
+  const scrollToCategory = (category: CauseCategory) => {
     setOpenIds(new Set([...openIds, category]));
-    window.setTimeout(() => {
-      document
-        .getElementById(`section-${category}`)
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 0);
-    if (navigationUnlockTimerRef.current) {
-      window.clearTimeout(navigationUnlockTimerRef.current);
-    }
-    navigationUnlockTimerRef.current = window.setTimeout(() => {
-      setActiveCategory(category);
-      navigationTargetRef.current = null;
-      navigationUnlockTimerRef.current = null;
-    }, 700);
+    setJump({ id: `section-${category}` });
   };
-
-  useEffect(
-    () => () => {
-      if (navigationUnlockTimerRef.current) {
-        window.clearTimeout(navigationUnlockTimerRef.current);
-      }
-    },
-    []
-  );
-
-  const toggleCategory = (category: string) => {
+  const toggleCategory = (id: CauseCategory) => {
     const next = new Set(openIds);
-    const id = category as CauseCategory;
     if (!next.delete(id)) next.add(id);
     setOpenIds(next);
   };
@@ -231,36 +193,26 @@ export function HomePage({
     setOpenIds(new Set());
   };
 
-  const focusResults = () => {
-    window.setTimeout(() => {
-      const results = document.getElementById("causes");
-      results?.scrollIntoView({ behavior: "smooth", block: "start" });
-      results?.focus({ preventScroll: true });
-    }, 0);
-  };
-
   const clearSearchAndFilters = () => {
     onClearSymptom();
     onQueryChange("");
     onFiltersChange(defaultFilters);
-    window.setTimeout(() => {
-      document.getElementById("app-start")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 0);
+    setJump({ id: "app-start" });
   };
 
   const selectSuggestion = (suggestion: string) => {
     setSearchExpansion(null);
     onQueryChange(suggestion);
-    focusResults();
+    setJump({ id: "causes" });
   };
-
   return (
     <main>
       <section
         className="overflow-hidden border-b border-clinical-line bg-clinical-surface"
         id="app-start"
+        tabIndex={-1}
       >
-        <div className={`mx-auto grid max-w-7xl gap-3 px-3 py-3 sm:px-5 lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.8fr)] lg:items-start lg:pr-6 ${symptom ? "lg:pl-28" : "lg:pl-6"}`}>
+        <div className="mx-auto grid max-w-7xl gap-3 px-3 py-3 sm:px-5 lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.8fr)] lg:items-start lg:px-6">
           <div className="grid gap-3 lg:relative">
             {symptom ? <h1 className="sr-only">{symptom.title}: Ursachen nach TANTE PIAV</h1> : <div>
               <h1 className="text-xl font-bold text-clinical-ink">Das TANTE-PIAV-Schema</h1>
@@ -278,17 +230,17 @@ export function HomePage({
               suggestions={query === deferredQuery ? suggestions : []}
               label={symptom ? "In der Auswahl suchen" : "Suche"}
             />
-            {!symptom && resultGroups.length > 0 && <CollapsibleAcronymNav
+            {!hasActiveSearchContext && <CollapsibleAcronymNav
               activeCategory={currentCategory}
               available={available}
-              categories={categories}
+              categories={causeGroups}
               onSelect={scrollToCategory}
             />}
           </div>
 
           <div className="requires-js grid min-w-0 gap-5">
             <FilterPanel filters={filters} onFiltersChange={onFiltersChange} />
-            {!symptom && resultGroups.length > 0 && <section className="hidden px-1 lg:block">
+            {!hasActiveSearchContext && <section className="hidden px-1 lg:block">
               <h2 className="flex items-center gap-2 pb-2 text-base font-semibold text-clinical-ink">
                 <Headphones size={18} aria-hidden className="text-clinical-accent" />
                 Fälle aus dem Podcast vergleichen
@@ -308,39 +260,41 @@ export function HomePage({
             </section>}
           </div>
         </div>
-        <div aria-hidden="true" className="h-px" id="acronym-nav-collapse-sentinel" />
       </section>
 
       <section
-        aria-live="polite"
-        className="requires-js mx-auto grid max-w-7xl grid-cols-1 gap-3 px-3 py-3 sm:px-5 lg:grid-cols-[4.5rem_minmax(0,1fr)] lg:gap-4 lg:px-6"
+        className={`requires-js mx-auto grid max-w-7xl grid-cols-1 gap-3 px-3 py-3 sm:px-5 lg:gap-4 lg:px-6 ${showRail ? "lg:grid-cols-[4.5rem_minmax(0,1fr)]" : ""}`}
         id="causes"
+        data-scoped={hasActiveSearchContext}
         tabIndex={-1}
       >
-        <div className="relative hidden lg:block">
+        {showRail && <div className="relative hidden lg:block">
           <CollapsedAcronymRail
             activeCategory={currentCategory}
             available={available}
-            categories={categories}
-            isVisible={available.size > 0 && (!!symptom || isAcronymCollapsed)}
+            categories={causeGroups}
+            scoped={hasActiveSearchContext}
+            isVisible={hasActiveSearchContext || isAcronymCollapsed}
             onSelect={scrollToCategory}
             variant="desktop"
           />
-        </div>
+        </div>}
 
         <div className="min-w-0 flex-1">
-          <CollapsedAcronymRail
+          {showRail && <CollapsedAcronymRail
             activeCategory={currentCategory}
             available={available}
-            categories={categories}
-            isVisible={available.size > 0 && isAcronymCollapsed}
+            categories={causeGroups}
+            scoped={hasActiveSearchContext}
+            isVisible={hasActiveSearchContext || isAcronymCollapsed}
             onSelect={scrollToCategory}
             variant="mobile"
-          />
+          />}
 
           <SearchContextBar
+            hasRail={showRail}
             symptom={symptom?.title}
-            activeFilterCount={activeFilterCount}
+            activeFilters={activeFilters}
             onClear={clearSearchAndFilters}
             query={query}
             resultCount={visibleCauses.length}
@@ -349,8 +303,8 @@ export function HomePage({
 
           {!visibleCauses.length && query === deferredQuery && (
             <NoSearchResults query={query} alternatives={alternatives} onSelect={selectSuggestion}
-              filtered={!!symptom || activeFilterCount > 0}
-              action={activeFilterCount ? {
+              filtered={!!symptom || !!activeFilters}
+              action={activeFilters ? {
                 label: "Filter zurücksetzen",
                 onClick: () => onFiltersChange(defaultFilters)
               } : symptom && findCauses(causes, deferredQuery).results.length ? {
@@ -359,7 +313,6 @@ export function HomePage({
               } : undefined} />
           )}
           <GroupedCauseList
-            compact={!!symptom}
             hasContext={hasActiveSearchContext}
             categories={resultGroups}
             labels={search.labels}
@@ -395,14 +348,6 @@ function sortByClinicalPriority(items: Cause[]) {
       return a.index - b.index;
     })
     .map((item) => item.cause);
-}
-
-function getActiveFilterCount(filters: CauseFilters) {
-  return [
-    filters.specialty !== "all",
-    filters.frequency !== "all",
-    filters.urgency !== "all"
-  ].filter(Boolean).length;
 }
 
 function getHeaderHeight() {

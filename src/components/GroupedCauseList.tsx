@@ -1,12 +1,11 @@
 import { ChevronDown, ChevronRight } from "lucide-react";
-import type { Cause } from "../types/medical";
+import type { Cause, CauseCategory } from "../types/medical";
 import type { CauseGroup } from "../data/categories";
 import type { SymptomEntry } from "../types/symptom";
 import type { MatchLabel } from "../utils/searchIndex";
 import { CauseCard } from "./CauseCard";
 
 interface GroupedCauseListProps {
-  compact: boolean;
   hasContext: boolean;
   categories: CauseGroup[];
   emergencies: boolean;
@@ -17,11 +16,10 @@ interface GroupedCauseListProps {
   onExpandAll: () => void;
   onSelectCause: (cause: Cause) => void;
   onSelectSymptom?: (entry: SymptomEntry) => void;
-  onToggleCategory: (categoryId: string) => void;
+  onToggleCategory: (categoryId: CauseCategory) => void;
 }
 
 export function GroupedCauseList({
-  compact,
   hasContext,
   categories,
   emergencies,
@@ -68,11 +66,11 @@ export function GroupedCauseList({
             id={`section-${category.id}`}
             key={category.id}
           >
-            <header className={`flex min-w-0 gap-2 sm:flex-row sm:items-start sm:justify-between ${compact ? "items-center" : "flex-col"}`}>
+            <h2 className="flex min-w-0">
               <button
-                aria-controls={contentId}
+                aria-controls={isExpanded ? contentId : undefined}
                 aria-expanded={isExpanded}
-                className="group flex min-w-0 flex-1 items-start gap-2 text-left"
+                className="group flex min-h-11 min-w-0 flex-1 items-start gap-2 text-left"
                 onClick={() => onToggleCategory(category.id)}
                 type="button"
               >
@@ -87,19 +85,15 @@ export function GroupedCauseList({
                   <span className="block break-words text-lg font-bold leading-6 text-clinical-ink">
                     {category.title}
                   </span>
-                  {!compact && <span className="block break-words text-sm leading-5 text-clinical-muted">
+                  {!hasContext && <span className="block break-words text-sm leading-5 text-clinical-muted">
                     {category.description}
                   </span>}
                 </span>
+                <span className="ml-auto shrink-0 rounded-full bg-clinical-surface px-2.5 py-1 text-xs font-bold text-clinical-muted">
+                  {categoryCauses.length}<span className="max-sm:sr-only"> Treffer</span>
+                </span>
               </button>
-              <button
-                className="shrink-0 rounded-full bg-clinical-surface px-2.5 py-1 text-xs font-bold text-clinical-muted hover:bg-teal-50 hover:text-clinical-accent"
-                onClick={() => onToggleCategory(category.id)}
-                type="button"
-              >
-                {categoryCauses.length} Treffer
-              </button>
-            </header>
+            </h2>
 
             {isExpanded ? (
               <div

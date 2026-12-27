@@ -78,6 +78,8 @@ export const categories: Category[] = [
 export interface CauseGroup {
   id: CauseCategory;
   title: string;
+  acronym?: Category["acronym"];
+  subtitle: string;
   description: string;
 }
 
@@ -87,6 +89,7 @@ export const causeGroups: CauseGroup[] = [
   {
     id: "zusatz",
     title: "Weitere Perspektiven",
+    subtitle: "Ergänzende Ursachen außerhalb des Akronyms",
     description: "Neurologische, funktionelle und andere Ursachen ohne eindeutige Zuordnung zum Akronym."
   }
 ];

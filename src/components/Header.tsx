@@ -91,7 +91,7 @@ export function Header({ currentPage, symptomId, onNavigate }: HeaderProps) {
   return (
     <header className="site-header ready z-[45]" data-tool="piav" ref={headerRef}>
       <nav aria-label="Hauptnavigation">
-        <SiteLink page="home" className="site-home" aria-label="TANTE PIAV" title="Zur Startseite"
+        <SiteLink page="home" className="site-home" title="Zur Startseite"
           onNavigate={() => go("home")}>
           <img alt="" src={import.meta.env.BASE_URL + "favicon.svg"} width="38" height="38" />
           <span><small>Klinisch denken</small>TANTE PIAV</span>

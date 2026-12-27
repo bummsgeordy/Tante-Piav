@@ -66,8 +66,17 @@ main, article, button, a {
   outline-offset: 2px;
 }
 
-#causes, #symptom-results, [id^="symptom-"], .podcast-anchor {
+/* Programmatic reading targets are not controls. Keep the ring on interactive elements. */
+main :is(h1, #app-start, #causes, #symptom-results, article)[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+#causes, #app-start, #symptom-results, [id^="symptom-"], .podcast-anchor {
   scroll-margin-top: calc(var(--app-header-height) + 0.75rem);
+}
+
+#causes[data-scoped="true"] {
+  scroll-margin-top: var(--app-header-height);
 }
 
 .podcast-summary {
@@ -101,7 +110,6 @@ details[open] > .podcast-summary > svg {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
   }
 }

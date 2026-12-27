@@ -3,6 +3,8 @@ let isReloading = false;
 
 const announceUpdate = () => window.dispatchEvent(new Event("tante-piav-update-available"));
 
+export const isUpdateAvailable = () => Boolean(activeRegistration?.waiting && navigator.serviceWorker.controller);
+
 export function registerServiceWorker() {
   if (!("serviceWorker" in navigator) || !import.meta.env.PROD) {
     return;
@@ -20,9 +22,7 @@ export function registerServiceWorker() {
       const registration = await navigator.serviceWorker.register(serviceWorkerUrl, { updateViaCache: "none" });
       activeRegistration = registration;
 
-      if (registration.waiting && navigator.serviceWorker.controller) {
-        announceUpdate();
-      }
+      if (isUpdateAvailable()) announceUpdate();
 
       function watchInstall() {
         const worker = registration.installing;
@@ -51,10 +51,16 @@ export function registerServiceWorker() {
       controlled = true;
       return;
     }
-    if (!isReloading) {
+    // controllerchange may fire before the worker has finished migrating offline storage.
+    const worker = navigator.serviceWorker.controller;
+    if (!worker) return;
+    const reload = () => {
+      if (worker.state !== "activated" || isReloading || navigator.serviceWorker.controller !== worker) return;
       isReloading = true;
       window.location.reload();
-    }
+    };
+    if (worker.state === "activating") worker.addEventListener("statechange", reload, { once: true });
+    else reload();
   });
 }
 

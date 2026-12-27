@@ -6,8 +6,67 @@ import { symptomCauses } from "./causeSelection";
 import { causes } from "../data/causes";
 import { symptomEntries } from "../data/symptoms";
 import { normalizeSearchTerm } from "./normalizeSearchTerm";
-import { searchCauses } from "./searchCauses";
-import { searchSymptoms } from "./searchSymptoms";
+import { findCauses, searchCauses } from "./searchCauses";
+import { exactSymptom, searchSymptoms } from "./searchSymptoms";
+import { startDestination, startSuggestions } from "./startSearch";
+
+describe("Direkteinstieg von der Startseite", () => {
+  it.each([
+    ["Atemnot", "dyspnoe-luftnot"], ["Muedigkeit", "muedigkeit-leistungsknick"],
+    ["Wasser in den Beinen", "gewichtszunahme-oedeme"], ["Beinschwäche", "muskelschwaeche"],
+    ["Fieber", "fieber-akut"], ["Fieber ohne Fokus", "fieber-akut"],
+    ["Akuter Durchfall", "diarrhoe-akut"], ["Chronische Diarrhö", "chronische-diarrhoe"]
+  ])("öffnet bei %s die richtige Karte", (term, symptomId) => {
+    expect(startDestination(term)).toEqual({ page: "symptoms", symptomId });
+    expect(searchSymptoms(symptomEntries, term)[0]?.id).toBe(symptomId);
+  });
+
+  it.each(["Durchfall", "Diarrhoe", "Schwäche", "B-Symptomatik", "Bewusstlosigkeit", "Schnarchen", "Schüttelfrost"])(
+    "zeigt für %s eine Auswahl statt einer vermeintlich eindeutigen Karte", term => {
+      expect(exactSymptom(symptomEntries, term)).toBeUndefined();
+      const target = startDestination(term);
+      expect(target.symptomId).toBeNull();
+      const options = target.page === "app" ? searchCauses(causes, term) : searchSymptoms(symptomEntries, term);
+      expect(options.length).toBeGreaterThan(1);
+    }
+  );
+
+  it("unterscheidet typische Hinweise von Treffern nur im Warnhinweis", () => {
+    const { results, labels } = findCauses(causes, "Schüttelfrost");
+    const warning = results.findIndex(entry => entry.id === "cholangiokarzinom");
+    expect(warning).toBeGreaterThan(0);
+    expect(labels.get(results[warning])).toBe("Warnzeichen");
+    expect(results.slice(0, warning).map(entry => entry.id)).toEqual(expect.arrayContaining([
+      "pyelonephritis-harnwegsinfekt", "atemwegsinfekt-pneumonie", "sepsis"
+    ]));
+  });
+
+  it.each([
+    ["Herzinfarkt", "akutes-koronarsyndrom"], ["VHF", "vorhofflimmern"], ["GBS", "guillain-barre"],
+    ["CVST", "zerebrale-venenthrombose"], ["Rußregen", "netzhautabloesung"], ["ME/CFS", "me-cfs"]
+  ])("öffnet die passende Ursachenauswahl für %s", (term, id) => {
+    expect(startDestination(term)).toEqual({ page: "app", symptomId: null });
+    expect(searchCauses(causes, term)[0]?.id).toBe(id);
+  });
+
+  it("liefert für die gemeinsame Vorschlagsliste eindeutige und erreichbare Ziele", () => {
+    expect(startSuggestions(" ")).toEqual([]);
+    expect(startSuggestions("xyzunbekannt")).toEqual([]);
+    for (const card of symptomEntries) expect(startDestination(card.title).symptomId).toBe(card.id);
+    for (const query of ["mü", "hype", "Oed", "herz", "AKI", "VHF", "brust", "hno", "Hypo", "post", "Hb", "Schwäche"]) {
+      const items = startSuggestions(query);
+      expect(items.length, query).toBeGreaterThan(0);
+      expect(items.length).toBeLessThanOrEqual(4);
+      expect(new Set(items.map(item => normalizeSearchTerm(item.term))).size).toBe(items.length);
+      for (const { term } of items) {
+        const target = startDestination(term);
+        const matches = target.page === "app" ? searchCauses(causes, term) : searchSymptoms(symptomEntries, term);
+        expect(matches.length, term).toBeGreaterThan(0);
+        if (target.symptomId) expect(matches.map(card => card.id)).toContain(target.symptomId);
+      }
+    }
+  });
+});
 
 describe("deutsche Suche", () => {
   it.each([
@@ -166,6 +225,8 @@ describe("deutsche Suche", () => {
     const ids = filterCauses(causes, { ...defaultFilters, urgency: "notfall" }).map(c => c.id);
     expect(ids).not.toContain("gallensteine-cholezystitis");
     expect(ids).not.toContain("choledocholithiasis");
+    expect(ids).toContain("gastrointestinale-blutung");
+    expect(causes.find(c => c.id === "gastrointestinale-blutung")?.emergencyWhen).toMatch(/Teerstuhl/);
     expect(causes.find(c => c.id === "diabetes-mellitus-entgleisung")?.urgency).toBe("zeitnah");
   });
 });

@@ -4,11 +4,12 @@ import type { Cause } from "../types/medical";
 export const additionalCauseSeeds: Partial<Cause>[] = [
   {
     id: "essenzielle-hypertonie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["Diagnosesicherung und sekundäre Ursachen"],
     practicalNotes: [
-      "Eine akute Organschädigung kennzeichnet den hypertensiven Notfall, nicht allein die Höhe des Messwerts. Bei Hinweisen auf sekundäre Ursachen die Einordnung als essenziell überprüfen."
+      "Der Messwert allein definiert keinen hypertensiven Notfall. Bei Hinweisen auf sekundäre Ursachen die Einordnung als essenziell überprüfen."
     ],
+    emergencyWhen: "Blutdruckanstieg mit Verdacht auf akute Organschädigung, etwa bei neuem neurologischem Ausfall, akuter Atemnot oder Brustschmerz.",
     title: "Essenzielle arterielle Hypertonie",
     category: "vaskulaer-kardiovaskulaer",
     frequency: "haeufig",
@@ -30,7 +31,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
       {
         title: "Nationale VersorgungsLeitlinie Hypertonie",
         url: "https://www.leitlinien.de/themen/hypertonie",
-        type: "leitlinie",
+        type: "leitlinie", accessedAt: "2026-12-27",
         usage: "open-reference"
       },
       {
@@ -43,7 +44,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "primaerer-hyperaldosteronismus",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["Aldosteron, Renin und Kalium"],
     practicalNotes: [
       "Auch bei normalem Kalium möglich. Die Endocrine Society schlägt 2025 ein Screening bei Hypertonie vor; Durchführbarkeit und Einfluss der Medikation berücksichtigen."
@@ -66,11 +67,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     sources: [
       evidence.aldosterone,
       statPearls("NBK499983", "Hyperaldosteronism", "2025-06-24"),
-      {
-        title: "NCBI Bookshelf: Secondary Hypertension",
-        url: "https://www.ncbi.nlm.nih.gov/books/NBK544305/",
-        type: "review"
-      }
+      statPearls("NBK544305", "Secondary Hypertension", "2026-09-14", "2026-12-27")
     ]
   },
   {
@@ -97,7 +94,8 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "chronische-niereninsuffizienz",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
+    emergencyWhen: "Lungenödem, schwere Hyperkaliämie, schwere Azidose oder urämische Komplikationen wie Enzephalopathie.",
     evidenceNotes: ["Chronizität, eGFR und Albuminurie"],
     title: "Chronische Nierenkrankheit / CKD",
     category: "endokrin-metabolisch",
@@ -116,17 +114,14 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     hasMajorRedFlags: true,
     sources: [
       evidence.ckd,
+      evidence.aki,
       statPearls("NBK535404", "Chronic Kidney Disease", "2024-07-31"),
       {
         title: "National Kidney Foundation: Kriterien für CKD",
         url: "https://www.kidney.org/what-criteria-ckd",
-        type: "sonstiges"
+        type: "sonstiges", accessedAt: "2026-12-27"
       },
-      {
-        title: "NICE NG203: Chronic kidney disease",
-        url: "https://www.nice.org.uk/guidance/ng203",
-        type: "leitlinie"
-      }
+      evidence.ckdNice
     ]
   },
   {
@@ -167,7 +162,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "hyperthyreose",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     emergencyWhen: "Verdacht auf thyreotoxische Krise mit Fieber, ausgeprägter Tachykardie und Bewusstseinsstörung.",
     title: "Hyperthyreose / Thyreotoxikose",
     category: "endokrin-metabolisch",
@@ -179,16 +174,17 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     examples: ["Morbus Basedow", "funktionelle Autonomie", "Thyreoiditis", "exogene Schilddrüsenhormone"],
     typicalClues: ["Gewichtsverlust", "Tachykardie", "Tremor", "Schwitzen", "innere Unruhe"],
     redFlags: ["thyreotoxische Krise", "Vorhofflimmern", "Herzinsuffizienz", "Fieber/Vigilanzminderung"],
+    relatedCauses: ["autoimmunthyreoiditis-basedow", "thyreoiditis-de-quervain"],
     relatedSymptoms: ["gewichtsabnahme", "palpitationen-tachykardie", "dyspnoe-luftnot"],
     symptomEntryIds: ["gewichtsabnahme", "palpitationen-tachykardie", "dyspnoe-luftnot"],
     searchBoostTerms: ["TSH supprimiert", "Basedow", "T3", "T4", "Thyreotoxikose"],
     tags: ["Hyperthyreose", "Basedow", "Gewichtsverlust", "Tachykardie", "Vorhofflimmern"],
     hasMajorRedFlags: true,
-    sources: [statPearls("NBK537053", "Hyperthyroidism", "2023-03-19"), statPearls("NBK448195", "Graves Disease", "2023-06-20")]
+    sources: [evidence.thyroidStorm, statPearls("NBK537053", "Hyperthyroidism", "2023-03-19"), statPearls("NBK448195", "Graves Disease", "2023-06-20")]
   },
   {
     id: "cushing-syndrom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["Glukokortikoide und klinische Zeichen"],
     title: "Cushing-Syndrom / Glukokortikoidexzess",
     category: "endokrin-metabolisch",
@@ -196,7 +192,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     urgency: "zeitnah",
     specialties: ["endokrinologie", "diabetologie", "kardiologie", "innere-medizin"],
     shortDescription:
-      "Seltene, aber wichtige Ursache von zentraler Gewichtszunahme, Hypertonie, Diabetes, Muskelschwäche, Hämatomneigung und Osteoporose; exogene Steroide sind häufigste Ursache.",
+      "Seltene, aber wichtige Ursache von zentraler Gewichtszunahme, Hypertonie, Diabetes, Muskelschwäche, Hämatomneigung und Osteoporose; häufigster Auslöser ist eine längerfristige, hoch dosierte Glukokortikoidtherapie.",
     examples: ["iatrogen durch Glukokortikoide", "ACTH-abhängig", "adrenal"],
     typicalClues: ["zentrale Adipositas", "Striae rubrae", "proximale Muskelschwäche", "Hypertonie", "Diabetes", "Osteoporose"],
     redFlags: ["schwere Hypokaliämie", "Infektanfälligkeit", "psychische Dekompensation", "Frakturen"],
@@ -207,11 +203,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     hasMajorRedFlags: true,
     sources: [
       statPearls("NBK551526", "Hypercortisolism (Cushing Syndrome)", "2025-11-28"),
-      {
-        title: "NIDDK: Cushing's Syndrome",
-        url: "https://www.niddk.nih.gov/health-information/endocrine-diseases/cushings-syndrome",
-        type: "manual"
-      }
+      evidence.cushingNiddk
     ]
   },
   {
@@ -238,7 +230,8 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "nebenniereninsuffizienz",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
+    practicalNotes: ["Bei Verdacht auf eine Nebennierenkrise die Notfallbehandlung nicht bis zur Cortisolbestimmung aufschieben."],
     emergencyWhen: "Verdacht auf Nebennierenkrise, besonders bei Erbrechen, Hypotonie, Schock oder Bewusstseinsstörung.",
     title: "Nebenniereninsuffizienz / Nebennierenkrise",
     category: "endokrin-metabolisch",
@@ -255,7 +248,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Addison", "Cortisol niedrig", "ACTH", "Nebennierenkrise", "Hyponatriämie"],
     tags: ["Nebenniereninsuffizienz", "Addison", "Hyponatriämie", "Gewichtsverlust", "Hypotonie"],
     hasMajorRedFlags: true,
-    sources: [statPearls("NBK499968", "Adrenal Crisis", "2025-02-15"), statPearls("NBK441832", "Adrenal Insufficiency", "2023-08-17")]
+    sources: [evidence.adrenalCrisis, statPearls("NBK499968", "Adrenal Crisis", "2025-02-15"), statPearls("NBK441832", "Adrenal Insufficiency", "2023-08-17")]
   },
   {
     id: "vasovagale-synkope",
@@ -282,13 +275,14 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     sources: [
       evidence.syncope,
       statPearls("NBK470277", "Vasovagal Episode", "2023-07-17"),
-      { title: "AAFP: Syncope Evaluation", url: "https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html", type: "review" },
-      { title: "MSD Manual Professional: Syncope", url: "https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/syncope", type: "manual" }
+      evidence.syncopeAafp,
+      evidence.syncopeManual
     ]
   },
   {
     id: "orthostatische-hypotonie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
+    emergencyWhen: "Anhaltende Kreislaufinstabilität, Hinweise auf eine akute relevante Blutung oder neue neurologische Ausfälle.",
     evidenceNotes: ["Lagewechsel und Volumenmangel"],
     title: "Orthostatische Hypotonie",
     category: "vaskulaer-kardiovaskulaer",
@@ -308,13 +302,13 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     sources: [
       evidence.syncope,
       statPearls("NBK448192", "Orthostatic Hypotension", "2025-01-17"),
-      { title: "AAFP: Syncope Evaluation", url: "https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html", type: "review" },
-      { title: "AAFP: Dizziness Evaluation", url: "https://www.aafp.org/pubs/afp/issues/2023/0500/dizziness.html", type: "review" }
+      evidence.syncopeAafp,
+      evidence.dizzyAafp
     ]
   },
   {
     id: "tachyarrhythmie-bradyarrhythmie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     emergencyWhen: "Synkope, Kreislaufinstabilität, Thoraxschmerz, akute Luftnot oder anhaltende ventrikuläre Tachykardie.",
     relatedCauses: ["supraventrikulaere-tachykardie", "ventrikulaere-tachykardie", "vorhofflattern", "vorhofflimmern"],
     title: "Tachy- oder Bradyarrhythmie",
@@ -332,11 +326,13 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Rhythmusstörungen", "Tachyarrhythmie", "Bradyarrhythmie", "Herzrhythmusstörung"],
     tags: ["Arrhythmie", "Synkope", "Palpitationen", "EKG"],
     hasMajorRedFlags: true,
-    sources: [statPearls("NBK441972", "Supraventricular Tachycardia", "2025-02-18"), statPearls("NBK532954", "Ventricular Tachycardia", "2026-03-23")]
+    sources: [evidence.unstableRhythm, statPearls("NBK441972", "Supraventricular Tachycardia", "2025-02-18"), statPearls("NBK532954", "Ventricular Tachycardia", "2026-03-23")]
   },
   {
     id: "aortenstenose-strukturelle-herzerkrankung",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
+    emergencyWhen: "Verdacht auf kardiale Synkope, akuter Brustschmerz, schwere Ruhedyspnoe oder Kreislaufinstabilität.",
+    practicalNotes: ["Bei systolischem Herzgeräusch und Belastungssymptomen eine Klappenerkrankung echokardiografisch abklären. Eine Synkope bei Belastung ist besonders dringlich."],
     evidenceNotes: ["Belastungssynkope bei Aortenstenose"],
     title: "Aortenstenose / strukturelle Herzerkrankung",
     category: "vaskulaer-kardiovaskulaer",
@@ -353,31 +349,33 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Aortenstenose", "Herzgeräusch", "HOCM", "Kardiomyopathie"],
     tags: ["Aortenstenose", "Herzerkrankung", "Synkope", "Herzgeräusch"],
     hasMajorRedFlags: true,
-    sources: [evidence.syncope, statPearls("NBK557628", "Aortic Stenosis", "2023-04-16")]
+    sources: [evidence.valves, evidence.syncope, statPearls("NBK557628", "Aortic Stenosis", "2023-04-16", "2026-12-27")]
   },
   {
     id: "gastrointestinale-blutung",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     title: "Gastrointestinale Blutung",
     category: "vaskulaer-kardiovaskulaer",
     frequency: "relevant",
-    urgency: "notfall",
+    urgency: "zeitnah",
     specialties: ["gastroenterologie", "innere-medizin", "allgemeinmedizin"],
     shortDescription:
-      "Akute oder chronische GI-Blutung kann Anämie, Bauchschmerz, Synkope oder Kreislaufinstabilität verursachen.",
+      "Eine akute Magen-Darm-Blutung ist ein Notfall. Chronischer, nicht sichtbarer Blutverlust kann sich dagegen zunächst nur durch Eisenmangel oder Anämie zeigen.",
     examples: ["Ulkusblutung", "Divertikelblutung", "Tumorblutung"],
     typicalClues: ["Meläna", "Hämatochezie", "Hämatemesis", "Eisenmangel", "Antikoagulation"],
+    emergencyWhen: "Jeder Verdacht auf eine akute Blutung, etwa bei Bluterbrechen, Teerstuhl, akutem Blutabgang, Synkope oder Kreislaufinstabilität: sofort abklären.",
     redFlags: ["Schock", "Synkope", "rascher Hb-Abfall", "Bluterbrechen", "Teerstuhl"],
+    relatedCauses: ["eisenmangelanaemie"],
     relatedSymptoms: ["anaemie", "akuter-bauchschmerz", "synkope-kollaps"],
     symptomEntryIds: ["anaemie", "akuter-bauchschmerz", "synkope-kollaps"],
     searchBoostTerms: ["GI-Blutung", "Meläna", "Hämatochezie", "Hämatemesis", "okkulte Blutung"],
-    tags: ["Blutung", "Anämie", "Gastroenterologie", "Notfall"],
+    tags: ["Blutung", "Anämie", "Gastroenterologie", "Magen-Darm-Blutung"],
     hasMajorRedFlags: true,
-    sources: [statPearls("NBK470300", "Upper Gastrointestinal Bleeding", "2024-08-17"), statPearls("NBK459328", "Acute Abdomen", "2025-02-15")]
+    sources: [evidence.giBleed, statPearls("NBK470300", "Upper Gastrointestinal Bleeding", "2024-08-17"), statPearls("NBK459328", "Acute Abdomen", "2025-02-15")]
   },
   {
     id: "appendizitis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     title: "Appendizitis",
     category: "infektion",
     frequency: "haeufig",
@@ -388,16 +386,16 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     examples: ["unkomplizierte Appendizitis", "perforierte Appendizitis"],
     typicalClues: ["periumbilikaler Beginn", "Wanderung nach rechts unten", "Fieber", "Übelkeit"],
     redFlags: ["Peritonismus", "Sepsiszeichen", "freie Luft/Perforation", "Schwangerschaft"],
-    relatedSymptoms: ["akuter-bauchschmerz", "uebelkeit-erbrechen", "fieber-unklarer-genese"],
-    symptomEntryIds: ["akuter-bauchschmerz", "uebelkeit-erbrechen", "fieber-unklarer-genese"],
+    relatedSymptoms: ["Schmerz im rechten Unterbauch", "Übelkeit", "Akutes Fieber"],
+    symptomEntryIds: ["akuter-bauchschmerz", "uebelkeit-erbrechen", "fieber-akut"],
     searchBoostTerms: ["Blinddarm", "McBurney", "rechtsseitiger Unterbauchschmerz"],
     tags: ["Appendizitis", "Bauchschmerz", "Fieber", "Chirurgie"],
     hasMajorRedFlags: true,
-    sources: [statPearls("NBK493193", "Appendicitis", "2024-02-12"), statPearls("NBK459328", "Acute Abdomen", "2025-02-15")]
+    sources: [evidence.appendicitis, statPearls("NBK493193", "Appendicitis", "2024-02-12", "2026-12-27"), statPearls("NBK459328", "Acute Abdomen", "2025-02-15")]
   },
   {
     id: "gallensteine-cholezystitis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     relatedCauses: ["akute-cholezystitis", "choledocholithiasis", "akute-cholangitis", "pankreatitis"],
     title: "Gallensteine / biliäre Kolik",
     category: "zusatz",
@@ -414,11 +412,11 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Gallenblase", "Biliäre Kolik"],
     tags: ["Cholelithiasis", "Gallensteine", "Kolik"],
     hasMajorRedFlags: true,
-    sources: [statPearls("NBK459370", "Gallstones (Cholelithiasis)", "2026-06-19"), statPearls("NBK459171", "Acute Cholecystitis", "2025-07-06")]
+    sources: [evidence.biliaryColic, statPearls("NBK459370", "Gallstones (Cholelithiasis)", "2026-06-19"), statPearls("NBK459171", "Acute Cholecystitis", "2025-07-06")]
   },
   {
     id: "pankreatitis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     relatedCauses: ["choledocholithiasis", "gallensteine-cholezystitis", "alkohol"],
     title: "Akute Pankreatitis",
     category: "zusatz",
@@ -428,6 +426,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     shortDescription:
       "Entzündung des Pankreas, häufig biliär oder alkoholassoziiert, mit Oberbauchschmerz und Übelkeit/Erbrechen.",
     examples: ["biliäre Pankreatitis", "alkoholassoziierte Pankreatitis", "medikamentös"],
+    practicalNotes: ["Eine erhöhte Lipase allein beweist keine akute Pankreatitis. Klinik und gegebenenfalls Bildgebung einbeziehen."],
     typicalClues: ["gürtelförmiger Oberbauchschmerz", "Erbrechen", "Lipase erhöht", "Alkohol/Gallensteine"],
     redFlags: ["Schock", "Hypoxie", "Organversagen", "Fieber/Sepsis", "starke Schmerzen"],
     relatedSymptoms: ["akuter-bauchschmerz", "uebelkeit-erbrechen"],
@@ -435,7 +434,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Lipase", "Pankreas", "Oberbauch", "Gürtelschmerz"],
     tags: ["Pankreatitis", "Lipase", "Bauchschmerz", "Alkohol", "Gallensteine"],
     hasMajorRedFlags: true,
-    sources: [statPearls("NBK482468", "Acute Pancreatitis", "2025-08-02")]
+    sources: [evidence.pancreatitis, statPearls("NBK482468", "Acute Pancreatitis", "2025-08-02")]
   },
   {
     id: "ileus",
@@ -481,7 +480,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
       evidence.renalAnemia,
       statPearls("NBK560876", "Iron Deficiency and Microcytic Hypochromic Anemia", "2026-02-21"),
       { title: "NEJM: Iron-Deficiency Anemia", url: "https://www.nejm.org/doi/full/10.1056/NEJMra1401038", type: "review" },
-      { title: "MSD Manual Professional: Iron Deficiency Anemia", url: "https://www.msdmanuals.com/professional/hematology-and-oncology/anemias-caused-by-deficient-erythropoiesis/iron-deficiency-anemia", type: "manual" }
+      { title: "MSD Manual Professional: Iron Deficiency Anemia", url: "https://www.msdmanuals.com/professional/hematology-and-oncology/anemias-caused-by-deficient-erythropoiesis/iron-deficiency-anemia", type: "manual", accessedAt: "2026-12-27" }
     ]
   },
   {
@@ -508,7 +507,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
       evidence.b12,
       statPearls("NBK441923", "Vitamin B12 Deficiency", "2024-09-10"),
       statPearls("NBK535377", "Folic Acid Deficiency", "2025-06-25"),
-      { title: "MSD Manual Professional: Evaluation of Anemia", url: "https://www.msdmanuals.com/professional/hematology-and-oncology/approach-to-the-patient-with-anemia/evaluation-of-anemia", type: "manual" }
+      evidence.anemiaClinical
     ]
   },
   {
@@ -536,13 +535,13 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     sources: [
       evidence.renalAnemia,
       statPearls("NBK539871", "Anemia of Chronic Kidney Disease", "2024-07-23"),
-      { title: "AAFP: Anemia in Older Adults", url: "https://www.aafp.org/pubs/afp/issues/2018/1001/p437.html", type: "review" },
-      { title: "KDIGO Guidelines", url: "https://kdigo.org/guidelines/", type: "leitlinie" }
+      evidence.anemiaAafp
     ]
   },
   {
     id: "haemolyse",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
+    emergencyWhen: "Rascher Hämoglobinabfall mit Kreislaufinstabilität oder Verdacht auf eine thrombotische Mikroangiopathie.",
     relatedCauses: ["autoimmunhaemolyse", "paroxysmale-naechtliche-haemoglobinurie", "thrombotische-mikroangiopathie"],
     title: "Hämolyse",
     category: "zusatz",
@@ -550,16 +549,17 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     urgency: "zeitnah",
     specialties: ["innere-medizin", "onkologie", "rheumatologie"],
     shortDescription:
-      "Beschleunigter Erythrozytenabbau mit Anämie, Ikterus, erhöhtem LDH/indirektem Bilirubin und Retikulozytose.",
+      "Beschleunigter Erythrozytenabbau. Eine Anämie entsteht, wenn das Knochenmark den Verlust nicht mehr ausgleicht.",
+    practicalNotes: ["Retikulozyten sind meist erhöht. Bei eingeschränkter Blutbildung, etwa durch Nierenerkrankung oder Infekt, kann der Anstieg ausbleiben."],
     examples: ["autoimmune Hämolyse", "mechanische Hämolyse", "medikamentös", "angeborene Hämoglobinopathie"],
-    typicalClues: ["Ikterus", "dunkler Urin", "LDH erhöht", "Haptoglobin niedrig", "Retikulozyten hoch"],
-    redFlags: ["rascher Hb-Abfall", "Hämoglobinurie", "Nierenversagen", "Thrombopenie/Schistocyten"],
+    typicalClues: ["Ikterus", "Dunkler Urin", "LDH und indirektes Bilirubin erhöht", "Haptoglobin niedrig"],
+    redFlags: ["Rascher Hb-Abfall", "Hämoglobinurie", "Akute Nierenschädigung", "Thrombozytopenie mit Fragmentozyten"],
     relatedSymptoms: ["anaemie", "muedigkeit-leistungsknick"],
     symptomEntryIds: ["anaemie", "muedigkeit-leistungsknick"],
     searchBoostTerms: ["Hämolyse", "LDH", "Haptoglobin", "Coombs", "Schistozyten"],
     tags: ["Hämolyse", "Anämie", "Autoimmun", "Ikterus"],
     hasMajorRedFlags: true,
-    sources: [evidence.hemolysis]
+    sources: [evidence.hemolysis, evidence.tma]
   },
   {
     id: "raas-mra-hyperkaliaemie",
@@ -584,7 +584,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "pseudohyperkaliaemie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     emergencyWhen: "Starke oder rasche Kaliumerhöhung bis zur Klärung wie potenziell echte Hyperkaliämie beurteilen.",
     title: "Pseudohyperkaliämie",
     category: "endokrin-metabolisch",
@@ -603,7 +603,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Hämolyse Probe", "Präanalytik", "falsch erhöhtes Kalium"],
     tags: ["Pseudohyperkaliämie", "Kalium", "Präanalytik"],
     hasMajorRedFlags: true,
-    sources: [evidence.potassium, evidence.hypokalemia]
+    sources: [evidence.plateletPotassium, evidence.potassium, evidence.hypokalemia]
   },
   {
     id: "rhabdomyolyse",

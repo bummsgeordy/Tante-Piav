@@ -1,6 +1,7 @@
 import { PodcastLinks } from "../components/PodcastLinks";
 import { memo, useDeferredValue, useEffect, useMemo, useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { Sources } from "../components/Sources";
 import { SiteLink } from "../components/SiteLink";
 import { pageMeta } from "../utils/routes";
 import { setPageMeta } from "../utils/navigation";
@@ -13,9 +14,8 @@ import type { Cause, CauseCategory } from "../types/medical";
 import type { SymptomEntry, SymptomKind } from "../types/symptom";
 import { getCategoryLabel } from "../utils/getCategoryLabel";
 import { getAlternatives, getSearchSuggestions } from "../utils/searchSuggestions";
-import { normalizeSearchTerm } from "../utils/normalizeSearchTerm";
 import { findCauses } from "../utils/searchCauses";
-import { findSymptoms } from "../utils/searchSymptoms";
+import { exactSymptom, findSymptoms } from "../utils/searchSymptoms";
 
 interface SymptomsPageProps {
   query: string;
@@ -102,40 +102,29 @@ function SymptomOverview({
     return map;
   }, [visibleSymptoms]);
 
-  const focusResults = () => {
-    window.setTimeout(() => {
-      const results = document.getElementById("symptom-results");
-      results?.focus({ preventScroll: true });
-      results?.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    }, 0);
-  };
+  const [focusTarget, setFocusTarget] = useState<{ id: string }>();
+  useEffect(() => {
+    if (!focusTarget || query !== deferredQuery) return;
+    const target = document.getElementById(focusTarget.id) ?? document.getElementById("symptom-results");
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "start" });
+  }, [deferredQuery, query, focusTarget]);
 
   const changeQuery = (value: string) => {
+    setFocusTarget(undefined);
+    setExpandedSymptomIds(new Set());
     setSearchKinds(undefined);
     onActiveChange(null);
     onQueryChange(value);
   };
 
   const submitSearch = (value: string) => {
-    const term = normalizeSearchTerm(value);
-    const matches = term ? findSymptoms(symptomEntries, value).results : [];
-    const exact = matches.filter(entry =>
-      [entry.title, ...entry.synonyms].some(name => normalizeSearchTerm(name) === term)
-    );
-    const topics = matches.filter(entry => entry.tags.some(tag => normalizeSearchTerm(tag) === term));
-    const selection = exact.length === 1 ? exact[0]
-      : matches.length === 1 ? matches[0]
-      : !exact.length && topics.length === 1 ? topics[0] : null;
+    const selection = exactSymptom(symptomEntries, value);
     onQueryChange(value);
     onActiveChange(selection?.id ?? null);
-    if (selection) {
-      setSearchKinds({ query: value, kinds: new Set(matches.map(entry => entry.kind)) });
-      setExpandedSymptomIds(new Set([selection.id]));
-    } else setSearchKinds(undefined);
-    focusResults();
+    setSearchKinds(undefined);
+    setExpandedSymptomIds(new Set(selection ? [selection.id] : []));
+    setFocusTarget({ id: selection ? `symptom-${selection.id}` : "symptom-results" });
   };
 
   const orderedKinds = deferredQuery.trim() ? [...kindGroups].sort((a, b) =>
@@ -206,6 +195,7 @@ function SymptomOverview({
             </p>
           </div>
           <SearchBar
+            label="Symptome und Befunde durchsuchen"
             onQueryChange={changeQuery}
             onSuggestionSelect={submitSearch}
             onSubmit={() => submitSearch(query)}
@@ -277,9 +267,9 @@ function SymptomOverview({
             <section className="requires-js rounded-lg border border-clinical-line bg-white p-2.5 shadow-sm" key={group.kind}>
               <header className="flex items-start justify-between gap-2">
                 <button
-                  aria-controls={contentId}
+                  aria-controls={isExpanded ? contentId : undefined}
                   aria-expanded={isExpanded}
-                  className="group flex min-w-0 flex-1 items-center gap-2 text-left"
+                  className="group flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left"
                   onClick={() => toggleKind(group.kind)}
                   type="button"
                 >
@@ -294,13 +284,9 @@ function SymptomOverview({
                     <span className="block text-lg font-bold text-clinical-ink">{group.title}</span>
 
                   </span>
-                </button>
-                <button
-                  className="shrink-0 rounded-full bg-clinical-surface px-2.5 py-1 text-xs font-semibold text-clinical-muted hover:bg-teal-50 hover:text-clinical-accent"
-                  onClick={() => toggleKind(group.kind)}
-                  type="button"
-                >
-                  {entries.length} {entries.length === 1 ? "Eintrag" : "Einträge"}
+                  <span className="ml-auto shrink-0 rounded-full bg-clinical-surface px-2.5 py-1 text-xs font-semibold text-clinical-muted">
+                    {entries.length} {entries.length === 1 ? "Eintrag" : "Einträge"}
+                  </span>
                 </button>
               </header>
 
@@ -359,10 +345,11 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
         isActive ? "border-clinical-accent ring-2 ring-teal-100" : "border-clinical-line"
       }`}
       id={`symptom-${entry.id}`}
+      tabIndex={onToggle ? -1 : undefined}
     >
       {onToggle && <header className="flex items-start justify-between gap-2">
         <button
-          aria-controls={contentId}
+          aria-controls={isExpanded ? contentId : undefined}
           aria-expanded={isExpanded}
           className="group flex min-w-0 flex-1 items-start gap-2 text-left"
           onClick={() => onToggle(entry)}
@@ -383,17 +370,17 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
               {entry.title}
               {matchLabel && <span className="text-xs font-medium text-clinical-accent"> · {matchLabel}</span>}
             </span>
-            <span className="mt-1 line-clamp-2 block text-sm leading-5 text-clinical-muted">
+            {!isExpanded && <span className="mt-1 line-clamp-2 text-sm leading-5 text-clinical-muted">
               {entry.shortDescription}
-            </span>
+            </span>}
           </span>
         </button>
         <SiteLink page="symptoms" symptomId={entry.id}
-          className="shrink-0 rounded-full bg-clinical-surface px-2.5 py-1 text-xs font-semibold text-clinical-muted hover:bg-teal-50 hover:text-clinical-accent"
+          className="inline-flex min-h-10 shrink-0 items-center gap-1 px-1 text-sm font-semibold text-clinical-accentDark hover:underline"
           onNavigate={() => onSelectSymptom(entry)}
-          aria-label={`Fokus: ${entry.title}`}
+          aria-label={`Öffnen: ${entry.title}`}
         >
-          Fokus
+          Öffnen <ChevronRight size={16} aria-hidden />
         </SiteLink>
       </header>}
 
@@ -405,7 +392,7 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
               <h2 className="text-xs font-semibold uppercase tracking-wide text-red-800">
                 Warnzeichen (Red Flags)
               </h2>
-              <p className="mt-1 text-xs leading-5 text-red-900">
+              <p className="mt-1 text-sm leading-5 text-red-900">
                 {entry.redFlags.join(" · ")}
               </p>
             </aside>
@@ -413,7 +400,7 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
 
           <PodcastLinks kind="symptom" id={entry.id} />
 
-          <div className="mt-3 grid gap-2 lg:grid-cols-3">
+          <div className="mt-3 grid gap-2 lg:auto-cols-fr lg:grid-flow-col">
             <CauseColumn
               causeIds={entry.commonCauseIds}
               onSelectCategory={jumpToCategory}
@@ -434,7 +421,7 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
             />
           </div>
           {entry.mimicCauseIds?.length ? (
-            <CauseColumn causeIds={entry.mimicCauseIds} title="Abgrenzen: ähnliche Krankheitsbilder"
+            <CauseColumn causeIds={entry.mimicCauseIds} title="Davon abzugrenzen"
               onSelectCause={onSelectCause} onSelectCategory={onSelectCategory} />
           ) : null}
 
@@ -457,7 +444,7 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {entry.piavCategories.map((category) => (
                   <button
-                    className="rounded-full bg-teal-50 px-2.5 py-1 text-xs font-semibold text-clinical-accent hover:bg-teal-100"
+                    className="min-h-9 rounded-md bg-teal-50 px-2.5 py-1 text-sm font-semibold text-clinical-accentDark hover:bg-teal-100"
                     key={category}
                     onClick={() => jumpToCategory(category)}
                     type="button"
@@ -466,29 +453,9 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
                   </button>
                 ))}
               </div>
-              <h2 className="mt-3 text-sm font-semibold text-clinical-ink">Quellen und Datenstand</h2>
-              <p className="mt-1 text-xs text-clinical-muted">Version {entry.contentVersion}
-                {entry.lastSourceReview && ` · Quellenabgleich: ${entry.lastSourceReview}`} · {entry.reviewStatus === "clinician-reviewed" && entry.clinicalReview
-                  ? `Fachprüfung: ${entry.clinicalReview.reviewer} (${entry.clinicalReview.reviewedAt})` : "Fachprüfung ausstehend"}</p>
-              {entry.evidenceNotes?.length ? (
-                <p className="mt-1 text-xs text-clinical-muted">Prüfschwerpunkt: {entry.evidenceNotes.join(" · ")}</p>
-              ) : null}
-              <div className="mt-2 flex flex-wrap gap-2">
-                {entry.sources.map((source) => (
-                  <a
-                    className="inline-flex items-center gap-1 rounded-md border border-clinical-line px-2 py-1 text-xs font-medium text-clinical-accent hover:border-clinical-accent"
-                    href={source.url}
-                    key={`${source.title}-${source.url}`}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    {source.title}
-                    <ExternalLink aria-hidden="true" size={12} />
-                  </a>
-                ))}
-              </div>
             </section>
           </div>
+          <Sources entry={entry} />
         </div>
       ) : null}
     </article>
@@ -507,6 +474,7 @@ function CauseColumn({
   title: string;
 }) {
   const { items, note } = causeSelection(causeIds);
+  if (!causeIds.length) return null;
   return (
     <section className="rounded-md border border-clinical-line p-2.5">
       <h2 className="text-xs font-semibold uppercase tracking-wide text-clinical-muted">
@@ -516,16 +484,22 @@ function CauseColumn({
         {note && <p className="text-sm text-clinical-muted">{note}</p>}
         {items.map((cause) => {
           return (
-            <div className="rounded-md bg-clinical-surface p-2" key={cause.id}>
+            <div className="rounded-md bg-clinical-surface px-2 py-1" key={cause.id}>
               <button
-                className="block text-left text-sm font-semibold leading-5 text-clinical-ink hover:text-clinical-accent"
-                onClick={() => onSelectCause(cause)}
+                className="flex min-h-10 w-full items-center justify-between gap-1 text-left text-sm font-semibold leading-5 text-clinical-ink hover:text-clinical-accent"
+                onClick={event => {
+                  event.currentTarget.focus({ preventScroll: true });
+                  onSelectCause(cause);
+                }}
+                aria-haspopup="dialog"
                 type="button"
               >
                 {cause.title}
+                <ChevronRight size={16} className="shrink-0 text-clinical-accent" aria-hidden />
               </button>
               <button
-                className="mt-1 rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-clinical-accent hover:bg-teal-50"
+                className="min-h-8 text-left text-xs font-semibold text-clinical-accentDark hover:underline"
+                aria-label={`Zum Abschnitt ${getCategoryLabel(cause.category)} in der App`}
                 onClick={() => onSelectCategory(cause.category)}
                 type="button"
               >

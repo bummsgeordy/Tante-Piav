@@ -199,7 +199,11 @@ function EpisodeRow({ episode, onSelectCategory, onSelectSymptom, onSelectCause,
                 return cause && (
                   <li key={id} className="min-w-0 border-t border-clinical-line">
                     <button className={linkStyle + " w-full justify-between py-1"} type="button"
-                      onClick={() => onSelectCause(cause)}>
+                      aria-haspopup="dialog"
+                      onClick={event => {
+                        event.currentTarget.focus({ preventScroll: true });
+                        onSelectCause(cause);
+                      }}>
                       {cause.title}<ChevronRight size={14} className="shrink-0" aria-hidden />
                     </button>
                   </li>
@@ -211,8 +215,9 @@ function EpisodeRow({ episode, onSelectCategory, onSelectSymptom, onSelectCause,
       </div>
     </details>
     <a className="absolute right-0 top-2 inline-flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-md bg-teal-50 px-1 text-xs font-semibold text-clinical-accent hover:underline sm:flex-row sm:gap-1.5 sm:px-3 sm:text-sm"
-      href={episode.url} target="_blank" rel="noopener noreferrer" aria-label={`${name} anhören: ${episode.title} (neuer Tab)`}>
-      <Headphones size={16} aria-hidden /> Anhören <ExternalLink size={14} className="hidden sm:block" aria-hidden />
+      href={episode.url} target="_blank" rel="noopener noreferrer">
+      <Headphones size={16} aria-hidden /> Anhören<span className="sr-only">: {name}, {episode.title} (neuer Tab)</span>
+      <ExternalLink size={14} className="hidden sm:block" aria-hidden />
     </a>
     </article>
   );

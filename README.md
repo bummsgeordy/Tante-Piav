@@ -1,13 +1,15 @@
 # tante-piav
 
-Statische, schnelle und übersichtliche Web-App als medizinische Gedankenstütze für Differentialdiagnosen anhand des Akronyms **TANTE PIAV**.
+Statische Web-App als medizinische Gedankenstütze für Differenzialdiagnosen anhand des Akronyms **TANTE PIAV**.
 
 Die App richtet sich an Ärztinnen, Ärzte und medizinisch Lernende. Sie ist kein Lehrbuch, sondern eine klinisch nutzbare Denkhilfe: Ursachen werden entlang der ätiologischen Hauptstruktur sortiert, können lokal durchsucht und nach Fachgebiet, Häufigkeit und Dringlichkeit gefiltert werden. Zusätzlich gibt es eine eigene Seite für die symptom- und befundorientierte Einstiegsebene.
 
-Die [Startseite](https://piav.engert.me/) führt über vier Beispiele direkt zu den
-[Symptomen und Befunden](https://piav.engert.me/symptome/). Die [App](https://piav.engert.me/schema/)
-zeigt dieselben Ursachen nach TANTE PIAV. [Podcast](https://piav.engert.me/podcast/)
-und [Über](https://piav.engert.me/ueber/) ergänzen die Navigation.
+Die [Startseite](https://piav.engert.me/) bietet eine lokale Suche, vier Beispiele und direkte Wege zu
+[Symptomen und Befunden](https://piav.engert.me/symptome/) oder zum [Schema](https://piav.engert.me/schema/).
+Ein eindeutiger Symptomname wie „Luftnot“ öffnet die zugehörige Karte. Bei mehrdeutigen
+Begriffen bleibt die Auswahl beim Nutzer. Nach der Auswahl eines Symptoms führt **App** zu
+den passenden Ursachen nach TANTE PIAV. Freie Suchbegriffe stehen nicht in der URL.
+[Podcast](https://piav.engert.me/podcast/) und [Über](https://piav.engert.me/ueber/) ergänzen die Navigation.
 
 Unter **Klinisch denken** ergänzen sich zwei Werkzeuge: TANTE PIAV führt vom Symptom zur Verdachtsdiagnose. [LikelihoodMD](https://likelihood.engert.me/) zeigt, wie stark Befunde den Verdacht stützen oder entkräften. Ob das zur Diagnose oder zum Ausschluss reicht, ist klinisch zu beurteilen. Beim Projektwechsel werden keine Eingaben übertragen.
 
@@ -47,8 +49,10 @@ Podcast autorisiert oder klinisch freigegeben.
 ### Abgleich mit den medizinischen Karten
 
 Der ursprüngliche Podcastabgleich ergänzte 217 Ursachen und 47 Symptome bzw. Befunde.
-Mit dem [redaktionellen Abgleich vom 20.12.2026](docs/medizinische-pruefung.md) stehen
-insgesamt 365 Ursachen und 68 Symptome, Befunde und Syndrome zur Verfügung.
+Zum [redaktionellen Abgleich vom 20.12.2026](docs/medizinische-pruefung.md) lagen
+365 Ursachen und 68 Symptome, Befunde und Syndrome vor. Die
+[Projektprüfung vom 27.12.2026](docs/projektpruefung-2026-12-27.md) ergänzt 13
+Ursachenkarten. Der aktuelle Stand umfasst **378 Ursachen und 68 Symptom- und Befundkarten**.
 51 Folgen haben redaktionelle Kartenbezüge. Der Trailer und der tiermedizinische Fall
 in Folge 32 bleiben als Lernnotizen erhalten, ohne Zuordnung zu humanmedizinischen Karten.
 
@@ -103,7 +107,8 @@ Diese App ist eine Gedankenstütze.
 
 ## Installation
 
-Voraussetzung: Node.js `>=20.19.0`.
+Empfohlen: Node.js 24 LTS wie in GitHub Actions. Unterstützt sind Node.js
+`^22.13.0 || >=24.0.0`. Bei vorhandener Sperrdatei stellt `npm ci` den getesteten Stand wieder her.
 
 ```bash
 npm install
@@ -111,7 +116,10 @@ npm install
 
 ## Entwicklung
 
-Seitenkopf und Startlayout (`src/diagnostic-brand.css`, `src/diagnostic-start.css`) sowie Installationshilfe (`src/installGuide*`, `src/installHelp*`) in beiden Repositories (TANTE PIAV und [LikelihoodMD](https://github.com/bummsgeordy/LikelihoodMD/tree/main/src)) identisch halten. Lokale Kopien erlauben unabhängige Builds ohne externe Abhängigkeit zur Laufzeit.
+Seitenkopf (`src/diagnostic-brand.css`) und Installationshilfe (`src/installGuide*`,
+`src/installHelp*`) mit [LikelihoodMD](https://github.com/bummsgeordy/LikelihoodMD/tree/main/src)
+abgleichen. Die Startseiten teilen Gestaltungsprinzipien, nicht die Fachlogik:
+`src/diagnostic-start.css` enthält auch die PIAV-Suche. Die Projekte bleiben unabhängig ausführbar.
 
 ```bash
 npm run dev
@@ -162,7 +170,8 @@ npm run audit
 ```
 
 `npm run check` führt Linting, Tests, TypeScript-Prüfung und Produktionsbuild aus.
-GitHub Actions führt vor jeder Veröffentlichung zusätzlich den Sicherheits-Audit aus.
+GitHub Actions führt vor jeder Veröffentlichung zusätzlich `npm audit --audit-level=high` aus.
+Der lokale Produktionsbuild lässt sich mit `npm run preview` einschließlich Offline-Funktion prüfen.
 
 ## PWA und Offline-Nutzung
 
@@ -173,7 +182,10 @@ Auf dem iPhone **jede App über ihr eigenes Symbol einmal online vollständig la
 Suche, Karten und Episodenübersicht funktionieren offline. Externe Quellen und Podcast-Audio benötigen Internet. Die öffentlichen App-Dateien werden je Version zusätzlich in IndexedDB gesichert. Nach dem Löschen der Websitedaten die App erneut online laden. Die Offline-Funktion ersetzt keine fachliche
 Aktualitätsprüfung der medizinischen Inhalte. Liegt eine neue App-Version vor,
 erscheint ein Aktualisierungshinweis; der Service Worker verwaltet ausschließlich
-Cache-Einträge mit dem projektspezifischen Präfix `tante-piav-pwa-`.
+Cache-Einträge mit dem projektspezifischen Präfix `tante-piav-pwa-`. Beim Installieren
+gleicht er die Dateien mit den beim Build berechneten SHA-256-Prüfsummen ab. Ein
+unvollständiges Update oder eine HTML-Fehlerseite statt eines Skripts darf die
+funktionierende Offline-Version nicht ersetzen.
 
 ## Datenmodell
 
@@ -213,6 +225,7 @@ export type PiavCategory =
   | "angeboren"
   | "vaskulaer-kardiovaskulaer";
 
+export type CauseCategory = PiavCategory | "zusatz";
 export type Frequency = "haeufig" | "relevant" | "selten";
 export type Urgency = "ambulant" | "zeitnah" | "notfall";
 ```
@@ -233,7 +246,7 @@ Cause- und Symptom-Datensätze können folgende Prüfstatus tragen:
 - `clinical-review-pending`: klinische Fachprüfung steht aus
 - `clinician-reviewed`: nur nach dokumentierter Prüfung durch medizinisch qualifizierte Personen
 
-Für alle 433 Karten ist ein gezielter redaktioneller Abgleich dokumentiert. In der
+Für den früheren Stand von 433 Karten ist ein redaktioneller Abgleich dokumentiert. In der
 zweiten Runde wurden 224 Ursachen und 49 Symptom- und Befundkarten mit ausgewählten
 Abschnitten aus StatPearls und thematisch passenden Leitlinien bzw. Fachquellen
 abgeglichen. `evidenceNotes` nennt den jeweiligen Schwerpunkt. Das ist weder eine
@@ -271,15 +284,19 @@ Kartenbestand einschließlich aktiver Filter geprüft. Gibt es nur Ursachentreff
 führt ein Link von der Symptomseite in die App.
 
 Die Seite **Symptome** gruppiert Einträge nach Symptom, Labor, Vitalparameter,
-Syndrom und Befund. Eine einzeln geöffnete oder über „Fokus“ ausgewählte Karte
-wird markiert. **App** zeigt danach genau die Ursachen der drei Spalten
+Syndrom und Befund. Mit „Öffnen“ lässt sich eine Karte direkt aufrufen.
+**App** zeigt danach genau die Ursachen der drei Gruppen
 „häufig“, „wichtig / nicht verpassen“ und „seltener, aber wichtig“ in TANTE-PIAV-Reihenfolge.
 Kategorien in der Karte führen direkt zum jeweiligen Abschnitt. Abgrenzungen
 (`mimicCauseIds`) bleiben getrennt. „Alle Ursachen“ hebt die Auswahl auf.
 
 ## Quellen
 
-Quellen werden nur verlinkt. Es werden keine geschützten Inhalte aus Leitlinien, Handbüchern oder kommerziellen Quellen kopiert.
+In der Detailansicht zeigt „Quellen und Prüfstand“ die Fachlinks und, sofern dokumentiert, den Prüfschwerpunkt.
+Der Status der klinischen Prüfung bleibt auch bei geschlossener Quellenliste sichtbar.
+Jede sichtbare Karte benötigt mindestens zwei unterschiedliche, datierte Fachbelege.
+Zwei Sprungmarken desselben Dokuments zählen nicht als zwei Quellen. Dies ist eine
+redaktionelle Mindestanforderung, kein Beweis für Vollständigkeit oder Evidenzstärke.
 
 Quellen werden nach Möglichkeit krankheitsspezifisch und frei zugänglich gewählt.
 Links mit eingeschränkten Nachnutzungsrechten werden als `link-only` behandelt:

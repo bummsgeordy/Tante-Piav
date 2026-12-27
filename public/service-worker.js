@@ -2,7 +2,7 @@ const scope = self.registration.scope;
 const CACHE_PREFIX = "tante-piav-pwa-" + scope + ":";
 const CACHE_NAME = CACHE_PREFIX + "__RELEASE__";
 const files = ["__FILES__"];
-const assets = new Set(files.map(file => new URL(file, scope).href));
+const assets = new Map(files.map(([path, integrity]) => [new URL(path, scope).href, integrity]));
 
 // WebKit can lose Cache Storage entries while the worker is still active.
 // Keep only the public build files in IndexedDB, keyed by release and URL.
@@ -36,8 +36,9 @@ function asResponse(file) {
 }
 
 async function precacheApp() {
-  const files = await Promise.all(Array.from(assets, async url => {
-    const response = await fetch(url, { cache: "reload", credentials: "omit" });
+  const files = await Promise.all(Array.from(assets, async ([url, integrity]) => {
+    // A missing chunk can also be answered with HTTP 200 and the HTML fallback.
+    const response = await fetch(url, { cache: "reload", credentials: "omit", integrity });
     if (response.status !== 200 || response.redirected) throw new Error("Offline-Datei fehlt: " + url);
     // Fetch has already decoded the body.
     const headers = new Headers(response.headers);

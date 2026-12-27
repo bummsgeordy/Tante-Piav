@@ -87,11 +87,17 @@ function offlineRelease(): Plugin {
         "favicon.ico", "favicon-32.png", "likelihood.svg",
         ...Object.keys(bundle).filter(file => file.startsWith("assets/")).sort()
       ];
-      const hash = createHash("sha256").update(worker);
-      for (const file of files) hash.update(file).update(readFileSync(join(dir, file)));
+      const manifest = JSON.stringify(files.map(file => {
+        const digest = createHash("sha256").update(readFileSync(join(dir, file))).digest("base64");
+        return [file, `sha256-${digest}`];
+      }));
+      const hash = createHash("sha256").update(worker).update(manifest);
+      if (!worker.includes('["__FILES__"]') || !worker.includes("__RELEASE__")) {
+        throw new Error("Offline-Vorlage unvollständig.");
+      }
       writeFileSync(path, worker
         .replace("__RELEASE__", hash.digest("hex").slice(0, 16))
-        .replace('["__FILES__"]', JSON.stringify(files)));
+        .replace('["__FILES__"]', manifest));
     }
   };
 }

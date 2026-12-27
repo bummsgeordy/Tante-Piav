@@ -1,5 +1,6 @@
 import { PodcastLinks } from "./PodcastLinks";
-import { ArrowUpRight, CircleCheck, Clock3, ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Sources } from "./Sources";
 import { likelihoodLinks } from "../data/likelihoodLinks";
 import { causeById } from "../data/causes";
 import type { Cause } from "../types/medical";
@@ -28,45 +29,40 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
   const topics = likelihoodLinks(cause.id);
 
   return (
-    <section className="rounded-lg border border-clinical-line bg-white p-4 shadow-soft sm:p-5">
-      <div className="flex flex-col gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase text-clinical-accent">
-            Kurzüberblick · {getCategoryLabel(cause.category)}
-          </p>
-          <h2 className="mt-1 text-xl font-bold text-clinical-ink [hyphens:auto] [overflow-wrap:anywhere] sm:text-2xl">{cause.title}</h2>
-          <p className="mt-2 max-w-3xl leading-7 text-clinical-muted">
-            {cause.shortDescription}
-          </p>
-        </div>
-      </div>
+    <section>
+      <p className="text-xs font-semibold uppercase text-clinical-accent">{getCategoryLabel(cause.category)}</p>
+      <h2 className="mt-1 text-xl font-bold text-clinical-ink [hyphens:auto] sm:text-2xl">{cause.title}</h2>
+      <p className="mt-1 max-w-3xl leading-6">{cause.shortDescription}</p>
 
-      <dl className="mt-5 grid gap-3 rounded-lg bg-clinical-surface p-4 text-sm sm:grid-cols-3">
+      <section className="mt-3 rounded-md border border-red-100 bg-red-50 px-3 py-2 text-sm leading-6 text-red-900">
+        <h3 className="font-bold">{cause.urgency === "notfall" ? "Notfall · sofort abklären" : "Nicht verpassen"}</h3>
+        {cause.emergencyWhen && <p><strong>Notfallkonstellation:</strong> {cause.emergencyWhen}</p>}
+        <p>{cause.redFlags.join(" · ")}</p>
+      </section>
+      <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm leading-6 text-clinical-text">
         <div>
-          <dt className="font-semibold text-clinical-ink">Häufigkeit</dt>
-          <dd className="mt-1 text-clinical-muted">{getFrequencyLabel(cause.frequency)}</dd>
+          <dt className="inline font-semibold">Häufigkeit: </dt>
+          <dd className="inline">{getFrequencyLabel(cause.frequency)}</dd>
         </div>
         <div>
-          <dt className="font-semibold text-clinical-ink">Dringlichkeit</dt>
-          <dd className="mt-1 text-clinical-muted">{cause.emergencyWhen && "Ohne Warnzeichen: "}{getUrgencyLabel(cause.urgency)}</dd>
+          <dt className="inline font-semibold">Dringlichkeit{cause.emergencyWhen ? " ohne Warnzeichen" : ""}: </dt>
+          <dd className="inline">{getUrgencyLabel(cause.urgency)}</dd>
         </div>
         <div>
-          <dt className="font-semibold text-clinical-ink">Fachgebiete</dt>
-          <dd className="mt-1 text-clinical-muted">
-            {cause.specialties.map(getSpecialtyLabel).join(", ")}
-          </dd>
+          <dt className="inline font-semibold">Fachgebiete: </dt>
+          <dd className="inline">{cause.specialties.map(getSpecialtyLabel).join(", ")}</dd>
         </div>
       </dl>
-      {cause.emergencyWhen && (
-        <p className="mt-2 rounded-md border border-red-100 bg-red-50 p-3 text-sm text-red-900">
-          <strong>Notfallkonstellation:</strong> {cause.emergencyWhen}
-        </p>
-      )}
-      <p className="mt-2 text-xs leading-5 text-clinical-muted">
-        Häufigkeit und Dringlichkeit sind grobe, kontextabhängige Orientierungen und keine
-        patientenbezogene Risikoeinschätzung.
+      <p className="mt-1 text-xs leading-5 text-clinical-muted">
+        Kontextabhängige Orientierung, keine individuelle Risikoeinschätzung.
       </p>
-
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <DetailList title="Typische Hinweise" items={cause.typicalClues} />
+        <DetailList title="Beispiele" items={cause.examples} />
+      </div>
+      {cause.practicalNotes?.length ? (
+        <div className="mt-4"><DetailList title="Praktische Einordnung" items={cause.practicalNotes} /></div>
+      ) : null}
       {topics.length > 0 && (
         <section className="mt-5 border-y border-clinical-line py-3" aria-label="Passende Themen in LikelihoodMD">
           <h3 className="flex items-center gap-2 font-semibold text-clinical-ink">
@@ -93,29 +89,6 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
         </section>
       )}
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-2">
-        <DetailList title="Typische Beispiele" items={cause.examples} />
-        <DetailList title="Typische Hinweise" items={cause.typicalClues} />
-        <DetailList danger title="Nicht verpassen" items={cause.redFlags} />
-        {cause.practicalNotes?.length ? (
-          <DetailList title="Praktische Einordnung" items={cause.practicalNotes} />
-        ) : null}
-      </div>
-
-      {cause.tags.length > 0 && <section className="mt-6">
-        <h3 className="text-base font-semibold text-clinical-ink">Tags</h3>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {cause.tags.map((tag) => (
-            <span
-              className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-clinical-muted"
-              key={tag}
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      </section>}
-
       <PodcastLinks kind="cause" id={cause.id} />
 
       {linkedSymptoms.length > 0 ? (
@@ -126,7 +99,7 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
           <div className="mt-2 flex flex-wrap gap-2">
             {linkedSymptoms.map((entry) => (
               <SiteLink page="symptoms" symptomId={entry.id}
-                className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-clinical-accent"
+                  className="inline-flex min-h-9 items-center rounded-md bg-white px-2.5 py-1 text-sm font-semibold text-clinical-accentDark hover:underline"
                 key={entry.id}
                 onNavigate={() => onSelectSymptom(entry)}
               >
@@ -136,37 +109,6 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
           </div>
         </section>
       ) : null}
-
-      <section className="mt-6 rounded-lg border border-clinical-line bg-clinical-surface p-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h3 className="text-base font-semibold text-clinical-ink">Quellen und Datenstand</h3>
-            <p className="mt-1 text-xs leading-5 text-clinical-muted">
-              Version {cause.contentVersion}. Keine individuelle Empfehlung.
-            </p>
-            {cause.evidenceNotes?.length ? (
-              <p className="text-xs leading-5 text-clinical-muted">
-                Prüfschwerpunkt: {cause.evidenceNotes.join(" · ")}
-              </p>
-            ) : null}
-          </div>
-          <ReviewStatus cause={cause} />
-        </div>
-        <div className="mt-2 grid gap-2">
-          {cause.sources.map((source) => (
-            <a
-              className="inline-flex items-center gap-2 rounded-md border border-clinical-line px-3 py-2 text-sm font-medium text-clinical-accent hover:border-clinical-accent"
-              href={source.url}
-              key={`${source.title}-${source.url}`}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {source.title}
-              <ExternalLink aria-hidden="true" size={15} />
-            </a>
-          ))}
-        </div>
-      </section>
 
       {related.length > 0 ? (
         <section className="mt-6">
@@ -186,58 +128,17 @@ export function CauseDetail({ cause, onSelectCause, onSelectSymptom }: CauseDeta
         </section>
       ) : null}
 
+      <Sources entry={cause} />
     </section>
   );
 }
 
-function ReviewStatus({ cause }: { cause: Cause }) {
-  const approval = cause.reviewStatus === "clinician-reviewed" && cause.clinicalReview;
-  const date = cause.lastSourceReview
-    ? new Intl.DateTimeFormat("de-DE").format(new Date(`${cause.lastSourceReview}T00:00:00`))
-    : "nicht dokumentiert";
-
+function DetailList({ title, items }: { title: string; items: string[] }) {
   return (
-    <div
-      className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs font-semibold ${
-        approval
-          ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-          : "border-amber-200 bg-amber-50 text-amber-900"
-      }`}
-    >
-      {approval ? (
-        <CircleCheck aria-hidden="true" size={15} />
-      ) : (
-        <Clock3 aria-hidden="true" size={15} />
-      )}
-      <span>
-        {approval ? `Klinisch geprüft: ${approval.reviewer} (${approval.reviewedAt})` : "Klinische Prüfung ausstehend"} · Quellenprüfung: {date}
-      </span>
-    </div>
-  );
-}
-
-function DetailList({
-  title,
-  items,
-  danger = false
-}: {
-  title: string;
-  items: string[];
-  danger?: boolean;
-}) {
-  return (
-    <section
-      className={`rounded-lg border p-4 ${
-        danger ? "border-red-100 bg-red-50" : "border-clinical-line bg-white"
-      }`}
-    >
-      <h3 className={`font-semibold ${danger ? "text-red-900" : "text-clinical-ink"}`}>
-        {title}
-      </h3>
-      <ul className={`mt-2 list-disc space-y-1 pl-5 text-sm leading-6 ${danger ? "text-red-900" : "text-clinical-muted"}`}>
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
+    <section>
+      <h3 className="font-semibold text-clinical-ink">{title}</h3>
+      <ul className="mt-1 list-disc pl-5 text-sm leading-6 text-clinical-text">
+        {items.map(item => <li key={item}>{item}</li>)}
       </ul>
     </section>
   );

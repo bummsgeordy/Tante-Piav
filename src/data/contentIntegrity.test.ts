@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { causes, causeById } from "./causes";
 import { contentAudit, draftIds } from "./contentAudit";
-import { symptomEntries } from "./symptoms";
+import { symptomById, symptomEntries } from "./symptoms";
+import { specialties } from "./specialties";
+import { symptomCauses } from "../utils/causeSelection";
+import { getLinkedSymptomsForCause } from "../utils/getLinkedSymptomsForCause";
 
 const unique = (items: string[]) => new Set(items).size === items.length;
 const generalPortals = new Set([
@@ -59,6 +62,9 @@ describe("medizinische Datenintegrität", () => {
   it("prüft Rückverweise und doppelte Zuordnungen", () => {
     const ids = new Set(symptomEntries.map(entry => entry.id));
     for (const cause of causes) {
+      expect(unique(cause.symptomEntryIds ?? []), cause.id).toBe(true);
+      expect(unique(cause.relatedCauses ?? []), cause.id).toBe(true);
+      expect(cause.relatedCauses ?? [], cause.id).not.toContain(cause.id);
       for (const id of cause.symptomEntryIds ?? []) expect(ids.has(id), cause.id + ": " + id).toBe(true);
       for (const id of cause.relatedCauses ?? []) expect(causeById.has(id), cause.id + ": " + id).toBe(true);
     }
@@ -67,13 +73,63 @@ describe("medizinische Datenintegrität", () => {
     }
   });
 
+  it("verknüpft jede Auswahl in beide Richtungen und bietet nur erreichbare Abschnitte an", () => {
+    const specialtyIds = new Set(specialties.map(item => item.id));
+    for (const card of [...causes, ...symptomEntries]) {
+      expect(card.specialties.length && card.specialties.every(id => specialtyIds.has(id)), card.id).toBe(true);
+      expect(card.shortDescription.trim(), card.id).not.toBe("");
+      expect(card.redFlags.length, card.id).toBeGreaterThan(0);
+    }
+    for (const entry of symptomEntries) {
+      const selected = symptomCauses(entry);
+      expect(selected.length, entry.id).toBeGreaterThan(0);
+      const categories = new Set(selected.map(cause => cause.category).filter(id => id !== "zusatz"));
+      expect(new Set(entry.piavCategories), entry.id).toEqual(categories);
+      for (const cause of selected) {
+        expect(getLinkedSymptomsForCause(cause).map(item => item.id), cause.id).toContain(entry.id);
+      }
+    }
+  });
+
+  it.each([
+    ["sehstoerung", ["retinaler-arterienverschluss", "netzhautabloesung", "akuter-winkelblock"]],
+    ["kopfschmerzen", ["zerebrale-venenthrombose", "meningitis", "enzephalitis"]],
+    ["rueckenschmerzen", ["unspezifischer-kreuzschmerz", "kaudasyndrom", "l5-radikulopathie"]],
+    ["muskelschwaeche", ["guillain-barre", "hypokaliaemische-periodische-paralyse"]],
+    ["hoerminderung", ["cerumenpfropf", "paukenerguss", "hoersturz"]],
+    ["muedigkeit-leistungsknick", ["obstruktive-schlafapnoe", "me-cfs", "post-covid"]],
+    ["dyspnoe-luftnot", ["aortenstenose-strukturelle-herzerkrankung", "guillain-barre", "post-covid"]],
+    ["akuter-bauchschmerz", ["appendizitis", "divertikulitis"]],
+    ["bewusstseinsstoerung", ["epileptischer-anfall", "meningitis", "enzephalitis"]]
+  ])("erhält die klinischen Verknüpfungen bei %s", (id, expected) => {
+    expect(symptomCauses(symptomById.get(id)!).map(cause => cause.id)).toEqual(expect.arrayContaining(expected));
+  });
+
+  it("zeigt Synkopen-Imitatoren getrennt und trennt akutes Fieber von klassischer FUO", () => {
+    const syncope = symptomById.get("synkope-kollaps")!;
+    expect(syncope.mimicCauseIds).toContain("hypoglykaemie");
+    for (const mimic of syncope.mimicCauseIds ?? []) {
+      expect(symptomCauses(syncope).map(cause => cause.id)).not.toContain(mimic);
+    }
+    for (const id of ["appendizitis", "sepsis", "atemwegsinfekt-pneumonie"]) {
+      const links = getLinkedSymptomsForCause(causeById.get(id)!).map(item => item.id);
+      expect(links, id).toContain("fieber-akut");
+      expect(links, id).not.toContain("fieber-unklarer-genese");
+    }
+  });
+
   it("trennt konkrete Fachbelege, redaktionellen Abgleich und persönliche Freigabe", () => {
     for (const card of [...causes, ...symptomEntries]) {
       const urls = card.sources.map(s => s.url.replace(/\/$/, ""));
       expect(unique(urls), card.id).toBe(true);
-      expect(urls.some(url => !generalPortals.has(url)), card.id).toBe(true);
       expect(card.lastSourceReview, card.id).toMatch(date);
-      expect(card.sources.some(s => s.accessedAt && !generalPortals.has(s.url.replace(/\/$/, ""))), card.id).toBe(true);
+      expect(card.sources.some(s => s.accessedAt && s.accessedAt >= card.lastSourceReview!), card.id).toBe(true);
+      // Two page anchors in the same guideline are not two references.
+      const checkedDocuments = new Set(card.sources
+        .filter(source => source.accessedAt)
+        .map(source => source.url.split("#")[0].replace(/\/$/, ""))
+        .filter(url => !generalPortals.has(url)));
+      expect(checkedDocuments.size, card.id).toBeGreaterThanOrEqual(2);
       if (card.reviewStatus === "clinician-reviewed") {
         expect(card.clinicalReview?.reviewer.trim(), card.id).toBeTruthy();
         expect(card.clinicalReview?.reviewedAt).toMatch(date);
@@ -92,6 +148,9 @@ describe("medizinische Datenintegrität", () => {
   });
 
   it("verwechselt weder Komplikationen noch Begleitbefunde mit Ursachen", () => {
+    const potassium = symptomById.get("hyperkaliaemie")!;
+    expect(potassium.mimicCauseIds).toContain("pseudohyperkaliaemie");
+    expect(symptomCauses(potassium).map(cause => cause.id)).not.toContain("pseudohyperkaliaemie");
     const diagnoses = (id: string) => {
       const entry = symptomEntries.find(s => s.id === id);
       if (!entry) throw new Error(`Fehlender Befund: ${id}`);
@@ -111,12 +170,16 @@ describe("medizinische Datenintegrität", () => {
     expect(causeById.get("postrenale-obstruktion")?.emergencyWhen).toMatch(/infizierter Harnstau/);
   });
 
-  it("verwendet für sichtbare Inhalte ausschließlich HTTPS-Quellen", () => {
+  it("verwendet eindeutige Titel und HTTPS-Links für die Fachquellen", () => {
+    const titles = new Map<string, string>();
     [...causes, ...symptomEntries].forEach((entry) => {
       expect(entry.sources.length).toBeGreaterThan(0);
       entry.sources.forEach((source) => {
         expect(() => new URL(source.url)).not.toThrow();
         expect(source.url.startsWith("https://")).toBe(true);
+        expect(source.title.trim(), entry.id).not.toBe("");
+        expect(titles.get(source.url) ?? source.title, source.url).toBe(source.title);
+        titles.set(source.url, source.title);
         if (source.accessedAt) expect(source.accessedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
         expect(source.usage).toMatch(/^(open-reference|link-only)$/);
       });

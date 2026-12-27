@@ -1,7 +1,7 @@
 import type { SourceLink } from "../types/medical";
 
-function source(title: string, url: string, type: SourceLink["type"]): SourceLink {
-  return { title, url, type, accessedAt: "2026-12-19", usage: "link-only" };
+function source(title: string, url: string, type: SourceLink["type"], accessedAt = "2026-12-19"): SourceLink {
+  return { title, url, type, accessedAt, usage: "link-only" };
 }
 
 export const references = {
@@ -43,7 +43,6 @@ export const references = {
   cppd: source("MSD Manual: Calcium Pyrophosphate Deposition Disease", "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/crystal-induced-arthritides/calcium-pyrophosphate-deposition-disease", "manual"),
   dehydratationExsikkose: source("MSD Manual: Volume Depletion", "https://www.msdmanuals.com/professional/nephrology/fluid-metabolism/volume-depletion", "manual"),
   dermatomyositis: source("NCBI Bookshelf: Dermatomyositis", "https://www.ncbi.nlm.nih.gov/books/NBK558917/", "review"),
-  diabetesTyp2: source("MSD Manual: Type 2 Diabetes Mellitus", "https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/diabetes-mellitus-and-hypoglycemia/type-2-diabetes-mellitus", "manual"),
   diabetischeKetoazidose: source("MSD Manual: Acute Complications of Diabetes Mellitus", "https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/diabetes-mellitus-and-hypoglycemia/acute-complications-of-diabetes-mellitus", "manual"),
   diabetischeNephropathie: source("MSD Manual: Diabetic Nephropathy", "https://www.msdmanuals.com/professional/nephrology/glomerular-disorders/diabetic-nephropathy", "manual"),
   diabetischeNeuropathie: source("MSD Manual: Long-Term Complications of Diabetes Mellitus", "https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/diabetes-mellitus-and-hypoglycemia/long-term-complications-of-diabetes-mellitus", "manual"),
@@ -55,7 +54,6 @@ export const references = {
   dysphagie: source("MSD Manual: Dysphagia", "https://www.msdmanuals.com/professional/gastrointestinal-disorders/esophageal-and-swallowing-disorders/dysphagia", "manual"),
   ebv: source("MSD Manual: Infectious Mononucleosis", "https://www.msdmanuals.com/professional/infectious-diseases/herpesviruses/infectious-mononucleosis", "manual"),
   einfacheNierenzyste: source("NIDDK: Simple Kidney Cysts", "https://www.niddk.nih.gov/health-information/kidney-disease/simple-kidney-cysts", "manual"),
-  endokarditis: source("MSD Manual: Infective Endocarditis", "https://www.msdmanuals.com/professional/cardiovascular-disorders/endocarditis/infective-endocarditis", "manual"),
   enzephalitis: source("MSD Manual: Encephalitis", "https://www.msdmanuals.com/professional/neurologic-disorders/brain-infections/encephalitis", "manual"),
   epileptischerAnfall: source("MSD Manual: Seizure Disorders", "https://www.msdmanuals.com/professional/neurologic-disorders/seizure-disorders/seizure-disorders", "manual"),
   erysipel: source("MSD Manual: Erysipelas", "https://www.msdmanuals.com/professional/infectious-diseases/bacterial-skin-infections/erysipelas", "manual"),
@@ -85,7 +83,6 @@ export const references = {
   haemochromatose: source("MedlinePlus: Hereditary hemochromatosis", "https://medlineplus.gov/genetics/condition/hereditary-hemochromatosis/", "manual"),
   haemorrhagischeZystitis: source("NCBI Bookshelf: Haemorrhagic Cystitis and Renal Dysfunction", "https://www.ncbi.nlm.nih.gov/books/NBK553924/", "review"),
   haeufigeMiktion: source("MedlinePlus: Frequent or urgent urination", "https://medlineplus.gov/ency/article/003140.htm", "manual"),
-  halsarteriendissektion: source("NCBI Bookshelf: Carotid Artery Dissection", "https://www.ncbi.nlm.nih.gov/books/NBK430835/", "review"),
   halsschmerzen: source("MSD Manual: Sore Throat", "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/approach-to-the-patient-with-nasal-and-pharyngeal-symptoms/sore-throat", "manual"),
   halszyste: source("MSD Manual: Neck Mass", "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/approach-to-the-patient-with-nasal-and-pharyngeal-symptoms/neck-mass", "manual"),
   hiv: source("MedlinePlus: HIV", "https://medlineplus.gov/hiv.html", "manual"),
@@ -187,7 +184,7 @@ export const references = {
   parkinson: source("MSD Manual: Parkinson Disease", "https://www.msdmanuals.com/professional/neurologic-disorders/movement-and-cerebellar-disorders/parkinson-disease", "manual"),
   pbc: source("MSD Manual: Primary Biliary Cholangitis (PBC)", "https://www.msdmanuals.com/professional/hepatic-and-biliary-disorders/fibrosis-and-cirrhosis/primary-biliary-cholangitis-pbc", "manual"),
   pcos: source("MSD Manual: Polyendocrine Metabolic Ovarian Syndrome (PMOS)", "https://www.msdmanuals.com/professional/gynecology-and-obstetrics/abnormal-uterine-bleeding/polyendocrine-metabolic-ovarian-syndrome-pmos", "manual"),
-  perikarditisMyokarditis: source("MSD Manual: Pericarditis", "https://www.msdmanuals.com/professional/cardiovascular-disorders/myocarditis-and-pericarditis/pericarditis", "manual"),
+  perikarditisMyokarditis: source("MSD Manual: Pericarditis", "https://www.msdmanuals.com/professional/cardiovascular-disorders/myocarditis-and-pericarditis/pericarditis", "manual", "2026-12-27"),
   peronaeusparese: source("MSD Manual: Mononeuropathies", "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/mononeuropathies", "manual"),
   pilzgift: source("MSD Manual: Mushroom Poisoning", "https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/mushroom-poisoning", "manual"),
   polyarthritis: source("AAFP: Polyarticular Joint Pain in Adults: Evaluation and Differential Diagnosis", "https://www.aafp.org/afp/2023/0100/polyarticular-joint-pain", "review"),

@@ -28,10 +28,20 @@ const SymptomsPage = lazy(() =>
 );
 
 // Mount inside Suspense: the surrounding shell can hydrate before the page.
-function PageReady() {
+function PageReady({ path }: { path: string }) {
+  const previous = useRef(path);
   useEffect(() => {
     document.dispatchEvent(new Event("piav:interactive"));
   }, []);
+  useEffect(() => {
+    if (path === previous.current) return;
+    previous.current = path;
+    const heading = document.querySelector<HTMLElement>("main h1");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }, [path]);
   return null;
 }
 
@@ -119,13 +129,12 @@ export default function App({ initialRoute }: { initialRoute: Route }) {
   };
 
   const selectCause = useCallback((cause: Cause) => {
-    if (!selectedCause) {
-      returnScrollY.current = window.scrollY;
-      returnFocusElement.current =
-        document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    }
+    // Only the list opener owns the return position, not links inside the dialog.
+    returnScrollY.current = window.scrollY;
+    returnFocusElement.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setSelectedCause(cause);
-  }, [selectedCause]);
+  }, []);
 
   const selectSymptom = useCallback((entry: SymptomEntry) => {
     goTo("symptoms", entry.id);
@@ -151,9 +160,9 @@ export default function App({ initialRoute }: { initialRoute: Route }) {
       <OfflineBanner />
       <UpdateBanner />
       {(page === "home" || (page === "app" && !selectedSymptomId)) && (
-        <div className={page === "home" ? "comic-strip" : "comic-strip compact"}>
+        <div className={page === "home" ? "comic-strip" : "comic-strip compact"} role="region" aria-label="Das Merkwort">
           <img src={import.meta.env.BASE_URL + "tante-piav-header.png"} width={1773} height={406}
-            alt="TANTE PIAV: Die neun Buchstaben stehen für neun Ursachengruppen." />
+            alt="TANTE PIAV: Trauma, Autoimmun, Neoplastisch, Toxisch-medikamentös, Endokrin-metabolisch, Psychosomatisch/psychiatrisch, Infektion, Angeboren, Vaskulär/kardiovaskulär." />
         </div>
       )}
       <div className="flex-1">
@@ -166,6 +175,10 @@ export default function App({ initialRoute }: { initialRoute: Route }) {
             <StartPage
               onNavigate={navigate}
               onExplore={(symptomId) => goTo("symptoms", symptomId)}
+              onSearch={(target, term) => {
+                goTo(target.page, target.symptomId);
+                if (!target.symptomId) setQuery(term);
+              }}
             />
           ) : page === "symptoms" ? (
             <SymptomsPage
@@ -197,7 +210,7 @@ export default function App({ initialRoute }: { initialRoute: Route }) {
               query={query}
             />
           )}
-          <PageReady />
+          <PageReady path={page + (focusedId ?? "")} />
         </Suspense>
       </div>
       {selectedCause ? (
@@ -206,7 +219,7 @@ export default function App({ initialRoute }: { initialRoute: Route }) {
             cause={selectedCause}
             onSelectSymptom={selectSymptom}
             onClose={closeCauseDetail}
-            onSelectCause={selectCause}
+            onSelectCause={setSelectedCause}
           />
         </Suspense>
       ) : null}

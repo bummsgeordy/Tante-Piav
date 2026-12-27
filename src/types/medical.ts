@@ -45,6 +45,7 @@ export type Specialty =
   | "dermatologie"
   | "orthopaedie"
   | "hno"
+  | "augenheilkunde"
   | "infektiologie";
 
 export interface SourceLink {

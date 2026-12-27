@@ -21,6 +21,7 @@ export function Footer({ onNavigate }: FooterProps) {
       <div className="project-links">
         <strong>TANTE PIAV</strong>
         <SiteLink page="about" onNavigate={onAbout}>Über das Projekt</SiteLink>
+        <a href="https://engert.me/" referrerPolicy="no-referrer">Weitere Projekte auf engert.me <ExternalLink size={16} aria-hidden /></a>
         <a href="https://denkfabrikmedizin.de/" target="_blank" rel="noopener noreferrer">Denkfabrik Medizin <ExternalLink size={16} aria-hidden /></a>
         <a href="https://github.com/bummsgeordy/Tante-Piav" target="_blank" rel="noopener noreferrer">Open Source auf GitHub <ExternalLink size={16} aria-hidden /></a>
         <a href="https://github.com/bummsgeordy/Tante-Piav/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT-Lizenz</a>

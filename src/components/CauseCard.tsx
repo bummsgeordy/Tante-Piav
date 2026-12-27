@@ -4,7 +4,6 @@ import { ChevronRight } from "lucide-react";
 import type { Cause } from "../types/medical";
 import type { SymptomEntry } from "../types/symptom";
 import { getLinkedSymptomsForCause } from "../utils/getLinkedSymptomsForCause";
-import { getCategoryAcronym, getCategoryLabel } from "../utils/getCategoryLabel";
 
 interface CauseCardProps {
   cause: Cause;
@@ -21,11 +20,10 @@ function CauseCardComponent({ cause, conditional, matchLabel, onSelect, onSelect
     <article className="min-w-0 overflow-hidden rounded-md border border-clinical-line bg-white px-2.5 py-2 shadow-sm">
       <div className="flex min-w-0 flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase leading-4 tracking-wide text-clinical-accent">
-            {cause.category !== "zusatz" && `${getCategoryAcronym(cause.category)} - `}{getCategoryLabel(cause.category)}
-            {matchLabel && ` · ${matchLabel}`}
-            {conditional && <span className="text-amber-900"> · Notfall bei Warnzeichen</span>}
-          </p>
+          {(matchLabel || conditional) && <p className="text-xs font-semibold leading-4 text-clinical-accent">
+            {matchLabel}
+            {conditional && <span className="text-amber-900">{matchLabel && " · "}Notfall bei Warnzeichen</span>}
+          </p>}
           <h3 className="mt-0.5 break-words text-sm font-bold leading-5 text-clinical-ink sm:text-base">
             {cause.title}
           </h3>
@@ -40,7 +38,7 @@ function CauseCardComponent({ cause, conditional, matchLabel, onSelect, onSelect
               </span>
               {linkedSymptoms.map((entry) => (
                 <SiteLink page="symptoms" symptomId={entry.id}
-                  className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-clinical-accent hover:bg-teal-100"
+                  className="inline-flex min-h-8 items-center rounded-md bg-teal-50 px-2 py-1 text-xs font-semibold text-clinical-accentDark hover:bg-teal-100"
                   key={entry.id}
                   onNavigate={onSelectSymptom && (() => onSelectSymptom(entry))}
                 >
@@ -52,8 +50,13 @@ function CauseCardComponent({ cause, conditional, matchLabel, onSelect, onSelect
         </div>
 
         <button
-          className="inline-flex shrink-0 items-center justify-center gap-1 rounded-md border border-clinical-line px-2 py-1 text-xs font-semibold text-clinical-text hover:border-clinical-accent hover:text-clinical-accent sm:mt-0.5"
-          onClick={() => onSelect(cause)}
+          className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1 rounded-md border border-clinical-line px-2 py-1 text-sm font-semibold text-clinical-text hover:border-clinical-accent hover:text-clinical-accent sm:mt-0.5"
+          aria-label={`Details: ${cause.title}`}
+          aria-haspopup="dialog"
+          onClick={event => {
+            event.currentTarget.focus({ preventScroll: true });
+            onSelect(cause);
+          }}
           type="button"
         >
           Details

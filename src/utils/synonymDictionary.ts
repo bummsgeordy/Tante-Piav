@@ -46,6 +46,8 @@ export const canonicalSearchReplacements: Record<string, string> = {
   "schmerzen in der brust": "thoraxschmerz",
   brustschmerzen: "thoraxschmerz",
   thoraxschmerzen: "thoraxschmerz",
+  diarrhoe: "durchfall",
+  diarrhoee: "durchfall",
   "schmerzen im bauch": "bauchschmerz",
   oberbauchschmerzen: "oberbauchschmerz",
   unterbauchschmerzen: "unterbauchschmerz",

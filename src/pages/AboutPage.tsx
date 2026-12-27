@@ -7,7 +7,7 @@ export function AboutPage() {
     <main className="project-about" data-tool="piav">
       <h1>Über das Projekt</h1>
       <p>Ich bin niedergelassener Facharzt für Innere Medizin mit den Schwerpunkten Endokrinologie und Diabetologie. Wenn mir im Gespräch gleich eine Diagnose einfällt, frage ich mich: Was könnte die Beschwerden noch erklären? Was würde ich übersehen, wenn ich bei meiner ersten Idee bleibe?</p>
-      <p>Ich habe <strong>TANTE PIAV</strong> als Kartensammlung für meinen Praxisalltag entwickelt, um meine eigenen diagnostischen Schritte zu verbessern. Die neun Ursachengruppen helfen mir, auch an Erklärungen zu denken, die mir nicht sofort einfallen.</p>
+      <p>Für meinen Praxisalltag habe ich diese Kartensammlung zum <strong>TANTE-PIAV-Schema</strong> entwickelt. Die neun Ursachengruppen helfen mir, auch an Erklärungen zu denken, die mir nicht sofort einfallen.</p>
       <section>
         <h2>Vom Symptom zur Verdachtsdiagnose</h2>
         <p>Bei Atemnot gehe ich zum Beispiel verschiedene Ursachen durch. Welche davon zur Vorgeschichte und zu den Befunden passt, beurteile ich selbst. Die Reihenfolge der Karten sagt nichts darüber aus, welche Erkrankung im Einzelfall am wahrscheinlichsten ist.</p>
@@ -16,7 +16,7 @@ export function AboutPage() {
       <AttributionBox />
       <section>
         <h2>Wie die App entsteht</h2>
-        <p>Die Idee für diese App, ihre Ausgestaltung und die Prüfung der Inhalte liegen bei mir. Bei der Programmierung unterstützt mich Codex von OpenAI.</p>
+        <p>Ich gestalte die App und verantworte die Auswahl der Inhalte. Codex von OpenAI unterstützt mich bei der Programmierung, der Recherche und dem redaktionellen Quellenabgleich. Das ist keine ärztliche Fachfreigabe.</p>
       </section>
       <section>
         <h2>Warum ich das teile</h2>
@@ -25,7 +25,7 @@ export function AboutPage() {
       </section>
       <section>
         <h2>Datenstand und Prüfung</h2>
-        <p>Inhaltsversion {CONTENT_VERSION}. Die sichtbaren Karten sind mit Quellen verknüpft. Eine klinische Fachprüfung steht aus, sofern sie nicht ausdrücklich auf einer Karte vermerkt ist. Automatisch erzeugte Entwürfe sind in der Suche und in der App ausgeblendet.</p>
+        <p>Inhaltsversion {CONTENT_VERSION}. Jede Karte nennt ihre Quellen und das Datum des letzten Quellenabgleichs. Die klinische Fachprüfung steht aus, sofern sie nicht ausdrücklich auf der Karte vermerkt ist. Entwürfe erscheinen weder in der Suche noch in der Übersicht.</p>
       </section>
       <DisclaimerBox />
     </main>

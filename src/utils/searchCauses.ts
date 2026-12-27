@@ -7,8 +7,9 @@ export const findCauses = createSearch<Cause>(cause => ({
   aliases: [...(cause.synonyms ?? []), ...cause.tags, ...(cause.searchBoostTerms ?? [])],
   content: [
     getCategoryLabel(cause.category), cause.shortDescription, ...cause.examples,
-    ...cause.typicalClues, ...cause.redFlags, cause.emergencyWhen ?? "", ...(cause.practicalNotes ?? [])
+    ...cause.typicalClues, ...(cause.practicalNotes ?? [])
   ],
+  warnings: [...cause.redFlags, cause.emergencyWhen ?? ""],
   related: [
     ...cause.relatedSymptoms,
     ...getLinkedSymptomsForCause(cause).flatMap(entry => [entry.title, ...entry.synonyms])

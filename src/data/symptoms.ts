@@ -7,7 +7,7 @@ import { prepareContent } from "./contentReview";
 const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   {
     id: "hoher-blutdruck",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     title: "Hoher Blutdruck / Hypertonie",
     kind: "vitalparameter",
     synonyms: [
@@ -71,22 +71,17 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Phäochromozytom"
     ],
     sources: [evidence.bp, evidence.aldosterone, evidence.preeclampsia,
-      {
-        title: "NCBI Bookshelf: Secondary Hypertension",
-        url: "https://www.ncbi.nlm.nih.gov/books/NBK544305/",
-        type: "review"
-      },
+      statPearls("NBK544305", "Secondary Hypertension", "2026-09-14", "2026-12-27"),
       {
         title: "AHA/ACC 2025 High Blood Pressure Guideline",
         url: "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001356",
         type: "leitlinie"
-      },
-      { title: "AWMF Leitlinienregister", url: "https://register.awmf.org/", type: "leitlinie" }
+      }
     ]
   },
   {
     id: "proteinurie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["Persistenz, ACR und Begleitbefunde"],
     title: "Proteinurie / Albuminurie",
     kind: "labor",
@@ -138,7 +133,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "rheumatologie"
     ],
     suggestedBasicWorkup: [
-      "Albuminurie bevorzugt per Albumin-Kreatinin-Quotient (ACR) erfassen. Bei Erwachsenen außerhalb der Schwangerschaft mäßig erhöhte Werte im ersten Morgenurin bestätigen.",
+      "Albuminurie über den Albumin-Kreatinin-Quotienten (ACR) erfassen. Mäßig erhöhte Werte bei Erwachsenen außerhalb der Schwangerschaft im ersten Morgenurin kontrollieren.",
+      "Bei Diabetes eine anhaltende Albuminurie durch wiederholte Messungen belegen. Bei Warnzeichen wie raschem Funktionsverlust die Abklärung nicht aufschieben.",
       "Bei Verdacht auf nicht albuminäre Proteinurie ergänzend Gesamtprotein bzw. gezielte Proteindiagnostik erwägen.",
       "eGFR/Kreatinin, Elektrolyte, Albumin, Lipide",
       "Blutdruck und Diabetesstatus prüfen",
@@ -158,11 +154,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       evidence.diabeticKidney,
       statPearls("NBK564390", "Proteinuria", "2023-09-04"),
       evidence.preeclampsia,
-      {
-        title: "NICE NG203: Chronic kidney disease assessment and management",
-        url: "https://www.nice.org.uk/guidance/ng203",
-        type: "leitlinie"
-      }
+      evidence.ckdNice
     ]
   },
   {
@@ -229,18 +221,18 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       {
         title: "PMC: Approach to weight loss in adults",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11182459/",
-        type: "review"
+        type: "review", accessedAt: "2026-12-27"
       },
       {
         title: "AAFP: Unintentional Weight Loss in Older Adults",
-        url: "https://www.aafp.org/pubs/afp/issues/2021/0700/p34.html",
-        type: "review"
+        url: "https://www.aafp.org/afp/2021/0700/p34",
+        type: "review", accessedAt: "2026-12-27"
       }
     ]
   },
   {
     id: "gewichtszunahme-oedeme",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["Verteilung, Verlauf und Thrombose"],
     title: "Gewichtszunahme / Ödeme / Wassereinlagerung",
     kind: "symptom",
@@ -250,12 +242,13 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Oedeme",
       "Wassereinlagerung",
       "Beinödeme",
+      "Beinschwellung",
       "geschwollene Beine",
       "Anasarka",
       "Flüssigkeitsretention"
     ],
     shortDescription:
-      "Gewichtszunahme kann Fettmasse, Flüssigkeit oder endokrine/metabolische Veränderungen abbilden. Rasche Gewichtszunahme spricht oft für Flüssigkeitsretention.",
+      "Ein neu einseitig geschwollenes Bein lässt unter anderem an eine tiefe Venenthrombose denken. Bei beidseitigen Ödemen auch Herz, Nieren, Leber, Venen und Medikamente prüfen. Rasche Gewichtszunahme kann auf Flüssigkeitseinlagerung hinweisen.",
     redFlags: [
       "akute Dyspnoe oder Orthopnoe",
       "rasche Gewichtszunahme bei bekannter Herzinsuffizienz",
@@ -313,23 +306,19 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     sources: [
       evidence.veins,
-      statPearls("NBK554452", "Peripheral Edema", "2025-04-05"),
+      statPearls("NBK554452", "Peripheral Edema", "2025-04-05", "2026-12-27"),
       evidence.preeclampsia,
       {
-        title: "MSD Manual Professional: Edema",
-        url: "https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/edema",
-        type: "manual"
+        title: "AAFP: Beinödeme nach Beginn und Verteilung einordnen (2022)",
+        url: "https://www.aafp.org/afp/2022/1100/peripheral-edema",
+        type: "review", accessedAt: "2026-12-27"
       },
-      {
-        title: "NIDDK: Cushing's Syndrome",
-        url: "https://www.niddk.nih.gov/health-information/endocrine-diseases/cushings-syndrome",
-        type: "manual"
-      }
+      evidence.cushingNiddk
     ]
   },
   {
     id: "dyspnoe-luftnot",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["Akute Atemnot und Embolieverdacht"],
     title: "Dyspnoe / Luftnot / Atemnot",
     kind: "symptom",
@@ -369,12 +358,15 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "lungenembolie",
       "pneumothorax",
       "tachyarrhythmie-bradyarrhythmie",
+      "aortenstenose-strukturelle-herzerkrankung",
       "metabolische-azidose",
-      "anaemie"
+      "anaemie",
+      "post-covid"
     ],
     rareButImportantCauseIds: [
       "aortendissektion",
       "myasthenia-gravis",
+      "guillain-barre",
       "interstitielle-lungenerkrankung",
       "pulmonale-hypertonie",
       "anaphylaxie",
@@ -403,23 +395,26 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     sources: [
       evidence.asthma,
+      evidence.valves,
+      evidence.postCovid,
       evidence.pe,
+      evidence.gbs,
       statPearls("NBK499965", "Dyspnea", "2025-12-13"),
       {
         title: "PMC: The Differential Diagnosis of Dyspnea",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5247680/",
-        type: "review"
+        type: "review", accessedAt: "2026-12-27"
       },
       {
         title: "AAFP: Chronic Dyspnea Diagnosis and Evaluation",
-        url: "https://www.aafp.org/pubs/afp/issues/2020/0501/p542.html",
-        type: "review"
+        url: "https://www.aafp.org/afp/2020/0501/p542",
+        type: "review", accessedAt: "2026-12-27"
       }
     ]
   },
   {
     id: "uebelkeit-erbrechen",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["Gastroenteritis als Beispiel; Entgleisung"],
     title: "Übelkeit / Erbrechen",
     kind: "symptom",
@@ -457,6 +452,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "diabetische-ketoazidose",
       "akutes-koronarsyndrom",
       "akutes-abdomen",
+      "appendizitis",
       "niereninsuffizienz-uraemie",
       "hyperkalzaemie",
       "reflux-gastritis-ulcus",
@@ -469,6 +465,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "nebenniereninsuffizienz",
       "hyponatriaemie",
       "intrakranielle-drucksteigerung",
+      "akuter-winkelblock",
       "akute-intermittierende-porphyrie",
       "zyklisches-erbrechen",
       "kohlenmonoxidvergiftung"
@@ -487,6 +484,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Medikamente, Alkohol, Cannabis, Schwangerschaft, Diabetes, CKD erfassen",
       "Vitalparameter, Hydratation, Abdomen, neurologischer Status",
       "Elektrolyte, Kreatinin/eGFR, Glukose/Ketone, Calcium, Leberwerte/Lipase je nach Kontext",
+      "Unter SGLT2-Hemmern bei Verdacht auf Ketoazidose auch bei nahezu normaler Glukose sofort Ketone und Säure-Basen-Status prüfen.",
       "EKG bei Risikoprofil, Alter, Thoraxbeschwerden oder atypischem ACS-Verdacht"
     ],
     tags: [
@@ -501,18 +499,21 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     sources: [
       evidence.crises,
+      evidence.appendicitis,
+      evidence.sglt2,
       evidence.pregnancy,
+      evidence.angleClosure,
       statPearls("NBK518995", "Viral Gastroenteritis", "2025-05-04"),
       {
         title: "RACGP: Nausea and vomiting in adults",
         url: "https://www.racgp.org.au/getattachment/4476e8a7-5254-4205-a118-a009f5b52bf2/attachment.aspx",
-        type: "review"
+        type: "review", accessedAt: "2026-12-27"
       }
     ]
   },
   {
     id: "palpitationen-tachykardie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["Arrhythmieverdacht und EKG"],
     title: "Palpitationen / Tachykardie",
     kind: "symptom",
@@ -559,7 +560,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "psychiatrie"
     ],
     suggestedBasicWorkup: [
-      "EKG möglichst während Beschwerden",
+      "12-Kanal-EKG, möglichst auch während der Beschwerden",
       "Pulscharakter, Beginn/Ende, Trigger, Synkope, Familienanamnese",
       "Medikamente/Substanzen: Koffein, Stimulanzien, Schilddrüsenhormon, Sympathomimetika",
       "TSH, Blutbild, Elektrolyte, Kreatinin",
@@ -572,23 +573,19 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       {
         title: "PMC: Approach to palpitations in primary care",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11321539/",
-        type: "review"
+        type: "review", accessedAt: "2026-12-27"
       },
       {
         title: "MSD Manual Professional: Palpitations",
         url: "https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/palpitations",
-        type: "manual"
+        type: "manual", accessedAt: "2026-12-27"
       },
-      {
-        title: "AAFP: Diagnostic Approach to Palpitations",
-        url: "https://www.aafp.org/pubs/afp/issues/2005/0215/p743.html",
-        type: "review"
-      }
+      evidence.palpitationsAafp
     ]
   },
   {
     id: "polyurie-polydipsie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     title: "Polyurie / Polydipsie",
     kind: "symptom",
     synonyms: ["Polyurie", "Polydipsie", "viel Durst", "viel Wasserlassen"],
@@ -631,8 +628,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "allgemeinmedizin"
     ],
     suggestedBasicWorkup: [
-      "echte Polyurie quantifizieren: 24h-Urinmenge",
-      "Glukose/HbA1c, Urinstatus/Glukosurie/Ketonurie",
+      "24-Stunden-Urinmenge erfassen: Häufiges Wasserlassen allein ist keine Polyurie.",
+      "Aktuelle Glukose, Urinstatus und bei Krisenverdacht Blutketone sowie Säure-Basen-Status; HbA1c zur längerfristigen Einordnung.",
       "Serum-Natrium, Kalium, Calcium, Kreatinin/eGFR",
       "Urin-Osmolalität und Serum-Osmolalität",
       "Medikamente: Diuretika, Lithium, SGLT2-Hemmer",
@@ -640,26 +637,14 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     tags: ["Polyurie", "Polydipsie", "Diabetes mellitus", "Diabetes insipidus", "AVP-D", "Lithium", "Hyperkalzämie", "Hypokaliämie", "Nykturie", "AVP-R", "primäre Polydipsie"],
     sources: [evidence.crises,
-      {
-        title: "ScienceDirect: Diagnosis and differential diagnosis of diabetes insipidus",
-        url: "https://www.sciencedirect.com/science/article/abs/pii/S1521690X20300257",
-        type: "review"
-      },
-      {
-        title: "NCBI Bookshelf: Primary Polydipsia",
-        url: "https://www.ncbi.nlm.nih.gov/books/NBK562251/",
-        type: "review"
-      },
-      {
-        title: "MSD Manual Professional: Type 2 Diabetes Mellitus",
-        url: "https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/diabetes-mellitus-and-hypoglycemia/type-2-diabetes-mellitus",
-        type: "manual"
-      }
+      evidence.hypotonicPolyuria,
+      statPearls("NBK562251", "Primary Polydipsia", "2023-07-24", "2026-12-27"),
+      evidence.diabetesTyp2
     ]
   },
   {
     id: "hyponatriaemie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     title: "Hyponatriämie",
     kind: "labor",
     synonyms: ["Hyponatriämie", "Hyponatriaemie", "niedriges Natrium", "Natrium niedrig", "Na niedrig"],
@@ -683,6 +668,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     importantCauseIds: [
       "nebenniereninsuffizienz",
       "steroid-nebenniereninsuffizienz",
+      "diabetes-mellitus-entgleisung",
       "hypothyreose",
       "niereninsuffizienz-uraemie",
       "atemwegsinfekt-pneumonie",
@@ -704,19 +690,15 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     suggestedBasicWorkup: [
       "Symptome und Akuität klären",
-      "Serum-Osmolalität, Urin-Osmolalität, Urin-Natrium",
-      "Volumenstatus prüfen",
+      "Glukose und Serumosmolalität prüfen. Bei Hyperglykämie das dafür korrigierte Natrium berücksichtigen.",
+      "Bei hypotoner Hyponatriämie: Urinosmolalität, bei nicht maximal verdünntem Urin auch Urinnatrium. Blut und Urin zeitgleich gewinnen, Volumenstatus mitbeurteilen.",
       "Medikamente: Thiazide, SSRI, Antiepileptika, Desmopressin",
-      "TSH und Morgen-Cortisol/ACTH je nach Kontext",
+      "Vor der Diagnose eines SIADH insbesondere eine Nebenniereninsuffizienz ausschließen. Bei Krisenverdacht sofort handeln, nicht auf das Morgencortisol warten.",
       "Infekt-, pulmonale, ZNS- und Tumorhinweise prüfen"
     ],
     tags: ["Hyponatriämie", "SIADH", "Thiazid", "Nebenniereninsuffizienz", "Hypothyreose", "Herzinsuffizienz", "Polydipsie"],
-    sources: [evidence.sodium,
-      {
-        title: "NCBI Bookshelf: SIADH",
-        url: "https://www.ncbi.nlm.nih.gov/books/NBK507777/",
-        type: "review"
-      },
+    sources: [evidence.sodium, evidence.sodiumDiagnosis, evidence.adrenalCrisis,
+      statPearls("NBK507777", "Syndrome of Inappropriate Antidiuretic Hormone Secretion", "2023-03-06", "2026-12-27"),
       {
         title: "Endocrine Reviews: Syndrome of Inappropriate Antidiuresis",
         url: "https://academic.oup.com/edrv/article/44/5/819/7090475",
@@ -731,7 +713,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "hyperkalzaemie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["PTH und Calcium"],
     title: "Hyperkalzämie",
     kind: "labor",
@@ -789,27 +771,14 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     sources: [
       statPearls("NBK430714", "Hypercalcemia", "2024-05-07"),
-      {
-        title: "NCBI Bookshelf: Primary Hyperparathyroidism",
-        url: "https://www.ncbi.nlm.nih.gov/books/NBK441895/",
-        type: "review"
-      },
-      {
-        title: "AAFP: Hyperparathyroidism",
-        url: "https://www.aafp.org/pubs/afp/issues/2004/0115/p333.html",
-        type: "review"
-      },
-      {
-        title: "RACGP: Primary hyperparathyroidism and familial hypocalciuric hypercalcaemia",
-        url: "https://www.racgp.org.au/getattachment/de0168ce-b2bf-47c2-9876-397d75272377/attachment.aspx",
-        type: "review"
-      }
+      statPearls("NBK441895", "Primary Hyperparathyroidism", "2026-01-31", "2026-12-27"),
+      evidence.paratFhh
     ]
   },
   {
     id: "muedigkeit-leistungsknick",
-    lastSourceReview: "2026-12-20",
-    evidenceNotes: ["Anämie und gestufte Basisdiagnostik"],
+    lastSourceReview: "2026-12-27",
+    evidenceNotes: ["Schlaf, Belastungsintoleranz und gestufte Basisdiagnostik"],
     title: "Müdigkeit / Leistungsknick",
     kind: "symptom",
     synonyms: [
@@ -818,11 +787,10 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Fatigue",
       "Leistungsknick",
       "Erschöpfung",
-      "Antriebslosigkeit",
-      "Schwäche"
+      "Antriebslosigkeit"
     ],
     shortDescription:
-      "Sehr häufig und unspezifisch. Häufig Lebensstil, Schlaf, Depression, Infekte, Anämie, Medikamente; internistisch wichtig sind endokrine, renale, kardiale, pulmonale, maligne und entzündliche Ursachen.",
+      "Erschöpfung, Einschlafneigung und tatsächlichen Kraftverlust unterscheiden. Schlaf, Stimmung, Infekte und Medikamente mitbedenken. Was hat sich im Alltag verändert und wie lange dauert die Erholung nach Belastung?",
     redFlags: [
       "B-Symptomatik",
       "neue Anämie",
@@ -834,6 +802,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     commonCauseIds: [
       "schlafmangel-schlafstoerung",
+      "obstruktive-schlafapnoe",
       "depression",
       "eisenmangelanaemie",
       "hypothyreose",
@@ -845,6 +814,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "diabetes-mellitus-entgleisung",
       "malignom-unklarer-primaertumor",
       "chronische-infektion",
+      "post-covid",
+      "me-cfs",
       "anaemie"
     ],
     rareButImportantCauseIds: [
@@ -864,7 +835,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "onkologie"
     ],
     suggestedBasicWorkup: [
-      "Verlauf, Schlaf, Belastung, Stimmung, Medikamente und Substanzen erfragen.",
+      "Verlauf, Schlaf, Stimmung, Medikamente und Substanzen erfragen und körperlich untersuchen.",
+      "Nach Atempausen im Schlaf und einer eventuell verzögerten Verschlechterung nach körperlicher oder geistiger Anstrengung fragen.",
       "Bei primär ungeklärter Müdigkeit: großes Blutbild, Glukose, BSG oder CRP, Transaminasen oder γ-GT und TSH.",
       "Weitere Werte wie Ferritin, Elektrolyte oder Kreatinin abhängig von Anamnese und Befund.",
       "Bei Warnzeichen gezielt weiter abklären. Depression, Angst und Suizidalität aktiv ansprechen."
@@ -872,6 +844,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     tags: [
       "Müdigkeit",
       "Fatigue",
+      "Schwäche",
       "Hypothyreose",
       "Anämie",
       "Depression",
@@ -881,26 +854,27 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     sources: [
       evidence.fatigue,
+      evidence.sleepApnoea, evidence.meCfs, evidence.postCovid,
       evidence.depression,
       statPearls("NBK499994", "Anemia", "2026-07-05"),
       {
         title: "PMC: Fatigue as the Chief Complaint",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8579431/",
-        type: "review"
+        type: "review", accessedAt: "2026-12-27"
       },
       {
-        title: "AAFP: Fatigue: An Overview",
-        url: "https://www.aafp.org/pubs/afp/issues/2008/1115/p1173.html",
-        type: "review"
+        title: "AAFP: Müdigkeit bei Erwachsenen und Belastungsintoleranz (2023)",
+        url: "https://www.aafp.org/afp/2023/0700/fatigue-adults",
+        type: "review", accessedAt: "2026-12-27"
       }
     ]
   },
   {
     id: "brustschmerz",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     title: "Thoraxschmerz / Brustschmerz",
     kind: "symptom",
-    synonyms: ["Thoraxschmerz", "Brustschmerz", "Brustdruck", "retrosternaler Schmerz", "pektanginöse Beschwerden"],
+    synonyms: ["Thoraxschmerz", "Brustschmerz", "Brustdruck", "retrosternaler Schmerz", "pektanginöse Beschwerden", "Schmerzen im Brustkorb"],
     shortDescription:
       "Zunächst gefährliche Ursachen priorisieren: ACS, Lungenembolie, Aortendissektion, Pneumothorax, Perikarditis/Myokarditis, Ösophagusruptur.",
     redFlags: [
@@ -924,6 +898,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "lungenembolie",
       "aortendissektion",
       "pneumothorax",
+      "aortenstenose-strukturelle-herzerkrankung",
       "perikarditis-myokarditis"
     ],
     rareButImportantCauseIds: [
@@ -939,18 +914,18 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "allgemeinmedizin"
     ],
     suggestedBasicWorkup: [
-      "Vitalparameter und klinische Instabilität priorisieren",
-      "EKG und Troponin bei ACS-Verdacht",
+      "Bei anhaltendem Brustschmerz mit ACS-Verdacht oder Kreislaufinstabilität sofortige Notfallversorgung. Nicht auf Laborwerte warten.",
+      "Frühes 12-Kanal-EKG und hochsensitives Troponin im Verlauf nach lokalem Protokoll. Ein normales Ruhe-EKG schließt ein ACS nicht aus.",
       "D-Dimer/CTPA nur nach klinischer Wahrscheinlichkeit",
       "Röntgen/POCUS je nach Verdacht",
       "nicht vorschnell auf muskuloskelettal oder psychosomatisch festlegen"
     ],
-    tags: ["Thoraxschmerz", "Brustschmerz", "ACS", "Lungenembolie", "Aortendissektion", "Pneumothorax", "Panik", "Angina pectoris"],
-    sources: [evidence.chest, evidence.pe]
+    tags: ["Thoraxschmerz", "Brustschmerz", "ACS", "Lungenembolie", "Aortendissektion", "Pneumothorax", "Panik", "Angina pectoris", "Lungenschmerzen"],
+    sources: [evidence.chest, evidence.acuteChest, evidence.pe, evidence.valves]
   },
   {
     id: "nierenschwaeche-egfr-abfall",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     title: "eGFR-Abfall / erhöhte Kreatininwerte",
     kind: "labor",
     synonyms: ["eGFR niedrig", "Kreatinin erhöht", "Niereninsuffizienz", "Nierenschwäche"],
@@ -1004,26 +979,14 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     tags: ["eGFR", "Kreatinin", "AKI", "CKD", "Proteinurie", "Hämaturie", "Hyperkaliämie", "postrenal", "akutes Nierenversagen", "chronische Nierenkrankheit"],
     sources: [evidence.gfr, evidence.aki,
-      {
-        title: "NICE NG203: Chronic kidney disease",
-        url: "https://www.nice.org.uk/guidance/ng203",
-        type: "leitlinie"
-      },
-      {
-        title: "NCBI Bookshelf: Chronic Kidney Disease",
-        url: "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
-        type: "review"
-      },
-      {
-        title: "KDIGO 2024 CKD Guideline",
-        url: "https://www.kidney-international.org/article/S0085-2538(23)00766-4/fulltext",
-        type: "leitlinie"
-      }
+      evidence.ckdNice,
+      statPearls("NBK535404", "Chronic Kidney Disease", "2024-07-31", "2026-12-27"),
+      evidence.ckd
     ]
   },
   {
     id: "synkope-kollaps",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     title: "Synkope / Kollaps / Präsynkope",
     kind: "symptom",
     synonyms: [
@@ -1038,7 +1001,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "plötzlicher Bewusstseinsverlust"
     ],
     shortDescription:
-      "Synkope ist ein kurzer Bewusstseinsverlust durch vorübergehende zerebrale Minderperfusion mit spontaner Erholung. Präsynkope ohne Bewusstseinsverlust sowie Alternativen wie epileptischer Anfall oder panikbedingte Beschwerden abgrenzen.",
+      "Bei einer Synkope führt eine vorübergehende Minderdurchblutung des Gehirns zu kurzem Bewusstseinsverlust mit spontaner Erholung. Bei Präsynkope bleibt das Bewusstsein erhalten. Anhaltende Bewusstseinsstörungen sind ein Notfall.",
     redFlags: [
       "Synkope unter Belastung oder im Liegen",
       "Thoraxschmerz, Dyspnoe oder Palpitationen vor Synkope",
@@ -1069,28 +1032,21 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "tamponade",
       "ventrikulaere-tachykardie"
     ],
-    mimicCauseIds: ["angststoerung-panikattacken", "epileptischer-anfall"],
+    mimicCauseIds: ["epileptischer-anfall", "hypoglykaemie", "angststoerung-panikattacken"],
     specialties: ["allgemeinmedizin", "innere-medizin", "kardiologie", "neurologie"],
     suggestedBasicWorkup: [
       "Ereignis genau rekonstruieren: Position, Belastung, Prodromi, Dauer, Erholung, Verletzung",
-      "Vitalparameter inklusive Orthostase",
+      "Vitalfunktionen und vollständige Erholung prüfen. Bei stabilem Kreislauf und passender Anamnese Blutdruck im Liegen und Stehen messen.",
       "12-Kanal-EKG",
       "Medikamente, Volumenstatus, Blutungszeichen und Schwangerschaftsmöglichkeit prüfen",
       "Blutbild, Elektrolyte, Glukose, Kreatinin je nach Kontext",
       "Bei Instabilität oder Verdacht auf kardiale Synkope sofort notfallmedizinisch beurteilen."
     ],
     tags: ["Synkope", "Kollaps", "Ohnmacht", "Eileiterschwangerschaft", "Arrhythmie", "Orthostase", "Reflexsynkope", "Herz"],
-    sources: [evidence.pregnancy, evidence.aneurysm,
-      {
-        title: "AAFP: Syncope Evaluation and Differential Diagnosis",
-        url: "https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html",
-        type: "review"
-      },
-      {
-        title: "MSD Manual Professional: Syncope",
-        url: "https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/syncope",
-        type: "manual"
-      },
+    sources: [evidence.syncope, evidence.valves, evidence.pregnancy, evidence.aneurysm,
+      statPearls("NBK442006", "Syncope", "2025-06-22", "2026-12-27"),
+      evidence.syncopeAafp,
+      evidence.syncopeManual,
       {
         title: "ESC Syncope Guidelines",
         url: "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/Syncope-Guidelines-on-Diagnosis-and-Management-of",
@@ -1100,7 +1056,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "akuter-bauchschmerz",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     title: "Akuter Bauchschmerz / akutes Abdomen",
     kind: "symptom",
     synonyms: ["Bauchschmerz", "Bauchschmerzen", "Abdominalschmerz", "Unterbauchschmerz", "Oberbauchschmerz", "Kolik"],
@@ -1125,6 +1081,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     importantCauseIds: [
       "pankreatitis",
+      "divertikulitis",
       "ileus",
       "gastrointestinale-blutung",
       "ektopische-schwangerschaft",
@@ -1147,22 +1104,14 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Sonographie/CT abhängig von Lokalisation, Alter, Red Flags und Setting"
     ],
     tags: ["Bauchschmerz", "akutes Abdomen", "Appendizitis", "Cholezystitis", "Pankreatitis", "Mesenterialischämie", "Flankenschmerz"],
-    sources: [evidence.pregnancy, evidence.aneurysm,
-      {
-        title: "AAFP: Acute Abdominal Pain in Adults",
-        url: "https://www.aafp.org/pubs/afp/issues/2023/0600/acute-abdominal-pain-adults.html",
-        type: "review"
-      },
+    sources: [evidence.diverticulitis, evidence.pregnancy, evidence.aneurysm,
+      evidence.acuteAbdomen,
       {
         title: "NEJM: Acute Abdomen in the Modern Era",
         url: "https://www.nejm.org/doi/abs/10.1056/NEJMra2304821",
         type: "review"
       },
-      {
-        title: "NCBI Bookshelf: Acute Abdomen",
-        url: "https://www.ncbi.nlm.nih.gov/books/NBK459328/",
-        type: "review"
-      }
+      statPearls("NBK459328", "Acute Abdomen", "2025-02-15", "2026-12-27")
     ]
   },
   {
@@ -1216,8 +1165,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       },
       {
         title: "AAFP: Fever of Unknown Origin in Adults",
-        url: "https://www.aafp.org/pubs/afp/issues/2022/0200/p137.html",
-        type: "review"
+        url: "https://www.aafp.org/afp/2022/0200/p137",
+        type: "review", accessedAt: "2026-12-27"
       }
     ]
   },
@@ -1271,31 +1220,24 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       evidence.renalAnemia,
       evidence.b12,
       statPearls("NBK499994", "Anemia", "2026-07-05"),
-      {
-        title: "MSD Manual Professional: Evaluation of Anemia",
-        url: "https://www.msdmanuals.com/professional/hematology-and-oncology/approach-to-the-patient-with-anemia/evaluation-of-anemia",
-        type: "manual"
-      },
+      evidence.anemiaClinical,
       {
         title: "NEJM: Iron-Deficiency Anemia",
         url: "https://www.nejm.org/doi/full/10.1056/NEJMra1401038",
         type: "review"
       },
-      {
-        title: "AAFP: Anemia in Older Adults",
-        url: "https://www.aafp.org/pubs/afp/issues/2018/1001/p437.html",
-        type: "review"
-      }
+      evidence.anemiaAafp
     ]
   },
   {
     id: "hyperkaliaemie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
+    evidenceNotes: ["Echte Hyperkaliämie und Messartefakte unterscheiden"],
     title: "Hyperkaliämie",
     kind: "labor",
     synonyms: ["Hyperkaliämie", "Hyperkaliaemie", "Kalium hoch", "K hoch", "erhöhtes Kalium", "zu viel Kalium"],
     shortDescription:
-      "Erhöhtes Kalium kann prärenal/renal, medikamentös, durch Zellzerfall, Azidose oder Pseudohyperkaliämie entstehen. Dringlichkeit richtet sich nach Höhe, Dynamik, EKG und Risikokontext.",
+      "Ein erhöhter Messwert kann auf verminderte renale Ausscheidung, Medikamente, Zellzerfall oder Azidose zurückgehen. Eine Pseudohyperkaliämie ist ein Messartefakt, keine echte Kaliumerhöhung.",
     redFlags: [
       "EKG-Veränderungen",
       "Kalium stark erhöht oder rascher Anstieg",
@@ -1308,9 +1250,9 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "chronische-niereninsuffizienz",
       "akutes-nierenversagen",
       "raas-mra-hyperkaliaemie",
-      "pseudohyperkaliaemie",
       "metabolische-azidose"
     ],
+    mimicCauseIds: ["pseudohyperkaliaemie"],
     importantCauseIds: [
       "rhabdomyolyse",
       "diabetes-mellitus-entgleisung",
@@ -1332,20 +1274,15 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Zellzerfall, Hämolyse, Rhabdomyolyse, Tumorlyse und Nebenniereninsuffizienz mitdenken"
     ],
     tags: ["Hyperkaliämie", "Kalium", "EKG", "CKD", "AKI", "RAAS", "Spironolacton", "Rhabdomyolyse", "spitze T-Wellen"],
-    sources: [evidence.potassium,
-      {
-        title: "AAFP: Potassium Disorders",
-        url: "https://www.aafp.org/pubs/afp/issues/2023/0100/potassium-disorders-hypokalemia-hyperkalemia.html",
-        type: "review"
-      },
+    sources: [evidence.potassium, evidence.hypokalemia, evidence.plateletPotassium,
       {
         title: "NEJM: Managing Hyperkalemia Caused by RAAS Inhibitors",
         url: "https://www.nejm.org/doi/full/10.1056/NEJMra035279",
         type: "review"
       },
       {
-        title: "Nature Reviews Nephrology: Potassium and the kidney",
-        url: "https://www.nature.com/articles/s41581-026-01053-5",
+        title: "Nature Reviews Nephrology (2026): Potassium and the kidney (PubMed)",
+        url: "https://pubmed.ncbi.nlm.nih.gov/41611896/",
         type: "review"
       }
     ]
@@ -1407,20 +1344,16 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     tags: ["Schwindel", "Vertigo", "Vertebralisdissektion", "BPPV", "HINTS", "Schlaganfall", "Orthostase", "Medikamente", "Akutes vestibuläres Syndrom", "AVS"],
     sources: [evidence.grace, evidence.vertigo, evidence.co,
-      {
-        title: "AAFP: Dizziness Evaluation and Management",
-        url: "https://www.aafp.org/pubs/afp/issues/2023/0500/dizziness.html",
-        type: "review"
-      },
+      evidence.dizzyAafp,
       {
         title: "MSD Manual Professional: Dizziness and Vertigo",
         url: "https://www.msdmanuals.com/en-gb/professional/ear%2C-nose%2C-and-throat-disorders/approach-to-the-patient-with-ear-problems/dizziness-and-vertigo",
-        type: "manual"
+        type: "manual", accessedAt: "2026-12-27"
       },
       {
         title: "PMC: TiTrATE approach to acute dizziness and vertigo",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4522574/",
-        type: "review"
+        type: "review", accessedAt: "2026-12-27"
       }
     ]
   },
@@ -1453,12 +1386,12 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     redFlags: ["Gefährdeter Atemweg oder abnorme Atmung", "Neue Lähmung oder Krampfanfall", "Schockzeichen oder Fieber mit Bewusstseinsstörung"],
     suggestedBasicWorkup: ["Sofort Vitalfunktionen und Glukose beurteilen.", "Beginn, neurologischen Status, Trauma, Medikamente und mögliche gemeinsame Exposition erfragen."],
     commonCauseIds: ["hypoglykaemie", "drogen-intoxikation"],
-    importantCauseIds: ["schlaganfall-tia", "sepsis", "hhs", "diabetische-ketoazidose", "hyponatriaemie", "schaedel-hirn-trauma"],
+    importantCauseIds: ["schlaganfall-tia", "epileptischer-anfall", "sepsis", "meningitis", "enzephalitis", "hhs", "diabetische-ketoazidose", "hyponatriaemie", "schaedel-hirn-trauma"],
     rareButImportantCauseIds: ["kohlenmonoxidvergiftung", "wernicke-enzephalopathie", "kleinhirnblutung"],
     specialties: ["allgemeinmedizin", "innere-medizin", "neurologie"],
     tags: ["Glukose", "HHS", "CO"],
-    sources: [statPearls("NBK538529", "Unconscious Patient", "2023-10-29"), evidence.crises, evidence.co, evidence.sepsis],
-    lastSourceReview: "2026-12-20"
+    sources: [statPearls("NBK538529", "Unconscious Patient", "2023-10-29"), evidence.crises, evidence.co, evidence.sepsis, evidence.meningitis, evidence.encephalitis],
+    lastSourceReview: "2026-12-27"
   }
 ];
 

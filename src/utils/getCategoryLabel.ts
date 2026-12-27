@@ -1,14 +1,11 @@
-import { categories, causeGroups } from "../data/categories";
+import { causeGroups } from "../data/categories";
 import { specialties } from "../data/specialties";
-import type { CauseCategory, Frequency, PiavCategory, Specialty, Urgency } from "../types/medical";
+import type { CauseCategory, Frequency, Specialty, Urgency } from "../types/medical";
 
 const labels = new Map(causeGroups.map(item => [item.id, item.title]));
 const specialtyLabels = new Map(specialties.map(item => [item.id, item.label]));
 
 export const getCategoryLabel = (category: CauseCategory) => labels.get(category) ?? category;
-
-export const getCategoryAcronym = (category: PiavCategory) =>
-  categories.find((item) => item.id === category)?.acronym ?? "";
 
 export const getSpecialtyLabel = (specialty: Specialty) =>
   specialtyLabels.get(specialty) ?? specialty;

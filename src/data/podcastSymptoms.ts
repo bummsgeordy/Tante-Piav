@@ -21,7 +21,8 @@ export const podcastFindings: SymptomEntry[] = [
     id: "nachtschweiss", title: "Nachtschweiß", kind: "symptom",
     lastSourceReview: "2026-12-20",
     evidenceNotes: ["B-Symptome und Lymphom"],
-    synonyms: ["Nächtliches Schwitzen", "B-Symptomatik", "Schweißausbrüche"],
+    synonyms: ["Nächtliches Schwitzen", "Schwitzen in der Nacht"],
+    tags: ["B-Symptomatik", "Schweißausbrüche"],
     shortDescription: "Verlauf, Medikamente und Begleitsymptome sind wichtiger als Schwitzen allein.",
     redFlags: ["Fieber mit Kreislaufinstabilität", "Gewichtsverlust oder persistierende Lymphknoten"],
     suggestedBasicWorkup: ["Temperatur und Gewichtsverlauf objektivieren", "Infektionsrisiko, Herzgeräusche und Lymphknoten prüfen"],
@@ -58,7 +59,8 @@ export const podcastFindings: SymptomEntry[] = [
     id: "polyarthritis", title: "Gelenkschmerzen / Polyarthritis", kind: "symptom",
     lastSourceReview: "2026-12-20",
     evidenceNotes: ["Synovitis versus Arthralgie"],
-    synonyms: ["Polyarthralgie", "Arthralgien", "Gelenkschwellung", "Wandernde Gelenkschmerzen", "Morgensteifigkeit"],
+    synonyms: ["Polyarthralgie", "Arthralgien", "Gelenkschmerzen", "Wandernde Gelenkschmerzen"],
+    tags: ["Gelenkschwellung", "Morgensteifigkeit"],
     shortDescription: "Schmerzen ohne Synovitis von einer entzündlichen Mehrgelenkbeteiligung unterscheiden.",
     redFlags: ["Fieber und starke Gelenkschmerzen", "Purpura oder neue Organbeteiligung"],
     suggestedBasicWorkup: [
@@ -75,7 +77,8 @@ export const podcastFindings: SymptomEntry[] = [
     id: "monoarthritis", title: "Akute Monoarthritis", kind: "syndrom",
     lastSourceReview: "2026-12-20",
     evidenceNotes: ["Infektion trotz Kristallen"],
-    synonyms: ["Heißes Gelenk", "Geschwollenes Handgelenk", "Gelenkerguss"],
+    synonyms: ["Monoarthritis", "Heißes Gelenk", "Geschwollenes Handgelenk"],
+    tags: ["Gelenkschwellung", "Gelenkerguss"],
     shortDescription: "Ein plötzlich geschwollenes, schmerzhaftes Gelenk kann infektiös sein, auch ohne Fieber.",
     redFlags: ["Akute Bewegungsschmerzen mit Überwärmung", "Prothese oder Immunsuppression", "Systemische Krankheitszeichen"],
     suggestedBasicWorkup: ["Bei Infektionsverdacht sofortige Abklärung einschließlich Gelenkpunktat", "Kristalle schließen eine Infektion nicht aus"],
@@ -86,8 +89,8 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "haematurie", title: "Hämaturie / Mikrohämaturie", kind: "befund",
-    lastSourceReview: "2026-12-20",
-    evidenceNotes: ["Teststreifen und Mikroskopie"],
+    lastSourceReview: "2026-12-27",
+    evidenceNotes: ["Teststreifen, Mikroskopie und Abklärung unter Gerinnungshemmung"],
     synonyms: ["Blut im Urin", "Mikrohämaturie", "Erythrozyturie", "Makrohämaturie"],
     shortDescription: "Ein positiver Teststreifen auf Blut ist nicht mit einer mikroskopisch bestätigten Hämaturie gleichzusetzen.",
     redFlags: [
@@ -98,7 +101,7 @@ export const podcastFindings: SymptomEntry[] = [
     ],
     suggestedBasicWorkup: [
       "Probengewinnung und Sediment prüfen",
-      "Glomeruläre Hinweise und urologisches Risikoprofil getrennt bewerten",
+      "Glomeruläre Hinweise und urologisches Risikoprofil getrennt bewerten. Eine Gerinnungshemmung ersetzt die Abklärung nicht.",
       "Bei vermutetem Harnwegsinfekt nach Behandlung kontrollieren, ob die Hämaturie verschwunden ist."
     ],
     commonCauseIds: ["pyelonephritis-harnwegsinfekt", "urolithiasis"],
@@ -113,21 +116,27 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "hyperglykaemie", title: "Hyperglykämie / erhöhter Blutzucker", kind: "labor",
-    lastSourceReview: "2026-12-20",
-    tags: ["HHS", "DKA", "Hyperosmolares Koma"],
-    synonyms: ["Hohe Glukose", "Zucker hoch", "HbA1c erhöht", "Überzuckerung"],
+    lastSourceReview: "2026-12-27",
+    tags: ["HHS", "DKA", "Hyperosmolares Koma", "HbA1c erhöht"],
+    synonyms: ["Hohe Glukose", "Zucker hoch", "Überzuckerung"],
     shortDescription: "Stress- oder medikamentenbedingte Hyperglykämie von einem persistierenden Diabetes unterscheiden. Negative Antikörper schließen Typ 1 nicht sicher aus.",
     redFlags: ["Erbrechen mit Ketonen oder tiefer Atmung", "Exsikkose oder Vigilanzstörung"],
-    suggestedBasicWorkup: ["Messkontext und HbA1c, bei akuter Erkrankung Ketone und Säure-Basen-Status prüfen", "Bei unklarem Typ Insulinsekretion und Antikörper kontextbezogen bewerten"],
+    suggestedBasicWorkup: [
+      "Aktuelle Glukose im Messkontext beurteilen. Der HbA1c spiegelt die letzten zwei bis drei Monate wider, nicht die akute Situation.",
+      "Bei Ketoazidoseverdacht sofort Ketone und Säure-Basen-Status prüfen, unter SGLT2-Hemmern auch bei nahezu normaler Glukose.",
+      "Bei verändertem Erythrozytenumsatz, etwa durch Hämolyse, kann der HbA1c täuschen. Für die Diabetesdiagnose dann die Plasmaglukose heranziehen.",
+      "Bei unklarem Diabetestyp Insulinsekretion und Antikörper im Kontext bewerten."
+    ],
     commonCauseIds: ["diabetes-hypoglykaemie-hyperglykaemie", "steroid-hyperglykaemie"],
     importantCauseIds: ["typ-1-diabetes-lada", "diabetes-mellitus-entgleisung", "cushing-syndrom", "pankreaskarzinom", "diabetische-ketoazidose", "pankreopriver-diabetes", "hhs"],
     rareButImportantCauseIds: ["mody", "akromegalie", "glukagonom", "mitochondrialer-diabetes"],
-    sources: [evidence.crises, references.diabetesTyp2, references.steroidHyperglykaemie, references.niceDiabetesTyp1]
+    sources: [evidence.diabetesDiagnosis, evidence.crises, evidence.sglt2, evidence.hba1c, evidence.diabetesTyp2, references.steroidHyperglykaemie, references.niceDiabetesTyp1]
   }),
   finding({
     id: "unterzuckerung", title: "Unterzuckerungsgefühl / Hypoglykämie", kind: "symptom",
-    lastSourceReview: "2026-12-20",
-    synonyms: ["Zittern bei Hunger", "Unterzucker", "Niedriger Blutzucker", "Whipple-Trias"],
+    lastSourceReview: "2026-12-27",
+    synonyms: ["Unterzucker", "Unterzuckerung", "Niedriger Blutzucker"],
+    tags: ["Zittern bei Hunger", "Whipple-Trias"],
     shortDescription: "Die Whipple-Trias hilft bei der diagnostischen Einordnung. Bei Diabetes bedeutet notwendige Fremdhilfe wegen geistiger oder körperlicher Beeinträchtigung eine schwere Hypoglykämie, unabhängig vom dokumentierten Messwert.",
     redFlags: ["Bei Krampf, Bewusstlosigkeit oder fehlender Selbsthilfefähigkeit sofortige Notfallhilfe. Nicht die Besserung abwarten.", "Wiederkehrende schwere Episoden"],
     suggestedBasicWorkup: ["Glukose während der Symptome sowie Einnahme von Insulin oder Sulfonylharnstoffen erfassen", "Mahlzeitenbezug und Organfunktion einordnen"],
@@ -140,7 +149,8 @@ export const podcastFindings: SymptomEntry[] = [
     id: "husten", title: "Husten", kind: "symptom",
     lastSourceReview: "2026-12-20",
     evidenceNotes: ["Warnzeichen und Medikamente"],
-    synonyms: ["Reizhusten", "Auswurf", "Tussis", "Chronischer Husten"],
+    synonyms: ["Reizhusten", "Tussis", "Chronischer Husten"],
+    tags: ["Auswurf"],
     shortDescription: "Dauer, Auswurf und Expositionen grenzen akute Infekte von anderen Atemwegs- oder Systemerkrankungen ab.",
     redFlags: ["Bluthusten", "Akute Atemnot", "Fieber mit Instabilität"],
     suggestedBasicWorkup: ["Atemfrequenz und Sauerstoffsättigung", "Rauch- und Infektionsanamnese, Medikamente einschließlich ACE-Hemmern"],
@@ -153,7 +163,8 @@ export const podcastFindings: SymptomEntry[] = [
     id: "nykturie", title: "Nykturie / nächtliches Wasserlassen", kind: "symptom",
     lastSourceReview: "2026-12-20",
     evidenceNotes: ["Schlafunterbrechung und Miktionsprotokoll"],
-    synonyms: ["Nächtlicher Harndrang", "Nächtliche Polyurie", "Nachts zur Toilette"],
+    synonyms: ["Nächtlicher Harndrang", "Nächtliches Wasserlassen", "Nachts zur Toilette"],
+    tags: ["Nächtliche Polyurie"],
     shortDescription: "Nykturie bedeutet Aufwachen zum Wasserlassen. Sie beweist weder eine vermehrte 24-Stunden-Urinmenge noch eine nächtliche Polyurie.",
     redFlags: ["Luftnot mit zunehmenden Ödemen", "Fieber mit Flankenschmerz", "Austrocknung oder Verwirrtheit"],
     suggestedBasicWorkup: ["Trink- und Miktionsprotokoll mit Mengen", "Schlaf, Ödeme, Medikamente und Glukose berücksichtigen"],
@@ -164,9 +175,10 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "tagesschlaefrigkeit", title: "Tagesschläfrigkeit", kind: "symptom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["Einschlafneigung und Schlafmangel"],
-    synonyms: ["Tagesmüdigkeit", "Einschlafneigung", "Sekundenschlaf", "Atempausen", "Schnarchen"],
+    synonyms: ["Tagesmüdigkeit", "Einschlafneigung", "Sekundenschlaf"],
+    tags: ["Atempausen", "Schnarchen"],
     shortDescription: "Ungewolltes Einschlafen von unspezifischer Erschöpfung unterscheiden.",
     redFlags: ["Einschlafen am Steuer", "Akut eingeschränkte Weckbarkeit oder Atemstörung"],
     suggestedBasicWorkup: [
@@ -177,7 +189,7 @@ export const podcastFindings: SymptomEntry[] = [
     importantCauseIds: ["hypothyreose", "depression"],
     rareButImportantCauseIds: ["parkinson"],
     sources: [
-      evidence.fatigue,
+      evidence.fatigue, evidence.sleepApnoea,
       statPearls("NBK459236", "Narcolepsy", "2023-06-12"),
       statPearls("NBK585065", "Idiopathic Hypersomnia", "2023-07-31"),
       references.schlafstoerungen
@@ -204,21 +216,22 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "kalium-niedrig", title: "Hypokaliämie", kind: "labor",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     synonyms: ["Kalium niedrig", "Kaliummangel", "Kaliumverlust"],
     shortDescription: "Gastrointestinale Verluste, renale Ausscheidung und Umverteilung unterscheiden. Hypertonie kann auf Mineralokortikoidwirkung hinweisen.",
     redFlags: ["Ausgeprägter Kaliummangel, Arrhythmie, deutliche EKG-Veränderung oder Lähmung: sofortige Notfallbeurteilung."],
     suggestedBasicWorkup: ["Verlauf, EKG, Magnesium und Säure-Basen-Status", "Medikamente, Blutdruck und Urinkalium im Kontext"],
     commonCauseIds: ["diuretika", "gastroenteritis-intraabdominelle-infektion"],
     importantCauseIds: ["primaerer-hyperaldosteronismus", "cushing-syndrom", "renovaskulaere-hypertonie"],
-    rareButImportantCauseIds: ["liddle", "salzverlust-tubulopathien", "lakritz"],
-    sources: [evidence.hypokalemia, references.hypokaliaemie]
+    rareButImportantCauseIds: ["liddle", "salzverlust-tubulopathien", "lakritz", "hypokaliaemische-periodische-paralyse"],
+    sources: [evidence.hypokalemia, statPearls("NBK559178", "Hypokalemic Periodic Paralysis", "2025-11-28", "2026-12-27"), references.hypokaliaemie]
   }),
   finding({
     id: "halsschmerzen", title: "Halsschmerzen / Schluckschmerz", kind: "symptom",
     lastSourceReview: "2026-12-20",
     evidenceNotes: ["Pharyngitis und Atemwegsgefährdung"],
-    synonyms: ["Odynophagie", "Halsweh", "Schmerzhafte Schilddrüse"],
+    synonyms: ["Odynophagie", "Halsweh", "Schmerz beim Schlucken"],
+    tags: ["Schmerzhafte Schilddrüse"],
     shortDescription: "Rachen, Halsweichteile und Schilddrüse können ähnliche Schmerzen verursachen.",
     redFlags: ["Stridor oder Speichelfluss bei Schluckunfähigkeit", "Fieber unter Metamizol", "Einseitiger Schmerz mit neurologischem Ausfall"],
     suggestedBasicWorkup: ["Atemweg, Rachen und Hals untersuchen", "Bei Verdacht auf Agranulozytose sofortige ärztliche Abklärung mit Differenzialblutbild"],
@@ -276,24 +289,25 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "hoerminderung", title: "Hörminderung", kind: "symptom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     synonyms: ["Schwerhörigkeit", "Hörverlust", "Hörstörung"],
-    shortDescription: "Schallleitung und Innenohrfunktion unterscheiden. Eine Hörhilfe lässt keinen Schluss auf die Ursache zu.",
+    tags: ["Verstopftes Ohr", "Ohr verstopft", "Dumpfes Hören"],
+    shortDescription: "Zuerst den zeitlichen Verlauf klären. Ursachen im Gehörgang und Mittelohr von einer Schallempfindungsstörung unterscheiden.",
     redFlags: ["Plötzlicher ein- oder beidseitiger Hörverlust ohne erklärenden Außen- oder Mittelohrbefund: sofort fachärztlich abklären.", "Bei neuen neurologischen Ausfällen sofortige Schlaganfallabklärung."],
     suggestedBasicWorkup: [
       "Beginn, Seitenvergleich, Lärm und Medikamente erfassen. Otoskopie und Hörprüfung.",
       "NICE NG98: Bei Erwachsenen mit nicht durch Außen- oder Mittelohrbefunde erklärtem Hörverlust, der innerhalb von höchstens drei Tagen in den letzten 30 Tagen entstand, sofortige Zuweisung zur Beurteilung binnen 24 Stunden."
     ],
-    commonCauseIds: ["altersschwerhoerigkeit", "arzneimittelnebenwirkung"],
+    commonCauseIds: ["cerumenpfropf", "paukenerguss", "altersschwerhoerigkeit", "arzneimittelnebenwirkung"],
     importantCauseIds: ["schaedel-hirn-trauma", "meningitis", "hoersturz", "schlaganfall-tia"],
     rareButImportantCauseIds: ["alport-syndrom", "mitochondrialer-diabetes"],
     sources: [evidence.hearing, evidence.vertigo, references.hoerminderung]
   }),
   finding({
     id: "steppergang", title: "Steppergang / Fußheberschwäche", kind: "befund",
-    lastSourceReview: "2026-12-20",
-    evidenceNotes: ["Periphere versus zentrale Läsion"],
-    synonyms: ["Fallfuß", "Fußheberparese", "Peroneusparese"],
+    lastSourceReview: "2026-12-27",
+    evidenceNotes: ["Peripherer Nerv, Nervenwurzel und zentrale Läsion"],
+    synonyms: ["Fallfuß", "Fußheberparese", "Fußheberschwäche", "Steppergang"],
     shortDescription: "Bei Fußheberschwäche neben einer Druckläsion am Fibulaköpfchen auch eine L5-Radikulopathie sowie zentrale Ursachen bedenken.",
     redFlags: [
       "Plötzliche Lähmung: Schlaganfall ausschließen.",
@@ -301,15 +315,16 @@ export const podcastFindings: SymptomEntry[] = [
     ],
     suggestedBasicWorkup: ["Gangbild, Kraftverteilung, Sensibilität und Reflexe prüfen", "Druckbelastung und Rückenbeschwerden erfragen"],
     commonCauseIds: ["peronaeusparese"],
-    importantCauseIds: ["diabetische-neuropathie", "schlaganfall-tia"],
-    rareButImportantCauseIds: ["anca-vaskulitis"],
-    sources: [evidence.neuro, statPearls("NBK554393", "Foot Drop", "2025-05-01"), references.peronaeusparese]
+    importantCauseIds: ["l5-radikulopathie", "diabetische-neuropathie", "schlaganfall-tia"],
+    rareButImportantCauseIds: ["kaudasyndrom", "anca-vaskulitis"],
+    sources: [evidence.neuro, statPearls("NBK554393", "Foot Drop", "2025-05-01", "2026-12-27"), references.peronaeusparese]
   }),
   finding({
     id: "kultur-prothese", title: "Positiver Keimnachweis bei Gelenkprothese", kind: "befund",
     lastSourceReview: "2026-12-20",
     evidenceNotes: ["Probenqualität und Erreger"],
-    synonyms: ["Prothesenwechsel", "Positive Kultur", "Kontamination", "Periprothetischer Keimnachweis"],
+    synonyms: ["Periprothetischer Keimnachweis"],
+    tags: ["Prothesenwechsel", "Positive Kultur", "Kontamination"],
     shortDescription: "Ein einzelner Nachweis kann Kontamination oder Infektion bedeuten. Erreger und Qualität der Proben sind entscheidend.",
     redFlags: ["Sepsiszeichen", "Fistel zum Implantat", "Virulenter Erreger auch in einer Einzelprobe"],
     suggestedBasicWorkup: ["Zahl und Übereinstimmung unabhängiger Proben sowie klinische, histologische und mikrobiologische Befunde abgleichen"],
@@ -344,9 +359,10 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "fieber-akut", title: "Akutes Fieber", kind: "vitalparameter",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["Fieber, Sepsis und Reiserückkehr"],
-    synonyms: ["Temperaturanstieg", "Schüttelfrost", "Erhöhte Körpertemperatur", "Fieber ohne Fokus"],
+    synonyms: ["Fieber", "Erhöhte Körpertemperatur", "Fieber ohne Fokus"],
+    tags: ["Temperaturanstieg", "Schüttelfrost"],
     shortDescription: "Infekte sind häufig, aber nicht die einzige Ursache. Bei Immunsuppression kann schwerer Infekt auch ohne hohes Fieber vorliegen.",
     redFlags: [
       "Verwirrtheit, Atemnot oder Kreislaufinstabilität",
@@ -356,9 +372,10 @@ export const podcastFindings: SymptomEntry[] = [
     ],
     suggestedBasicWorkup: ["Vitalparameter, Immunstatus, Reise- und Medikamentenanamnese", "Gezielte Fokussuche"],
     commonCauseIds: ["atemwegsinfekt-pneumonie", "pyelonephritis-harnwegsinfekt", "gastroenteritis-intraabdominelle-infektion", "haut-weichteilinfektion"],
-    importantCauseIds: ["sepsis", "meningitis", "erysipel", "septische-arthritis", "akute-cholangitis", "malaria"],
+    importantCauseIds: ["sepsis", "meningitis", "enzephalitis", "erysipel", "septische-arthritis", "akute-cholangitis", "appendizitis", "malaria"],
     rareButImportantCauseIds: ["endokarditis", "medikamentenfieber"],
     sources: [
+      evidence.meningitis, evidence.encephalitis, evidence.appendicitis,
       evidence.fever,
       evidence.malaria,
       evidence.sepsis,
@@ -370,7 +387,8 @@ export const podcastFindings: SymptomEntry[] = [
     id: "serositis", title: "Pleuraerguss / Serositis", kind: "befund",
     lastSourceReview: "2026-12-20",
     evidenceNotes: ["Erguss versus Entzündung"],
-    synonyms: ["Polyserositis", "Perikarderguss", "Pleuritis", "Ergüsse"],
+    synonyms: ["Polyserositis", "Pleuraerguss", "Serositis"],
+    tags: ["Perikarderguss", "Pleuritis", "Ergüsse"],
     shortDescription: "Ein Erguss ist keine Diagnose einer Serositis. Auch Stauung kann Flüssigkeitsansammlungen verursachen. Entzündung mehrerer seröser Häute kann auf eine Systemerkrankung hinweisen.",
     redFlags: ["Zunehmende Luftnot", "Hypotonie oder Tamponadezeichen", "Sepsisverdacht"],
     suggestedBasicWorkup: ["Kreislauf und Atmung, Lokalisation und Ausmaß im Ultraschall", "Medikation, Infektionen und Systemzeichen beachten"],
@@ -396,7 +414,8 @@ export const podcastFindings: SymptomEntry[] = [
     id: "beinroetung", title: "Rotes, geschwollenes Bein", kind: "befund",
     lastSourceReview: "2026-12-20",
     evidenceNotes: ["Infektion versus Thrombose"],
-    synonyms: ["Unterschenkelrötung", "Überwärmung", "Beinrötung", "Rötung am Bein", "Beinschwellung"],
+    synonyms: ["Unterschenkelrötung", "Beinrötung", "Rötung am Bein"],
+    tags: ["Überwärmung", "Beinschwellung"],
     shortDescription: "Einseitige rasche Ausbreitung mit Fieber spricht eher für eine Infektion als ein chronisches Stauungsekzem.",
     redFlags: ["Unverhältnismäßig starker Schmerz", "Blasen, Nekrosen oder rasche Ausbreitung", "Plötzliche Luftnot"],
     suggestedBasicWorkup: ["Seitenvergleich, Eintrittspforten, Perfusion und Vitalwerte", "Thromboserisiko einschätzen"],
@@ -416,7 +435,8 @@ export const podcastFindings: SymptomEntry[] = [
     id: "chronische-diarrhoe", title: "Chronische Diarrhö", kind: "symptom",
     lastSourceReview: "2026-12-20",
     evidenceNotes: ["Malabsorption und Warnzeichen"],
-    synonyms: ["Durchfall", "Diarrhoe", "Diarrhöe", "Wässriger Stuhl", "Fettstuhl", "Steatorrhö"],
+    synonyms: ["Chronischer Durchfall", "Chronische Diarrhoe", "Durchfall"],
+    tags: ["Wässriger Stuhl", "Fettstuhl", "Steatorrhö"],
     shortDescription: "Bei länger als vier Wochen bestehenden Beschwerden wässrige, entzündliche und fettreiche Stühle unterscheiden.",
     redFlags: ["Blutung, Exsikkose oder Kreislaufstörung", "Nächtliche Symptome, Gewichtsverlust oder Anämie"],
     suggestedBasicWorkup: ["Medikamente, Ernährung, Operationen und Reisen erfassen", "Entzündungszeichen, Zöliakie und Malabsorption gezielt einordnen"],
@@ -427,7 +447,7 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "stuhl-elastase", title: "Niedrige Stuhlelastase", kind: "labor",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["Verdünnungseffekt"],
     synonyms: ["Pankreaselastase", "Elastase im Stuhl", "Fäkale Elastase", "Stuhl-Elastase"],
     shortDescription: "Ein niedriger Messwert kann eine exokrine Insuffizienz anzeigen. Wässriger Stuhl kann den Wert durch Verdünnung erniedrigen.",
@@ -439,59 +459,60 @@ export const podcastFindings: SymptomEntry[] = [
     commonCauseIds: ["exokrine-pankreasinsuffizienz", "chronische-pankreatitis"],
     importantCauseIds: ["pankreaskarzinom", "zoeliakie"],
     rareButImportantCauseIds: [],
-    sources: [statPearls("NBK555926", "Exocrine Pancreatic Insufficiency", "2025-09-14")]
+    sources: [evidence.pancreaticElastase, statPearls("NBK555926", "Exocrine Pancreatic Insufficiency", "2025-09-14")]
   }),
   finding({
     id: "ldl-erhoeht", title: "LDL-Cholesterin erhöht", kind: "labor",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["Primäre und sekundäre Hypercholesterinämie"],
-    synonyms: ["Dyslipidämie", "Fettstoffwechselstörung", "LDL hoch", "Hypercholesterinämie", "Blutfette", "Cholesterin"],
+    synonyms: ["LDL hoch", "LDL erhöht", "Hohes LDL-Cholesterin"],
+    tags: ["Dyslipidämie", "Fettstoffwechselstörung", "Hypercholesterinämie", "Blutfette", "Cholesterin"],
     shortDescription: "Primäre und sekundäre Ursachen abgrenzen. Ein Einzelwert legt das individuelle Herz-Kreislauf-Risiko nicht fest.",
     redFlags: ["Sehr hohe Werte mit früher Gefäßerkrankung in der Familie", "Sehnenxanthome"],
     suggestedBasicWorkup: ["Verlauf, Gesamtprofil, Vorerkrankungen und Familienanamnese erfassen", "Schilddrüse, Niere und Medikamente berücksichtigen"],
     commonCauseIds: ["adipositas-metabolisches-syndrom", "hypothyreose"],
     importantCauseIds: ["nephrotisches-syndrom", "familiaere-hypercholesterinaemie"],
     rareButImportantCauseIds: ["pbc"],
-    sources: [statPearls("NBK459188", "Hypercholesterolemia", "2023-04-23"), references.ldlErhoeht]
+    sources: [evidence.familialLipids, statPearls("NBK459188", "Hypercholesterolemia", "2023-04-23"), references.ldlErhoeht]
   }),
   finding({
     id: "kopfschmerzen", title: "Kopfschmerzen", kind: "symptom",
-    lastSourceReview: "2026-12-20",
-    synonyms: ["Kopfschmerz", "Cephalgie", "Vernichtungskopfschmerz"],
+    lastSourceReview: "2026-12-27",
+    synonyms: ["Kopfschmerz", "Cephalgie", "Vernichtungskopfschmerz", "Donnerschlagkopfschmerz"],
     shortDescription: "Primäre Kopfschmerzen von neuen oder veränderten sekundären Formen abgrenzen.",
     redFlags: [
-      "Schlagartiger Maximalschmerz",
+      "Plötzlicher starker Kopfschmerz mit Maximum binnen Minuten: sofortige Notfallabklärung",
       "Neurologischer Ausfall",
       "Fieber mit Nackensteife",
-      "Neue Sehstörung",
+      "Neue Sehstörung oder schmerzhaftes rotes Auge",
       "Neue starke Kopfschmerzen in Schwangerschaft oder Wochenbett",
       "Ähnliche Beschwerden bei mehreren Personen mit möglicher CO-Exposition"
     ],
     suggestedBasicWorkup: ["Zeit bis Schmerzmaximum und Begleitsymptome erfassen", "Neurologischen Status und Blutdruck prüfen"],
     commonCauseIds: ["spannungskopfschmerz", "migraene", "arzneimittelnebenwirkung"],
-    importantCauseIds: ["subarachnoidalblutung", "meningitis", "hypertensiver-notfall", "praeeklampsie"],
-    rareButImportantCauseIds: ["riesenzellarteriitis", "halsarteriendissektion", "kohlenmonoxidvergiftung", "kleinhirnblutung"],
-    sources: [evidence.migraine, evidence.preeclampsia, evidence.co, references.kopfschmerzen]
+    importantCauseIds: ["subarachnoidalblutung", "meningitis", "enzephalitis", "hypertensiver-notfall", "praeeklampsie"],
+    rareButImportantCauseIds: ["riesenzellarteriitis", "zerebrale-venenthrombose", "akuter-winkelblock", "halsarteriendissektion", "kohlenmonoxidvergiftung", "kleinhirnblutung"],
+    sources: [evidence.thunderclap, evidence.migraine, evidence.meningitis, evidence.encephalitis, evidence.cerebralVeins, evidence.angleClosure, evidence.preeclampsia, evidence.co, references.kopfschmerzen]
   }),
   finding({
     id: "muskelschwaeche", title: "Muskelschwäche / Kraftverlust", kind: "symptom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["Kraftmuster und akute Paresen"],
-    synonyms: ["Kraftlosigkeit", "Muskelschwäche", "Parese", "Proximale Schwäche"],
+    synonyms: ["Kraftlosigkeit", "Muskelschwäche", "Kraftverlust", "Parese", "Proximale Schwäche", "Beinschwäche", "Schwäche in den Beinen", "Armschwäche"],
     shortDescription: "Objektiven Kraftverlust von Erschöpfung und schmerzbedingter Bewegungseinschränkung unterscheiden.",
     redFlags: [
-      "Plötzliche einseitige Schwäche: möglicher Schlaganfall.",
-      "Rasch aufsteigende Lähmung oder Atem- bzw. Schluckstörung: sofortige Notfallbeurteilung."
+      "Plötzlicher Kraftverlust auch nur einer Hand: sofortige Schlaganfallabklärung.",
+      "Rasch zunehmende beidseitige Schwäche: sofort neurologisch beurteilen, Atmung und Schlucken prüfen."
     ],
     suggestedBasicWorkup: ["Muster, Kraft und Reflexe prüfen", "Medikamente, Glukose, Elektrolyte und CK nach Kontext"],
     commonCauseIds: ["arzneimittelnebenwirkung", "elektrolytstoerungen"],
-    importantCauseIds: ["schlaganfall-tia", "hypokaliaemie", "hyperkaliaemie", "nebenniereninsuffizienz"],
-    rareButImportantCauseIds: ["dermatomyositis", "periodische-paralyse", "myasthenia-gravis"],
-    sources: [evidence.neuro, statPearls("NBK562290", "Myopathy", "2023-08-14"), references.muskelschwaeche]
+    importantCauseIds: ["schlaganfall-tia", "guillain-barre", "hypokaliaemie", "hyperkaliaemie", "nebenniereninsuffizienz"],
+    rareButImportantCauseIds: ["dermatomyositis", "periodische-paralyse", "hypokaliaemische-periodische-paralyse", "myasthenia-gravis", "kaudasyndrom"],
+    sources: [evidence.neuro, evidence.gbs, statPearls("NBK562290", "Myopathy", "2023-08-14"), references.muskelschwaeche]
   }),
   finding({
     id: "rueckenschmerzen", title: "Rückenschmerzen", kind: "symptom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["Kaudasyndrom und Rückenmarkkompression"],
     synonyms: ["Kreuzschmerz", "Lumbalgie", "Rückenschmerz"],
     shortDescription: "Oft sind Rückenschmerzen unspezifisch. Degenerative Bildbefunde allein erklären die Beschwerden nicht. Neurologische und systemische Warnzeichen vorrangig prüfen.",
@@ -501,12 +522,13 @@ export const podcastFindings: SymptomEntry[] = [
       "Fieber oder heftiger Schmerz mit Kreislaufstörung"
     ],
     suggestedBasicWorkup: ["Unfall, Osteoporose, Infektions- und Tumoranamnese", "Neurologischer Befund und Lokalisation"],
-    commonCauseIds: ["sturz-prellung-fraktur", "arthrose"],
-    importantCauseIds: ["osteoporose-fraktur", "knochenmetastasen", "osteomyelitis"],
+    commonCauseIds: ["unspezifischer-kreuzschmerz", "sturz-prellung-fraktur", "arthrose"],
+    importantCauseIds: ["kaudasyndrom", "l5-radikulopathie", "osteoporose-fraktur", "knochenmetastasen", "osteomyelitis"],
     rareButImportantCauseIds: ["multiples-myelom", "aortendissektion", "rupturiertes-aortenaneurysma"],
     sources: [
       evidence.neuro,
       evidence.cord,
+      evidence.lowBack,
       statPearls("NBK538173", "Low Back Pain: Evaluation and Management", "2025-12-13"),
       references.rueckenschmerzen
     ]
@@ -526,17 +548,17 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "erythema-nodosum", title: "Erythema nodosum", kind: "befund",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-27",
     evidenceNotes: ["Infektassoziierte Hautreaktion"],
     tags: ["Löfgren-Syndrom"],
     synonyms: ["Knotenrose", "Schmerzhafte Knoten am Schienbein"],
     shortDescription: "Schmerzhafte subkutane Knoten an den Unterschenkeln können eine entzündliche Reaktion auf unterschiedliche Auslöser sein.",
     redFlags: ["Atemnot", "Hohes Fieber mit reduziertem Allgemeinzustand"],
-    suggestedBasicWorkup: ["Infekt- und Medikamentenanamnese, Gelenkbeteiligung und pulmonale Hinweise prüfen"],
+    suggestedBasicWorkup: ["Nach kürzlichem Racheninfekt, Medikamenten, Gelenkbeschwerden, Husten und Darmbeschwerden fragen."],
     commonCauseIds: ["tonsillopharyngitis", "arzneimittelnebenwirkung"],
     importantCauseIds: ["sarkoidose-granulomatoese-erkrankung", "morbus-crohn"],
     rareButImportantCauseIds: ["tuberkulose"],
-    sources: [statPearls("NBK470369", "Erythema Nodosum", "2022-11-28")]
+    sources: [evidence.nodosum, statPearls("NBK470369", "Erythema Nodosum", "2022-11-28")]
   }),
   finding({
     id: "schulterschmerz", title: "Schulter- und Schultergürtelschmerz", kind: "symptom",
@@ -559,16 +581,16 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "thrombozytose", title: "Thrombozytose", kind: "labor",
-    lastSourceReview: "2026-12-20",
-    evidenceNotes: ["Reaktive Thrombozytose"],
+    lastSourceReview: "2026-12-27",
+    evidenceNotes: ["Reaktive und klonale Ursachen, Pseudohyperkaliämie"],
     synonyms: ["Erhöhte Blutplättchen", "Thrombozyten erhöht"],
-    shortDescription: "Reaktive Ursachen von klonaler Blutbildung unterscheiden. Sehr hohe Thrombozytenzahlen können die Kaliumbestimmung im Serum beeinflussen.",
+    shortDescription: "Reaktive Ursachen von klonaler Blutbildung unterscheiden. Viele Thrombozyten können das Kalium im Serum falsch hoch erscheinen lassen. Eine echte Hyperkaliämie bleibt möglich.",
     redFlags: ["Thrombose oder Blutung", "Akute neurologische Ausfälle"],
     suggestedBasicWorkup: ["Vorwerte und Blutausstrich, Eisenstatus und Entzündungszeichen berücksichtigen", "Bei unerklärter Persistenz hämatologische Abklärung"],
     commonCauseIds: ["eisenmangelanaemie", "atemwegsinfekt-pneumonie"],
     importantCauseIds: ["polycythaemia-vera", "essenzielle-thrombozythaemie"],
     rareButImportantCauseIds: [],
-    sources: [statPearls("NBK560810", "Secondary Thrombocytosis", "2026-10-25")]
+    sources: [evidence.thrombocytosis, evidence.plateletPotassium, statPearls("NBK560810", "Secondary Thrombocytosis", "2026-10-25")]
   }),
   finding({
     id: "juckreiz", title: "Juckreiz / Pruritus", kind: "symptom",
@@ -629,7 +651,8 @@ export const podcastFindings: SymptomEntry[] = [
     id: "diarrhoe-akut", title: "Akute Diarrhö", kind: "symptom",
     lastSourceReview: "2026-12-20",
     evidenceNotes: ["Infektiöse Diarrhö und Flüssigkeitsverlust"],
-    synonyms: ["Akuter Durchfall", "Brechdurchfall", "Durchfallerkrankung"],
+    synonyms: ["Akuter Durchfall", "Akute Diarrhoe", "Durchfall", "Brechdurchfall"],
+    tags: ["Wässriger Stuhl", "Durchfallerkrankung"],
     shortDescription: "Zeitverlauf und Expositionen grenzen Infektionen von medikamentösen und anderen Ursachen ab. Von chronischer Diarrhö unterscheiden.",
     redFlags: ["Blut im Stuhl", "Schwere Austrocknung", "Kreislaufstörung oder starke Bauchschmerzen"],
     suggestedBasicWorkup: [
@@ -669,18 +692,22 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "sehstoerung", title: "Sehstörung / verschwommenes Sehen", kind: "symptom",
-    lastSourceReview: "2026-12-20",
-    evidenceNotes: ["Retinale Ischämie und Sehverlust"],
-    synonyms: ["Unscharfes Sehen", "Sehverlust", "Verschwommensehen", "Amaurosis fugax", "Retinale Ischämie"],
+    lastSourceReview: "2026-12-27",
+    evidenceNotes: ["Retinale Ischämie, Netzhautablösung und akuter Winkelblock"],
+    synonyms: ["Sehstörung", "Sehstörungen", "Unscharfes Sehen", "Sehverlust", "Verschwommensehen", "Amaurosis fugax"],
+    tags: ["Retinale Ischämie", "Lichtblitze", "Rußregen", "Gesichtsfeldausfall", "Augenschmerz", "Schatten im Gesichtsfeld", "Rotes Auge"],
     shortDescription: "Plötzlicher Sehverlust ist ein Notfall, auch wenn er sich zurückbildet. Bei schmerzlosem einseitigem Ausfall an retinale Ischämie denken. Glukoseschwankungen nicht vorschnell als Erklärung annehmen.",
-    redFlags: ["Plötzlicher Sehverlust", "Augenschmerz", "Gesichtsfeldausfall oder neue neurologische Symptome"],
+    redFlags: ["Plötzlicher Sehverlust oder neue neurologische Ausfälle", "Neue Lichtblitze, plötzlich viele Trübungen oder ein Vorhang im Gesichtsfeld", "Schmerzhaftes rotes Auge mit Sehminderung, auch bei Übelkeit"],
     suggestedBasicWorkup: ["Beginn und Ein- oder Beidseitigkeit, Sehschärfe und Pupillen prüfen", "Bei akuten Ausfällen sofortige Abklärung"],
     commonCauseIds: ["diabetes-hypoglykaemie-hyperglykaemie", "arzneimittelnebenwirkung"],
-    importantCauseIds: ["schlaganfall-tia", "hypertensiver-notfall", "riesenzellarteriitis", "praeeklampsie"],
-    rareButImportantCauseIds: ["hypophysen-hypothalamus-laesion", "intrakranielle-drucksteigerung"],
+    importantCauseIds: ["retinaler-arterienverschluss", "netzhautabloesung", "akuter-winkelblock", "schlaganfall-tia", "hypertensiver-notfall", "riesenzellarteriitis", "praeeklampsie"],
+    rareButImportantCauseIds: ["hypophysen-hypothalamus-laesion", "intrakranielle-drucksteigerung", "zerebrale-venenthrombose"],
     sources: [
-      evidence.arteritis,
       evidence.retina,
+      evidence.detachment,
+      evidence.angleClosure,
+      evidence.cerebralVeins,
+      evidence.arteritis,
       evidence.tia,
       statPearls("NBK470528", "Amaurosis Fugax", "2025-01-21"),
       statPearls("NBK470354", "Central Retinal Artery Occlusion", "2024-05-02"),
@@ -704,8 +731,8 @@ export const podcastFindings: SymptomEntry[] = [
   finding({
     id: "heisser-fuss", title: "Überwärmter Fuß bei Neuropathie", kind: "befund",
     lastSourceReview: "2026-12-20",
-    tags: ["Charcot-Fuß"],
-    synonyms: ["Roter Fuß", "Geschwollener Fuß", "Diabetischer Fuß"],
+    synonyms: ["Roter Fuß", "Geschwollener Fuß"],
+    tags: ["Charcot-Fuß", "Diabetischer Fuß"],
     shortDescription: "Bei gestörter Sensibilität kann trotz geringer Schmerzen eine schwere Schädigung vorliegen. Eine Wunde ist für eine aktive Neuroosteoarthropathie nicht erforderlich.",
     redFlags: ["Schon bei Verdacht auf Charcot-Fuß dringende Abklärung", "Fieber, Nekrose oder rasch fortschreitende Rötung"],
     suggestedBasicWorkup: ["Seitenvergleich, Wunden, Sensibilität und Durchblutung beurteilen", "Bei Charcot-Verdacht unverzüglich entlasten und fachlich abklären"],
@@ -735,7 +762,7 @@ export const podcastFindings: SymptomEntry[] = [
       evidence.crises,
       statPearls("NBK507713", "Type 1 Diabetes", "2026-11-02"),
       references.niceDiabetesTyp1,
-      references.diabetesTyp2
+      evidence.diabetesTyp2
     ]
   }),
   finding({

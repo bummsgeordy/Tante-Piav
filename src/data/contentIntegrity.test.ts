@@ -147,6 +147,37 @@ describe("medizinische Datenintegrität", () => {
     }
   });
 
+  it("nennt bei Halsschmerzen unter Metamizol kein obligates Fieber", () => {
+    const symptom = symptomById.get("halsschmerzen")!;
+    const cause = causeById.get("agranulozytose")!;
+    expect(symptomCauses(symptom)).toContainEqual(cause);
+    expect(symptom.redFlags.join(" ")).toMatch(/Metamizol.*ohne Fieber/);
+    for (const notes of [symptom.suggestedBasicWorkup, cause.practicalNotes]) {
+      expect(notes?.join(" ")).toMatch(/sofort absetzen.*Differenzialblutbild/);
+    }
+    expect(cause.urgency).toBe("notfall");
+  });
+
+  it("warnt vor einer Gelenkinfektion trotz Kristallnachweis", () => {
+    for (const id of ["gicht", "cppd", "septische-arthritis"]) {
+      const card = causeById.get(id)!;
+      expect(card.practicalNotes?.join(" "), id).toMatch(/Weder Kristall.*noch.* aus|Kristall.*nicht aus/);
+    }
+    expect(symptomById.get("monoarthritis")?.shortDescription).toContain("ohne Fieber");
+  });
+
+  it("verlangt bei Cholangitisverdacht keine vollständige Trias", () => {
+    expect(symptomById.get("ikterus")?.redFlags.join(" ")).toContain("ohne Oberbauchschmerz");
+    expect(symptomById.get("leberwerte")?.redFlags.join(" ")).toContain("ohne sichtbaren Ikterus");
+    expect(causeById.get("akute-cholangitis")?.urgency).toBe("notfall");
+  });
+
+  it("grenzt frühe Einzelwerte und atypische Stoffwechselkrisen ab", () => {
+    expect(symptomById.get("troponin-erhoeht")?.suggestedBasicWorkup.join(" ")).toMatch(/Einzelwert.*nicht sicher aus/);
+    expect(causeById.get("diabetes-mellitus-entgleisung")?.practicalNotes?.join(" ")).toMatch(/SGLT2.*ohne ausgeprägte Hyperglykämie/);
+    expect(causeById.get("systemische-sklerose")?.emergencyWhen).toMatch(/Hypertonie ist nicht zwingend/);
+  });
+
   it("verwechselt weder Komplikationen noch Begleitbefunde mit Ursachen", () => {
     const potassium = symptomById.get("hyperkaliaemie")!;
     expect(potassium.mimicCauseIds).toContain("pseudohyperkaliaemie");

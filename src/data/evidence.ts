@@ -10,6 +10,496 @@ export function statPearls(id: string, title: string, edition: string, accessedA
 }
 
 export const evidence = {
+  insomnia: {
+    title: "S3-Leitlinie Insomnie bei Erwachsenen (2025): Anamnese und Schlaftagebuch",
+    url: "https://register.awmf.org/assets/guidelines/063-003l_S3_Insomnie-bei-Erwachsenen_2025-04.pdf#page=5",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  metamizoleSafety: {
+    title: "EMA: Warnzeichen einer Agranulozytose unter und nach Metamizol",
+    url: "https://www.ema.europa.eu/en/news/ema-recommends-measures-minimise-serious-outcomes-known-side-effect-painkiller-metamizole",
+    type: "sonstiges", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  nocturia: {
+    title: "ICS: Definition der Nykturie und Hauptschlafzeit",
+    url: "https://www.ics.org/committees/standardisation/terminologydiscussions/nocturia",
+    type: "sonstiges", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  gout: {
+    title: "NICE NG219: Gicht und Verdacht auf Gelenkinfektion",
+    url: "https://www.nice.org.uk/guidance/ng219/chapter/Recommendations",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  uveitis: {
+    title: "NICE NG65: Spondyloarthritis und akute anteriore Uveitis",
+    url: "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  acuteStroke: {
+    title: "AHA/ASA 2026: Akuter ischämischer Schlaganfall, Initialbeurteilung",
+    url: "https://pubmed.ncbi.nlm.nih.gov/41582814/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  acutePe: {
+    title: "AHA/ACC et al. 2026: Akute Lungenembolie bei Erwachsenen",
+    url: "https://pubmed.ncbi.nlm.nih.gov/41712898/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  afDiagnosis: {
+    title: "NICE NG196: Vorhofflimmern, EKG bei unregelmäßigem Puls",
+    url: "https://www.nice.org.uk/guidance/ng196/resources/atrial-fibrillation-diagnosis-and-management-pdf-66142085507269#page=6",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  centralThyroid: {
+    title: "Endocrine Society: Hypophyseninsuffizienz und zentrale Hypothyreose",
+    url: "https://www.endocrine.org/clinical-practice-guidelines/hormone-replacement-in-hypopituitarism",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  hypercalcemiaCancer: {
+    title: "Endocrine Society: Tumorbedingte Hyperkalzämie",
+    url: "https://www.endocrine.org/clinical-practice-guidelines/hypercalcemia",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  ppgl: {
+    title: "Endocrine Society: Phäochromozytom und Paragangliom, Metanephrine",
+    url: "https://pubmed.ncbi.nlm.nih.gov/24893135/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  ppglUpdate: {
+    title: "Japan Endocrine Society 2025: Diagnostik und Krisen bei Phäochromozytom und Paragangliom",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12819074/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  autoimmuneHepatitis: {
+    title: "EASL 2025: Autoimmunhepatitis und akute Verläufe",
+    url: "https://pubmed.ncbi.nlm.nih.gov/40348684/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  wilson: {
+    title: "EASL/ERN 2025: Morbus Wilson und akutes Leberversagen",
+    url: "https://pubmed.ncbi.nlm.nih.gov/40089450/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  ironOverload: {
+    title: "EASL 2022: Hämochromatose, Transferrinsättigung und Ferritin",
+    url: "https://pubmed.ncbi.nlm.nih.gov/35662478/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  malariaDiagnosis: {
+    title: "CDC: Malariaverdacht und wiederholte Blutmikroskopie",
+    url: "https://www.cdc.gov/malaria/hcp/clinical-guidance/evaluation-and-diagnosis.html",
+    type: "sonstiges", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  invasiveSoftTissue: {
+    title: "IDSA: Haut- und Weichteilinfektionen, nekrotisierende Verläufe",
+    url: "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  gcaEye: {
+    title: "BSR: Augenärztliche Notfallbeurteilung bei Riesenzellarteriitis",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8027007/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  rhabdo: {
+    title: "AAST: Konsens zur Rhabdomyolyse, Präsentation und Labor",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  acuteCalcium: {
+    title: "Society for Endocrinology: Akute Hyperkalzämie bei Erwachsenen",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5314807/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  neutropenia: {
+    title: "NICE CG151: Neutropenische Sepsis unter Tumortherapie",
+    url: "https://www.nice.org.uk/guidance/cg151/resources/neutropenic-sepsis-prevention-and-management-in-people-with-cancer-pdf-35109626262469#page=13",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  convulsion: {
+    title: "NICE NG217: Konvulsiver Status epilepticus, Abschnitt 7.1",
+    url: "https://www.nice.org.uk/guidance/ng217/resources/epilepsies-in-children-young-people-and-adults-pdf-66143780239813#page=118",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  acuteHeadache: {
+    title: "NICE CG150: Kopfschmerz, Warnzeichen und Abklärungsbedarf",
+    url: "https://www.nice.org.uk/guidance/cg150/resources/headaches-in-over-12s-diagnosis-and-management-pdf-35109624582853#page=6",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  leadExposure: {
+    title: "WHO: Bleiexposition und schwere neurologische Symptome",
+    url: "https://www.who.int/publications/b/57582",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  ckdMineral: {
+    title: "KDIGO CKD-MBD: Calcium, Phosphat und PTH im Verlauf",
+    url: "https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2017-CKD-MBD-Guideline.pdf#page=17",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  xlhAdult: {
+    title: "Internationale Leitlinie: X-chromosomale Hypophosphatämie bei Erwachsenen",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12261105/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  lpA: {
+    title: "NLA 2024: Lipoprotein(a) und kardiovaskuläres Risiko",
+    url: "https://pubmed.ncbi.nlm.nih.gov/38565461/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  upperBleed: {
+    title: "NICE CG141: Akute obere gastrointestinale Blutung",
+    url: "https://www.nice.org.uk/guidance/cg141/resources/acute-upper-gastrointestinal-bleeding-in-over-16s-management-pdf-35109565796293#page=6",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  thyrotoxicCrisis: {
+    title: "Japan Thyroid Association / Japan Endocrine Society: Thyreotoxische Krise",
+    url: "https://pubmed.ncbi.nlm.nih.gov/27746415/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  hepaticFailure: {
+    title: "EASL: Akutes Leberversagen, Gerinnungsstörung und Enzephalopathie",
+    url: "https://pubmed.ncbi.nlm.nih.gov/28417882/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  liverInjury: {
+    title: "ACG: Arzneimittelbedingte Leberschädigung einschließlich Nahrungsergänzungsmitteln",
+    url: "https://pubmed.ncbi.nlm.nih.gov/33929376/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  clotRetention: {
+    title: "Hicks & Li: Makrohämaturie und Koagelverhalt in der Notaufnahme",
+    url: "https://pubmed.ncbi.nlm.nih.gov/17513531/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  ocularSyphilis: {
+    title: "CDC: Neuro-, Augen- und Ohrsyphilis",
+    url: "https://www.cdc.gov/syphilis/hcp/neurosyphilis-ocular-syphilis-otosyphilis/index.html",
+    type: "sonstiges", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  igra: {
+    title: "CDC: Aussagegrenzen von Interferon-Gamma-Tests bei Tuberkulose",
+    url: "https://www.cdc.gov/tb/hcp/testing-diagnosis/interferon-gamma-release-assay.html",
+    type: "sonstiges", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  pituitaryEmergency: {
+    title: "Society for Endocrinology: Akute Hypophysenapoplexie",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5314810/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  hotJoint: {
+    title: "NICE NG226: Atypische Befunde bei Arthrose",
+    url: "https://www.nice.org.uk/guidance/ng226/resources/osteoarthritis-in-over-16s-diagnosis-and-management-pdf-66143839026373#page=17",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  myelomaTesting: {
+    title: "NICE NG35: Diagnostik bei Myelomverdacht",
+    url: "https://www.nice.org.uk/guidance/ng35/chapter/Recommendations",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  avpSafety: {
+    title: "Society for Endocrinology: AVP-Mangel und fehlender Zugang zu Wasser",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6013691/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  hcc: {
+    title: "EASL 2025: Hepatozelluläres Karzinom",
+    url: "https://pubmed.ncbi.nlm.nih.gov/39690085/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  restlessLegs: {
+    title: "AASM: Restless-Legs-Syndrom und Eisenstatus",
+    url: "https://pubmed.ncbi.nlm.nih.gov/39324694/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  fmf: {
+    title: "EULAR/PReS: Familiäres Mittelmeerfieber, Aktualisierung 2024",
+    url: "https://pubmed.ncbi.nlm.nih.gov/40234174/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  alport: {
+    title: "ERKNet/ERA/ESPN 2024: Alport-Syndrom und Typ-IV-Kollagen",
+    url: "https://pubmed.ncbi.nlm.nih.gov/39673454/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  periprosthetic: {
+    title: "EBJIS: Definition der periprothetischen Gelenkinfektion",
+    url: "https://pubmed.ncbi.nlm.nih.gov/33380199/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  gordon: {
+    title: "GeneReviews: Pseudohypoaldosteronismus Typ II",
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK65707/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  sjogren: {
+    title: "BSR: Sjögren-Erkrankung bei Erwachsenen und Jugendlichen",
+    url: "https://pubmed.ncbi.nlm.nih.gov/38621708/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  primaryPth: {
+    title: "Fünfter internationaler Workshop: Primärer Hyperparathyreoidismus",
+    url: "https://pubmed.ncbi.nlm.nih.gov/36245251/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  pancreaticNet: {
+    title: "ENETS 2023: Funktionell aktive neuroendokrine Pankreastumoren",
+    url: "https://pubmed.ncbi.nlm.nih.gov/37578384/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  vestibularCriteria: {
+    title: "Bárány Society und IHS: Diagnosekriterien der vestibulären Migräne",
+    url: "https://pubmed.ncbi.nlm.nih.gov/34719447/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  renalCrisis: {
+    title: "Französische Empfehlungen: Sklerodermie und normotensive renale Krise",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8310704/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  monogenicPregnancy: {
+    title: "Monogener Diabetes in der Schwangerschaft: Bedeutung des Subtyps",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10835499/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  pleuralDisease: {
+    title: "British Thoracic Society: Pleuraerkrankungen und Erguss",
+    url: "https://pubmed.ncbi.nlm.nih.gov/37553157/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  mesentericIschemia: {
+    title: "WSES: Akute mesenteriale Ischämie",
+    url: "https://pubmed.ncbi.nlm.nih.gov/36261857/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  hepaticVascular: {
+    title: "EASL: Vaskuläre Lebererkrankungen einschließlich Budd-Chiari-Syndrom",
+    url: "https://pubmed.ncbi.nlm.nih.gov/41224629/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  biliaryCholangitis: {
+    title: "AGA/AASLD: Primär biliäre Cholangitis",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42914292/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  vertebralInfection: {
+    title: "IDSA: Vertebrale Osteomyelitis bei Erwachsenen",
+    url: "https://www.idsociety.org/practice-guideline/vertebral-osteomyelitis/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  malariaWho: {
+    title: "WHO: Leitlinien zu Malaria",
+    url: "https://www.who.int/publications-detail-redirect/guidelines-for-malaria",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  myocarditis: {
+    title: "ACC 2024: Myokarditis bei Erwachsenen, Diagnostik und Risikoeinschätzung",
+    url: "https://pubmed.ncbi.nlm.nih.gov/39665703/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  crohn: {
+    title: "ACG: Morbus Crohn bei Erwachsenen",
+    url: "https://pubmed.ncbi.nlm.nih.gov/40701562/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  bacterialOvergrowth: {
+    title: "ACG: Bakterielle Fehlbesiedlung des Dünndarms",
+    url: "https://pubmed.ncbi.nlm.nih.gov/32023228",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  cardiacAmyloid: {
+    title: "ACC: Kardiale Amyloidose und Beteiligung weiterer Organe",
+    url: "https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2023/01/19/14/49/2023-acc-consensus-on-cardiac-amyloidosis",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  gcaDiagnosis: {
+    title: "BSR: Diagnostik und Behandlung der Riesenzellarteriitis",
+    url: "https://pubmed.ncbi.nlm.nih.gov/31970405/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  renalTrauma: {
+    title: "EAST: Nierenverletzung bei Erwachsenen",
+    url: "https://pubmed.ncbi.nlm.nih.gov/36707832/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  splenicTrauma: {
+    title: "WSES: Milztrauma bei Kindern und Erwachsenen",
+    url: "https://pubmed.ncbi.nlm.nih.gov/28828034/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  schistosoma: {
+    title: "CDC: Schistosomiasis, Diagnostik und Bedeutung der Hämaturie",
+    url: "https://www.cdc.gov/schistosomiasis/hcp/diagnosis-testing/",
+    type: "manual", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  esophagealEmergencies: {
+    title: "WSES: Fremdkörper und Perforation der Speiseröhre",
+    url: "https://pubmed.ncbi.nlm.nih.gov/31164915/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  rubella: {
+    title: "CDC: Röteln, Schwangerschaft und Labordiagnostik",
+    url: "https://www.cdc.gov/surv-manual/php/table-of-contents/chapter-14-rubella.html",
+    type: "manual", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  b12Diagnosis: {
+    title: "NICE NG239: Vitamin-B12-Mangel, Diagnose und neurologische Warnsignale",
+    url: "https://www.nice.org.uk/guidance/ng239/chapter/Recommendations",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  acuteThroat: {
+    title: "NICE NG84: Akute Halsschmerzen und schwere Komplikationen",
+    url: "https://www.nice.org.uk/guidance/ng84/chapter/recommendations",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  nutrition: {
+    title: "NICE CG32: Mangelernährung bei Erwachsenen, Gewichtsverlauf und Risikoeinschätzung",
+    url: "https://www.nice.org.uk/guidance/cg32/chapter/Recommendations",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  irritableBowel: {
+    title: "NICE CG61: Reizdarmsyndrom und Warnzeichen",
+    url: "https://www.nice.org.uk/guidance/cg61/resources/irritablebowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=11",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  alpha1: {
+    title: "Empfehlungen zur Diagnostik und Behandlung des Alpha-1-Antitrypsinmangels",
+    url: "https://pubmed.ncbi.nlm.nih.gov/39661838/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  polycythemia: {
+    title: "Polycythaemia vera: Diagnostik und Thromboserisiko, Aktualisierung 2024",
+    url: "https://pubmed.ncbi.nlm.nih.gov/37357958/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  cmvHiv: {
+    title: "NIH: CMV-Erkrankung und Retinitis bei HIV",
+    url: "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/cytomegalovirus",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  carcinoid: {
+    title: "ENETS: Karzinoidsyndrom und kardiale Manifestationen",
+    url: "https://pubmed.ncbi.nlm.nih.gov/35613326/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  fibromyalgia: {
+    title: "Diagnosekriterien der Fibromyalgie und Begleiterkrankungen",
+    url: "https://pubmed.ncbi.nlm.nih.gov/27916278/",
+    type: "studie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  renalCysts: {
+    title: "Einfache Nierenzysten: Verlauf in einer longitudinalen CT-Studie",
+    url: "https://pubmed.ncbi.nlm.nih.gov/35080631/",
+    type: "studie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  autoimmuneHemolysis: {
+    title: "Internationaler Konsens zur Autoimmunhämolyse bei Erwachsenen",
+    url: "https://pubmed.ncbi.nlm.nih.gov/31839434/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  neurocritical: {
+    title: "Neurointensivmedizin: Klinische Zeichen erhöhten Hirndrucks",
+    url: "https://pubmed.ncbi.nlm.nih.gov/38830063/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  coGuideline: {
+    title: "S2k-Leitlinie zur Diagnostik und Therapie der Kohlenmonoxidvergiftung",
+    url: "https://pubmed.ncbi.nlm.nih.gov/34867135/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  thyrotoxicosis: {
+    title: "ATA: Ursachen einer Thyreotoxikose und Abgrenzung der Thyreoiditis",
+    url: "https://pubmed.ncbi.nlm.nih.gov/27521067/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  gitelman: {
+    title: "KDIGO-Konsens: Gitelman-Syndrom und hypokaliämische Alkalose",
+    url: "https://pubmed.ncbi.nlm.nih.gov/28003083/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  breathTests: {
+    title: "Europäische Leitlinie: Atemtests, Kohlenhydratmalabsorption und Symptome",
+    url: "https://pubmed.ncbi.nlm.nih.gov/34431620/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  paraneoplastic: {
+    title: "Aktualisierte Diagnosekriterien für neurologische paraneoplastische Syndrome",
+    url: "https://pubmed.ncbi.nlm.nih.gov/34006622/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  fluidStatus: {
+    title: "NICE CG174: Klinische Einschätzung des Volumenstatus bei stationären Erwachsenen",
+    url: "https://www.nice.org.uk/guidance/cg174/chapter/Recommendations",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  acuteHiv: {
+    title: "NIH: Frühe HIV-Infektion und Nachweis der HIV-RNA",
+    url: "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/special-populations-early-acute-recent-hiv-infection",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  splenicInfarction: {
+    title: "Akute Nieren- und Milzinfarkte: Klinik und Verlauf",
+    url: "https://pubmed.ncbi.nlm.nih.gov/31593227/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  fatEmbolism: {
+    title: "BJA Education: Klinik und Differenzialdiagnosen des Fettemboliesyndroms",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377378/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  factitious: {
+    title: "Artifizielle Störung: retrospektive Fallserie, diagnostische Kriterien",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8609835/",
+    type: "studie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  congenitalAvp: {
+    title: "Internationaler Konsens zur angeborenen Vasopressinresistenz",
+    url: "https://pubmed.ncbi.nlm.nih.gov/39438674/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  renalInfarction: {
+    title: "Akuter Niereninfarkt: Fallserie zu Klinik und Befunden",
+    url: "https://pubmed.ncbi.nlm.nih.gov/23204242/",
+    type: "studie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  boneFragility: {
+    title: "GeneReviews: COL1A1- und COL1A2-assoziierte Osteogenesis imperfecta",
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK1295/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  lithiumAvp: {
+    title: "Lithium und Hypernatriämie: retrospektive Kohortenstudie",
+    url: "https://pubmed.ncbi.nlm.nih.gov/31007893/",
+    type: "studie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  connectiveTissue: {
+    title: "Mischkollagenose: japanische Diagnosekriterien und Organbeteiligung",
+    url: "https://pubmed.ncbi.nlm.nih.gov/31903831/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  femoralNecrosis: {
+    title: "Internationale Leitlinie: Nichttraumatische Hüftkopfnekrose",
+    url: "https://pubmed.ncbi.nlm.nih.gov/41961916/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  ebvRupture: {
+    title: "Milzruptur bei Mononukleose: systematische Übersicht publizierter Fallberichte",
+    url: "https://pubmed.ncbi.nlm.nih.gov/26563483/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  osteomalacia: {
+    title: "Vitamin-D-Mangel und Osteomalazie: Muskelschwäche, Knochenschmerz und Frakturen",
+    url: "https://pubmed.ncbi.nlm.nih.gov/33553992/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  metastasesImaging: {
+    title: "Lebermetastasen: Bildgebung und pathologische Befunde",
+    url: "https://pubmed.ncbi.nlm.nih.gov/36149824/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
+  lowPotassium: {
+    title: "Akute Lähmung bei Hypokaliämie: Ursachen und Differenzialdiagnosen",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43055093/",
+    type: "review", usage: "link-only", accessedAt: "2026-12-28"
+  },
   cervicalDissection: {
     title: "AHA (2024): Dissektion der Halsarterien, Leitsymptome und Ischämierisiko",
     url: "https://professional.heart.org/en/science-news/treatment-and-outcomes-of-cervical-artery-dissection-in-adults/top-things-to-know",

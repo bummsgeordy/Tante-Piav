@@ -4,7 +4,8 @@ import type { Cause } from "../types/medical";
 export const criticalCauseSeeds: Cause[] = [
   {
     id: "akutes-nierenversagen",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Kreatininverlauf, Urinmenge und Komplikationen"],
+    lastSourceReview: "2026-12-28",
     relatedCauses: ["postrenale-obstruktion", "praerenales-aki-exsikkose", "medikamentoes-nephrotoxisch"],
     emergencyWhen: "Anurie, schwere Azidose oder Hyperkaliämie, Lungenödem oder urämische Komplikationen.",
     title: "Akute Nierenschädigung / AKI",
@@ -18,7 +19,7 @@ export const criticalCauseSeeds: Cause[] = [
     typicalClues: ["Kreatininanstieg gegenüber Vorwerten", "Oligurie", "Exsikkose oder Überwässerung", "neue Medikamente oder Kontrastmittel", "Harnabflussstörung"],
     redFlags: ["Anurie", "Hyperkaliämie", "schwere Azidose", "Lungenödem", "urämische Symptome", "rasch progredienter Verlauf"],
     relatedSymptoms: ["nierenschwaeche-egfr-abfall", "hyperkaliaemie", "gewichtszunahme-oedeme"],
-    sources: [evidence.aki, evidence.gfr],
+    sources: [statPearls("NBK441896", "Acute Kidney Injury", "2026-08-17", "2026-12-28"), evidence.aki, evidence.gfr],
     tags: ["AKI", "akute Nierenschädigung", "Kreatinin", "Oligurie", "postrenal"],
     hasMajorRedFlags: true,
     symptomEntryIds: ["nierenschwaeche-egfr-abfall", "hyperkaliaemie"]
@@ -83,7 +84,7 @@ export const criticalCauseSeeds: Cause[] = [
     relatedSymptoms: ["hyperkalzaemie", "polyurie-polydipsie", "muedigkeit-leistungsknick", "gewichtsabnahme"],
     sources: [
       statPearls("NBK430714", "Hypercalcemia", "2024-05-07", "2026-12-27"),
-      { title: "Society for Endocrinology: Acute hypercalcaemia", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5314807/", type: "leitlinie", usage: "open-reference", accessedAt: "2026-12-27" }
+      evidence.acuteCalcium
     ],
     tags: ["Hyperkalzämie", "Calcium hoch", "Hyperparathyreoidismus", "Malignität"],
     hasMajorRedFlags: true,
@@ -186,7 +187,8 @@ export const criticalCauseSeeds: Cause[] = [
   },
   {
     id: "hypertensiver-notfall",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Akute Organschädigung statt isolierter Blutdruckhöhe"],
+    lastSourceReview: "2026-12-28",
     relatedCauses: ["praeeklampsie", "essenzielle-hypertonie"],
     title: "Hypertensiver Notfall",
     category: "vaskulaer-kardiovaskulaer",
@@ -199,7 +201,7 @@ export const criticalCauseSeeds: Cause[] = [
     typicalClues: ["sehr hoher Blutdruck", "neurologische Symptome", "Thoraxschmerz", "Dyspnoe", "akute Nierenfunktionsverschlechterung"],
     redFlags: ["neurologisches Defizit oder Bewusstseinsstörung", "Thoraxschmerz", "akute Dyspnoe oder Lungenödem", "Aortensyndrom", "akute Nierenschädigung", "Schwangerschaft"],
     relatedSymptoms: ["hoher-blutdruck", "brustschmerz", "dyspnoe-luftnot", "nierenschwaeche-egfr-abfall"],
-    sources: [evidence.bp, evidence.preeclampsia],
+    sources: [statPearls("NBK507701", "Hypertensive Crisis", "2026-06-12", "2026-12-28"), evidence.bp, evidence.preeclampsia],
     tags: ["hypertensiver Notfall", "Blutdruck", "Organschaden", "hypertensive Krise"],
     hasMajorRedFlags: true,
     symptomEntryIds: ["hoher-blutdruck"]

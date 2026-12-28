@@ -6,7 +6,9 @@ import { references } from "./podcastSources";
 export const podcastCauses: Cause[] = [
   {
     id: "nephrotisches-syndrom", title: "Nephrotisches Syndrom",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Das Thromboserisiko ist erhöht. Bei neuer einseitiger Beinschwellung eine tiefe Venenthrombose noch am selben Tag abklären."],
+    emergencyWhen: "Plötzliche Atemnot, Brustschmerz oder Synkope bei möglicher Lungenembolie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Eiweißverlust und Thromboserisiko"],
     category: "zusatz", frequency: "relevant", urgency: "zeitnah",
     specialties: ["nephrologie"],
@@ -15,11 +17,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Ausgeprägte Proteinurie", "Hypoalbuminämie"],
     redFlags: ["Akute Luftnot", "Einseitige schmerzhafte Beinschwellung"],
     relatedSymptoms: [], tags: ["Eiweißverlust"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK470444", "Nephrotic Syndrome", "2023-05-29"), references.nephrotischesSyndrom]
+    sources: [evidence.pe, evidence.veins, statPearls("NBK470444", "Nephrotic Syndrome", "2023-05-29", "2026-12-28"), references.nephrotischesSyndrom]
   },
   {
     id: "multiples-myelom", title: "Multiples Myelom",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Eine unauffällige Serum-Elektrophorese allein schließt ein Myelom nicht aus. Freie Leichtketten und weitere Diagnostik nach Befund berücksichtigen."],
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Knochen, Nieren und Anämie"],
     emergencyWhen: "Neue Paresen oder Blasenstörung bei möglicher Rückenmarkkompression.",
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
@@ -29,11 +32,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Monoklonales Protein", "Anämie und Knochenschmerzen"],
     redFlags: ["Nierenversagen", "Neue Paresen bei Rückenschmerzen"],
     relatedSymptoms: [], tags: ["Plasmazellmyelom"], hasMajorRedFlags: true,
-    sources: [evidence.cancer, evidence.cord, statPearls("NBK534764", "Multiple Myeloma", "2023-01-30"), references.multiplesMyelom]
+    sources: [evidence.myelomaTesting, evidence.cancer, evidence.cord, statPearls("NBK534764", "Multiple Myeloma", "2023-01-30", "2026-12-28"), references.multiplesMyelom]
   },
   {
     id: "tiefe-venenthrombose", title: "Tiefe Venenthrombose",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Asymmetrische Schwellung und Embolie"],
     emergencyWhen: "Plötzliche Atemnot, Thoraxschmerz oder Synkope bei möglicher Lungenembolie; massive schmerzhafte zyanotische Schwellung.",
     practicalNotes: [
@@ -46,11 +49,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Asymmetrische Schwellung", "Wadenschmerz nach Immobilisation"],
     redFlags: ["Plötzliche Atemnot", "Synkope"],
     relatedSymptoms: [], tags: ["TVT", "Beinvenenthrombose"], hasMajorRedFlags: true,
-    sources: [evidence.veins, statPearls("NBK507708", "Deep Venous Thrombosis", "2023-01-19"), references.tiefeVenenthrombose]
+    sources: [evidence.acutePe, evidence.veins, statPearls("NBK507708", "Deep Venous Thrombosis", "2023-01-19", "2026-12-28"), references.tiefeVenenthrombose]
   },
   {
     id: "leberzirrhose-portalhypertension", title: "Leberzirrhose und portale Hypertonie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Dekompensation und Aszites"],
     emergencyWhen: "Hämatemesis, neue Bewusstseinsstörung oder Sepsisverdacht bei Aszites.",
     category: "zusatz", frequency: "relevant", urgency: "zeitnah",
@@ -60,11 +63,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Aszites", "Thrombozytopenie", "Ödeme"],
     redFlags: ["Bluterbrechen", "Verwirrtheit", "Fieber bei Aszites"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK482419", "Hepatic Cirrhosis", "2022-10-31"), references.leberzirrhosePortalhypertension]
+    sources: [evidence.upperBleed, statPearls("NBK482419", "Hepatic Cirrhosis", "2022-10-31", "2026-12-28"), references.leberzirrhosePortalhypertension]
   },
   {
     id: "mangelernaehrung", title: "Mangelernährung",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Unterernährung und Ödeme"],
     category: "endokrin-metabolisch", frequency: "haeufig", urgency: "zeitnah",
     specialties: ["innere-medizin"],
@@ -74,11 +77,12 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Ausgeprägte Schwäche", "Kreislaufinstabilität"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["gewichtszunahme-oedeme", "gewichtsabnahme"],
-    sources: [statPearls("NBK580496", "Nutritional Assessment", "2023-04-10"), references.mangelernaehrung]
+    sources: [evidence.nutrition, statPearls("NBK580496", "Nutritional Assessment", "2023-04-10", "2026-12-28"), references.mangelernaehrung]
   },
   {
     id: "autoimmunhepatitis", title: "Autoimmunhepatitis",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Neue Gerinnungsstörung oder Bewusstseinstrübung bei akuter Hepatitis.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Leberentzündung und Ikterus"],
     category: "autoimmun", frequency: "selten", urgency: "zeitnah",
     specialties: ["gastroenterologie"],
@@ -87,11 +91,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Erhöhte Transaminasen", "IgG-Erhöhung und Autoantikörper"],
     redFlags: ["Neue Gerinnungsstörung", "Bewusstseinstrübung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK459186", "Autoimmune Hepatitis", "2026-09-19"), references.autoimmunhepatitis]
+    sources: [evidence.autoimmuneHepatitis, evidence.hepaticFailure, statPearls("NBK459186", "Autoimmune Hepatitis", "2026-09-19", "2026-12-28"), references.autoimmunhepatitis]
   },
   {
     id: "leberzellkarzinom", title: "Hepatozelluläres Karzinom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Zirrhose und Hepatitis B als Risiken"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["gastroenterologie", "onkologie"],
@@ -101,37 +105,37 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Akute Dekompensation", "Plötzlicher starker Oberbauchschmerz"],
     relatedSymptoms: [], tags: ["Leberzellkarzinom", "HCC"], hasMajorRedFlags: true,
     symptomEntryIds: ["ikterus", "gewichtsabnahme", "leberwerte"],
-    sources: [statPearls("NBK559177", "Hepatocellular Carcinoma", "2026-10-07"), references.leberzellkarzinom]
+    sources: [evidence.hcc, statPearls("NBK559177", "Hepatocellular Carcinoma", "2026-10-07", "2026-12-28"), references.leberzellkarzinom]
   },
   {
     id: "pankreaskarzinom", title: "Pankreaskarzinom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Pankreaskopf und Galleabfluss"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["gastroenterologie", "onkologie"],
     shortDescription: "Ein Tumor im Pankreaskopf kann den Gallengang einengen und schmerzlosen Ikterus verursachen.",
     examples: ["Pankreaskopfkarzinom", "Duktales Adenokarzinom"],
     typicalClues: ["Gewichtsverlust", "Neu aufgetretener Diabetes mit Gewichtsabnahme"],
-    redFlags: ["Ikterus mit Fieber", "Rasch zunehmender Verfall"],
+    redFlags: ["Infektzeichen bei Gallenstau: Cholangitis sofort abklären", "Rasch zunehmender Verfall"],
     relatedSymptoms: [], tags: ["Bauchspeicheldrüsenkrebs"], hasMajorRedFlags: true,
-    sources: [evidence.cancer, statPearls("NBK518996", "Pancreatic Cancer", "2024-09-10"), references.pankreaskarzinom]
+    sources: [evidence.cholangitis, evidence.cancer, statPearls("NBK518996", "Pancreatic Cancer", "2024-09-10", "2026-12-28"), references.pankreaskarzinom]
   },
   {
     id: "cholangiokarzinom", title: "Gallengangskarzinom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Cholestatische Beschwerden"],
     category: "neoplastisch", frequency: "selten", urgency: "zeitnah",
     specialties: ["gastroenterologie", "onkologie"],
     shortDescription: "Ein Tumor der Gallenwege kann den Galleabfluss behindern.",
     examples: ["Cholangiokarzinom", "Perihilärer Klatskin-Tumor"],
     typicalClues: ["Cholestatische Leberwerte", "Juckreiz und Ikterus"],
-    redFlags: ["Fieber mit Ikterus", "Schüttelfrost oder Hypotonie"],
+    redFlags: ["Infektzeichen bei Gallenstau: Cholangitis sofort abklären", "Schüttelfrost oder Hypotonie"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK560708", "Cholangiocarcinoma", "2024-05-06"), references.cholangiokarzinom]
+    sources: [evidence.cholangitis, statPearls("NBK560708", "Cholangiocarcinoma", "2024-05-06", "2026-12-28"), references.cholangiokarzinom]
   },
   {
     id: "reizdarm", title: "Reizdarmsyndrom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Stuhlanamnese und Defäkationsbezug"],
     category: "zusatz", frequency: "haeufig", urgency: "ambulant",
     specialties: ["gastroenterologie"],
@@ -140,7 +144,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Bezug zur Defäkation", "Veränderte Stuhlform oder Frequenz"],
     redFlags: ["Blut im Stuhl", "Nachts auftretende Durchfälle", "Gewichtsverlust"],
     relatedSymptoms: [], tags: ["Reizdarm", "IBS"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK534810", "Irritable Bowel Syndrome", "2025-11-30"), references.reizdarm]
+    sources: [evidence.irritableBowel, statPearls("NBK534810", "Irritable Bowel Syndrome", "2025-11-30", "2026-12-28"), references.reizdarm]
   },
   {
     id: "mesenterialischaemie", title: "Akute Mesenterialischämie",
@@ -151,12 +155,15 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Plötzlicher Bauchschmerz", "Vorhofflimmern oder Schock"],
     redFlags: ["Starker Schmerz bei geringem Tastbefund", "Peritonismus"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK431068", "Acute Mesenteric Ischemia", "2026-05-13"), references.mesenterialischaemie]
+    evidenceNotes: ["Missverhältnis zwischen Schmerz und frühem Tastbefund"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.mesentericIschemia, statPearls("NBK431068", "Acute Mesenteric Ischemia", "2026-05-13", "2026-12-28"), references.mesenterialischaemie]
   },
   {
     id: "tuberkulose", title: "Tuberkulose",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Bei klinischem Verdacht schließt auch ein negativer IGRA eine aktive Tuberkulose nicht aus. Bildgebung und Erregerdiagnostik je nach Organbefall."],
+    emergencyWhen: "Starke Hämoptyse, akute Atemnot oder Meningismus.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Aktive Erkrankung versus Infektionsnachweis"],
     category: "infektion", frequency: "relevant", urgency: "zeitnah",
     specialties: ["infektiologie", "pneumologie"],
@@ -165,11 +172,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Anhaltender Husten", "Nachtschweiß und Gewichtsverlust", "Exposition"],
     redFlags: ["Bluthusten", "Atemnot", "Meningismus"],
     relatedSymptoms: [], tags: ["Tbc"], hasMajorRedFlags: true,
-    sources: [evidence.cough, statPearls("NBK441916", "Tuberculosis Overview", "2024-12-22"), references.tuberkulose]
+    sources: [evidence.igra, evidence.cough, statPearls("NBK441916", "Tuberculosis Overview", "2024-12-22", "2026-12-28"), references.tuberkulose]
   },
   {
     id: "siadh", title: "Syndrom der inadäquaten Antidiurese",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Hypotone Hyponatriämie; Cortisolmangel abgrenzen"],
+    lastSourceReview: "2026-12-28",
     emergencyWhen: "Schwere neurologische Symptome bei Hyponatriämie, etwa Krampfanfall oder Bewusstseinsstörung.",
     relatedCauses: ["zns-erkrankung-siadh", "malignom-siadh", "cerebral-salt-wasting"],
     category: "endokrin-metabolisch", frequency: "relevant", urgency: "zeitnah",
@@ -179,11 +187,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Klinische Euvolämie", "Unangemessen konzentrierter Urin"],
     redFlags: ["Krampfanfall", "Somnolenz", "Akuter Natriumabfall"],
     relatedSymptoms: [], tags: ["SIADH"], hasMajorRedFlags: true,
-    sources: [evidence.siadh, evidence.sodium]
+    sources: [evidence.sodiumDiagnosis, statPearls("NBK507777", "Syndrome of Inappropriate Antidiuretic Hormone Secretion", "2023-03-06", "2026-12-28"), evidence.siadh, evidence.sodium]
   },
   {
     id: "primaerer-hyperparathyreoidismus", title: "Primärer Hyperparathyreoidismus",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Bewusstseinsstörung, Rhythmusstörung oder akutes Nierenversagen bei Hyperkalzämie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Calcium und nicht supprimiertes PTH"],
     category: "endokrin-metabolisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["endokrinologie"],
@@ -192,11 +201,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Calciumerhöhung", "Nierensteine oder Knochendichteverlust"],
     redFlags: ["Verwirrtheit", "Exsikkose", "Nierenversagen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK441895", "Primary Hyperparathyroidism", "2026-01-31"), references.hyperparathyreoidismus]
+    sources: [evidence.acuteCalcium, evidence.primaryPth, statPearls("NBK441895", "Primary Hyperparathyroidism", "2026-01-31", "2026-12-28"), references.hyperparathyreoidismus]
   },
   {
     id: "sarkoidose-granulomatoese-erkrankung", title: "Sarkoidose / Löfgren-Syndrom",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Synkope bei möglicher Herzbeteiligung, instabile Rhythmusstörung oder symptomatische schwere Hyperkalzämie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Thorakale und kutane Beteiligung"],
     category: "autoimmun", frequency: "relevant", urgency: "zeitnah",
     specialties: ["pneumologie", "rheumatologie"],
@@ -206,11 +216,12 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Synkope oder Rhythmusstörungen", "Sehstörung", "Schwere Hyperkalzämie"],
     relatedSymptoms: [], tags: ["Löfgren"], hasMajorRedFlags: true,
     symptomEntryIds: ["husten"],
-    sources: [statPearls("NBK430687", "Sarcoidosis", "2026-04-12"), references.sarkoidoseGranulomatoeseErkrankung]
+    sources: [evidence.syncope, evidence.acuteCalcium, statPearls("NBK430687", "Sarcoidosis", "2026-04-12", "2026-12-28"), references.sarkoidoseGranulomatoeseErkrankung]
   },
   {
     id: "iga-nephropathie", title: "IgA-Nephropathie",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Rasch fortschreitender Nierenfunktionsverlust oder Oligurie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Hämaturie und Biopsie"],
     category: "autoimmun", frequency: "relevant", urgency: "zeitnah",
     specialties: ["nephrologie"],
@@ -219,11 +230,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Blut im Urin im zeitlichen Umfeld von Atemwegsinfekten", "Glomeruläres Sediment"],
     redFlags: ["Rascher eGFR-Abfall", "Oligurie"],
     relatedSymptoms: [], tags: ["IgA-Nephritis", "Morbus Berger"], hasMajorRedFlags: true,
-    sources: [evidence.igan, statPearls("NBK538214", "IgA Nephropathy (Berger Disease)", "2024-04-22"), references.igaNephropathie]
+    sources: [evidence.aki, evidence.igan, statPearls("NBK538214", "IgA Nephropathy (Berger Disease)", "2024-04-22", "2026-12-28"), references.igaNephropathie]
   },
   {
     id: "nierenzellkarzinom", title: "Nierenzellkarzinom",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Anhaltende starke Blutung oder Harnverhalt durch Blutgerinnsel.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Hämaturie und Flankenschmerz"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["urologie", "onkologie"],
@@ -232,11 +244,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Hämaturie", "Flankenschmerz oder unklarer Gewichtsverlust"],
     redFlags: ["Starke Blutung", "Harnverhalt durch Koagel"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.cancer, evidence.urine, statPearls("NBK558975", "Renal Cancer", "2024-10-04"), references.nierenzellkarzinom]
+    sources: [evidence.clotRetention, evidence.cancer, evidence.urine, statPearls("NBK558975", "Renal Cancer", "2024-10-04", "2026-12-28"), references.nierenzellkarzinom]
   },
   {
     id: "blasenkarzinom", title: "Urothelkarzinom der Harnblase",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Blasentamponade oder starke anhaltende Blutung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Schmerzlose Hämaturie"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["urologie"],
@@ -245,11 +258,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Mikro- oder Makrohämaturie", "Tabakexposition"],
     redFlags: ["Blasentamponade", "Anhaltende starke Blutung"],
     relatedSymptoms: [], tags: ["Blasentumor", "Blasenkrebs"], hasMajorRedFlags: true,
-    sources: [evidence.cancer, evidence.urine, statPearls("NBK536923", "Bladder Cancer", "2024-08-15"), references.blasenkarzinom]
+    sources: [evidence.clotRetention, evidence.cancer, evidence.urine, statPearls("NBK536923", "Bladder Cancer", "2024-08-15", "2026-12-28"), references.blasenkarzinom]
   },
   {
     id: "alport-syndrom", title: "Alport-Syndrom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Niere, Gehör und Auge"],
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["nephrologie"],
@@ -258,7 +271,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Persistierende Hämaturie", "Innenohrschwerhörigkeit", "Familienanamnese"],
     redFlags: ["Zunehmende Proteinurie", "Sinkende Nierenfunktion"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK470419", "Alport Syndrome", "2023-08-14"), references.alportSyndrom]
+    sources: [evidence.alport, statPearls("NBK470419", "Alport Syndrome", "2023-08-14", "2026-12-28"), references.alportSyndrom]
   },
   {
     id: "nierenvenenthrombose", title: "Nierenvenenthrombose",
@@ -269,8 +282,9 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Flankenschmerz", "Hämaturie und Proteinurie"],
     redFlags: ["Akuter Nierenfunktionsverlust", "Verdacht auf Lungenembolie"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK536971", "Renal Vein Thrombosis", "2023-06-12"), references.nierenvenenthrombose]
+    evidenceNotes: ["Zusammenhang mit nephrotischem Syndrom"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.aki, statPearls("NBK536971", "Renal Vein Thrombosis", "2023-06-12", "2026-12-28"), references.nierenvenenthrombose]
   },
   {
     id: "niereninfarkt", title: "Niereninfarkt",
@@ -281,12 +295,13 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Abrupter Flankenschmerz", "Hämaturie", "LDH-Anstieg"],
     redFlags: ["Anurie", "Akuter Dauerschmerz mit Embolierisiko"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK582139", "Renal Infarction", "2024-03-10"), references.niereninfarkt]
+    evidenceNotes: ["Akuter Flankenschmerz und Embolierisiko"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.renalInfarction, statPearls("NBK582139", "Renal Infarction", "2024-03-10", "2026-12-28"), references.niereninfarkt]
   },
   {
     id: "adpkd", title: "Autosomal-dominante polyzystische Nierenkrankheit",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Zysten und akuter Kopfschmerz"],
     emergencyWhen: "Schlagartig stärkster Kopfschmerz: sofort eine Subarachnoidalblutung ausschließen.",
     category: "angeboren", frequency: "relevant", urgency: "zeitnah",
@@ -296,11 +311,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Beidseitig vergrößerte zystische Nieren", "Familiäre Häufung"],
     redFlags: ["Fieber mit Flankenschmerz", "Vernichtungskopfschmerz"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.adpkd, statPearls("NBK532934", "Autosomal Dominant Polycystic Kidney Disease", "2024-03-20"), references.adpkd]
+    sources: [evidence.adpkd, statPearls("NBK532934", "Autosomal Dominant Polycystic Kidney Disease", "2024-03-20", "2026-12-28"), references.adpkd]
   },
   {
     id: "urolithiasis", title: "Harnsteine",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Kolik und infizierte Obstruktion"],
     emergencyWhen: "Infektzeichen bei Harnstau oder Anurie. Ein infizierter Harnstau ist ein urologischer Notfall.",
     category: "endokrin-metabolisch", frequency: "haeufig", urgency: "zeitnah",
@@ -310,11 +325,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Ausstrahlung in die Leiste", "Übelkeit und Bewegungsunruhe"],
     redFlags: ["Fieber bei Harnstau", "Anurie"],
     relatedSymptoms: [], tags: ["Nierenstein", "Harnleiterstein"], hasMajorRedFlags: true,
-    sources: [evidence.stones, statPearls("NBK559101", "Urolithiasis", "2023-06-05"), references.urolithiasis]
+    sources: [evidence.stones, statPearls("NBK559101", "Urolithiasis", "2023-06-05", "2026-12-28"), references.urolithiasis]
   },
   {
     id: "akromegalie", title: "Akromegalie",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Plötzlich starker Kopfschmerz mit akuter Sehstörung oder Vigilanzabfall bei möglicher Hypophysenapoplexie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Wachstumshormon und IGF-1"],
     category: "endokrin-metabolisch", frequency: "selten", urgency: "zeitnah",
     specialties: ["endokrinologie"],
@@ -323,11 +339,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Veränderte Ring- oder Schuhgröße", "Erhöhtes altersbezogenes IGF-1", "Glukosestörung"],
     redFlags: ["Plötzlich stärkster Kopfschmerz", "Gesichtsfeldausfall"],
     relatedSymptoms: [], tags: ["Akromegalie", "IGF-1"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK431086", "Acromegaly", "2023-02-02"), references.akromegalie]
+    sources: [evidence.pituitaryEmergency, statPearls("NBK431086", "Acromegaly", "2023-02-02", "2026-12-28"), references.akromegalie]
   },
   {
     id: "glukagonom", title: "Glukagonom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Hautbefund und Hyperglykämie"],
     category: "neoplastisch", frequency: "selten", urgency: "zeitnah",
     specialties: ["endokrinologie", "onkologie"],
@@ -336,11 +352,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Nekrolytisches migratorisches Erythem", "Gewichtsverlust mit Hyperglykämie"],
     redFlags: ["Thromboembolie", "Schwere Stoffwechselentgleisung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK519500", "Glucagonoma", "2025-05-03"), references.glukagonom]
+    sources: [evidence.pe, evidence.pancreaticNet, statPearls("NBK519500", "Glucagonoma", "2025-05-03", "2026-12-28"), references.glukagonom]
   },
   {
     id: "insulinom", title: "Insulinom",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Schwere Hypoglykämie mit Bewusstseinsstörung oder Krampfanfall.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Hypoglykämie bei Nahrungskarenz"],
     category: "neoplastisch", frequency: "selten", urgency: "zeitnah",
     specialties: ["endokrinologie"],
@@ -349,11 +366,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Anfälle bei Nahrungskarenz", "Nicht supprimiertes Insulin bei Hypoglykämie"],
     redFlags: ["Bewusstseinsstörung", "Krampfanfall"],
     relatedSymptoms: [], tags: ["Insulinom"], hasMajorRedFlags: true,
-    sources: [evidence.hypo, statPearls("NBK544299", "Insulinoma", "2025-01-22"), references.insulinom]
+    sources: [evidence.pancreaticNet, evidence.hypo, statPearls("NBK544299", "Insulinoma", "2025-01-22", "2026-12-28"), references.insulinom]
   },
   {
     id: "vaskulitis-polymyalgia-rheumatica", title: "Polymyalgia rheumatica",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Schultersteife und Riesenzellarteriitis"],
     emergencyWhen: "Neue Sehstörung, auch vorübergehend, oder Doppelbilder bei Verdacht auf Riesenzellarteriitis: sofortige Abklärung.",
     category: "autoimmun", frequency: "relevant", urgency: "zeitnah",
@@ -364,15 +381,16 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Neue Sehstörung", "Kauschmerz oder neuer Kopfschmerz"],
     relatedSymptoms: [], tags: ["PMR"], hasMajorRedFlags: true,
     sources: [
+      evidence.gcaEye,
       evidence.arteritis,
-      statPearls("NBK537274", "Polymyalgia Rheumatica", "2025-08-16"),
-      statPearls("NBK459376", "Giant Cell Arteritis (Temporal Arteritis)", "2024-05-02"),
+      statPearls("NBK537274", "Polymyalgia Rheumatica", "2025-08-16", "2026-12-28"),
+      statPearls("NBK459376", "Giant Cell Arteritis (Temporal Arteritis)", "2024-05-02", "2026-12-28"),
       references.vaskulitisPolymyalgiaRheumatica
     ]
   },
   {
     id: "anca-vaskulitis", title: "Granulomatose mit Polyangiitis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Pulmonale Blutung und Nierenbeteiligung"],
     emergencyWhen: "Verdacht auf pulmonale Blutung oder rasch fortschreitenden Nierenfunktionsverlust.",
     category: "autoimmun", frequency: "selten", urgency: "zeitnah",
@@ -382,11 +400,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Chronische Sinusitis", "Hämaturie mit Proteinurie"],
     redFlags: ["Hämoptysen", "Rascher Nierenfunktionsverlust"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.anca, statPearls("NBK554372", "ANCA-Associated Vasculitis", "2024-08-31"), references.ancaVaskulitis]
+    sources: [evidence.anca, statPearls("NBK554372", "ANCA-Associated Vasculitis", "2024-08-31", "2026-12-28"), references.ancaVaskulitis]
   },
   {
     id: "lymphom", title: "Non-Hodgkin-Lymphome",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Atemwegsverlegung oder Fieber bei Neutropenie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Lymphknoten und B-Symptome"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["onkologie"],
@@ -395,11 +414,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Schmerzlose Lymphknoten", "Nachtschweiß und Gewichtsverlust"],
     redFlags: ["Atemwegsverlegung", "Rasche Tumorzunahme"],
     relatedSymptoms: [], tags: ["NHL", "DLBCL", "B-Zell-Lymphom"], hasMajorRedFlags: true,
-    sources: [evidence.cancer, statPearls("NBK560826", "Lymphoma", "2023-07-17"), references.lymphom]
+    sources: [evidence.neutropenia, evidence.cancer, statPearls("NBK560826", "Lymphoma", "2023-07-17", "2026-12-28"), references.lymphom]
   },
   {
     id: "hiv", title: "HIV-Infektion",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Akute Infektion und Exposition"],
     category: "infektion", frequency: "relevant", urgency: "zeitnah",
     specialties: ["infektiologie"],
@@ -408,11 +427,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Fieber und Exanthem", "Lymphadenopathie", "Expositionsanamnese"],
     redFlags: ["Hypoxie", "Neue neurologische Ausfälle bei Immunschwäche"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK534860", "HIV and AIDS", "2026-01-14"), references.hiv]
+    sources: [evidence.acuteHiv, statPearls("NBK534860", "HIV and AIDS", "2026-01-14", "2026-12-28"), references.hiv]
   },
   {
     id: "abszess", title: "Abszess",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Weichteilabszess als Beispiel"],
     category: "infektion", frequency: "relevant", urgency: "zeitnah",
     specialties: ["infektiologie"],
@@ -421,11 +440,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Lokaler Schmerz", "Fieber oder anhaltende Entzündungszeichen"],
     redFlags: ["Sepsiszeichen", "Rasche Ausbreitung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK556072", "Incision and Drainage", "2023-07-24"), references.abszess]
+    sources: [evidence.sepsis, evidence.invasiveSoftTissue, statPearls("NBK556072", "Incision and Drainage", "2023-07-24", "2026-12-28"), references.abszess]
   },
   {
     id: "leukaemie", title: "Leukämien",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Fieber bei Neutropenie, schwere Blutung oder Sepsisverdacht.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Infekt- und Blutungsneigung"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["onkologie"],
@@ -434,11 +454,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Müdigkeit", "Infektneigung und Blutungsneigung", "Auffälliges Differenzialblutbild"],
     redFlags: ["Blastenverdacht", "Fieber bei Neutropenie", "Aktive Blutung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.cancer, evidence.sepsis, statPearls("NBK560490", "Leukemia", "2023-01-17"), references.leukaemie]
+    sources: [evidence.neutropenia, evidence.cancer, evidence.sepsis, statPearls("NBK560490", "Leukemia", "2023-01-17", "2026-12-28"), references.leukaemie]
   },
   {
     id: "virushepatitis", title: "Akute Virushepatitis",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Hinweise auf akutes Leberversagen, besonders neue Gerinnungsstörung und Bewusstseinsveränderung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Leberwerte und Ikterus"],
     category: "infektion", frequency: "relevant", urgency: "zeitnah",
     specialties: ["gastroenterologie", "infektiologie"],
@@ -447,11 +468,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Übelkeit", "Dunkler Urin", "Transaminasenanstieg"],
     redFlags: ["Bewusstseinstrübung", "Neue Gerinnungsstörung"],
     relatedSymptoms: [], tags: ["Leberentzündung"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK554549", "Viral Hepatitis", "2024-03-10"), references.virushepatitis]
+    sources: [evidence.hepaticFailure, statPearls("NBK554549", "Viral Hepatitis", "2024-03-10", "2026-12-28"), references.virushepatitis]
   },
   {
     id: "morbus-wilson", title: "Morbus Wilson",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Verdacht auf akutes Leberversagen oder schwere akute Hämolyse.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Kupferstoffwechsel und Neurologie"],
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["gastroenterologie", "neurologie"],
@@ -460,11 +482,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Lebererkrankung in jungem Alter", "Tremor oder Verhaltensänderung"],
     redFlags: ["Akutes Leberversagen", "Hämolyse"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK441990", "Wilson Disease", "2025-04-03"), references.morbusWilson]
+    sources: [evidence.wilson, evidence.hepaticFailure, statPearls("NBK441990", "Wilson Disease", "2025-04-03", "2026-12-28"), references.morbusWilson]
   },
   {
     id: "haemochromatose", title: "Hereditäre Hämochromatose",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Ein erhöhtes Ferritin allein belegt keine Eisenüberladung. Transferrinsättigung, Entzündung und Lebererkrankungen mitbeurteilen."],
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Eisenüberladung und Transferrinsättigung"],
     category: "angeboren", frequency: "relevant", urgency: "zeitnah",
     specialties: ["gastroenterologie"],
@@ -474,11 +497,11 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Leberdekompensation", "Herzrhythmusstörungen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["polyarthritis", "hyperglykaemie"],
-    sources: [statPearls("NBK430862", "Hemochromatosis", "2026-06-17"), references.haemochromatose]
+    sources: [evidence.ironOverload, statPearls("NBK430862", "Hemochromatosis", "2026-06-17", "2026-12-28"), references.haemochromatose]
   },
   {
     id: "alpha-1-antitrypsinmangel", title: "Alpha-1-Antitrypsin-Mangel",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Lunge und Leber"],
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["pneumologie", "gastroenterologie"],
@@ -487,7 +510,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Frühes Emphysem", "Ungeklärte Lebererkrankung"],
     redFlags: ["Atemnot in Ruhe", "Leberversagen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK442030", "Alpha-1 Antitrypsin Deficiency", "2024-08-17"), references.alpha1Antitrypsinmangel]
+    sources: [evidence.alpha1, statPearls("NBK442030", "Alpha-1 Antitrypsin Deficiency", "2024-08-17", "2026-12-28"), references.alpha1Antitrypsinmangel]
   },
   {
     id: "budd-chiari", title: "Budd-Chiari-Syndrom",
@@ -498,12 +521,13 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Schmerzhafte Hepatomegalie", "Neuer Aszites"],
     redFlags: ["Akute Leberinsuffizienz", "Rasch zunehmender Aszites"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK558941", "Budd-Chiari Syndrome", "2025-04-06"), references.buddChiari]
+    evidenceNotes: ["Venöser Abfluss und Aszites"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.hepaticVascular, statPearls("NBK558941", "Budd-Chiari Syndrome", "2025-04-06", "2026-12-28"), references.buddChiari]
   },
   {
     id: "melanom", title: "Malignes Melanom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Verdächtige Hautveränderungen"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["dermatologie", "onkologie"],
@@ -513,11 +537,11 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Neue neurologische Ausfälle", "Gastrointestinale Blutung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["lymphadenopathie"],
-    sources: [evidence.cancer, statPearls("NBK470409", "Malignant Melanoma", "2024-02-17"), references.melanom]
+    sources: [evidence.giBleed, evidence.cancer, statPearls("NBK470409", "Malignant Melanoma", "2024-02-17", "2026-12-28"), references.melanom]
   },
   {
     id: "masld", title: "Metabolisch assoziierte Steatose der Leber",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Steatose und metabolische Kriterien"],
     category: "endokrin-metabolisch", frequency: "haeufig", urgency: "ambulant",
     specialties: ["gastroenterologie"],
@@ -528,13 +552,13 @@ export const podcastCauses: Cause[] = [
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     sources: [
       evidence.masld,
-      statPearls("NBK541033", "Metabolic Dysfunction-Associated Steatotic Liver Disease (MΑSLD)", "2025-08-09"),
+      statPearls("NBK541033", "Metabolic Dysfunction-Associated Steatotic Liver Disease (MΑSLD)", "2025-08-09", "2026-12-28"),
       references.masld
     ]
   },
   {
     id: "pbc", title: "Primär biliäre Cholangitis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Juckreiz und Cholestase"],
     category: "autoimmun", frequency: "selten", urgency: "zeitnah",
     specialties: ["gastroenterologie"],
@@ -543,11 +567,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Juckreiz und Müdigkeit", "Erhöhte alkalische Phosphatase", "Antimitochondriale Antikörper"],
     redFlags: ["Zunehmender Ikterus", "Zeichen der Dekompensation"],
     relatedSymptoms: [], tags: ["PBC"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK459209", "Primary Biliary Cholangitis", "2026-11-02"), references.pbc]
+    sources: [evidence.biliaryCholangitis, statPearls("NBK459209", "Primary Biliary Cholangitis", "2026-11-02", "2026-12-28"), references.pbc]
   },
   {
     id: "cmv", title: "Cytomegalievirus-Infektion",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Neue Sehstörung bei Immunsuppression oder akute Hypoxämie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Organbeteiligung bei Immunsuppression"],
     category: "infektion", frequency: "relevant", urgency: "zeitnah",
     specialties: ["infektiologie"],
@@ -557,20 +582,21 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Neue Sehstörung bei Immunsuppression", "Hypoxie"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["leberwerte", "lymphadenopathie"],
-    sources: [statPearls("NBK459185", "Cytomegalovirus Infections", "2025-12-13"), references.cmv]
+    sources: [evidence.cmvHiv, statPearls("NBK459185", "Cytomegalovirus Infections", "2025-12-13", "2026-12-28"), references.cmv]
   },
   {
     id: "ebv", title: "Infektiöse Mononukleose",
-    lastSourceReview: "2026-12-20",
-    evidenceNotes: ["Pharyngitis und Lymphadenopathie"],
+    emergencyWhen: "Atemwegsverlegung oder Verdacht auf Milzruptur.",
+    lastSourceReview: "2026-12-28",
+    evidenceNotes: ["Pharyngitis und Milzruptur; keine Risikoschätzung aus Fallberichten"],
     category: "infektion", frequency: "haeufig", urgency: "ambulant",
     specialties: ["infektiologie"],
     shortDescription: "Eine EBV-Erstinfektion kann Pharyngitis, Lymphknotenschwellung und eine Leberbeteiligung verbinden.",
     examples: ["Pfeiffersches Drüsenfieber", "Epstein-Barr-Virus"],
     typicalClues: ["Müdigkeit", "Zervikale Lymphknoten", "Tonsillitis"],
-    redFlags: ["Akuter linker Oberbauchschmerz bei Milzvergrößerung", "Atemwegsverlegung"],
+    redFlags: ["Plötzlicher linker Oberbauchschmerz oder Kollaps: Milzruptur auch ohne bekannte Splenomegalie bedenken", "Atemwegsverlegung"],
     relatedSymptoms: [], tags: ["Pfeiffersches Drüsenfieber", "EBV"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK470387", "Mononucleosis", "2026-06-17"), references.ebv]
+    sources: [evidence.ebvRupture, statPearls("NBK470387", "Mononucleosis", "2026-06-17", "2026-12-28"), references.ebv]
   },
   {
     id: "obstruktive-schlafapnoe", title: "Obstruktive Schlafapnoe",
@@ -587,7 +613,8 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "avp-defizienz-zentraler-diabetes-insipidus", title: "Zentraler Diabetes insipidus",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Unkontrollierter Wasserverlust ohne ausreichenden Flüssigkeitszugang oder symptomatische Hypernatriämie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Polyurie und Hypernatriämie"],
     category: "endokrin-metabolisch", frequency: "selten", urgency: "zeitnah",
     specialties: ["endokrinologie"],
@@ -598,13 +625,15 @@ export const podcastCauses: Cause[] = [
     relatedSymptoms: [], tags: ["AVP-D"], hasMajorRedFlags: true,
     symptomEntryIds: ["nykturie"],
     sources: [
-      statPearls("NBK470458", "Arginine Vasopressin Disorder (Diabetes Insipidus)", "2024-01-11"),
+      evidence.avpSafety,
+      statPearls("NBK470458", "Arginine Vasopressin Disorder (Diabetes Insipidus)", "2024-01-11", "2026-12-28"),
       references.avpDefizienzZentralerDiabetesInsipidus
     ]
   },
   {
     id: "primaere-polydipsie", title: "Primäre Polydipsie",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Verwirrtheit, Krampfanfall oder Bewusstseinsstörung bei Hyponatriämie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Wasserzufuhr und Hyponatriämie"],
     category: "zusatz", frequency: "relevant", urgency: "zeitnah",
     specialties: ["nephrologie", "psychiatrie"],
@@ -613,11 +642,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Hohe Trinkmenge", "Niedrige Urinosmolalität"],
     redFlags: ["Verwirrtheit oder Krampf bei Hyponatriämie"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK562251", "Primary Polydipsia", "2023-07-24"), references.polyurie]
+    sources: [evidence.sodium, statPearls("NBK562251", "Primary Polydipsia", "2023-07-24", "2026-12-28"), references.polyurie]
   },
   {
     id: "hypophysen-hypothalamus-laesion", title: "Hypophysentumor",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Verdacht auf Hypophysenapoplexie, etwa bei plötzlichem starkem Kopfschmerz und akuter Sehstörung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Adenom und Sehbahn"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["endokrinologie"],
@@ -626,7 +656,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Kopfschmerz", "Gesichtsfeldeinschränkung", "Endokrine Veränderungen"],
     redFlags: ["Akute Sehstörung", "Schlagartig stärkster Kopfschmerz"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK554451", "Pituitary Adenoma", "2025-11-07"), references.hypophysenHypothalamusLaesion]
+    sources: [evidence.pituitaryEmergency, statPearls("NBK554451", "Pituitary Adenoma", "2025-11-07", "2026-12-28"), references.hypophysenHypothalamusLaesion]
   },
   {
     id: "meningitis", title: "Meningitis",
@@ -642,7 +672,7 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "osteomalazie", title: "Osteomalazie / Rachitis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Mineralisation und Muskelschwäche"],
     category: "endokrin-metabolisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["endokrinologie"],
@@ -651,11 +681,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Watschelgang", "Erhöhte alkalische Phosphatase"],
     redFlags: ["Fraktur", "Tetanie bei Hypokalzämie"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK551616", "Osteomalacia", "2024-09-02"), references.osteomalazie]
+    sources: [evidence.osteomalacia, statPearls("NBK551616", "Osteomalacia", "2024-09-02", "2026-12-28"), references.osteomalazie]
   },
   {
     id: "osteomyelitis", title: "Osteomyelitis",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Sepsiszeichen oder neue neurologische Ausfälle bei Wirbelsäulenbefall.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Knochenschmerz mit oder ohne Fieber"],
     category: "infektion", frequency: "relevant", urgency: "zeitnah",
     specialties: ["orthopaedie", "infektiologie"],
@@ -664,11 +695,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Lokalisierter Knochenschmerz", "Entzündungszeichen", "Tiefe Wunde"],
     redFlags: ["Sepsis", "Neurologische Ausfälle bei Wirbelsäulenbefall"],
     relatedSymptoms: [], tags: ["Knochenentzündung"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK532250", "Osteomyelitis", "2026-10-27"), references.osteomyelitis]
+    sources: [evidence.vertebralInfection, statPearls("NBK532250", "Osteomyelitis", "2026-10-27", "2026-12-28"), references.osteomyelitis]
   },
   {
     id: "osteogenesis-imperfecta", title: "Osteogenesis imperfecta",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Knochenbrüchigkeit und Skleren"],
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["orthopaedie", "paediatrie"],
@@ -677,12 +708,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Frakturen nach geringer Belastung", "Blaue Skleren oder Hörminderung"],
     redFlags: ["Akuter Frakturverdacht", "Atemprobleme nach Thoraxverletzung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK536957", "Osteogenesis Imperfecta", "2023-02-06"), references.osteogenesisImperfecta]
+    sources: [evidence.boneFragility, statPearls("NBK536957", "Osteogenesis Imperfecta", "2023-02-06", "2026-12-28"), references.osteogenesisImperfecta]
   },
   {
     id: "osteonekrose", title: "Aseptische Osteonekrose",
-    lastSourceReview: "2026-12-20",
-    evidenceNotes: ["Hüftkopf und Belastungsschmerz"],
+    lastSourceReview: "2026-12-28",
+    evidenceNotes: ["Gelenkeinbruch und Belastungsschmerz; Leitlinie nur zur nichttraumatischen Hüftkopfnekrose"],
     category: "vaskulaer-kardiovaskulaer", frequency: "relevant", urgency: "zeitnah",
     specialties: ["orthopaedie"],
     shortDescription: "Eine Minderdurchblutung kann zum Untergang von Knochengewebe und zum Gelenkeinbruch führen.",
@@ -690,11 +721,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Belastungsabhängiger Leistenschmerz", "Eingeschränkte Innenrotation"],
     redFlags: ["Plötzliche Belastungsunfähigkeit", "Fieber als Hinweis auf andere Ursache"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK537007", "Avascular Necrosis", "2023-08-28"), references.osteonekrose]
+    sources: [evidence.femoralNecrosis, statPearls("NBK537007", "Avascular Necrosis", "2023-08-28", "2026-12-28"), references.osteonekrose]
   },
   {
     id: "knochenmetastasen", title: "Knochenmetastasen",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Frakturen und Rückenmarkkompression"],
     emergencyWhen: "Neue Schwäche, Sensibilitäts-, Blasen- oder Darmfunktionsstörung bei möglicher Rückenmarkkompression.",
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
@@ -704,11 +735,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Nächtlicher Knochenschmerz", "Bekannte Tumorerkrankung"],
     redFlags: ["Neue Paresen oder Blasenstörung", "Pathologische Fraktur"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.cord, statPearls("NBK507911", "Bone Metastasis", "2023-07-31"), references.knochenmetastasen]
+    sources: [evidence.cord, statPearls("NBK507911", "Bone Metastasis", "2023-07-31", "2026-12-28"), references.knochenmetastasen]
   },
   {
     id: "hypokaliaemie", title: "Hypokaliämie",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Kaliumverlust, Umverteilung und kardiale Warnzeichen"],
+    lastSourceReview: "2026-12-28",
     emergencyWhen: "Ausgeprägte Hypokaliämie, Arrhythmie, deutliche EKG-Veränderung oder Lähmung.",
     category: "endokrin-metabolisch", frequency: "haeufig", urgency: "zeitnah",
     specialties: ["nephrologie", "kardiologie"],
@@ -717,11 +749,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Muskelschwäche", "Diuretika", "Hypertonie als Hinweis auf Mineralokortikoidwirkung"],
     redFlags: ["Arrhythmie", "Lähmung", "Deutliche EKG-Veränderung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.hypokaliaemie, evidence.hypokalemia]
+    sources: [evidence.lowPotassium, statPearls("NBK482465", "Hypokalemia", "2025-01-19", "2026-12-28"), references.hypokaliaemie, evidence.hypokalemia]
   },
   {
     id: "renovaskulaere-hypertonie", title: "Renovaskuläre Hypertonie",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Akutes Lungenödem oder rascher Nierenfunktionsverlust.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Stenose und resistente Hypertonie"],
     category: "vaskulaer-kardiovaskulaer", frequency: "relevant", urgency: "zeitnah",
     specialties: ["nephrologie", "kardiologie"],
@@ -730,11 +763,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Resistente Hypertonie", "Unterschiedliche Nierengröße"],
     redFlags: ["Akutes Lungenödem", "Rascher Nierenfunktionsverlust"],
     relatedSymptoms: [], tags: ["Nierenarterienstenose"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK551587", "Renovascular Hypertension", "2026-09-14"), references.renovaskulaereHypertonie]
+    sources: [evidence.aki, evidence.bp, statPearls("NBK551587", "Renovascular Hypertension", "2026-09-14", "2026-12-28"), references.renovaskulaereHypertonie]
   },
   {
     id: "thyreoiditis-de-quervain", title: "Subakute Thyreoiditis de Quervain",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Schmerzhafte Thyreoiditis"],
     category: "endokrin-metabolisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["endokrinologie"],
@@ -743,11 +776,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Druckschmerzhafter vorderer Hals", "Ausstrahlung zum Ohr", "Entzündungszeichen"],
     redFlags: ["Stridor", "Kreislaufinstabilität", "Hohes Fieber mit lokaler Schwellung"],
     relatedSymptoms: [], tags: ["De Quervain", "Subakute Schilddrüsenentzündung"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK526066", "De Quervain Thyroiditis", "2023-07-17"), references.thyreoiditisDeQuervain]
+    sources: [evidence.thyrotoxicosis, statPearls("NBK526066", "De Quervain Thyroiditis", "2023-07-17", "2026-12-28"), references.thyreoiditisDeQuervain]
   },
   {
     id: "tonsillopharyngitis", title: "Tonsillopharyngitis",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Atemnot, Stridor oder Unfähigkeit, den eigenen Speichel zu schlucken.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Virale und bakterielle Pharyngitis"],
     category: "infektion", frequency: "haeufig", urgency: "ambulant",
     specialties: ["allgemeinmedizin", "infektiologie"],
@@ -756,11 +790,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Schluckschmerz", "Fieber", "Zervikale Lymphknoten"],
     redFlags: ["Atemnot", "Speichelfluss", "Kieferklemme"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK559007", "Acute Pharyngitis", "2024-10-06"), references.tonsillopharyngitis]
+    sources: [evidence.acuteThroat, statPearls("NBK559007", "Acute Pharyngitis", "2024-10-06", "2026-12-28"), references.tonsillopharyngitis]
   },
   {
     id: "halszyste", title: "Angeborene Halszysten",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Laterale Halszyste als Beispiel"],
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["paediatrie"],
@@ -769,11 +803,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Umschriebene Schwellung", "Schmerz bei Entzündung"],
     redFlags: ["Rasche Größenzunahme", "Atemwegsenge"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.cancer, statPearls("NBK499914", "Branchial Cleft Anomalies", "2025-05-27"), references.halszyste]
+    sources: [evidence.cancer, statPearls("NBK499914", "Branchial Cleft Anomalies", "2025-05-27", "2026-12-28"), references.halszyste]
   },
   {
     id: "oropharynxkarzinom", title: "Oropharynxkarzinom",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Stridor, akute Atemnot oder starke Blutung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Dysphagie und Halsraumforderung"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["onkologie"],
@@ -782,11 +817,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Anhaltende Schluckbeschwerden", "Ausstrahlung zum Ohr"],
     redFlags: ["Stridor", "Blutung", "Progrediente Dysphagie"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.cancer, statPearls("NBK563268", "Oropharyngeal Squamous Cell Carcinoma", "2023-04-27"), references.oropharynxkarzinom]
+    sources: [evidence.cancer, statPearls("NBK563268", "Oropharyngeal Squamous Cell Carcinoma", "2023-04-27", "2026-12-28"), references.oropharynxkarzinom]
   },
   {
     id: "schilddruesenkarzinom", title: "Schilddrüsenkarzinom",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Akute Atemwegsenge oder Stridor.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Knoten und lokale Verdrängung"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["endokrinologie", "onkologie"],
@@ -795,11 +831,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Wachsender Knoten", "Heiserkeit", "Halslymphknoten"],
     redFlags: ["Stridor", "Rasche Größenzunahme"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.cancer, statPearls("NBK459299", "Thyroid Cancer", "2023-05-01"), references.schilddruesenkarzinom]
+    sources: [evidence.cancer, statPearls("NBK459299", "Thyroid Cancer", "2023-05-01", "2026-12-28"), references.schilddruesenkarzinom]
   },
   {
     id: "sjoegren", title: "Sjögren-Syndrom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Sicca-Symptomatik"],
     category: "autoimmun", frequency: "relevant", urgency: "zeitnah",
     specialties: ["rheumatologie"],
@@ -809,7 +845,7 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Persistierende einseitige Drüsenschwellung", "Neue neurologische Defizite"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["polyarthritis"],
-    sources: [statPearls("NBK431049", "Sjogren Disease", "2025-07-06"), references.sjoegren]
+    sources: [evidence.sjogren, statPearls("NBK431049", "Sjogren Disease", "2025-07-06", "2026-12-28"), references.sjoegren]
   },
   {
     id: "malaria", title: "Malaria",
@@ -820,12 +856,14 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Reiseanamnese", "Schüttelfrost", "Thrombozytopenie"],
     redFlags: ["Vigilanzminderung", "Hypoglykämie", "Organversagen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK551711", "Malaria Overview", "2026-10-08"), references.malaria]
+    practicalNotes: ["Bei fortbestehendem Verdacht schließt eine einzelne negative Blutmikroskopie Malaria nicht aus. Nach CDC die Mikroskopie im Abstand von 12 bis 24 Stunden bis zu insgesamt drei Untersuchungen wiederholen."],
+    evidenceNotes: ["Reisefieber und Grenzen der einmaligen Mikroskopie"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.malariaDiagnosis, evidence.malariaWho, statPearls("NBK551711", "Malaria Overview", "2026-10-08", "2026-12-28"), references.malaria]
   },
   {
     id: "glykogenose", title: "Glykogenspeicherkrankheiten",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Hepatische und muskuläre Formen"],
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["paediatrie", "endokrinologie"],
@@ -834,11 +872,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Nüchternhypoglykämie bei hepatischen Formen", "Hepatomegalie"],
     redFlags: ["Krampf bei Hypoglykämie", "Rhabdomyolyse"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK459277", "Glycogen Storage Disease", "2025-01-21"), references.glykogenose]
+    sources: [evidence.hypo, statPearls("NBK459277", "Glycogen Storage Disease", "2025-01-21", "2026-12-28"), references.glykogenose]
   },
   {
     id: "gicht", title: "Gichtarthritis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Kristalle und gleichzeitige Infektion"],
     practicalNotes: ["Weder Kristallnachweis noch fehlendes Fieber schließen eine septische Arthritis aus. Bei Verdacht sofort abklären."],
     category: "endokrin-metabolisch", frequency: "haeufig", urgency: "zeitnah",
@@ -848,34 +886,34 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Abrupte Gelenkschwellung", "Starker Berührungsschmerz"],
     redFlags: ["Fieber oder Schüttelfrost", "Sepsisverdacht"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.joint, statPearls("NBK546606", "Gout", "2026-04-12"), references.gicht]
+    sources: [evidence.gout, evidence.joint, statPearls("NBK546606", "Gout", "2026-04-12", "2026-12-28"), references.gicht]
   },
   {
     id: "cppd", title: "Calciumpyrophosphat-Arthritis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Knie und Chondrokalzinose"],
-    practicalNotes: ["Auch bei Kristallnachweis kann gleichzeitig eine septische Arthritis vorliegen."],
+    practicalNotes: ["Kristalle und fehlendes Fieber schließen eine septische Arthritis nicht aus. Bei Verdacht sofort abklären."],
     category: "endokrin-metabolisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["rheumatologie"],
     shortDescription: "Kristallablagerungen können besonders im Knie oder Handgelenk eine akute Arthritis auslösen.",
     examples: ["CPPD", "Pseudogicht"],
     typicalClues: ["Höheres Alter", "Chondrokalzinose", "Kristalle im Punktat"],
-    redFlags: ["Heißes Gelenk mit Fieber", "Septische Arthritis nicht ausgeschlossen"],
+    redFlags: ["Akut heißes, stark schmerzendes Gelenk, auch ohne Fieber", "Systemische Infektzeichen"],
     relatedSymptoms: [], tags: ["CPPD", "Pseudogicht", "Chondrokalzinose"], hasMajorRedFlags: true,
-    sources: [evidence.joint, statPearls("NBK540151", "Calcium Pyrophosphate Deposition Disease", "2026-10-24"), references.cppd]
+    sources: [evidence.gout, evidence.joint, statPearls("NBK540151", "Calcium Pyrophosphate Deposition Disease", "2026-10-24", "2026-12-28"), references.cppd]
   },
   {
     id: "reaktive-arthritis", title: "Reaktive Arthritis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Postinfektiöse Gelenkentzündung"],
     category: "autoimmun", frequency: "relevant", urgency: "zeitnah",
     specialties: ["rheumatologie"],
     shortDescription: "Immunvermittelte Gelenkentzündung nach einer Infektion, nicht gleichbedeutend mit einer Gelenkinfektion.",
     examples: ["Postenteritische Arthritis", "Posturogenitale Arthritis"],
     typicalClues: ["Vorausgegangene Diarrhö", "Asymmetrischer Befall", "Enthesitis"],
-    redFlags: ["Augenschmerz mit Lichtscheu", "Akut heißes Gelenk mit Fieber"],
+    redFlags: ["Augenschmerz, Rötung oder Lichtscheu: bei Uveitisverdacht noch am selben Tag augenärztlich untersuchen lassen.", "Akut heißes Gelenk, auch ohne Fieber"],
     relatedSymptoms: [], tags: ["Postinfektiöse Arthritis"], hasMajorRedFlags: true,
-    sources: [evidence.joint, statPearls("NBK499831", "Reactive Arthritis", "2026-05-15"), references.reaktiveArthritis]
+    sources: [evidence.uveitis, evidence.joint, statPearls("NBK499831", "Reactive Arthritis", "2026-05-15", "2026-12-28"), references.reaktiveArthritis]
   },
   {
     id: "septische-arthritis", title: "Septische Arthritis",
@@ -886,12 +924,14 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Überwärmung", "Erguss und ausgeprägter passiver Bewegungsschmerz"],
     redFlags: ["Rasch zunehmender Schmerz", "Systemische Infektzeichen"],
     relatedSymptoms: [], tags: ["Bakterielle Gelenkentzündung"], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK538176", "Septic Arthritis", "2023-07-03"), references.septischeArthritis]
+    practicalNotes: ["Ein Kristallnachweis im Gelenkpunktat schließt eine gleichzeitige Infektion nicht aus."],
+    evidenceNotes: ["Akute Arthritis auch ohne Fieber"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.joint, statPearls("NBK538176", "Septic Arthritis", "2023-07-03", "2026-12-28"), references.septischeArthritis]
   },
   {
     id: "men-2", title: "Multiple endokrine Neoplasie Typ 2",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["MEN 2A und medulläres Karzinom"],
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["endokrinologie"],
@@ -901,11 +941,11 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Hypertensive Krise", "Ungeklärter Phäochromozytomverdacht vor OP"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["hoher-blutdruck"],
-    sources: [statPearls("NBK519054", "Multiple Endocrine Neoplasia Type 2", "2026-04-12"), references.men2]
+    sources: [evidence.ppgl, statPearls("NBK519054", "Multiple Endocrine Neoplasia Type 2", "2026-04-12", "2026-12-28"), references.men2]
   },
   {
     id: "parkinson", title: "Morbus Parkinson",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Bradykinese und Rigor"],
     category: "zusatz", frequency: "relevant", urgency: "zeitnah",
     specialties: ["neurologie"],
@@ -914,11 +954,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Kleinschrittiger Gang", "Asymmetrischer Beginn", "Schluckprobleme"],
     redFlags: ["Aspiration", "Abrupte neue Ausfälle sprechen für akute Alternativen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK470193", "Parkinson Disease", "2025-09-15"), references.parkinson]
+    sources: [evidence.neuro, statPearls("NBK470193", "Parkinson Disease", "2025-09-15", "2026-12-28"), references.parkinson]
   },
   {
     id: "peronaeusparese", title: "Peroneusparese",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Druckläsion und Fußhebung"],
     category: "zusatz", frequency: "relevant", urgency: "zeitnah",
     specialties: ["neurologie"],
@@ -929,11 +969,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Steppergang", "Sensibilitätsänderung am Fußrücken"],
     redFlags: ["Plötzliche Lähmung", "Blasenstörung mit Rückenschmerz"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.neuro, statPearls("NBK549859", "Peroneal Nerve Injury", "2024-02-25"), references.peronaeusparese]
+    sources: [evidence.neuro, statPearls("NBK549859", "Peroneal Nerve Injury", "2024-02-25", "2026-12-28"), references.peronaeusparese]
   },
   {
     id: "syphilis", title: "Syphilis",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Neue Seh-, Hör- oder neurologische Ausfälle unverzüglich fachärztlich abklären.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Ulkus und Exanthem"],
     category: "infektion", frequency: "relevant", urgency: "zeitnah",
     specialties: ["infektiologie", "dermatologie"],
@@ -942,11 +983,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Schmerzloses Ulkus", "Exanthem auch an Handflächen und Fußsohlen", "Lymphknoten"],
     redFlags: ["Seh- oder Hörstörung", "Neurologische Ausfälle", "Schwangerschaft"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK534780", "Syphilis", "2024-08-17"), references.syphilis]
+    sources: [evidence.ocularSyphilis, statPearls("NBK534780", "Syphilis", "2024-08-17", "2026-12-28"), references.syphilis]
   },
   {
     id: "protheseninfekt", title: "Periprothetische Gelenkinfektion",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Sepsiszeichen oder Verdacht auf akute Protheseninfektion.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Einzelkultur und Infektionsverdacht"],
     category: "infektion", frequency: "relevant", urgency: "zeitnah",
     specialties: ["orthopaedie", "infektiologie"],
@@ -955,11 +997,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Persistierender Schmerz", "Fistel zum Implantat", "Auffällige Gewebeproben"],
     redFlags: ["Akute schmerzhafte Schwellung", "Sepsiszeichen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.implant, statPearls("NBK448131", "Periprosthetic Joint Infection", "2023-10-14"), references.protheseninfekt]
+    sources: [evidence.sepsis, evidence.periprosthetic, evidence.implant, statPearls("NBK448131", "Periprosthetic Joint Infection", "2023-10-14", "2026-12-28"), references.protheseninfekt]
   },
   {
     id: "vitamin-d-intoxikation", title: "Vitamin-D-Intoxikation",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Bewusstseinsstörung, Rhythmusstörung oder akutes Nierenversagen bei Hyperkalzämie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Vitamin-D-Zufuhr und Calcium"],
     category: "toxisch-medikamentoes", frequency: "selten", urgency: "zeitnah",
     specialties: ["endokrinologie"],
@@ -968,11 +1011,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Einnahmefehler", "Hohes 25-OH-Vitamin-D", "Supprimiertes PTH"],
     redFlags: ["Dehydratation", "Verwirrtheit", "Akutes Nierenversagen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK557876", "Vitamin D Toxicity", "2023-05-24"), references.vitaminDIntoxikation]
+    sources: [evidence.acuteCalcium, statPearls("NBK557876", "Vitamin D Toxicity", "2023-05-24", "2026-12-28"), references.vitaminDIntoxikation]
   },
   {
     id: "malignomassoziierte-hyperkalzaemie", title: "Tumorassoziierte Hyperkalzämie",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Schwere Hyperkalzämie, Vigilanzminderung, Rhythmusstörung oder akuter Nierenfunktionsverlust.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Tumorbedingte Calciumverschiebungen"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["onkologie"],
@@ -981,11 +1025,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Hyperkalzämie mit supprimiertem PTH", "Tumorhinweise"],
     redFlags: ["Vigilanzminderung", "Arrhythmie", "Nierenversagen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK482423", "Malignancy-Related Hypercalcemia", "2025-03-04"), references.hyperkalzaemie]
+    sources: [evidence.hypercalcemiaCancer, evidence.acuteCalcium, statPearls("NBK482423", "Malignancy-Related Hypercalcemia", "2025-03-04", "2026-12-28"), references.hyperkalzaemie]
   },
   {
     id: "metabolische-azidose", title: "Metabolische Azidose",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Schock, Vigilanzminderung oder schwere Hyperkaliämie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Bicarbonat und Anionenlücke"],
     category: "endokrin-metabolisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["innere-medizin", "nephrologie"],
@@ -994,11 +1039,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Tiefe Atmung", "Erniedrigtes Bicarbonat", "Anionenlücke zur Einordnung"],
     redFlags: ["Schock", "Vigilanzminderung", "Schwere Hyperkaliämie"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK448090", "Anion Gap and Non-Anion Gap Metabolic Acidosis", "2025-08-06"), references.metabolischeAzidose]
+    sources: [evidence.potassium, statPearls("NBK448090", "Anion Gap and Non-Anion Gap Metabolic Acidosis", "2025-08-06", "2026-12-28"), references.metabolischeAzidose]
   },
   {
     id: "polycythaemia-vera", title: "Polycythaemia vera",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Erythrozytose und Thrombosen"],
     category: "neoplastisch", frequency: "selten", urgency: "zeitnah",
     specialties: ["onkologie"],
@@ -1007,11 +1052,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Erhöhter Hämatokrit", "Juckreiz nach Wasserkontakt"],
     redFlags: ["Neurologische Ausfälle", "Thrombose oder Blutung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK557660", "Polycythemia Vera", "2023-04-24"), references.polycythaemiaVera]
+    sources: [evidence.polycythemia, statPearls("NBK557660", "Polycythemia Vera", "2023-04-24", "2026-12-28"), references.polycythaemiaVera]
   },
   {
     id: "perikarditis-myokarditis", title: "Perikarditis / Myoperikarditis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Schmerzcharakter und Tamponade"],
     emergencyWhen: "Kreislaufinstabilität oder Verdacht auf Herzbeuteltamponade.",
     category: "vaskulaer-kardiovaskulaer", frequency: "relevant", urgency: "zeitnah",
@@ -1021,7 +1066,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Atem- und lageabhängiger Schmerz", "Perikardreiben"],
     redFlags: ["Hypotonie", "Halsvenenstauung", "Verdacht auf Tamponade"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK431080", "Pericarditis", "2026-04-13"), references.perikarditisMyokarditis]
+    sources: [evidence.chest, statPearls("NBK431080", "Pericarditis", "2026-04-13", "2026-12-28"), references.perikarditisMyokarditis]
   },
   {
     id: "endokarditis", title: "Infektiöse Endokarditis",
@@ -1032,12 +1077,13 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Fieber oder Nachtschweiß", "Neues Herzgeräusch", "Positive Blutkulturen"],
     redFlags: ["Emboliezeichen", "Sepsis", "Neue Herzinsuffizienz"],
     relatedSymptoms: [], tags: ["Herzklappenentzündung"], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK557641", "Infective Endocarditis", "2026-10-05"), evidence.emboli]
+    evidenceNotes: ["Embolien und systemische Infektzeichen"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.sepsis, statPearls("NBK557641", "Infective Endocarditis", "2026-10-05", "2026-12-28"), evidence.emboli]
   },
   {
     id: "myokarditis", title: "Myokarditis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Arrhythmie und Herzinsuffizienz"],
     emergencyWhen: "Akuter Brustschmerz, Synkope, bedrohliche Arrhythmie oder akute Herzinsuffizienz.",
     category: "vaskulaer-kardiovaskulaer", frequency: "relevant", urgency: "zeitnah",
@@ -1047,11 +1093,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Brustschmerz", "Leistungsknick", "Palpitationen"],
     redFlags: ["Synkope", "Anhaltende Arrhythmie", "Akute Herzinsuffizienz"],
     relatedSymptoms: [], tags: ["Herzmuskelentzündung"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK441847", "Acute Myocarditis", "2025-04-25"), references.myokarditis]
+    sources: [evidence.myocarditis, statPearls("NBK441847", "Acute Myocarditis", "2025-04-25", "2026-12-28"), references.myokarditis]
   },
   {
     id: "copd", title: "Chronisch obstruktive Lungenerkrankung",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Obstruktion und Spirometrie"],
     practicalNotes: ["Zur Diagnosesicherung Lungenfunktion mit Spirometrie beurteilen. Husten und Belastungsdyspnoe allein beweisen keine COPD."],
     emergencyWhen: "Schwere Atemnot in Ruhe, Zyanose oder zunehmende Schläfrigkeit.",
@@ -1062,11 +1108,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Belastungsdyspnoe", "Husten und Auswurf", "Expositionsanamnese"],
     redFlags: ["Akute Ruhedyspnoe", "Zyanose", "Somnolenz"],
     relatedSymptoms: [], tags: ["COPD"], hasMajorRedFlags: true,
-    sources: [evidence.copd, statPearls("NBK559281", "Chronic Obstructive Pulmonary Disease (COPD)", "2026-04-15"), references.copd]
+    sources: [evidence.copd, statPearls("NBK559281", "Chronic Obstructive Pulmonary Disease (COPD)", "2026-04-15", "2026-12-28"), references.copd]
   },
   {
     id: "kontaktdermatitis", title: "Kontaktdermatitis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Irritative und allergische Formen"],
     category: "toxisch-medikamentoes", frequency: "haeufig", urgency: "ambulant",
     specialties: ["dermatologie"],
@@ -1075,11 +1121,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Juckreiz", "Bezug zum Kontaktareal"],
     redFlags: ["Starke Schmerzen oder rasche Ausbreitung mit Fieber als Warnzeichen für Infektion"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK459230", "Contact Dermatitis", "2023-09-04"), references.kontaktdermatitis]
+    sources: [evidence.invasiveSoftTissue, statPearls("NBK459230", "Contact Dermatitis", "2023-09-04", "2026-12-28"), references.kontaktdermatitis]
   },
   {
     id: "stauungsdermatitis", title: "Stauungsdermatitis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Hautveränderungen bei venöser Stauung"],
     category: "vaskulaer-kardiovaskulaer", frequency: "haeufig", urgency: "ambulant",
     specialties: ["dermatologie"],
@@ -1088,7 +1134,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Schuppung", "Bräunliche Pigmentierung", "Beinödeme"],
     redFlags: ["Akute einseitige Beinschwellung", "Fieber mit zunehmender Rötung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK430975", "Venous Insufficiency", "2026-01-31"), references.stauungsdermatitis]
+    sources: [evidence.veins, statPearls("NBK430975", "Venous Insufficiency", "2026-01-31", "2026-12-28"), references.stauungsdermatitis]
   },
   {
     id: "nekrotisierende-fasziitis", title: "Nekrotisierende Weichteilinfektion",
@@ -1097,14 +1143,17 @@ export const podcastCauses: Cause[] = [
     shortDescription: "Eine tiefe Weichteilinfektion kann trotz anfangs diskreter Hautzeichen rasch fortschreiten.",
     examples: ["Nekrotisierende Fasziitis"],
     typicalClues: ["Unverhältnismäßig starker Schmerz", "Rasche Ausdehnung"],
-    redFlags: ["Blasen oder Nekrosen", "Kreislaufinstabilität", "Verdacht ist zeitkritisch"],
+    redFlags: ["Unverhältnismäßiger Schmerz oder rasche Ausbreitung", "Blasen, Nekrosen oder Kreislaufinstabilität"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK430756", "Necrotizing Fasciitis", "2023-02-21"), references.nekrotisierendeFasziitis]
+    practicalNotes: ["Bei Verdacht sofort chirurgisch beurteilen lassen. Sichtbare Nekrosen können anfangs fehlen."],
+    evidenceNotes: ["Unverhältnismäßige Schmerzen vor sichtbarer Nekrose"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.invasiveSoftTissue, statPearls("NBK430756", "Necrotizing Fasciitis", "2023-02-21", "2026-12-28"), references.nekrotisierendeFasziitis]
   },
   {
     id: "thrombophlebitis", title: "Oberflächliche Venenthrombose",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Akute Atemnot, Thoraxschmerz oder Synkope bei möglicher Lungenembolie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Venenstrang und tiefe Thrombose"],
     category: "vaskulaer-kardiovaskulaer", frequency: "relevant", urgency: "zeitnah",
     specialties: ["innere-medizin"],
@@ -1113,11 +1162,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Schmerzhafter tastbarer Venenstrang", "Umschriebene Rötung"],
     redFlags: ["Ausgedehnte Beinschwellung", "Atemnot oder Brustschmerz"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.pe, statPearls("NBK556017", "Superficial Vein Thrombosis", "2026-11-10"), references.thrombophlebitis]
+    sources: [evidence.veins, evidence.pe, statPearls("NBK556017", "Superficial Vein Thrombosis", "2026-11-10", "2026-12-28"), references.thrombophlebitis]
   },
   {
     id: "erysipel", title: "Erysipel",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Sepsisverdacht oder unverhältnismäßiger Schmerz mit Verdacht auf nekrotisierende Infektion.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Lokale Abgrenzung und Fieber"],
     category: "infektion", frequency: "relevant", urgency: "zeitnah",
     specialties: ["dermatologie", "infektiologie"],
@@ -1126,11 +1176,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Überwärmte scharf begrenzte Rötung", "Fieber und Schüttelfrost"],
     redFlags: ["Starke Schmerzen", "Rasche Ausbreitung", "Sepsiszeichen"],
     relatedSymptoms: [], tags: ["Wundrose"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK532247", "Erysipelas", "2023-08-07"), references.erysipel]
+    sources: [evidence.sepsis, evidence.invasiveSoftTissue, statPearls("NBK532247", "Erysipelas", "2023-08-07", "2026-12-28"), references.erysipel]
   },
   {
     id: "morbus-crohn", title: "Morbus Crohn",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Peritonismus, Ileuszeichen oder Sepsisverdacht.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Diarrhö und Gewichtsabnahme"],
     category: "autoimmun", frequency: "relevant", urgency: "zeitnah",
     specialties: ["gastroenterologie"],
@@ -1139,11 +1190,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Chronische Diarrhö", "Gewichtsverlust", "Perianale Veränderungen"],
     redFlags: ["Peritonismus", "Ileus", "Fieber mit Abszessverdacht"],
     relatedSymptoms: [], tags: ["Crohn-Krankheit"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK436021", "Crohn Disease", "2025-12-01"), references.morbusCrohn]
+    sources: [evidence.crohn, statPearls("NBK436021", "Crohn Disease", "2025-12-01", "2026-12-28"), references.morbusCrohn]
   },
   {
     id: "sibo", title: "Bakterielle Dünndarmfehlbesiedlung",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Malabsorption und Blähungen"],
     category: "zusatz", frequency: "relevant", urgency: "zeitnah",
     specialties: ["gastroenterologie"],
@@ -1152,11 +1203,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Blähungen", "Diarrhö", "Malabsorptionszeichen"],
     redFlags: ["Erheblicher Gewichtsverlust", "Exsikkose"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK546634", "Small Intestinal Bacterial Overgrowth", "2023-04-17"), references.sibo]
+    sources: [evidence.bacterialOvergrowth, statPearls("NBK546634", "Small Intestinal Bacterial Overgrowth", "2023-04-17", "2026-12-28"), references.sibo]
   },
   {
     id: "amyloidose", title: "Amyloidosen",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Kardiale und renale Organbeteiligung"],
     category: "zusatz", frequency: "selten", urgency: "zeitnah",
     specialties: ["innere-medizin", "nephrologie"],
@@ -1165,11 +1216,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Proteinurie", "Kardiomyopathie", "Autonome Neuropathie"],
     redFlags: ["Synkope", "Herzinsuffizienz", "Rascher Nierenfunktionsverlust"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK470285", "Amyloidosis", "2026-09-13"), references.amyloidose]
+    sources: [evidence.cardiacAmyloid, statPearls("NBK470285", "Amyloidosis", "2026-09-13", "2026-12-28"), references.amyloidose]
   },
   {
     id: "chronische-pankreatitis", title: "Chronische Pankreatitis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Exokrine und endokrine Folgen"],
     practicalNotes: ["Ein pankreopriver Diabetes kann eine Folge sein, ist aber keine Form der Pankreatitis."],
     category: "endokrin-metabolisch", frequency: "relevant", urgency: "zeitnah",
@@ -1180,11 +1231,12 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Akute Schmerzsteigerung", "Ikterus", "Blutung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["gewichtsabnahme"],
-    sources: [statPearls("NBK482325", "Chronic Pancreatitis", "2025-04-04"), references.chronischePankreatitis]
+    sources: [evidence.cholangitis, statPearls("NBK482325", "Chronic Pancreatitis", "2025-04-04", "2026-12-28"), references.chronischePankreatitis]
   },
   {
     id: "diabetische-neuropathie", title: "Diabetische Neuropathie",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Neue akute Paresen oder Fußinfektion mit Ischämie, Nekrose oder Sepsiszeichen.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Distale sensible Neuropathie"],
     category: "endokrin-metabolisch", frequency: "haeufig", urgency: "zeitnah",
     specialties: ["diabetologie", "neurologie"],
@@ -1193,24 +1245,26 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Strumpfförmige Gefühlsstörung", "Orthostase", "Gastrointestinale Beschwerden"],
     redFlags: ["Neu aufgetretene Paresen", "Infiziertes Fußulkus"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.foot, statPearls("NBK442009", "Diabetic Peripheral Neuropathy", "2024-02-25"), references.diabetischeNeuropathie]
+    sources: [evidence.neuro, evidence.foot, statPearls("NBK442009", "Diabetic Peripheral Neuropathy", "2024-02-25", "2026-12-28"), references.diabetischeNeuropathie]
   },
   {
     id: "choledocholithiasis", title: "Gallengangsstein / Choledocholithiasis",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Abflussstörung und Cholangitisrisiko"],
+    lastSourceReview: "2026-12-28",
     relatedCauses: ["akute-cholangitis", "akute-cholezystitis", "gallensteine-cholezystitis", "pankreatitis"],
     category: "zusatz", frequency: "relevant", urgency: "zeitnah",
     specialties: ["gastroenterologie"],
     shortDescription: "Ein Stein im Gallengang kann Cholestase, Pankreatitis oder eine akute Cholangitis auslösen. Entzündungszeichen erfordern sofortige Abklärung.",
     examples: ["Choledocholithiasis", "Steinabgang"],
     typicalClues: ["Kolikartiger Oberbauchschmerz", "Cholestatische Laborwerte"],
-    redFlags: ["Fieber mit Ikterus", "Hypotonie", "Verwirrtheit"],
+    redFlags: ["Infektzeichen bei Gallenstau: Cholangitis sofort abklären, nicht auf die vollständige Trias warten.", "Hypotonie oder Verwirrtheit"],
     relatedSymptoms: [], tags: ["Gallenstein", "Gallengangsstein"], hasMajorRedFlags: true,
-    sources: [references.choledocholithiasis, evidence.tokyo]
+    sources: [evidence.cholangitis, statPearls("NBK441961", "Choledocholithiasis", "2026-09-08", "2026-12-28"), references.choledocholithiasis, evidence.tokyo]
   },
   {
     id: "karzinoidsyndrom", title: "Karzinoidsyndrom",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Kreislaufinstabilität oder schwere Atemnot.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Flush und Diarrhö"],
     category: "neoplastisch", frequency: "selten", urgency: "zeitnah",
     specialties: ["onkologie", "gastroenterologie"],
@@ -1219,7 +1273,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Anfallsartiger Flush", "Wässrige Diarrhö", "Bronchospasmus"],
     redFlags: ["Kreislaufinstabilität", "Schwere Atemnot"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK448096", "Carcinoid Syndrome", "2025-10-08"), references.karzinoidsyndrom]
+    sources: [evidence.carcinoid, statPearls("NBK448096", "Carcinoid Syndrome", "2025-10-08", "2026-12-28"), references.karzinoidsyndrom]
   },
   {
     id: "diabetische-nephropathie", title: "Diabetische Nierenkrankheit",
@@ -1265,8 +1319,9 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Abwehrspannung", "Kreislaufinstabilität", "Sepsisverdacht"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["akuter-bauchschmerz"],
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK430902", "Splenic Infarcts", "2023-07-17"), references.milzinfarkt]
+    evidenceNotes: ["Akuter Schmerz und Infarktkomplikationen"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.splenicInfarction, statPearls("NBK430902", "Splenic Infarcts", "2023-07-17", "2026-12-28"), references.milzinfarkt]
   },
   {
     id: "halsarteriendissektion", title: "Dissektion einer Halsarterie",
@@ -1288,13 +1343,15 @@ export const podcastCauses: Cause[] = [
     id: "agranulozytose", title: "Arzneimittelbedingte Agranulozytose",
     category: "toxisch-medikamentoes", frequency: "selten", urgency: "notfall",
     specialties: ["innere-medizin"],
-    shortDescription: "Eine schwere Neutropenie kann unter anderem unter Metamizol auftreten. Halsschmerzen und Fieber sind dann dringende Warnzeichen.",
+    shortDescription: "Halsschmerzen, Fieber, Schüttelfrost oder schmerzhafte Schleimhautläsionen können unter oder kurz nach Metamizol auf eine Agranulozytose hindeuten.",
     examples: ["Metamizolassoziierte Agranulozytose"],
     typicalClues: ["Schleimhautulzera", "Infektzeichen unter Risikomedikation"],
-    redFlags: ["Fieber oder Schüttelfrost", "Halsschmerzen unter Metamizol", "Sepsiszeichen"],
+    redFlags: ["Halsschmerzen, Fieber oder Schüttelfrost während oder kurz nach der Einnahme", "Schmerzhafte Schleimhautläsionen", "Sepsiszeichen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK559275", "Agranulocytosis", "2023-05-23"), references.agranulozytose]
+    practicalNotes: ["Bei Verdacht Metamizol sofort absetzen und unverzüglich ärztlich abklären. Sofort ein Differenzialblutbild veranlassen. Nicht erst das Laborergebnis abwarten."],
+    evidenceNotes: ["Metamizol: Warnzeichen auch ohne Fieber und kurz nach Einnahmeende"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.metamizoleSafety, statPearls("NBK559275", "Agranulocytosis", "2023-05-23", "2026-12-28"), references.agranulozytose]
   },
   {
     id: "dermatomyositis", title: "Dermatomyositis",
@@ -1352,7 +1409,8 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "hypophysitis", title: "Hypophysitis",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Verdacht auf Nebennierenkrise oder akuter Sehverlust.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Lymphozytäre Hypophysitis als Unterform"],
     category: "autoimmun", frequency: "selten", urgency: "zeitnah",
     specialties: ["endokrinologie"],
@@ -1362,7 +1420,7 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Hypotonie bei Cortisolmangel", "Gesichtsfeldausfall"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["polyurie-polydipsie"],
-    sources: [statPearls("NBK562255", "Lymphocytic Hypophysitis", "2025-12-13"), references.hypophysitis]
+    sources: [evidence.adrenalCrisis, evidence.centralThyroid, evidence.pituitaryEmergency, statPearls("NBK562255", "Lymphocytic Hypophysitis", "2025-12-13", "2026-12-28"), references.hypophysitis]
   },
   {
     id: "arzneimittel-lupus", title: "Medikamenteninduzierter Lupus",
@@ -1380,7 +1438,7 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "duenne-basalmembran", title: "Nephropathie der dünnen Basalmembran",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Familiäre Hämaturie"],
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["nephrologie"],
@@ -1389,11 +1447,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Persistierende Mikrohämaturie", "Familienanamnese"],
     redFlags: ["Proteinurie", "Sinkende eGFR"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.urine, statPearls("NBK594234", "Thin Basement Membrane Nephropathy", "2024-08-31")]
+    sources: [evidence.alport, evidence.urine, statPearls("NBK594234", "Thin Basement Membrane Nephropathy", "2024-08-31", "2026-12-28")]
   },
   {
     id: "haemorrhagische-zystitis", title: "Hämorrhagische Zystitis",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Koagelverhalt, starke Blutung oder Kreislaufinstabilität.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Cyclophosphamid als Auslöser"],
     category: "toxisch-medikamentoes", frequency: "relevant", urgency: "zeitnah",
     specialties: ["urologie"],
@@ -1403,11 +1462,11 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Koagelverhalt", "Starke Blutung", "Kreislaufstörung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["haematurie"],
-    sources: [statPearls("NBK553087", "Cyclophosphamide", "2023-07-03"), references.haemorrhagischeZystitis]
+    sources: [evidence.clotRetention, statPearls("NBK553087", "Cyclophosphamide", "2023-07-03", "2026-12-28"), references.haemorrhagischeZystitis]
   },
   {
     id: "mitochondrialer-diabetes", title: "Mitochondrialer Diabetes",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Mitochondriale Überlappung; MELAS ist nicht MIDD"],
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["diabetologie"],
@@ -1416,11 +1475,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Mütterliche Vererbung", "Innenohrschwerhörigkeit"],
     redFlags: ["Ketoazidosezeichen", "Akute neurologische Ausfälle"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.peptide, statPearls("NBK532959", "Melas Syndrome", "2024-01-25"), references.mitochondrialerDiabetes]
+    sources: [evidence.crises, evidence.peptide, statPearls("NBK532959", "Melas Syndrome", "2024-01-25", "2026-12-28"), references.mitochondrialerDiabetes]
   },
   {
     id: "hypoaldosteronismus-typ-4-rta", title: "Hypoaldosteronismus / Typ-4-RTA",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Schwere Hyperkaliämie, akute Lähmung oder Rhythmusstörung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Kalium und Säure-Basen-Haushalt"],
     category: "endokrin-metabolisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["nephrologie", "endokrinologie"],
@@ -1429,7 +1489,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Hyperkaliämie", "Metabolische Azidose mit normaler Anionenlücke"],
     redFlags: ["Arrhythmie", "Akute Muskelschwäche", "Schwer erhöhte Kaliumwerte"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.potassium, statPearls("NBK555992", "Hypoaldosteronism", "2025-12-13")]
+    sources: [evidence.potassium, statPearls("NBK555992", "Hypoaldosteronism", "2025-12-13", "2026-12-28")]
   },
   {
     id: "klinefelter", title: "Klinefelter-Syndrom",
@@ -1487,7 +1547,7 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "familiaeres-mittelmeerfieber", title: "Familiäres Mittelmeerfieber",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Fieberschübe und Serositis"],
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["rheumatologie"],
@@ -1497,7 +1557,7 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Akutes Abdomen", "Proteinurie als möglicher Amyloidosehinweis"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["fieber-unklarer-genese", "serositis"],
-    sources: [statPearls("NBK560754", "Familial Mediterranean Fever", "2026-06-17"), references.familiaeresMittelmeerfieber]
+    sources: [evidence.fmf, statPearls("NBK560754", "Familial Mediterranean Fever", "2026-06-17", "2026-12-28"), references.familiaeresMittelmeerfieber]
   },
   {
     id: "nebennierenblutung", title: "Nebennierenblutung",
@@ -1515,7 +1575,7 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "ovarialkarzinom", title: "Ovarialkarzinom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Bauchumfang und frühe Sättigung"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["gynaekologie", "onkologie"],
@@ -1525,7 +1585,7 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Ileus", "Akute Luftnot", "Thrombosezeichen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["gewichtsabnahme"],
-    sources: [evidence.cancer, statPearls("NBK567760", "Epithelial Ovarian Cancer", "2024-05-06"), references.ovarialkarzinom]
+    sources: [evidence.cancer, statPearls("NBK567760", "Epithelial Ovarian Cancer", "2024-05-06", "2026-12-28"), references.ovarialkarzinom]
   },
   {
     id: "aspergillom", title: "Aspergillom",
@@ -1587,7 +1647,8 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "laktoseintoleranz", title: "Laktoseintoleranz",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Ein Atemtest kann eine Malabsorption zeigen. Für die Einordnung als Intoleranz ist entscheidend, ob bei der Belastung passende Beschwerden auftreten."],
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Laktoseabhängige Beschwerden"],
     category: "endokrin-metabolisch", frequency: "haeufig", urgency: "ambulant",
     specialties: ["gastroenterologie"],
@@ -1596,7 +1657,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Blähungen und wässriger Stuhl nach Milchprodukten"],
     redFlags: ["Blutung oder Gewichtsverlust sprechen gegen eine alleinige Intoleranz"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK532285", "Lactose Intolerance", "2025-08-06"), references.laktoseintoleranz]
+    sources: [evidence.breathTests, statPearls("NBK532285", "Lactose Intolerance", "2025-08-06", "2026-12-28"), references.laktoseintoleranz]
   },
   {
     id: "enzephalitis", title: "Enzephalitis",
@@ -1620,12 +1681,13 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Kalium und Phosphat erhöht", "Harnsäureanstieg"],
     redFlags: ["Oligurie", "Arrhythmie", "Krampfanfall"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK518985", "Tumor Lysis Syndrome", "2024-10-05"), references.tumorlyseSyndrom]
+    evidenceNotes: ["Elektrolytverschiebung und akute Nierenschädigung"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.potassium, statPearls("NBK518985", "Tumor Lysis Syndrome", "2024-10-05", "2026-12-28"), references.tumorlyseSyndrom]
   },
   {
     id: "pcos", title: "Polyzystisches Ovarsyndrom (PCOS / PMOS)",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Hyperandrogenismus und Terminologie"],
     synonyms: ["PCOS", "PMOS", "Polyendocrine Metabolic Ovarian Syndrome"],
     practicalNotes: [
@@ -1639,11 +1701,11 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Rasche Virilisierung erfordert Abklärung anderer Ursachen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["hyperglykaemie"],
-    sources: [evidence.ovary, statPearls("NBK459251", "Polyendocrine Metabolic Ovarian Syndrome", "2025-07-07"), references.pcos]
+    sources: [evidence.ovary, statPearls("NBK459251", "Polyendocrine Metabolic Ovarian Syndrome", "2025-07-07", "2026-12-28"), references.pcos]
   },
   {
     id: "fibromyalgie", title: "Fibromyalgiesyndrom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Schmerzverteilung und Schlaf"],
     category: "zusatz", frequency: "relevant", urgency: "ambulant",
     specialties: ["rheumatologie", "allgemeinmedizin"],
@@ -1653,11 +1715,12 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Neue objektive Muskelschwäche", "Gelenkschwellung oder Fieber"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["polyarthritis", "muedigkeit-leistungsknick"],
-    sources: [statPearls("NBK540974", "Fibromyalgia", "2025-01-31"), references.fibromyalgie]
+    sources: [evidence.fibromyalgia, statPearls("NBK540974", "Fibromyalgia", "2025-01-31", "2026-12-28"), references.fibromyalgie]
   },
   {
     id: "spondyloarthritis", title: "Axiale Spondyloarthritis",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Bei Verdacht auf akute anteriore Uveitis, etwa bei Augenschmerz, Rötung und Lichtscheu, noch am selben Tag augenärztlich beurteilen lassen."],
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Morgensteife und Bewegung"],
     category: "autoimmun", frequency: "relevant", urgency: "zeitnah",
     specialties: ["rheumatologie"],
@@ -1666,11 +1729,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Morgensteife", "Besserung durch Bewegung"],
     redFlags: ["Schmerzhaft gerötetes Auge", "Neurologische Ausfälle"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK459356", "Spondyloarthritis", "2026-07-18"), references.spondyloarthritis]
+    sources: [evidence.uveitis, statPearls("NBK459356", "Spondyloarthritis", "2026-07-18", "2026-12-28"), references.spondyloarthritis]
   },
   {
     id: "arthrose", title: "Arthrose",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Belastungsabhängige Beschwerden"],
     category: "zusatz", frequency: "haeufig", urgency: "ambulant",
     specialties: ["orthopaedie"],
@@ -1679,7 +1742,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Anlaufschmerz", "Kurze Morgensteife"],
     redFlags: ["Plötzlich stark überwärmtes Gelenk", "Fieber"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.joint, statPearls("NBK482326", "Osteoarthritis", "2023-02-20"), references.arthrose]
+    sources: [evidence.hotJoint, evidence.joint, statPearls("NBK482326", "Osteoarthritis", "2023-02-20", "2026-12-28"), references.arthrose]
   },
   {
     id: "riesenzellarteriitis", title: "Riesenzellarteriitis",
@@ -1690,12 +1753,14 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Neuer Kopfschmerz ab 50", "Kieferclaudicatio"],
     redFlags: ["Vorübergehender oder anhaltender Sehverlust", "Doppelbilder"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK459376", "Giant Cell Arteritis (Temporal Arteritis)", "2024-05-02"), references.riesenzellarteriitis]
+    evidenceNotes: ["Vorübergehender Sehverlust als Notfall"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.gcaEye, evidence.gcaDiagnosis, statPearls("NBK459376", "Giant Cell Arteritis (Temporal Arteritis)", "2024-05-02", "2026-12-28"), references.riesenzellarteriitis]
   },
   {
     id: "salzverlust-tubulopathien", title: "Bartter- und Gitelman-Syndrom",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Schwere Hypokaliämie oder bedrohliche Rhythmusstörung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Gitelman und Bartter"],
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["nephrologie"],
@@ -1705,15 +1770,17 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Schwere Hypokaliämie", "Rhythmusstörung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     sources: [
+      evidence.gitelman,
       evidence.hypokalemia,
-      statPearls("NBK459304", "Gitelman Syndrome", "2024-04-07"),
-      statPearls("NBK442019", "Bartter Syndrome", "2026-01-31"),
+      statPearls("NBK459304", "Gitelman Syndrome", "2024-04-07", "2026-12-28"),
+      statPearls("NBK442019", "Bartter Syndrome", "2026-01-31", "2026-12-28"),
       references.salzverlustTubulopathien
     ]
   },
   {
     id: "liddle", title: "Liddle-Syndrom",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Akute Organschädigung bei Hypertonie oder bedrohliche Rhythmusstörung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Niedriges Renin und Aldosteron"],
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["nephrologie"],
@@ -1722,11 +1789,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Niedriges Renin und Aldosteron", "Hypokaliämie möglich"],
     redFlags: ["Hypertensiver Notfall", "Arrhythmie"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.bp, statPearls("NBK536911", "Liddle Syndrome (Pseudohyperaldosteronism)", "2025-11-28"), references.liddle]
+    sources: [evidence.hypokalemia, evidence.bp, statPearls("NBK536911", "Liddle Syndrome (Pseudohyperaldosteronism)", "2025-11-28", "2026-12-28"), references.liddle]
   },
   {
     id: "blei", title: "Bleivergiftung",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Enzephalopathie oder Krampfanfall bei möglicher Bleivergiftung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Neurotoxizität"],
     category: "toxisch-medikamentoes", frequency: "selten", urgency: "zeitnah",
     specialties: ["innere-medizin"],
@@ -1736,11 +1804,13 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Enzephalopathie", "Krampfanfall"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["akuter-bauchschmerz", "anaemie"],
-    sources: [statPearls("NBK541097", "Lead Toxicity", "2026-10-26"), references.blei]
+    sources: [evidence.leadExposure, statPearls("NBK541097", "Lead Toxicity", "2026-10-26", "2026-12-28"), references.blei]
   },
   {
     id: "hypophyseninsuffizienz", title: "Hypophysenvorderlappeninsuffizienz",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Bei Verdacht auf zentrale Hypothyreose freies T4 und TSH gemeinsam beurteilen. Ein normales TSH schließt die Störung nicht aus."],
+    emergencyWhen: "Verdacht auf Nebennierenkrise oder Hypophysenapoplexie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Hypophysäre Hormonausfälle"],
     category: "endokrin-metabolisch", frequency: "selten", urgency: "zeitnah",
     specialties: ["endokrinologie"],
@@ -1749,7 +1819,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Leistungsknick", "Hypoglykämie oder Hyponatriämie"],
     redFlags: ["Schock", "Bewusstseinsstörung", "Akuter Kopfschmerz mit Sehstörung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.thyroid, statPearls("NBK470414", "Hypopituitarism", "2023-09-16"), references.hypophyseninsuffizienz]
+    sources: [evidence.adrenalCrisis, evidence.centralThyroid, evidence.pituitaryEmergency, evidence.thyroid, statPearls("NBK470414", "Hypopituitarism", "2023-09-16", "2026-12-28"), references.hypophyseninsuffizienz]
   },
   {
     id: "nierentrauma", title: "Nierenverletzung",
@@ -1760,12 +1830,13 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Flankenschmerz nach Trauma", "Hämaturie"],
     redFlags: ["Schock", "Aktive Blutung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK532896", "Kidney Trauma", "2023-07-17"), references.nierentrauma]
+    evidenceNotes: ["Verletzung auch ohne sichtbares Blut im Urin"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.renalTrauma, statPearls("NBK532896", "Kidney Trauma", "2023-07-17", "2026-12-28"), references.nierentrauma]
   },
   {
     id: "borreliose", title: "Lyme-Borreliose",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Erythema migrans und weitere Manifestationen"],
     category: "infektion", frequency: "relevant", urgency: "zeitnah",
     specialties: ["infektiologie", "neurologie"],
@@ -1774,11 +1845,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Wanderröte", "Schwellung großer Gelenke"],
     redFlags: ["Synkope bei möglicher Karditis", "Neurologisches Defizit"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.lyme, statPearls("NBK431066", "Lyme Disease", "2024-10-01"), references.borreliose]
+    sources: [evidence.lyme, statPearls("NBK431066", "Lyme Disease", "2024-10-01", "2026-12-28"), references.borreliose]
   },
   {
     id: "oesophaguskarzinom", title: "Ösophaguskarzinom",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Speichel kann nicht geschluckt werden, akute Atemnot oder Bluterbrechen.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Progrediente Dysphagie"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["gastroenterologie", "onkologie"],
@@ -1787,11 +1859,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Fortschreitende Dysphagie", "Gewichtsverlust"],
     redFlags: ["Unfähigkeit Speichel zu schlucken", "Bluterbrechen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.cancer, statPearls("NBK459267", "Esophageal Cancer", "2024-08-17"), references.oesophaguskarzinom]
+    sources: [evidence.upperBleed, evidence.cancer, statPearls("NBK459267", "Esophageal Cancer", "2024-08-17", "2026-12-28"), references.oesophaguskarzinom]
   },
   {
     id: "osteoporose-fraktur", title: "Osteoporose und Fragilitätsfraktur",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Fragilitätsfraktur bei Frauen"],
     category: "endokrin-metabolisch", frequency: "haeufig", urgency: "zeitnah",
     specialties: ["orthopaedie", "endokrinologie"],
@@ -1800,11 +1872,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Größenverlust", "Fraktur nach Bagatelltrauma"],
     redFlags: ["Neurologische Ausfälle", "Unfähigkeit aufzutreten"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK559156", "Osteoporosis in Females", "2025-06-29"), references.osteoporoseFraktur]
+    sources: [evidence.neuro, statPearls("NBK559156", "Osteoporosis in Females", "2025-06-29", "2026-12-28"), references.osteoporoseFraktur]
   },
   {
     id: "glomerulonephritis", title: "Glomerulonephritis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Rasch progrediente Form"],
     emergencyWhen: "Rasch abnehmende Nierenfunktion, Oligurie oder Verdacht auf Lungenblutung.",
     category: "autoimmun", frequency: "relevant", urgency: "zeitnah",
@@ -1815,15 +1887,16 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Oligurie", "Rascher eGFR-Abfall", "Hämoptysen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     sources: [
+      evidence.aki,
       evidence.igan,
       evidence.anca,
-      statPearls("NBK557430", "Rapidly Progressive Glomerulonephritis", "2024-06-07"),
+      statPearls("NBK557430", "Rapidly Progressive Glomerulonephritis", "2024-06-07", "2026-12-28"),
       references.glomerulonephritis
     ]
   },
   {
     id: "hypogonadismus", title: "Männlicher Hypogonadismus",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Männlicher Hypogonadismus"],
     category: "endokrin-metabolisch", frequency: "relevant", urgency: "ambulant",
     specialties: ["endokrinologie"],
@@ -1833,11 +1906,12 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Kopfschmerz mit Gesichtsfelddefekt bei zentraler Ursache"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["muedigkeit-leistungsknick"],
-    sources: [statPearls("NBK532933", "Male Hypogonadism", "2024-02-25"), references.hypogonadismus]
+    sources: [evidence.pituitaryEmergency, statPearls("NBK532933", "Male Hypogonadism", "2024-02-25", "2026-12-28"), references.hypogonadismus]
   },
   {
     id: "dili", title: "Arzneimittelbedingte Leberschädigung",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Hinweise auf akutes Leberversagen, insbesondere Gerinnungsstörung oder Bewusstseinstrübung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Exposition und Leberschaden"],
     category: "toxisch-medikamentoes", frequency: "relevant", urgency: "zeitnah",
     specialties: ["gastroenterologie"],
@@ -1846,12 +1920,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Zeitlicher Bezug zur Einnahme", "Transaminasen- oder AP-Anstieg"],
     redFlags: ["Ikterus mit Gerinnungsstörung", "Verwirrtheit"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK557535", "Drug-Induced Liver Injury", "2024-09-10"), references.dili]
+    sources: [evidence.hepaticFailure, evidence.liverInjury, statPearls("NBK557535", "Drug-Induced Liver Injury", "2024-09-10", "2026-12-28"), references.dili]
   },
   {
     id: "paraneoplasie", title: "Paraneoplastische Syndrome",
-    lastSourceReview: "2026-12-20",
-    evidenceNotes: ["Hormonelle Fernwirkungen"],
+    lastSourceReview: "2026-12-28",
+    evidenceNotes: ["Neurologische Kriterien nur für die entsprechende Untergruppe; humorale Syndrome separat betrachten"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["onkologie"],
     shortDescription: "Tumoren können über Botenstoffe oder Immunreaktionen entfernte Organe beeinflussen, unabhängig von Metastasen.",
@@ -1859,7 +1933,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Ungeklärte Systemzeichen", "Atypische Symptomkombination"],
     redFlags: ["Akute neurologische Ausfälle", "Schwere Stoffwechselstörung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK507890", "Paraneoplastic Syndromes", "2023-03-31"), references.paraneoplasie]
+    sources: [evidence.paraneoplastic, statPearls("NBK507890", "Paraneoplastic Syndromes", "2023-03-31", "2026-12-28"), references.paraneoplasie]
   },
   {
     id: "milztrauma", title: "Milzverletzung",
@@ -1871,13 +1945,15 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Synkope", "Schock", "Peritonismus"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["akuter-bauchschmerz"],
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK430920", "Splenic Trauma", "2025-06-02"), references.milztrauma]
+    evidenceNotes: ["Verzögerte innere Blutung"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.splenicTrauma, statPearls("NBK430920", "Splenic Trauma", "2025-06-02", "2026-12-28"), references.milztrauma]
   },
   {
     id: "nephrogener-diabetes-insipidus", title: "Renaler Diabetes insipidus",
-    lastSourceReview: "2026-12-20",
-    evidenceNotes: ["Renale Vasopressinresistenz"],
+    emergencyWhen: "Schwere Austrocknung oder Hypernatriämie mit Bewusstseinsveränderung.",
+    lastSourceReview: "2026-12-28",
+    evidenceNotes: ["Renale Vasopressinresistenz; internationaler Konsens nur zur angeborenen Form"],
     category: "endokrin-metabolisch", frequency: "selten", urgency: "zeitnah",
     specialties: ["nephrologie"],
     shortDescription: "Die Niere spricht unzureichend auf Vasopressin an und verliert freies Wasser.",
@@ -1886,13 +1962,15 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Exsikkose", "Hypernatriämie mit Verwirrtheit"],
     relatedSymptoms: [], tags: ["AVP-R"], hasMajorRedFlags: true,
     sources: [
-      statPearls("NBK470458", "Arginine Vasopressin Disorder (Diabetes Insipidus)", "2024-01-11"),
+      evidence.congenitalAvp,
+      statPearls("NBK470458", "Arginine Vasopressin Disorder (Diabetes Insipidus)", "2024-01-11", "2026-12-28"),
       references.nephrogenerDiabetesInsipidus
     ]
   },
   {
     id: "schistosomiasis", title: "Urogenitale Schistosomiasis",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Hämaturie allein sichert die Diagnose nicht. Exposition erfragen und je nach vermuteter Art Urin oder Stuhl auf Eier untersuchen."],
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Exposition und Hämaturie"],
     category: "infektion", frequency: "selten", urgency: "zeitnah",
     specialties: ["infektiologie", "urologie"],
@@ -1902,7 +1980,7 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Harnstau", "Starke Hämaturie"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["haematurie"],
-    sources: [statPearls("NBK554434", "Schistosomiasis", "2026-06-19"), references.schistosomiasis]
+    sources: [evidence.schistosoma, statPearls("NBK554434", "Schistosomiasis", "2026-06-19", "2026-12-28"), references.schistosomiasis]
   },
   {
     id: "diabetische-ketoazidose", title: "Diabetische Ketoazidose",
@@ -1922,7 +2000,7 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "lebermetastasen", title: "Lebermetastasen",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Hepatische Absiedlungen"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["onkologie"],
@@ -1931,25 +2009,26 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Hepatomegalie", "Gewichtsverlust", "Neue Leberherde"],
     redFlags: ["Ikterus mit Gerinnungsstörung", "Rasche Dekompensation"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK553118", "Liver Metastasis", "2023-08-14"), references.lebermetastasen]
+    sources: [evidence.metastasesImaging, statPearls("NBK553118", "Liver Metastasis", "2023-08-14", "2026-12-28"), references.lebermetastasen]
   },
   {
     id: "psc", title: "Primär sklerosierende Cholangitis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Gallengänge und Darmentzündung"],
     category: "autoimmun", frequency: "selten", urgency: "zeitnah",
     specialties: ["gastroenterologie"],
     shortDescription: "Eine entzündlich-fibrosierende Erkrankung verengt Gallengänge. Eine chronische Darmentzündung kann gleichzeitig vorliegen.",
     examples: ["PSC", "Multifokale Gallengangsstenosen"],
     typicalClues: ["Cholestatische Leberwerte", "Juckreiz"],
-    redFlags: ["Fieber mit Ikterus", "Rasch zunehmender Gallenstau"],
+    redFlags: ["Fieber oder Schüttelfrost bei Gallenstau: Cholangitis sofort abklären", "Rasch zunehmender Gallenstau"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["juckreiz"],
-    sources: [statPearls("NBK537181", "Primary Sclerosing Cholangitis", "2026-04-11"), references.psc]
+    sources: [evidence.cholangitis, statPearls("NBK537181", "Primary Sclerosing Cholangitis", "2026-04-11", "2026-12-28"), references.psc]
   },
   {
     id: "gastrinom", title: "Gastrinom",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Bluterbrechen, Meläna oder Perforationsverdacht.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Ulkusrezidive"],
     category: "neoplastisch", frequency: "selten", urgency: "zeitnah",
     specialties: ["gastroenterologie", "endokrinologie"],
@@ -1958,11 +2037,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Rezidivierende Ulzera", "Chronische Diarrhö"],
     redFlags: ["Gastrointestinale Blutung", "Perforationszeichen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK441842", "Gastrinoma", "2025-02-19"), references.gastrinom]
+    sources: [evidence.upperBleed, evidence.pancreaticNet, statPearls("NBK441842", "Gastrinoma", "2025-02-19", "2026-12-28"), references.gastrinom]
   },
   {
     id: "oberes-urothelkarzinom", title: "Urothelkarzinom der oberen Harnwege",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Infizierter Harnstau, Koagelverhalt oder starke Blutung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Hämaturie als Leitsymptom"],
     category: "neoplastisch", frequency: "selten", urgency: "zeitnah",
     specialties: ["urologie"],
@@ -1972,15 +2052,17 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Akuter Harnstau mit Fieber", "Starke Blutung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     sources: [
+      evidence.stones,
+      evidence.clotRetention,
       evidence.cancer,
       evidence.urine,
-      statPearls("NBK534213", "Gross and Microscopic Hematuria", "2025-11-30"),
+      statPearls("NBK534213", "Gross and Microscopic Hematuria", "2025-11-30", "2026-12-28"),
       references.oberesUrothelkarzinom
     ]
   },
   {
     id: "artifizielle-stoerung", title: "Artifizielle Störung",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Positive Hinweise auf Täuschung"],
     category: "psychosomatisch-psychiatrisch", frequency: "selten", urgency: "zeitnah",
     specialties: ["psychiatrie"],
@@ -1989,11 +2071,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Nachweis einer Manipulation", "Widersprüche im Verlauf sorgfältig klären"],
     redFlags: ["Akute Selbstgefährdung", "Schwere Stoffwechselentgleisung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK518999", "Factitious Disorder Overview", "2025-07-07"), references.artifizielleStoerung]
+    sources: [evidence.factitious, statPearls("NBK518999", "Factitious Disorder Overview", "2025-07-07", "2026-12-28"), references.artifizielleStoerung]
   },
   {
     id: "mastozytose", title: "Mastozytose",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Anaphylaxie oder Synkope mit Hypotonie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Mastzellmediatoren und Anaphylaxie"],
     category: "neoplastisch", frequency: "selten", urgency: "zeitnah",
     specialties: ["onkologie", "dermatologie"],
@@ -2003,11 +2086,11 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Anaphylaxie", "Synkope mit Hypotonie"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["chronische-diarrhoe", "juckreiz"],
-    sources: [statPearls("NBK544345", "Systemic Mastocytosis", "2023-07-04"), references.mastozytose]
+    sources: [evidence.systemicAnaphylaxis, statPearls("NBK544345", "Systemic Mastocytosis", "2023-07-04", "2026-12-28"), references.mastozytose]
   },
   {
     id: "funktionelle-dyspepsie", title: "Funktionelle Dyspepsie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Mahlzeitenbezug"],
     category: "zusatz", frequency: "haeufig", urgency: "ambulant",
     specialties: ["gastroenterologie"],
@@ -2017,11 +2100,11 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Dysphagie", "Meläna", "Gewichtsverlust"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["uebelkeit-erbrechen"],
-    sources: [evidence.reflux, statPearls("NBK554563", "Functional Dyspepsia", "2024-06-08"), references.funktionelleDyspepsie]
+    sources: [evidence.upperBleed, evidence.reflux, statPearls("NBK554563", "Functional Dyspepsia", "2024-06-08", "2026-12-28"), references.funktionelleDyspepsie]
   },
   {
     id: "hyperventilation", title: "Hyperventilationssyndrom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Respiratorische Alkalose und Differenzialdiagnosen"],
     category: "psychosomatisch-psychiatrisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["pneumologie"],
@@ -2031,11 +2114,13 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Hypoxämie", "Synkope", "Thoraxschmerz"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["dyspnoe-luftnot"],
-    sources: [statPearls("NBK545269", "Alkalosis", "2026-09-14"), references.hyperventilation]
+    sources: [evidence.chest, statPearls("NBK545269", "Alkalosis", "2026-09-14", "2026-12-28"), references.hyperventilation]
   },
   {
     id: "autoimmunhaemolyse", title: "Autoimmunhämolytische Anämie",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Einen positiven direkten Antiglobulintest zusammen mit den Hämolysezeichen interpretieren. Der Antikörpernachweis allein belegt keine aktive Hämolyse."],
+    emergencyWhen: "Akuter ausgeprägter Hb-Abfall oder Kreislaufinstabilität.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Hämolyse und Antiglobulintest"],
     category: "autoimmun", frequency: "selten", urgency: "zeitnah",
     specialties: ["innere-medizin"],
@@ -2045,11 +2130,12 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Rascher Hb-Abfall", "Kreislaufinstabilität"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["anaemie", "ikterus"],
-    sources: [statPearls("NBK606096", "Laboratory Evaluation of Immune Hemolytic Anemias", "2024-07-09"), references.autoimmunhaemolyse]
+    sources: [evidence.anemiaClinical, evidence.autoimmuneHemolysis, statPearls("NBK606096", "Laboratory Evaluation of Immune Hemolytic Anemias", "2024-07-09", "2026-12-28"), references.autoimmunhaemolyse]
   },
   {
     id: "restless-legs", title: "Restless-Legs-Syndrom",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Bei klinisch relevanten Beschwerden den Eisenstatus einschließlich Ferritin und Transferrinsättigung berücksichtigen."],
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Ruhe und Bewegungsdrang"],
     category: "zusatz", frequency: "relevant", urgency: "ambulant",
     specialties: ["neurologie"],
@@ -2058,11 +2144,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Abends betonte Beschwerden", "Linderung durch Bewegung"],
     redFlags: ["Neue einseitige Schwellung oder Parese sprechen für andere Ursachen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK430878", "Restless Legs Syndrome", "2023-02-27"), references.restlessLegs]
+    sources: [evidence.restlessLegs, statPearls("NBK430878", "Restless Legs Syndrome", "2023-02-27", "2026-12-28"), references.restlessLegs]
   },
   {
     id: "ags", title: "Adrenogenitales Syndrom",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Verdacht auf Salzverlust- oder Nebennierenkrise bei Erbrechen mit Austrocknung, Hypotonie oder Schock.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["21-Hydroxylase-Mangel"],
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["endokrinologie", "paediatrie"],
@@ -2072,11 +2159,11 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Erbrechen mit Dehydratation", "Schock"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["hyperkaliaemie"],
-    sources: [statPearls("NBK448098", "Congenital Adrenal Hyperplasia", "2025-01-27"), references.ags]
+    sources: [evidence.adrenalCrisis, statPearls("NBK448098", "Congenital Adrenal Hyperplasia", "2025-01-27", "2026-12-28"), references.ags]
   },
   {
     id: "asthma", title: "Asthma bronchiale",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Variable Obstruktion"],
     emergencyWhen: "Schwere Atemnot mit Sprechproblemen, Erschöpfung oder kaum hörbarem Atemgeräusch.",
     practicalNotes: ["Die variable Atemwegsobstruktion möglichst objektiv nachweisen. Eine einzelne normale Spirometrie schließt Asthma nicht sicher aus."],
@@ -2087,11 +2174,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Pfeifende Atmung", "Nächtlicher Husten", "Wechselnde Luftnot"],
     redFlags: ["Sprechdyspnoe", "Erschöpfung", "Kaum hörbares Atemgeräusch trotz Atemnot"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.asthma, statPearls("NBK430901", "Asthma", "2024-05-03"), references.asthma]
+    sources: [evidence.asthma, statPearls("NBK430901", "Asthma", "2024-05-03", "2026-12-28"), references.asthma]
   },
   {
     id: "pulmonale-hypertonie", title: "Pulmonale Hypertonie",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Belastungssynkope oder akute Atemnot in Ruhe.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Rechtsherzbelastung und Synkope"],
     category: "vaskulaer-kardiovaskulaer", frequency: "relevant", urgency: "zeitnah",
     specialties: ["kardiologie", "pneumologie"],
@@ -2100,11 +2188,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Belastungsdyspnoe", "Halsvenenstauung", "Ödeme"],
     redFlags: ["Belastungssynkope", "Ruhedyspnoe"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK482463", "Pulmonary Hypertension", "2024-05-01"), references.pulmonaleHypertonie]
+    sources: [evidence.syncope, statPearls("NBK482463", "Pulmonary Hypertension", "2024-05-01", "2026-12-28"), references.pulmonaleHypertonie]
   },
   {
     id: "prostatahyperplasie", title: "Benigne Prostatahyperplasie",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Akuter Harnverhalt oder Infektzeichen bei Harnstau.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Miktionsbeschwerden"],
     category: "zusatz", frequency: "haeufig", urgency: "ambulant",
     specialties: ["urologie"],
@@ -2114,11 +2203,12 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Harnverhalt", "Fieber bei Abflussbehinderung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["nykturie"],
-    sources: [statPearls("NBK558920", "Benign Prostatic Hyperplasia", "2024-10-20"), references.prostatahyperplasie]
+    sources: [evidence.stones, statPearls("NBK558920", "Benign Prostatic Hyperplasia", "2024-10-20", "2026-12-28"), references.prostatahyperplasie]
   },
   {
     id: "legionellose", title: "Legionellose",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Hypoxämie, Verwirrtheit oder Kreislaufinstabilität.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Pneumonie und gastrointestinale Zeichen"],
     category: "infektion", frequency: "relevant", urgency: "zeitnah",
     specialties: ["pneumologie", "infektiologie"],
@@ -2128,7 +2218,7 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Hypoxämie", "Verwirrtheit", "Kreislaufinstabilität"],
     relatedSymptoms: [], tags: ["Legionärskrankheit"], hasMajorRedFlags: true,
     symptomEntryIds: ["husten", "fieber-akut", "hyponatriaemie"],
-    sources: [statPearls("NBK430807", "Legionnaires' Disease", "2026-04-11"), references.legionellose]
+    sources: [evidence.sepsis, statPearls("NBK430807", "Legionnaires' Disease", "2026-04-11", "2026-12-28"), references.legionellose]
   },
   {
     id: "divertikulitis", title: "Divertikulitis",
@@ -2146,7 +2236,8 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "prostatitis", title: "Bakterielle Prostatitis",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Akuter Harnverhalt oder Sepsisverdacht.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Akute bakterielle Form"],
     category: "infektion", frequency: "relevant", urgency: "zeitnah",
     specialties: ["urologie"],
@@ -2156,11 +2247,12 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Harnverhalt", "Sepsis"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["fieber-akut", "nykturie"],
-    sources: [statPearls("NBK459257", "Acute Bacterial Prostatitis", "2023-05-22"), references.prostatitis]
+    sources: [evidence.sepsis, statPearls("NBK459257", "Acute Bacterial Prostatitis", "2023-05-22", "2026-12-28"), references.prostatitis]
   },
   {
     id: "gastritis", title: "Gastritis",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Bluterbrechen, Meläna oder Kreislaufinstabilität.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Symptome versus gesicherte Diagnose"],
     category: "zusatz", frequency: "haeufig", urgency: "ambulant",
     specialties: ["gastroenterologie"],
@@ -2169,12 +2261,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Oberbauchbeschwerden", "Übelkeit", "Auch asymptomatisch"],
     redFlags: ["Hämatemesis", "Meläna", "Kreislaufinstabilität"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK544250", "Gastritis", "2026-11-02"), references.gastritis]
+    sources: [evidence.upperBleed, statPearls("NBK544250", "Gastritis", "2026-11-02", "2026-12-28"), references.gastritis]
   },
   {
     id: "hypophosphataemische-rachitis", title: "Hereditäre hypophosphatämische Rachitis",
-    lastSourceReview: "2026-12-20",
-    evidenceNotes: ["Phosphatverlust und Mineralisation"],
+    lastSourceReview: "2026-12-28",
+    evidenceNotes: ["Phosphatverlust und Mineralisation; XLH-Leitlinie nur für die X-chromosomale Form bei Erwachsenen"],
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["endokrinologie", "paediatrie"],
     shortDescription: "Renaler Phosphatverlust kann die Knochenmineralisierung beeinträchtigen.",
@@ -2182,11 +2274,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Niedriges Phosphat", "Beinachsenveränderungen", "Knochenschmerz"],
     redFlags: ["Akute Belastungsunfähigkeit", "Frakturverdacht"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK493172", "Hypophosphatemia", "2024-02-12"), references.hypophosphataemischeRachitis]
+    sources: [evidence.xlhAdult, statPearls("NBK493172", "Hypophosphatemia", "2024-02-12", "2026-12-28"), references.hypophosphataemischeRachitis]
   },
   {
     id: "alkoholentzug", title: "Alkoholentzugssyndrom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Delir und Entzugskrampf"],
     emergencyWhen: "Krampfanfall, Delir, schwere vegetative Entgleisung oder Bewusstseinsstörung.",
     category: "toxisch-medikamentoes", frequency: "relevant", urgency: "zeitnah",
@@ -2197,7 +2289,7 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Krampfanfall", "Desorientierung", "Halluzinationen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["schwitzen"],
-    sources: [evidence.withdrawal, statPearls("NBK441882", "Alcohol Withdrawal Syndrome", "2024-02-14"), references.alkoholentzug]
+    sources: [evidence.withdrawal, statPearls("NBK441882", "Alcohol Withdrawal Syndrome", "2024-02-14", "2026-12-28"), references.alkoholentzug]
   },
   {
     id: "fremdkoerper-oesophagus", title: "Fremdkörper in der Speiseröhre",
@@ -2208,12 +2300,14 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Plötzliches Steckenbleiben beim Essen", "Schluckschmerz"],
     redFlags: ["Unfähigkeit Speichel zu schlucken", "Stridor", "Knopfzelle"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK482131", "Esophageal Foreign Body", "2026-07-05"), references.fremdkoerperOesophagus]
+    practicalNotes: ["Wenn Speichel nicht mehr geschluckt werden kann, ist ein vollständiger Verschluss möglich. Bei Knopfzellen in der Speiseröhre nicht auf Beschwerden warten."],
+    evidenceNotes: ["Speichelstau als Hinweis auf vollständige Obstruktion"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.esophagealEmergencies, statPearls("NBK482131", "Esophageal Foreign Body", "2026-07-05", "2026-12-28"), references.fremdkoerperOesophagus]
   },
   {
     id: "mundhoehlenkarzinom", title: "Mundhöhlenkarzinom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Zungenkarzinom als Beispiel"],
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["onkologie"],
@@ -2223,7 +2317,7 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Blutung", "Zunehmende Schluck- oder Atemprobleme"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["dysphagie", "halsschmerzen"],
-    sources: [evidence.cancer, statPearls("NBK562324", "Tongue Cancer", "2023-05-02"), references.mundhoehlenkarzinom]
+    sources: [evidence.cancer, statPearls("NBK562324", "Tongue Cancer", "2023-05-02", "2026-12-28"), references.mundhoehlenkarzinom]
   },
   {
     id: "fettembolie", title: "Fettemboliesyndrom",
@@ -2235,12 +2329,14 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Hypoxämie", "Bewusstseinsstörung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["dyspnoe-luftnot"],
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK499885", "Fat Embolism and Fat Embolism Syndrome", "2026-09-13"), references.fettembolie]
+    practicalNotes: ["Nach einer Fraktur können Hypoxämie und neurologische Auffälligkeiten auch ohne petechialen Ausschlag auf ein Fettemboliesyndrom hinweisen."],
+    evidenceNotes: ["Hypoxämie und neurologische Zeichen nach Fraktur"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.fatEmbolism, statPearls("NBK499885", "Fat Embolism and Fat Embolism Syndrome", "2026-09-13", "2026-12-28"), references.fettembolie]
   },
   {
     id: "subakromiales-syndrom", title: "Subakromiales Schmerzsyndrom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Rotatorenmanschette und Bewegungsschmerz"],
     category: "zusatz", frequency: "haeufig", urgency: "ambulant",
     specialties: ["orthopaedie"],
@@ -2249,12 +2345,13 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Schmerzbogen", "Schmerz bei Überkopfarbeit"],
     redFlags: ["Traumatischer Kraftverlust", "Heißes geschwollenes Gelenk"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK554518", "Shoulder Impingement Syndrome", "2026-01-10"), references.subakromialesSyndrom]
+    sources: [evidence.joint, statPearls("NBK554518", "Shoulder Impingement Syndrome", "2026-01-10", "2026-12-28"), references.subakromialesSyndrom]
   },
   {
     id: "gordon-syndrom", title: "Gordon-Syndrom",
-    lastSourceReview: "2026-12-20",
-    evidenceNotes: ["Hyperkaliämie und tubuläre Azidose"],
+    emergencyWhen: "Schwere Hyperkaliämie oder bedrohliche Rhythmusstörung.",
+    lastSourceReview: "2026-12-28",
+    evidenceNotes: ["Kalium und Azidose in StatPearls; spezifisches Syndrom in GeneReviews"],
     category: "angeboren", frequency: "selten", urgency: "zeitnah",
     specialties: ["nephrologie"],
     shortDescription: "Eine erbliche tubuläre Störung kann Hyperkaliämie mit Hypertonie verbinden.",
@@ -2264,9 +2361,10 @@ export const podcastCauses: Cause[] = [
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["hoher-blutdruck", "hyperkaliaemie"],
     sources: [
+      evidence.gordon,
       evidence.potassium,
-      statPearls("NBK470284", "Hyperkalemia", "2025-12-01"),
-      statPearls("NBK519044", "Renal Tubular Acidosis", "2023-07-17"),
+      statPearls("NBK470284", "Hyperkalemia", "2025-12-01", "2026-12-28"),
+      statPearls("NBK519044", "Renal Tubular Acidosis", "2023-07-17", "2026-12-28"),
       references.gordonSyndrom
     ]
   },
@@ -2285,7 +2383,8 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "diabetischer-fussinfekt", title: "Diabetische Fußinfektion",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Neuropathie und Gefährdung bei Ischämie"],
+    lastSourceReview: "2026-12-28",
     emergencyWhen: "Ischämie, Nekrose, Verdacht auf tiefe Infektion oder Zeichen einer Sepsis.",
     category: "infektion", frequency: "relevant", urgency: "zeitnah",
     specialties: ["diabetologie", "infektiologie"],
@@ -2294,11 +2393,13 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Rötung", "Überwärmung", "Eitrige Sekretion"],
     redFlags: ["Ischämie", "Nekrose", "Sepsis"],
     relatedSymptoms: [], tags: ["Diabetischer Fuß"], hasMajorRedFlags: true,
-    sources: [references.diabetischerFussinfekt, evidence.foot, statPearls("NBK441914", "Diabetic Foot Infections", "2025-04-11")]
+    sources: [references.diabetischerFussinfekt, evidence.foot, statPearls("NBK441914", "Diabetic Foot Infections", "2025-04-11", "2026-12-28")]
   },
   {
     id: "diuretika", title: "Diuretika und Elektrolytverluste",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Substanzabhängiger Elektrolyt- und Volumenverlust"],
+    emergencyWhen: "Bewusstseinsstörung, schwere Elektrolytstörung oder bedrohliche Rhythmusstörung.",
+    lastSourceReview: "2026-12-28",
     relatedCauses: ["thiazid-induzierte-hyponatriaemie", "hypokaliaemie"],
     category: "toxisch-medikamentoes", frequency: "haeufig", urgency: "zeitnah",
     specialties: ["innere-medizin", "nephrologie"],
@@ -2307,11 +2408,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Zeitlicher Bezug zur Medikation", "Orthostase", "Natrium- oder Kaliumabfall"],
     redFlags: ["Synkope", "Arrhythmie", "Bewusstseinstrübung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK532918", "Thiazide Diuretics", "2025-07-06"), evidence.hypokalemia]
+    sources: [evidence.fluidStatus, statPearls("NBK532918", "Thiazide Diuretics", "2025-07-06", "2026-12-28"), evidence.hypokalemia]
   },
   {
     id: "medikamentoes-induzierte-oedeme", title: "Medikamentös bedingte Ödeme",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Medikationsbezug und Lokalisation"],
     category: "toxisch-medikamentoes", frequency: "haeufig", urgency: "ambulant",
     specialties: ["allgemeinmedizin"],
@@ -2320,11 +2421,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Beidseitige Knöchelschwellung", "Beginn nach Dosisänderung"],
     redFlags: ["Akute Dyspnoe", "Schmerzhafte einseitige Schwellung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK554452", "Peripheral Edema", "2025-04-05"), references.medikamentoesInduzierteOedeme]
+    sources: [evidence.pe, evidence.veins, statPearls("NBK554452", "Peripheral Edema", "2025-04-05", "2026-12-28"), references.medikamentoesInduzierteOedeme]
   },
   {
     id: "medikamentoes-induzierte-hypertonie", title: "Substanzbedingte Hypertonie",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Akute neurologische Ausfälle, Thoraxschmerz oder Lungenödem bei erhöhtem Blutdruck.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Substanzanamnese"],
     category: "toxisch-medikamentoes", frequency: "relevant", urgency: "zeitnah",
     specialties: ["innere-medizin"],
@@ -2333,11 +2435,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Zeitlicher Zusammenhang", "Hypokaliämie bei Lakritzexzess"],
     redFlags: ["Akute neurologische Ausfälle", "Thoraxschmerz oder Lungenödem"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.bp, statPearls("NBK544305", "Secondary Hypertension", "2026-09-14"), references.medikamentoesInduzierteHypertonie]
+    sources: [evidence.bp, statPearls("NBK544305", "Secondary Hypertension", "2026-09-14", "2026-12-28"), references.medikamentoesInduzierteHypertonie]
   },
   {
     id: "milch-alkali-syndrom", title: "Calcium-Alkali-Syndrom",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Vigilanzminderung oder akutes Nierenversagen bei Hyperkalzämie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Calcium, Alkalose und Nierenfunktion"],
     category: "toxisch-medikamentoes", frequency: "selten", urgency: "zeitnah",
     specialties: ["nephrologie"],
@@ -2346,7 +2449,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Supplementanamnese", "Erhöhtes Calcium und Bicarbonat"],
     redFlags: ["Vigilanzminderung", "Akutes Nierenversagen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK557500", "Milk-Alkali Syndrome", "2024-06-07"), references.hyperkalzaemie]
+    sources: [evidence.acuteCalcium, statPearls("NBK557500", "Milk-Alkali Syndrome", "2024-06-07", "2026-12-28"), references.hyperkalzaemie]
   },
   {
     id: "hypoglykaemie", title: "Hypoglykämie",
@@ -2364,7 +2467,8 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "steroid-hyperglykaemie", title: "Glukokortikoidbedingte Hyperglykämie",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Verdacht auf Ketoazidose oder hyperosmolares Syndrom.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Postprandiale Hyperglykämie"],
     category: "toxisch-medikamentoes", frequency: "relevant", urgency: "zeitnah",
     specialties: ["diabetologie", "endokrinologie"],
@@ -2373,11 +2477,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Zeitbezug zur Steroidgabe", "Anstieg nach Mahlzeiten"],
     redFlags: ["Ausgeprägte Austrocknung", "Ketone oder Bewusstseinsstörung"],
     relatedSymptoms: [], tags: ["Steroiddiabetes", "Kortison"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK531462", "Corticosteroid Adverse Effects", "2023-07-03"), references.steroidHyperglykaemie]
+    sources: [evidence.crises, statPearls("NBK531462", "Corticosteroid Adverse Effects", "2023-07-03", "2026-12-28"), references.steroidHyperglykaemie]
   },
   {
     id: "insulin-autoimmunsyndrom", title: "Insulin-Autoimmunsyndrom",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Schwere Hypoglykämie mit Verwirrtheit, Krampfanfall oder Bewusstlosigkeit.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Hypoglykämiesymptome; spezifischer Beleg separat"],
     category: "autoimmun", frequency: "selten", urgency: "zeitnah",
     specialties: ["endokrinologie", "diabetologie"],
@@ -2387,12 +2492,13 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Verwirrtheit", "Krampfanfall", "Bewusstlosigkeit"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["unterzuckerung"],
-    sources: [evidence.hypo, statPearls("NBK534841", "Hypoglycemia", "2022-12-26"), references.insulinAutoimmunsyndrom]
+    sources: [evidence.hypo, statPearls("NBK534841", "Hypoglycemia", "2022-12-26", "2026-12-28"), references.insulinAutoimmunsyndrom]
   },
   {
     id: "lakritz", title: "Lakritzbedingter Pseudohyperaldosteronismus",
-    lastSourceReview: "2026-12-20",
-    evidenceNotes: ["Lakritz als Ursache von Kaliumverlust"],
+    emergencyWhen: "Lähmung, bedrohliche Rhythmusstörung oder akute Organschädigung bei Hypertonie.",
+    lastSourceReview: "2026-12-28",
+    evidenceNotes: ["StatPearls: Folgen des Kaliumverlusts; Lakritz als Auslöser separat belegt"],
     category: "toxisch-medikamentoes", frequency: "selten", urgency: "zeitnah",
     specialties: ["nephrologie", "endokrinologie"],
     shortDescription: "Glycyrrhizin aus Süßholz kann Natriumretention und Kaliumverlust verursachen. Der Effekt kann einem Aldosteronüberschuss ähneln.",
@@ -2400,11 +2506,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Blutdruckanstieg", "Hypokaliämie", "Ernährungsanamnese"],
     redFlags: ["Lähmung", "Arrhythmie", "Akute Organsymptome bei hohem Blutdruck"],
     relatedSymptoms: [], tags: ["Süßholz", "Lakritze"], hasMajorRedFlags: true,
-    sources: [evidence.hypokalemia, statPearls("NBK482465", "Hypokalemia", "2025-01-19"), references.lakritz]
+    sources: [evidence.bp, evidence.hypokalemia, statPearls("NBK482465", "Hypokalemia", "2025-01-19", "2026-12-28"), references.lakritz]
   },
   {
     id: "kontamination-kultur", title: "Kontamination einer Gewebeprobe",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Mikrobiologie und Probenzahl"],
     category: "zusatz", frequency: "relevant", urgency: "zeitnah",
     specialties: ["infektiologie", "orthopaedie"],
@@ -2413,11 +2519,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Weitere Proben negativ", "Fehlende sonstige Infektzeichen"],
     redFlags: ["Virulenter Erreger", "Wiederholter gleichartiger Nachweis", "Instabile Vitalparameter"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.implant, statPearls("NBK448131", "Periprosthetic Joint Infection", "2023-10-14"), references.idsaProtheseninfektion]
+    sources: [evidence.sepsis, evidence.periprosthetic, evidence.implant, statPearls("NBK448131", "Periprosthetic Joint Infection", "2023-10-14", "2026-12-28"), references.idsaProtheseninfektion]
   },
   {
     id: "einfache-nierenzyste", title: "Einfache Nierenzyste",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Merkmale einfacher Zysten"],
     category: "zusatz", frequency: "haeufig", urgency: "ambulant",
     specialties: ["nephrologie", "urologie"],
@@ -2426,11 +2532,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Dünne glatte Wand", "Fehlende solide Anteile"],
     redFlags: ["Fieber oder Makrohämaturie", "Komplexe Struktur erfordert andere Einordnung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK499900", "Simple Renal Cyst", "2023-08-28"), references.einfacheNierenzyste]
+    sources: [evidence.renalCysts, statPearls("NBK499900", "Simple Renal Cyst", "2023-08-28", "2026-12-28"), references.einfacheNierenzyste]
   },
   {
     id: "adipositas-metabolisches-syndrom", title: "Insulinresistenz / metabolisches Syndrom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Kardiometabolische Konstellation"],
     category: "endokrin-metabolisch", frequency: "haeufig", urgency: "ambulant",
     specialties: ["diabetologie", "kardiologie"],
@@ -2440,11 +2546,12 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Starke Hyperglykämie mit Exsikkose", "Akute kardiovaskuläre Beschwerden"],
     relatedSymptoms: [], tags: ["Metabolisches Syndrom"], hasMajorRedFlags: true,
     symptomEntryIds: ["hoher-blutdruck"],
-    sources: [statPearls("NBK459248", "Metabolic Syndrome", "2024-03-07"), references.adipositasMetabolischesSyndrom]
+    sources: [evidence.crises, statPearls("NBK459248", "Metabolic Syndrome", "2024-03-07", "2026-12-28"), references.adipositasMetabolischesSyndrom]
   },
   {
     id: "systemische-vaskulitis", title: "Systemische Vaskulitis",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Verdacht auf Lungenblutung, akuter Sehverlust oder rascher Nierenfunktionsverlust.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Haut, Nieren und Gefäßbefall"],
     category: "autoimmun", frequency: "selten", urgency: "zeitnah",
     specialties: ["rheumatologie", "nephrologie"],
@@ -2454,7 +2561,7 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Hämoptysen", "Sehverlust", "Rascher Nierenfunktionsverlust"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["nierenschwaeche-egfr-abfall"],
-    sources: [evidence.arteritis, evidence.anca, statPearls("NBK545186", "Vasculitis", "2025-12-01"), references.systemischeVaskulitis]
+    sources: [evidence.arteritis, evidence.anca, statPearls("NBK545186", "Vasculitis", "2025-12-01", "2026-12-28"), references.systemischeVaskulitis]
   },
   {
     id: "virale-arthritis", title: "Virale Arthritis",
@@ -2551,12 +2658,13 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Pilzmahlzeit", "Verzögert einsetzende Brechdurchfälle"],
     redFlags: ["Schon Verdacht auf Amatoxine zeitkritisch", "Gerinnungsstörung", "Verwirrtheit"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK431052", "Amatoxin Mushroom Toxicity", "2026-10-08"), references.pilzgift]
+    evidenceNotes: ["Latenz und täuschende Besserung bei Amatoxinen"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.hepaticFailure, statPearls("NBK431052", "Amatoxin Mushroom Toxicity", "2026-10-08", "2026-12-28"), references.pilzgift]
   },
   {
     id: "pankreopriver-diabetes", title: "Pankreopriver Diabetes",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Chronische Pankreatitis als Ursache"],
     category: "endokrin-metabolisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["diabetologie", "gastroenterologie"],
@@ -2566,11 +2674,12 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Schwere Hypoglykämie", "Neu auftretender Ikterus oder Gewichtsverlust"],
     relatedSymptoms: [], tags: ["Typ 3c"], hasMajorRedFlags: true,
     symptomEntryIds: ["insulinmangel"],
-    sources: [evidence.peptide, statPearls("NBK482325", "Chronic Pancreatitis", "2025-04-04"), references.pankreopriverDiabetes]
+    sources: [evidence.hypo, evidence.peptide, statPearls("NBK482325", "Chronic Pancreatitis", "2025-04-04", "2026-12-28"), references.pankreopriverDiabetes]
   },
   {
     id: "thiazid-lithium-hyperkalzaemie", title: "Medikamentenassoziierte Hyperkalzämie",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Schwere Hyperkalzämie mit Verwirrtheit oder akutem Nierenversagen.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Lithium und Thiazide"],
     category: "toxisch-medikamentoes", frequency: "relevant", urgency: "zeitnah",
     specialties: ["nephrologie", "endokrinologie"],
@@ -2579,7 +2688,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Zeitbezug zur Behandlung", "Anstieg des Serumcalciums"],
     redFlags: ["Verwirrtheit", "Exsikkose", "Akutes Nierenversagen"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK430714", "Hypercalcemia", "2024-05-07"), references.hyperkalzaemie]
+    sources: [evidence.acuteCalcium, statPearls("NBK430714", "Hypercalcemia", "2024-05-07", "2026-12-28"), references.hyperkalzaemie]
   },
   {
     id: "essenzielle-thrombozythaemie", title: "Essenzielle Thrombozythämie",
@@ -2596,7 +2705,7 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "spannungskopfschmerz", title: "Kopfschmerz vom Spannungstyp",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Schmerzcharakter"],
     category: "zusatz", frequency: "haeufig", urgency: "ambulant",
     specialties: ["neurologie"],
@@ -2605,11 +2714,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Leichte bis mittlere Intensität", "Kein Erbrechen"],
     redFlags: ["Ungewohnter plötzlicher Beginn", "Fieber mit Nackensteife", "Neurologische Ausfälle"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK562274", "Muscle Contraction Tension Headache", "2024-12-11"), references.spannungskopfschmerz]
+    sources: [evidence.acuteHeadache, statPearls("NBK562274", "Muscle Contraction Tension Headache", "2024-12-11", "2026-12-28"), references.spannungskopfschmerz]
   },
   {
     id: "altersschwerhoerigkeit", title: "Altersschwerhörigkeit",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Schleichender versus plötzlicher Hörverlust"],
     practicalNotes: [
       "Eine plötzlich aufgetretene, nicht durch äußeres Ohr oder Mittelohr erklärte Hörminderung ist kein typischer Altersbefund und erfordert sofortige HNO-Abklärung."
@@ -2622,11 +2731,11 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Plötzliche oder deutlich einseitige Verschlechterung"],
     relatedSymptoms: [], tags: ["Altersschwerhörigkeit"], hasMajorRedFlags: true,
     symptomEntryIds: ["hoerminderung"],
-    sources: [evidence.hearing, statPearls("NBK559220", "Presbycusis", "2023-08-23"), references.hoerminderung]
+    sources: [evidence.hearing, statPearls("NBK559220", "Presbycusis", "2023-08-23", "2026-12-28"), references.hoerminderung]
   },
   {
     id: "steroid-nebenniereninsuffizienz", title: "Glukokortikoidbedingte Nebenniereninsuffizienz",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Steroidexposition und Krise"],
     emergencyWhen: "Aktuelle oder kürzliche Glukokortikoidtherapie und Verdacht auf Nebennierenkrise, etwa bei Erbrechen mit Hypotonie oder Schock.",
     category: "toxisch-medikamentoes", frequency: "relevant", urgency: "zeitnah",
@@ -2639,14 +2748,15 @@ export const podcastCauses: Cause[] = [
     symptomEntryIds: ["hypotonie"],
     sources: [
       evidence.steroid,
-      statPearls("NBK441832", "Adrenal Insufficiency", "2023-08-17"),
-      statPearls("NBK499968", "Adrenal Crisis", "2025-02-15"),
+      statPearls("NBK441832", "Adrenal Insufficiency", "2023-08-17", "2026-12-28"),
+      statPearls("NBK499968", "Adrenal Crisis", "2025-02-15", "2026-12-28"),
       references.steroidNebenniereninsuffizienz
     ]
   },
   {
     id: "exogene-thyreotoxikose", title: "Exogene Thyreotoxikose",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Instabile Tachyarrhythmie, akuter Thoraxschmerz oder Bewusstseinsstörung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Thyreotoxikose ohne Mehrsynthese"],
     category: "toxisch-medikamentoes", frequency: "relevant", urgency: "zeitnah",
     specialties: ["endokrinologie"],
@@ -2656,11 +2766,12 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Tachyarrhythmie", "Thoraxschmerz", "Bewusstseinsstörung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["palpitationen-tachykardie"],
-    sources: [evidence.thyroid, statPearls("NBK482216", "Thyrotoxicosis", "2025-01-18"), references.exogeneThyreotoxikose]
+    sources: [evidence.thyroidStorm, evidence.thyrotoxicCrisis, evidence.thyrotoxicosis, evidence.thyroid, statPearls("NBK482216", "Thyrotoxicosis", "2025-01-18", "2026-12-28"), references.exogeneThyreotoxikose]
   },
   {
     id: "angina-pectoris-khk", title: "Koronare Herzkrankheit / Angina pectoris",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Abgrenzung stabiler Beschwerden vom akuten Koronarsyndrom"],
+    lastSourceReview: "2026-12-28",
     emergencyWhen: "Neu aufgetretener, zunehmender oder anhaltender Ruheschmerz mit Verdacht auf akutes Koronarsyndrom.",
     category: "vaskulaer-kardiovaskulaer", frequency: "haeufig", urgency: "zeitnah",
     specialties: ["kardiologie"],
@@ -2669,11 +2780,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Belastungsbezogene Beschwerden", "Kardiovaskuläre Risikofaktoren"],
     redFlags: ["Anhaltender Ruheschmerz", "Kaltschweißigkeit", "Kreislaufinstabilität"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [references.anginaPectorisKhk, evidence.chest]
+    sources: [statPearls("NBK559016", "Stable Angina", "2026-06-17", "2026-12-28"), references.anginaPectorisKhk, evidence.chest]
   },
   {
     id: "vorhofflimmern", title: "Vorhofflimmern",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Bei unregelmäßigem Puls und Verdacht auf Vorhofflimmern ein 12-Kanal-EKG ableiten. Bei anfallsartigen Beschwerden kann eine längere Rhythmusaufzeichnung erforderlich sein."],
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Rhythmusnachweis"],
     emergencyWhen: "Neurologische Ausfälle, Kreislaufinstabilität oder akutes Lungenödem.",
     relatedCauses: ["vorhofflattern", "tachyarrhythmie-bradyarrhythmie"],
@@ -2684,11 +2796,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Unregelmäßiger Puls", "Herzrasen oder Leistungsknick", "Auch asymptomatisch"],
     redFlags: ["Akuter neurologischer Ausfall", "Hypotonie", "Brustschmerz oder Lungenödem"],
     relatedSymptoms: [], tags: ["VHF"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK526072", "Atrial Fibrillation", "2026-09-03"), references.vorhofflimmern]
+    sources: [evidence.afDiagnosis, statPearls("NBK526072", "Atrial Fibrillation", "2026-09-03", "2026-12-28"), references.vorhofflimmern]
   },
   {
     id: "extrasystolie", title: "Ventrikuläre Extrasystolen",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Ventrikuläre Extraschläge"],
     category: "vaskulaer-kardiovaskulaer", frequency: "relevant", urgency: "zeitnah",
     specialties: ["kardiologie"],
@@ -2697,11 +2809,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Spürbare Pause nach einem Schlag", "Vorzeitige breite Komplexe im EKG"],
     redFlags: ["Belastungssynkope", "Thoraxschmerz", "Anhaltende Tachykardie"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK547713", "Premature Ventricular Complex", "2025-02-16"), references.extrasystolie]
+    sources: [evidence.chest, evidence.syncope, statPearls("NBK547713", "Premature Ventricular Complex", "2025-02-16", "2026-12-28"), references.extrasystolie]
   },
   {
     id: "gastrooesophagealer-reflux", title: "Gastroösophagealer Reflux",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Reflux und Dysphagie"],
     category: "zusatz", frequency: "haeufig", urgency: "ambulant",
     specialties: ["gastroenterologie"],
@@ -2711,14 +2823,17 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Schluckstörung", "Blutung", "Neu aufgetretener Brustdruck"],
     relatedSymptoms: [], tags: ["Sodbrennen"], hasMajorRedFlags: true,
     sources: [
+      evidence.chest,
+      evidence.upperBleed,
       evidence.reflux,
-      statPearls("NBK554462", "Gastroesophageal Reflux Disease (GERD)", "2025-07-06"),
+      statPearls("NBK554462", "Gastroesophageal Reflux Disease (GERD)", "2025-07-06", "2026-12-28"),
       references.gastrooesophagealerReflux
     ]
   },
   {
     id: "tertiaerer-hyperparathyreoidismus", title: "Tertiärer Hyperparathyreoidismus",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Schwere Hyperkalzämie oder bedrohliche Rhythmusstörung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Autonomie nach sekundärer Überfunktion"],
     category: "endokrin-metabolisch", frequency: "selten", urgency: "zeitnah",
     specialties: ["nephrologie", "endokrinologie"],
@@ -2727,7 +2842,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Erhöhtes Calcium trotz hohem PTH", "Langjährige Nierenerkrankung"],
     redFlags: ["Verwirrtheit", "Herzrhythmusstörung", "Schwere Hyperkalzämie"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK557822", "Secondary Hyperparathyroidism", "2023-08-28"), references.hyperparathyreoidismus]
+    sources: [evidence.acuteCalcium, evidence.ckdMineral, statPearls("NBK557822", "Secondary Hyperparathyroidism", "2023-08-28", "2026-12-28"), references.hyperparathyreoidismus]
   },
   {
     id: "intrakranielle-drucksteigerung", title: "Intrakranielle Drucksteigerung",
@@ -2738,8 +2853,9 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Kopfschmerz mit Erbrechen", "Bewusstseinsveränderung"],
     redFlags: ["Neue Pupillendifferenz", "Vigilanzabfall", "Auffällige Atmung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK482119", "Increased Intracranial Pressure", "2025-09-14"), references.intrakranielleDrucksteigerung]
+    evidenceNotes: ["Pupillenbefund und Bewusstseinslage"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.neurocritical, statPearls("NBK482119", "Increased Intracranial Pressure", "2025-09-14", "2026-12-28"), references.intrakranielleDrucksteigerung]
   },
   {
     id: "epileptischer-anfall", title: "Epileptischer Anfall",
@@ -2748,14 +2864,17 @@ export const podcastCauses: Cause[] = [
     shortDescription: "Ein einzelner Anfall beweist keine Epilepsie. Akute metabolische und strukturelle Auslöser sowie konvulsive Synkopen beachten.",
     examples: ["Fokaler Anfall", "Generalisierter tonisch-klonischer Anfall"],
     typicalClues: ["Fremdbeobachtete stereotype Abläufe", "Nachfolgende Verwirrtheit"],
-    redFlags: ["Anhaltender Krampfanfall", "Fehlendes Erwachen zwischen Anfällen", "Erstereignis"],
+    redFlags: ["Konvulsiver Anfall ab fünf Minuten oder Anfallsserie ohne Wiedererlangen des Bewusstseins: Status epilepticus", "Erstereignis, Verletzung oder Atemstörung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK430765", "Seizure", "2026-09-13"), references.epileptischerAnfall]
+    practicalNotes: ["Die Fünf-Minuten-Grenze bezieht sich auf den konvulsiven Status. Die Notfallbeurteilung bei gefährdeter Atmung oder anderen Warnzeichen beginnt sofort."],
+    evidenceNotes: ["Konvulsiver Status gegenüber Einzelanfall"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.convulsion, statPearls("NBK430765", "Seizure", "2026-09-13", "2026-12-28"), references.epileptischerAnfall]
   },
   {
     id: "interstitielle-nephritis", title: "Tubulointerstitielle Nephritis",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Oligurie mit raschem Funktionsverlust oder schwere Hyperkaliämie.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Interstitielle Nierenschädigung"],
     category: "zusatz", frequency: "relevant", urgency: "zeitnah",
     specialties: ["nephrologie"],
@@ -2765,7 +2884,7 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Oligurie", "Schneller Funktionsverlust", "Hyperkaliämie"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["nierenschwaeche-egfr-abfall"],
-    sources: [statPearls("NBK557537", "Tubulointerstitial Nephritis", "2024-05-19"), references.interstitielleNephritis]
+    sources: [evidence.aki, evidence.potassium, statPearls("NBK557537", "Tubulointerstitial Nephritis", "2024-05-19", "2026-12-28"), references.interstitielleNephritis]
   },
   {
     id: "oesophagusruptur", title: "Ösophagusruptur",
@@ -2776,12 +2895,13 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Heftiger Brustschmerz nach Würgen oder Eingriff", "Subkutanes Emphysem möglich"],
     redFlags: ["Schon der Verdacht ist zeitkritisch", "Atemnot", "Schock"],
     relatedSymptoms: [], tags: ["Boerhaave"], hasMajorRedFlags: true,
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK430808", "Boerhaave Syndrome", "2023-12-04"), references.oesophagusruptur]
+    evidenceNotes: ["Transmurale Ruptur und Mediastinitis"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.esophagealEmergencies, statPearls("NBK430808", "Boerhaave Syndrome", "2023-12-04", "2026-12-28"), references.oesophagusruptur]
   },
   {
     id: "myasthenia-gravis", title: "Myasthenia gravis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Bulbäre und respiratorische Schwäche"],
     emergencyWhen: "Zunehmende Schluck- oder Atemschwäche oder schwacher Hustenstoß bei drohender myasthener Krise.",
     category: "autoimmun", frequency: "selten", urgency: "zeitnah",
@@ -2791,11 +2911,12 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Ptosis und Doppelbilder", "Zunehmende Schwäche bei wiederholter Aktivität"],
     redFlags: ["Schwacher Hustenstoß", "Schluckstörung", "Atemschwäche"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.neuro, statPearls("NBK559331", "Myasthenia Gravis", "2023-08-08"), references.myastheniaGravis]
+    sources: [evidence.neuro, statPearls("NBK559331", "Myasthenia Gravis", "2023-08-08", "2026-12-28"), references.myastheniaGravis]
   },
   {
     id: "dehydratation-exsikkose", title: "Volumenmangel / Exsikkose",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Schockzeichen oder neue Verwirrtheit.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Flüssigkeitsverlust und Hypotonie"],
     category: "zusatz", frequency: "haeufig", urgency: "zeitnah",
     specialties: ["innere-medizin"],
@@ -2804,11 +2925,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Durst oder orthostatische Beschwerden", "Geringe Urinmenge"],
     redFlags: ["Hypotonie", "Verwirrtheit", "Zeichen des Schocks"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK555956", "Adult Dehydration", "2026-08-17"), references.dehydratationExsikkose]
+    sources: [evidence.fluidStatus, statPearls("NBK555956", "Adult Dehydration", "2026-08-17", "2026-12-28"), references.dehydratationExsikkose]
   },
   {
     id: "blasenschmerzsyndrom", title: "Blasenschmerzsyndrom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Schmerz und Harndrang"],
     category: "zusatz", frequency: "relevant", urgency: "zeitnah",
     specialties: ["urologie"],
@@ -2820,13 +2941,13 @@ export const podcastCauses: Cause[] = [
     symptomEntryIds: ["nykturie"],
     sources: [
       evidence.urine,
-      statPearls("NBK570588", "Interstitial Cystitis/Bladder Pain Syndrome", "2024-10-07"),
+      statPearls("NBK570588", "Interstitial Cystitis/Bladder Pain Syndrome", "2024-10-07", "2026-12-28"),
       references.blasenschmerzsyndrom
     ]
   },
   {
     id: "essenzieller-tremor", title: "Essenzieller Tremor",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Aktionstremor"],
     category: "zusatz", frequency: "relevant", urgency: "ambulant",
     specialties: ["neurologie"],
@@ -2835,7 +2956,7 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Zittern beim Schreiben oder Halten", "Oft langsam zunehmend"],
     redFlags: ["Plötzlicher Beginn", "Begleitende Lähmung oder Ataxie"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK499986", "Essential Tremor", "2026-11-02"), references.essenziellerTremor]
+    sources: [evidence.neuro, statPearls("NBK499986", "Essential Tremor", "2026-11-02", "2026-12-28"), references.essenziellerTremor]
   },
   {
     id: "kokain", title: "Kokainbedingte Beschwerden",
@@ -2847,12 +2968,14 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Brustschmerz", "Hyperthermie", "Krampfanfall"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["palpitationen-tachykardie", "brustschmerz", "schwitzen"],
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK430976", "Cocaine Toxicity", "2023-06-08"), references.kokain]
+    evidenceNotes: ["Sympathische Aktivierung und akute Brustschmerzen"],
+    lastSourceReview: "2026-12-28",
+    sources: [evidence.chest, statPearls("NBK430976", "Cocaine Toxicity", "2023-06-08", "2026-12-28"), references.kokain]
   },
   {
     id: "lithium-induzierter-diabetes-insipidus", title: "Lithiumbedingte Vasopressinresistenz",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Schwere Austrocknung oder Hypernatriämie mit Vigilanzstörung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Renale Lithiumwirkung"],
     category: "toxisch-medikamentoes", frequency: "relevant", urgency: "zeitnah",
     specialties: ["nephrologie", "psychiatrie"],
@@ -2862,11 +2985,11 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Hypernatriämie", "Exsikkose", "Vigilanzstörung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["nykturie"],
-    sources: [statPearls("NBK519062", "Lithium", "2024-01-14"), references.polyurie]
+    sources: [evidence.lithiumAvp, statPearls("NBK519062", "Lithium", "2024-01-14", "2026-12-28"), references.polyurie]
   },
   {
     id: "venoeses-oedem", title: "Chronische venöse Insuffizienz",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Ödeme und Hautveränderungen"],
     category: "vaskulaer-kardiovaskulaer", frequency: "haeufig", urgency: "ambulant",
     specialties: ["innere-medizin", "dermatologie"],
@@ -2876,11 +2999,11 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Plötzliche schmerzhafte Schwellung", "Fieber mit rascher Rötung", "Neue Atemnot"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["gewichtszunahme-oedeme"],
-    sources: [statPearls("NBK430975", "Venous Insufficiency", "2026-01-31"), references.venoesesOedem]
+    sources: [evidence.pe, evidence.veins, statPearls("NBK430975", "Venous Insufficiency", "2026-01-31", "2026-12-28"), references.venoesesOedem]
   },
   {
     id: "schlafmangel-schlafstoerung", title: "Schlafmangel / Insomnie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Insomnie und Tagesfunktion"],
     category: "zusatz", frequency: "haeufig", urgency: "ambulant",
     specialties: ["allgemeinmedizin", "neurologie"],
@@ -2889,11 +3012,11 @@ export const podcastCauses: Cause[] = [
     typicalClues: ["Nicht erholsamer Schlaf", "Aufmerksamkeitsprobleme"],
     redFlags: ["Ungewolltes Einschlafen im Verkehr", "Schwere psychische Krise"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [statPearls("NBK526136", "Chronic Insomnia", "2025-03-28"), references.schlafstoerungen]
+    sources: [evidence.depression, evidence.insomnia, statPearls("NBK526136", "Chronic Insomnia", "2025-03-28", "2026-12-28"), references.schlafstoerungen]
   },
   {
     id: "mischkollagenose", title: "Mischkollagenose",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Raynaud-Phänomen und Überlappung"],
     category: "autoimmun", frequency: "selten", urgency: "zeitnah",
     specialties: ["rheumatologie"],
@@ -2903,22 +3026,22 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Zunehmende Atemnot", "Ausgeprägte Schluckstörung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["serositis"],
-    sources: [statPearls("NBK542198", "Mixed Connective Tissue Disease", "2024-07-27"), references.mischkollagenose]
+    sources: [evidence.connectiveTissue, statPearls("NBK542198", "Mixed Connective Tissue Disease", "2024-07-27", "2026-12-28"), references.mischkollagenose]
   },
   {
     id: "systemische-sklerose", title: "Systemische Sklerose",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Fibrose und Nierenrisiko"],
-    emergencyWhen: "Neuer starker Blutdruckanstieg mit akuter Nierenfunktionsstörung bei möglicher renaler Krise.",
+    emergencyWhen: "Bei Verdacht auf renale Krise sofort abklären. Ein deutlicher Blutdruckanstieg gegenüber dem Ausgangswert ist verdächtig; absolute Hypertonie ist nicht zwingend.",
     category: "autoimmun", frequency: "selten", urgency: "zeitnah",
     specialties: ["rheumatologie"],
     shortDescription: "Gefäßveränderungen und Fibrose können neben der Haut auch Lunge, Verdauungstrakt und Nieren betreffen.",
     examples: ["Sklerodermie", "Limitierte kutane Form"],
     typicalClues: ["Raynaud-Phänomen", "Hautverhärtung an den Fingern", "Reflux"],
-    redFlags: ["Neuer starker Blutdruckanstieg mit Nierenschaden", "Progrediente Luftnot"],
+    redFlags: ["Akuter Nierenfunktionsverlust, häufig mit relativem oder absolutem Blutdruckanstieg", "Progrediente Luftnot"],
     relatedSymptoms: [], tags: ["Sklerodermie"], hasMajorRedFlags: true,
     symptomEntryIds: ["dysphagie"],
-    sources: [statPearls("NBK430875", "Systemic Sclerosis (Scleroderma)", "2024-04-05"), references.systemischeSklerose]
+    sources: [evidence.bp, evidence.renalCrisis, statPearls("NBK430875", "Systemic Sclerosis (Scleroderma)", "2024-04-05", "2026-12-28"), references.systemischeSklerose]
   },
   {
     id: "charcot-fuss", title: "Charcot-Fuß",
@@ -2930,12 +3053,14 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Schon der akute Verdacht erfordert dringende Entlastung und fachliche Abklärung", "Wunde oder Fieber"],
     relatedSymptoms: [], tags: ["Charcotfuß", "Neuroarthropathie"], hasMajorRedFlags: true,
     symptomEntryIds: ["heisser-fuss"],
-    lastSourceReview: "2026-12-20",
-    sources: [statPearls("NBK470164", "Charcot Neuropathic Osteoarthropathy", "2026-01-31"), references.charcotFuss, references.niceDiabetischerFuss, evidence.charcot]
+    evidenceNotes: ["Neuropathie, Entlastung und mögliche Begleitinfektion"],
+    lastSourceReview: "2026-12-28",
+    sources: [statPearls("NBK470164", "Charcot Neuropathic Osteoarthropathy", "2026-01-31", "2026-12-28"), references.charcotFuss, references.niceDiabetischerFuss, evidence.charcot]
   },
   {
     id: "roeteln", title: "Röteln",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Bei Verdacht in der Schwangerschaft unverzüglich fachlich beurteilen lassen. Exposition, Impfstatus und Zeitpunkt der Probenentnahme sind für die Laboreinordnung wichtig."],
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Schwangerschaft und Exanthem"],
     category: "infektion", frequency: "selten", urgency: "zeitnah",
     specialties: ["infektiologie", "gynaekologie"],
@@ -2945,11 +3070,12 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Exposition oder Verdacht in der Schwangerschaft", "Neurologische Symptome"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     symptomEntryIds: ["exanthem", "polyarthritis"],
-    sources: [statPearls("NBK559040", "Rubella", "2025-07-07"), references.roeteln]
+    sources: [evidence.rubella, statPearls("NBK559040", "Rubella", "2025-07-07", "2026-12-28"), references.roeteln]
   },
   {
     id: "lipoprotein-a", title: "Erhöhtes Lipoprotein(a)",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Die NLA empfiehlt bei Erwachsenen mindestens eine Messung zur kardiovaskulären Risikoeinschätzung. Den Wert im Gesamtprofil beurteilen."],
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Gefäßrisiko und Vererbung"],
     category: "angeboren", frequency: "relevant", urgency: "ambulant",
     specialties: ["kardiologie", "innere-medizin"],
@@ -2959,11 +3085,12 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Akute Ischämiesymptome unabhängig vom Laborwert als Notfall einordnen"],
     relatedSymptoms: [], tags: ["Lp(a)"], hasMajorRedFlags: true,
     relatedCauses: ["angina-pectoris-khk", "aortenstenose-strukturelle-herzerkrankung"],
-    sources: [statPearls("NBK570621", "Lipoprotein A", "2024-02-27"), references.lipoproteinA]
+    sources: [evidence.lpA, statPearls("NBK570621", "Lipoprotein A", "2024-02-27", "2026-12-28"), references.lipoproteinA]
   },
   {
     id: "chronische-niereninsuffizienz-mineralstoerung", title: "Sekundärer Hyperparathyreoidismus bei CKD",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Calcium, Phosphat und Parathormon gemeinsam und im Verlauf bewerten. Ein einzelner erhöhter PTH-Wert reicht zur Einordnung nicht aus."],
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["PTH und Mineralhaushalt"],
     category: "endokrin-metabolisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["nephrologie", "endokrinologie"],
@@ -2973,7 +3100,9 @@ export const podcastCauses: Cause[] = [
     redFlags: ["Symptomatische Calciumstörung", "Fraktur bei geringer Belastung"],
     relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
     sources: [
-      statPearls("NBK560742", "Chronic Kidney Disease-Mineral Bone Disorder (CKD-MBD)", "2024-04-03"),
+      evidence.acuteCalcium,
+      evidence.ckdMineral,
+      statPearls("NBK560742", "Chronic Kidney Disease-Mineral Bone Disorder (CKD-MBD)", "2024-04-03", "2026-12-28"),
       references.hyperparathyreoidismus
     ]
   }

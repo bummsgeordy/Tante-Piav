@@ -9,7 +9,7 @@ import { evidence, statPearls } from "./evidence";
 const baseCauses: Cause[] = [
   {
     id: "sturz-prellung-fraktur",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Fraktur und Weichteilschaden"],
     emergencyWhen: "Offene Fraktur, fehlender Puls oder neue motorische bzw. sensible Ausfälle nach Verletzung.",
     relatedCauses: ["nicht-akzidentelles-trauma"],
@@ -26,8 +26,8 @@ const baseCauses: Cause[] = [
     relatedSymptoms: ["Schmerz", "Schwellung", "Bewegungseinschränkung", "Synkope"],
     sources: [
       evidence.fracture,
-      statPearls("NBK551678", "Fracture Healing Overview", "2026-09-14"),
-      statPearls("NBK470338", "Blunt Force Trauma", "2023-08-07")
+      statPearls("NBK551678", "Fracture Healing Overview", "2026-09-14", "2026-12-28"),
+      statPearls("NBK470338", "Blunt Force Trauma", "2023-08-07", "2026-12-28")
     ],
     tags: ["sturz", "fraktur", "prellung", "orthopädie", "unfall"],
     hasMajorRedFlags: true
@@ -118,7 +118,8 @@ const baseCauses: Cause[] = [
   },
   {
     id: "autoimmunthyreoiditis-basedow",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Verdacht auf thyreotoxische Krise, etwa bei Fieber, ausgeprägter Tachykardie und Bewusstseinsstörung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Hashimoto und Basedow: Funktionslage"],
     title: "Autoimmunthyreoiditis / Morbus Basedow",
     category: "autoimmun",
@@ -133,16 +134,18 @@ const baseCauses: Cause[] = [
     relatedSymptoms: ["Müdigkeit", "Gewichtsverlust", "Palpitationen", "Schwindel"],
     relatedCauses: ["schilddruesenfunktionsstoerungen", "angststoerung-panikattacken"],
     sources: [
+      evidence.thyroidStorm,
+      evidence.thyrotoxicCrisis,
       evidence.thyroid,
-      statPearls("NBK459262", "Hashimoto Thyroiditis", "2026-02-06"),
-      statPearls("NBK448195", "Graves Disease", "2023-06-20")
+      statPearls("NBK459262", "Hashimoto Thyroiditis", "2026-02-06", "2026-12-28"),
+      statPearls("NBK448195", "Graves Disease", "2023-06-20", "2026-12-28")
     ],
     tags: ["schilddrüse", "hashimoto", "basedow", "tsh", "autoimmun"],
     hasMajorRedFlags: true
   },
   {
     id: "rheumatoide-arthritis",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Persistierende Synovitis und Laborgrenzen"],
     title: "Rheumatoide Arthritis",
     category: "autoimmun",
@@ -156,7 +159,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Akut rotes heißes Einzelgelenk", "Fieber", "Neurologische Zeichen bei HWS-Beteiligung"],
     relatedSymptoms: ["Gelenkschmerz", "Müdigkeit", "Fieber", "Gewichtsverlust"],
     relatedCauses: ["sepsis"],
-    sources: [evidence.arthritis, statPearls("NBK441999", "Rheumatoid Arthritis", "2023-05-25")],
+    sources: [evidence.joint, evidence.arthritis, statPearls("NBK441999", "Rheumatoid Arthritis", "2023-05-25", "2026-12-28")],
     tags: ["rheuma", "arthritis", "autoimmun", "gelenke"],
     hasMajorRedFlags: true
   },
@@ -182,7 +185,7 @@ const baseCauses: Cause[] = [
   },
   {
     id: "zoeliakie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Malabsorption und Testvoraussetzungen"],
     practicalNotes: [
       "Eine bereits glutenfreie Kost kann die Aussagekraft von Serologie und Biopsie vermindern. Glutenexposition vor der Diagnostik erfragen."
@@ -199,13 +202,13 @@ const baseCauses: Cause[] = [
     redFlags: ["Schwere Dehydratation", "Ausgeprägter Gewichtsverlust", "Blut im Stuhl"],
     relatedSymptoms: ["Bauchschmerz", "Gewichtsverlust", "Anämie", "Müdigkeit"],
     relatedCauses: ["gastroenteritis-intraabdominelle-infektion", "kolorektales-karzinom"],
-    sources: [evidence.celiac, statPearls("NBK441900", "Celiac Disease", "2026-09-13")],
+    sources: [evidence.celiac, statPearls("NBK441900", "Celiac Disease", "2026-09-13", "2026-12-28")],
     tags: ["zöliakie", "gluten", "malabsorption", "anämie"],
     hasMajorRedFlags: false
   },
   {
     id: "typ-1-diabetes-lada",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Polyurie, Gewichtsverlust und Ketoazidose"],
     emergencyWhen: "Verdacht auf Ketoazidose, etwa bei Erbrechen, tiefer Atmung oder Bewusstseinsstörung.",
     practicalNotes: ["Eine Ketoazidose kann die Erstmanifestation sein. Fehlende Inselautoantikörper schließen Typ 1 nicht sicher aus."],
@@ -221,13 +224,14 @@ const baseCauses: Cause[] = [
     redFlags: ["Ketoazidose", "Erbrechen", "Kussmaul-Atmung", "Bewusstseinseintrübung"],
     relatedSymptoms: ["Polyurie/Polydipsie", "Gewichtsverlust", "Müdigkeit", "Bauchschmerz"],
     relatedCauses: ["diabetes-hypoglykaemie-hyperglykaemie", "substanzbezogene-stoerungen"],
-    sources: [evidence.peptide, evidence.crises, statPearls("NBK507713", "Type 1 Diabetes", "2026-11-02")],
+    sources: [evidence.peptide, evidence.crises, statPearls("NBK507713", "Type 1 Diabetes", "2026-11-02", "2026-12-28")],
     tags: ["diabetes", "lada", "autoantikörper", "ketoazidose"],
     hasMajorRedFlags: true
   },
   {
     id: "bronchialkarzinom",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Starke Hämoptyse, akute Atemnot, Stridor oder neue fokale neurologische Ausfälle.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Hämoptysen und persistierender Husten"],
     title: "Bronchialkarzinom",
     category: "neoplastisch",
@@ -241,13 +245,14 @@ const baseCauses: Cause[] = [
     redFlags: ["Hämoptysen", "Obere Einflussstauung", "Neurologische Ausfälle", "Ruhedyspnoe"],
     relatedSymptoms: ["Dyspnoe", "Gewichtsverlust", "Thoraxschmerz", "Husten"],
     relatedCauses: ["atemwegsinfekt-pneumonie", "lungenembolie"],
-    sources: [evidence.cancer, evidence.cough, statPearls("NBK482357", "Lung Cancer", "2023-05-08")],
+    sources: [evidence.cord, evidence.cancer, evidence.cough, statPearls("NBK482357", "Lung Cancer", "2023-05-08", "2026-12-28")],
     tags: ["lungenkrebs", "karzinom", "hämoptyse", "tumor"],
     hasMajorRedFlags: true
   },
   {
     id: "kolorektales-karzinom",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Verdacht auf Darmverschluss, Peritonitis oder kreislaufwirksame Blutung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Blutverlust und Anämie"],
     title: "Kolorektales Karzinom",
     category: "neoplastisch",
@@ -261,7 +266,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Ileuszeichen", "Starke Blutung", "Ungewollter Gewichtsverlust"],
     relatedSymptoms: ["Anämie", "Bauchschmerz", "Gewichtsverlust", "Müdigkeit"],
     relatedCauses: ["zoeliakie", "hereditaere-tumorsyndrome"],
-    sources: [evidence.cancer, statPearls("NBK470380", "Colon Cancer", "2025-02-27")],
+    sources: [evidence.giBleed, evidence.cancer, statPearls("NBK470380", "Colon Cancer", "2025-02-27", "2026-12-28")],
     tags: ["darmkrebs", "anämie", "okkultes blut", "tumor"],
     hasMajorRedFlags: true
   },
@@ -290,7 +295,7 @@ const baseCauses: Cause[] = [
   },
   {
     id: "prostatakarzinom",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Knochenschmerz und Rückenmarkgefährdung"],
     emergencyWhen: "Neue Lähmung, Sensibilitäts- oder Blasenstörung bei möglicher Rückenmarkkompression.",
     title: "Prostatakarzinom",
@@ -305,13 +310,14 @@ const baseCauses: Cause[] = [
     redFlags: ["Akuter Harnverhalt", "Querschnittsymptome", "Starke Knochenschmerzen"],
     relatedSymptoms: ["Rückenschmerz", "Miktionsbeschwerden", "Gewichtsverlust", "Müdigkeit"],
     relatedCauses: ["genetische-nierenerkrankungen", "haematologische-neoplasien"],
-    sources: [evidence.cancer, evidence.cord, statPearls("NBK470550", "Prostate Cancer", "2024-10-04")],
+    sources: [evidence.cancer, evidence.cord, statPearls("NBK470550", "Prostate Cancer", "2024-10-04", "2026-12-28")],
     tags: ["prostata", "psa", "urologie", "tumor"],
     hasMajorRedFlags: true
   },
   {
     id: "haematologische-neoplasien",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Fieber bei Neutropenie, Sepsisverdacht oder schwere Blutung.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Leukämie und Lymphom: Blutbild und B-Symptome"],
     title: "Hämatologische Neoplasien",
     category: "neoplastisch",
@@ -325,7 +331,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Blastenverdacht", "Schwere Zytopenie", "Hyperkalzämie", "Sepsiszeichen"],
     relatedSymptoms: ["Fieber unklarer Genese", "Anämie", "Gewichtsverlust", "Hyperkalzämie"],
     relatedCauses: ["sepsis", "kolorektales-karzinom"],
-    sources: [evidence.cancer, statPearls("NBK560490", "Leukemia", "2023-01-17"), statPearls("NBK560826", "Lymphoma", "2023-07-17")],
+    sources: [evidence.sepsis, evidence.neutropenia, evidence.cancer, statPearls("NBK560490", "Leukemia", "2023-01-17", "2026-12-28"), statPearls("NBK560826", "Lymphoma", "2023-07-17", "2026-12-28")],
     tags: ["leukämie", "lymphom", "myelom", "b-symptome"],
     hasMajorRedFlags: true
   },
@@ -373,7 +379,7 @@ const baseCauses: Cause[] = [
   },
   {
     id: "alkohol",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Intoxikation versus Entzug"],
     emergencyWhen: "Atemdepression, Bewusstseinsstörung, Entzugsdelir oder Krampfanfall.",
     title: "Alkohol",
@@ -390,8 +396,8 @@ const baseCauses: Cause[] = [
     relatedCauses: ["substanzbezogene-stoerungen", "depression"],
     sources: [
       evidence.withdrawal,
-      statPearls("NBK557381", "Ethanol Toxicity", "2026-09-27"),
-      statPearls("NBK436003", "Alcohol Use Disorder: Screening, Evaluation, and Management", "2024-03-16")
+      statPearls("NBK557381", "Ethanol Toxicity", "2026-09-27", "2026-12-28"),
+      statPearls("NBK436003", "Alcohol Use Disorder: Screening, Evaluation, and Management", "2024-03-16", "2026-12-28")
     ],
     tags: ["alkohol", "entzug", "leber", "sucht"],
     hasMajorRedFlags: true
@@ -417,7 +423,7 @@ const baseCauses: Cause[] = [
   },
   {
     id: "umwelt-berufstoxine",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["CO als Expositionsbeispiel, Pulsoxymetrie"],
     emergencyWhen: "Verdacht auf akute Kohlenmonoxidvergiftung oder schwere inhalative Schädigung.",
     practicalNotes: ["Eine unauffällige konventionelle Pulsoxymetrie schließt eine CO-Vergiftung nicht aus."],
@@ -433,7 +439,7 @@ const baseCauses: Cause[] = [
     redFlags: ["CO-Verdacht", "Bewusstseinsstörung", "Schwere Dyspnoe", "Neurologische Defizite"],
     relatedSymptoms: ["Kopfschmerz", "Dyspnoe", "Schwindel", "Exanthem"],
     relatedCauses: ["bronchialkarzinom", "atemwegsinfekt-pneumonie", "kohlenmonoxidvergiftung"],
-    sources: [evidence.co, statPearls("NBK557888", "Carbon Monoxide Poisoning", "2026-06-18")],
+    sources: [evidence.coGuideline, evidence.co, statPearls("NBK557888", "Carbon Monoxide Poisoning", "2026-06-18", "2026-12-28")],
     tags: ["toxine", "beruf", "umwelt", "co", "asbest"],
     hasMajorRedFlags: true
   },
@@ -459,7 +465,8 @@ const baseCauses: Cause[] = [
   },
   {
     id: "schilddruesenfunktionsstoerungen",
-    lastSourceReview: "2026-12-20",
+    emergencyWhen: "Verdacht auf thyreotoxische Krise oder Myxödemkoma, etwa bei schwerer Bewusstseinsstörung und auffälliger Körpertemperatur.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Primäre versus zentrale Funktionsstörung"],
     practicalNotes: ["Bei möglicher zentraler Störung TSH und freies T4 gemeinsam beurteilen. Ein unauffälliges TSH allein reicht dann nicht."],
     title: "Schilddrüsenfunktionsstörungen",
@@ -475,9 +482,12 @@ const baseCauses: Cause[] = [
     relatedSymptoms: ["Müdigkeit", "Palpitationen", "Gewichtsverlust", "Schwindel"],
     relatedCauses: ["autoimmunthyreoiditis-basedow", "angststoerung-panikattacken"],
     sources: [
+      evidence.thyroidStorm,
+      evidence.centralThyroid,
+      evidence.thyrotoxicCrisis,
       evidence.thyroid,
-      statPearls("NBK519536", "Hypothyroidism", "2024-02-18"),
-      statPearls("NBK537053", "Hyperthyroidism", "2023-03-19")
+      statPearls("NBK519536", "Hypothyroidism", "2024-02-18", "2026-12-28"),
+      statPearls("NBK537053", "Hyperthyroidism", "2023-03-19", "2026-12-28")
     ],
     tags: ["tsh", "schilddrüse", "hypothyreose", "hyperthyreose"],
     hasMajorRedFlags: true
@@ -545,7 +555,8 @@ const baseCauses: Cause[] = [
   },
   {
     id: "angststoerung-panikattacken",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Bekannte Panikattacken erklären neue oder andersartige Brustschmerzen nicht automatisch. Zeitkritische körperliche Ursachen parallel prüfen."],
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Panikattacke und akute somatische Warnzeichen"],
     title: "Angststörung / Panikattacken",
     category: "psychosomatisch-psychiatrisch",
@@ -559,13 +570,13 @@ const baseCauses: Cause[] = [
     redFlags: ["Akuter oder ungewohnter Thoraxschmerz", "Synkope", "Neurologisches Defizit", "Akute Selbstgefährdung"],
     relatedSymptoms: ["Thoraxschmerz", "Dyspnoe", "Schwindel", "Palpitationen"],
     relatedCauses: ["akutes-koronarsyndrom", "schilddruesenfunktionsstoerungen"],
-    sources: [evidence.chest, statPearls("NBK430973", "Panic Disorder", "2023-08-06")],
+    sources: [evidence.neuro, evidence.chest, statPearls("NBK430973", "Panic Disorder", "2023-08-06", "2026-12-28")],
     tags: ["angst", "panik", "hyperventilation", "psychiatrie"],
     hasMajorRedFlags: true
   },
   {
     id: "depression",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Anhedonie und Suizidalität"],
     emergencyWhen: "Akute Suizidgefahr oder andere unmittelbar drohende Selbst- oder Fremdgefährdung.",
     title: "Depression",
@@ -580,7 +591,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Suizidalität", "Psychotische Symptome", "Nicht essen oder trinken", "Delirverdacht"],
     relatedSymptoms: ["Müdigkeit", "Gewichtsverlust", "Schlafstörung", "Schmerz"],
     relatedCauses: ["alkohol", "haematologische-neoplasien"],
-    sources: [evidence.depression, statPearls("NBK559078", "Major Depressive Disorder", "2023-04-10")],
+    sources: [evidence.depression, statPearls("NBK559078", "Major Depressive Disorder", "2023-04-10", "2026-12-28")],
     tags: ["depression", "suizid", "müdigkeit", "psychiatrie"],
     hasMajorRedFlags: true
   },
@@ -607,7 +618,7 @@ const baseCauses: Cause[] = [
   },
   {
     id: "essstoerungen",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Anorexie und körperliche Instabilität"],
     emergencyWhen: "Schwere Elektrolytstörung, Kreislaufinstabilität, schwere Mangelernährung oder akute Suizidgefahr.",
     title: "Essstörungen",
@@ -622,13 +633,13 @@ const baseCauses: Cause[] = [
     redFlags: ["Bradykardie", "Synkope", "Schwere Hypokaliämie", "Suizidalität"],
     relatedSymptoms: ["Gewichtsverlust", "Schwindel", "Synkope", "Elektrolytstörung"],
     relatedCauses: ["elektrolytstoerungen", "depression"],
-    sources: [evidence.eating, statPearls("NBK459148", "Anorexia Nervosa", "2023-08-28")],
+    sources: [evidence.eating, statPearls("NBK459148", "Anorexia Nervosa", "2023-08-28", "2026-12-28")],
     tags: ["essstörung", "anorexie", "bulimie", "gewicht"],
     hasMajorRedFlags: true
   },
   {
     id: "substanzbezogene-stoerungen",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Kontrollverlust, Toleranz und Entzug"],
     emergencyWhen: "Atemdepression, Entzugskrampf, Delir oder akute Suizidgefahr.",
     title: "Substanzbezogene Störungen",
@@ -643,7 +654,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Entzugskrampf", "Atemdepression", "Suizidalität", "Delir"],
     relatedSymptoms: ["Schlafstörung", "Schwindel", "Verwirrtheit", "Bauchschmerz"],
     relatedCauses: ["alkohol", "drogen-intoxikation"],
-    sources: [evidence.withdrawal, statPearls("NBK549783", "Drug Addiction", "2024-01-10")],
+    sources: [evidence.withdrawal, statPearls("NBK549783", "Drug Addiction", "2024-01-10", "2026-12-28")],
     tags: ["sucht", "substanz", "entzug", "psychiatrie"],
     hasMajorRedFlags: true
   },
@@ -696,7 +707,7 @@ const baseCauses: Cause[] = [
   },
   {
     id: "gastroenteritis-intraabdominelle-infektion",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Gastroenteritis versus akutes Abdomen"],
     emergencyWhen: "Peritonismus, Kreislaufinstabilität oder Sepsisverdacht.",
     title: "Gastroenteritis / intraabdominelle Infektion",
@@ -713,15 +724,15 @@ const baseCauses: Cause[] = [
     relatedCauses: ["abdominaltrauma"],
     sources: [
       evidence.infection,
-      statPearls("NBK459328", "Acute Abdomen", "2025-02-15"),
-      statPearls("NBK518995", "Viral Gastroenteritis", "2025-05-04")
+      statPearls("NBK459328", "Acute Abdomen", "2025-02-15", "2026-12-28"),
+      statPearls("NBK518995", "Viral Gastroenteritis", "2025-05-04", "2026-12-28")
     ],
     tags: ["gastroenteritis", "appendizitis", "divertikulitis", "bauch"],
     hasMajorRedFlags: true
   },
   {
     id: "haut-weichteilinfektion",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Abgrenzung tiefer Weichteilinfektion"],
     emergencyWhen: "Verdacht auf nekrotisierende Infektion, insbesondere bei unverhältnismäßigem Schmerz, rascher Ausbreitung oder Kreislaufstörung.",
     title: "Haut- und Weichteilinfektion",
@@ -736,7 +747,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Disproportionaler Schmerz", "Blasen/Nekrosen", "Systemtoxizität", "Rasche Ausbreitung"],
     relatedSymptoms: ["Fieber", "Exanthem", "Schmerz", "Schwellung"],
     relatedCauses: ["diabetes-hypoglykaemie-hyperglykaemie", "sepsis"],
-    sources: [evidence.sepsis, statPearls("NBK549770", "Cellulitis", "2025-12-13")],
+    sources: [evidence.invasiveSoftTissue, evidence.sepsis, statPearls("NBK549770", "Cellulitis", "2025-12-13", "2026-12-28")],
     tags: ["erysipel", "abszess", "haut", "fasziitis"],
     hasMajorRedFlags: true
   },
@@ -784,7 +795,9 @@ const baseCauses: Cause[] = [
   },
   {
     id: "mody",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["In der Schwangerschaft ist der MODY-Subtyp für die Betreuung wichtig. Bei Entgleisung die Akutdiagnostik nicht bis zur Typklärung aufschieben."],
+    emergencyWhen: "Verdacht auf Ketoazidose unabhängig vom vermuteten Diabetestyp.",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Erkrankungsalter und Vererbung"],
     title: "MODY",
     category: "angeboren",
@@ -795,12 +808,12 @@ const baseCauses: Cause[] = [
       "Monogene Diabetesformen können bei jungen Menschen mit familiärer Häufung und atypischer Diabeteskonstellation auffallen.",
     examples: ["GCK-MODY", "HNF1A-MODY", "HNF4A-MODY"],
     typicalClues: ["Junges Alter", "Mehrgenerationen-Familienanamnese", "Keine typische Insulinresistenz"],
-    redFlags: ["Ausgeprägte Hyperglykämie", "Ketoazidoseverdacht", "Schwangerschaftskontext"],
+    redFlags: ["Ausgeprägte Hyperglykämie", "Erbrechen, tiefe Atmung oder Bewusstseinsstörung bei möglicher Ketoazidose"],
     relatedSymptoms: ["Polyurie/Polydipsie", "Müdigkeit", "Gewichtsverlust"],
     relatedCauses: ["diabetes-hypoglykaemie-hyperglykaemie", "typ-1-diabetes-lada"],
-    sources: [evidence.peptide, statPearls("NBK532900", "Maturity Onset Diabetes in the Young", "2023-08-14")],
+    sources: [evidence.crises, evidence.monogenicPregnancy, evidence.peptide, statPearls("NBK532900", "Maturity Onset Diabetes in the Young", "2023-08-14", "2026-12-28")],
     tags: ["mody", "monogen", "diabetes", "genetik"],
-    hasMajorRedFlags: false
+    hasMajorRedFlags: true
   },
   {
     id: "angeborene-herzfehler",
@@ -844,7 +857,7 @@ const baseCauses: Cause[] = [
   },
   {
     id: "genetische-nierenerkrankungen",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["ADPKD als Beispiel"],
     title: "Genetische Nierenerkrankungen",
     category: "angeboren",
@@ -858,7 +871,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Rascher Kreatininanstieg", "Maligne Hypertonie", "Makrohämaturie mit Schmerzen"],
     relatedSymptoms: ["Hypertonie", "Hämaturie", "Müdigkeit", "Flankenschmerz"],
     relatedCauses: ["niereninsuffizienz-uraemie", "systemischer-lupus-erythematodes"],
-    sources: [evidence.adpkd, statPearls("NBK532934", "Autosomal Dominant Polycystic Kidney Disease", "2024-03-20")],
+    sources: [evidence.adpkd, statPearls("NBK532934", "Autosomal Dominant Polycystic Kidney Disease", "2024-03-20", "2026-12-28")],
     tags: ["niere", "genetik", "adpkd", "alport"],
     hasMajorRedFlags: true
   },
@@ -885,7 +898,9 @@ const baseCauses: Cause[] = [
   },
   {
     id: "schlaganfall-tia",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Zeitpunkt des Symptombeginns oder des letzten sicher unauffälligen Zustands erfragen. Bei Verdacht sofort den Rettungsdienst alarmieren, auch wenn sich Ausfälle zurückbilden."],
+    evidenceNotes: ["Fokalneurologie, TIA und zeitkritische Schlaganfallabklärung"],
+    lastSourceReview: "2026-12-28",
     searchBoostTerms: ["AVS", "Akutes vestibuläres Syndrom", "Transitorische ischämische Attacke"],
     title: "Schlaganfall / TIA",
     category: "vaskulaer-kardiovaskulaer",
@@ -899,13 +914,15 @@ const baseCauses: Cause[] = [
     redFlags: ["Akutes neurologisches Defizit", "Bewusstseinsstörung", "Starker Vernichtungskopfschmerz"],
     relatedSymptoms: ["Schwindel", "Kopfschmerz", "Sprachstörung", "Lähmung"],
     relatedCauses: ["schaedel-hirn-trauma", "tachyarrhythmie-bradyarrhythmie"],
-    sources: [evidence.tia, statPearls("NBK535369", "Acute Stroke: Evaluation and Management", "2026-09-14"), statPearls("NBK459143", "Transient Ischemic Attack", "2026-06-17")],
+    sources: [evidence.acuteStroke, evidence.tia, statPearls("NBK535369", "Acute Stroke: Evaluation and Management", "2026-09-14", "2026-12-28"), statPearls("NBK459143", "Transient Ischemic Attack", "2026-06-17", "2026-12-28")],
     tags: ["schlaganfall", "tia", "fast", "neurologie"],
     hasMajorRedFlags: true
   },
   {
     id: "lungenembolie",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Bei Kreislaufinstabilität sofortige Notfallbeurteilung. Bei stabilen Erwachsenen die klinische Vortestwahrscheinlichkeit vor der D-Dimer-Diagnostik einschätzen. Ein erhöhter D-Dimer-Wert beweist keine Embolie."],
+    evidenceNotes: ["Klinische Wahrscheinlichkeit und Kreislaufstatus"],
+    lastSourceReview: "2026-12-28",
     searchBoostTerms: ["LE", "Lungenarterienembolie"],
     title: "Lungenembolie",
     category: "vaskulaer-kardiovaskulaer",
@@ -919,7 +936,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Synkope", "Hypotonie", "Hypoxie", "Rechtsherzbelastung"],
     relatedSymptoms: ["Dyspnoe", "Thoraxschmerz", "Synkope", "Beinschwellung"],
     relatedCauses: ["angeborene-gerinnungsstoerungen"],
-    sources: [evidence.pe, statPearls("NBK560551", "Acute Pulmonary Embolism", "2024-12-11")],
+    sources: [evidence.veins, evidence.acutePe, evidence.pe, statPearls("NBK560551", "Acute Pulmonary Embolism", "2024-12-11", "2026-12-28")],
     tags: ["lungenembolie", "thrombose", "dyspnoe", "notfall"],
     hasMajorRedFlags: true
   },
@@ -945,7 +962,7 @@ const baseCauses: Cause[] = [
   },
   {
     id: "periphere-arterielle-verschlusskrankheit",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Akute versus chronische Ischämie"],
     emergencyWhen: "Plötzlich kalte, schmerzhafte oder blasse Extremität, insbesondere mit Taubheit oder Kraftverlust.",
     title: "Periphere arterielle Verschlusskrankheit",
@@ -960,7 +977,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Akut kaltes blasses Bein", "Ruheschmerz", "Nekrose", "Neurologischer Ausfall"],
     relatedSymptoms: ["Beinschmerz", "Wunde", "Taubheit", "Kalte Extremität"],
     relatedCauses: ["diabetes-hypoglykaemie-hyperglykaemie", "familiaere-hypercholesterinaemie"],
-    sources: [evidence.pad, statPearls("NBK430745", "Peripheral Arterial Disease", "2026-10-09")],
+    sources: [evidence.pad, statPearls("NBK430745", "Peripheral Arterial Disease", "2026-10-09", "2026-12-28")],
     tags: ["pavk", "claudicatio", "ischämie", "gefäße"],
     hasMajorRedFlags: true
   }

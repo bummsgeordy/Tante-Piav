@@ -159,22 +159,14 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "gewichtsabnahme",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Kachexie als Teilaspekt; Tumorwarnzeichen"],
     title: "Ungewollte Gewichtsabnahme",
     kind: "symptom",
     synonyms: ["Gewichtsverlust", "ungewollter Gewichtsverlust", "Gewichtsabnahme"],
     shortDescription:
       "Ungewollte Gewichtsabnahme ist nicht automatisch Kachexie. Neben Tumoren auch gastrointestinale, endokrine, infektiöse, psychische, medikamentöse und soziale Ursachen berücksichtigen.",
-    redFlags: [
-      "B-Symptomatik mit Nachtschweiß oder Fieber",
-      "rascher oder progredienter Gewichtsverlust",
-      "Dysphagie, Blut im Stuhl, Hämoptysen",
-      "neue Anämie",
-      "palpable Lymphknoten",
-      "Hyperkalzämie",
-      "älterer Patient mit neuem Gewichtsverlust"
-    ],
+    redFlags: ["Fieber oder ausgeprägter Nachtschweiß", "Rascher oder fortschreitender Gewichtsverlust", "Dysphagie, Blut im Stuhl oder Hämoptysen", "Neue Anämie", "Persistierende oder progrediente Lymphknotenschwellung", "Hyperkalzämie", "Neuer ungewollter Gewichtsverlust im höheren Lebensalter"],
     commonCauseIds: [
       "depression",
       "nichtmaligne-gastrointestinale-erkrankung",
@@ -216,8 +208,9 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     tags: ["Gewichtsverlust", "B-Symptomatik", "Malignom", "Hyperthyreose", "Depression", "Malabsorption", "Infektion", "Kachexie", "Sarkopenie", "Appetitverlust"],
     sources: [
+      evidence.nutrition,
       evidence.cancer,
-      statPearls("NBK430977", "Anorexia and Cachexia", "2025-01-19"),
+      statPearls("NBK430977", "Anorexia and Cachexia", "2025-01-19", "2026-12-28"),
       {
         title: "PMC: Approach to weight loss in adults",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11182459/",
@@ -1116,7 +1109,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "fieber-unklarer-genese",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Klassische FUO versus akutes Fieber"],
     title: "Fieber unklarer Genese (FUO)",
     kind: "syndrom",
@@ -1155,9 +1148,11 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     tags: ["FUO", "Fieber", "Infektion", "Malignom", "Rheumatologie", "Medikamentenfieber", "Nachtschweiß", "B-Symptomatik"],
     sources: [
+      evidence.sepsis,
+      evidence.malariaDiagnosis,
       evidence.fever,
       evidence.malaria,
-      statPearls("NBK532265", "Fever of Unknown Origin", "2023-08-14"),
+      statPearls("NBK532265", "Fever of Unknown Origin", "2023-08-14", "2026-12-28"),
       {
         title: "NEJM: Fever of Unknown Origin",
         url: "https://www.nejm.org/doi/full/10.1056/NEJMra2111003",
@@ -1172,7 +1167,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "anaemie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Retikulozyten und Mangelzustände"],
     title: "Anämie / niedriges Hämoglobin",
     kind: "labor",
@@ -1219,7 +1214,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     sources: [
       evidence.renalAnemia,
       evidence.b12,
-      statPearls("NBK499994", "Anemia", "2026-07-05"),
+      statPearls("NBK499994", "Anemia", "2026-07-05", "2026-12-28"),
       evidence.anemiaClinical,
       {
         title: "NEJM: Iron-Deficiency Anemia",
@@ -1289,7 +1284,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "schwindel-vertigo",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Verlauf und Trigger; HINTS nur geschult bei passendem AVS mit Nystagmus"],
+    lastSourceReview: "2026-12-28",
     title: "Schwindel / Vertigo / Benommenheit",
     kind: "symptom",
     synonyms: [
@@ -1343,7 +1339,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Medikamente, Alkohol/Substanzen und Trauma erfassen"
     ],
     tags: ["Schwindel", "Vertigo", "Vertebralisdissektion", "BPPV", "HINTS", "Schlaganfall", "Orthostase", "Medikamente", "Akutes vestibuläres Syndrom", "AVS"],
-    sources: [evidence.grace, evidence.vertigo, evidence.co,
+    sources: [statPearls("NBK482356", "Vertigo in Clinical Practice: Evidence-Based Diagnosis and Treatment", "2025-09-12", "2026-12-28"), evidence.grace, evidence.vertigo, evidence.co,
       evidence.dizzyAafp,
       {
         title: "MSD Manual Professional: Dizziness and Vertigo",
@@ -1374,8 +1370,9 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Augenbewegungen, Gehör und neurologischen Status beurteilen. Bei akutem Verdacht nicht auf eine Mindestdauer der Beschwerden warten."
     ],
     tags: ["Schwindel", "HINTS", "Nystagmus", "Gangunsicherheit"],
-    sources: [evidence.grace, evidence.vertigo, statPearls("NBK541076", "Cerebellar Hemorrhage", "2026-03-22")],
-    lastSourceReview: "2026-12-20"
+    sources: [evidence.acuteStroke, statPearls("NBK482356", "Vertigo in Clinical Practice: Evidence-Based Diagnosis and Treatment", "2025-09-12", "2026-12-28"), evidence.grace, evidence.vertigo, statPearls("NBK541076", "Cerebellar Hemorrhage", "2026-03-22", "2026-12-28")],
+    evidenceNotes: ["AVS als Syndrom, Gangprüfung und zentrale Warnzeichen"],
+    lastSourceReview: "2026-12-28"
   },
   {
     id: "bewusstseinsstoerung",

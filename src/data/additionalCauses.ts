@@ -72,7 +72,8 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "phaeochromozytom-paragangliom",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Zur biochemischen Abklärung freie Metanephrine im Plasma oder fraktionierte Metanephrine im Urin bestimmen. Abnahmebedingungen und mögliche Störfaktoren beachten."],
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Anfallsartige Hypertonie"],
     emergencyWhen: "Hypertensive Krise mit akuter Organschädigung, bedrohlicher Tachyarrhythmie oder Schock.",
     title: "Phäochromozytom / Paragangliom",
@@ -90,7 +91,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Katecholamine", "Metanephrine", "paroxysmale Hypertonie", "Schwitzen"],
     tags: ["Phäochromozytom", "Paragangliom", "Hypertonie", "Palpitationen"],
     hasMajorRedFlags: true,
-    sources: [evidence.bp, statPearls("NBK589700", "Pheochromocytoma", "2024-11-07")]
+    sources: [evidence.ppgl, evidence.ppglUpdate, evidence.bp, statPearls("NBK589700", "Pheochromocytoma", "2024-11-07", "2026-12-28")]
   },
   {
     id: "chronische-niereninsuffizienz",
@@ -140,7 +141,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "hypothyreose",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Kälteintoleranz und zentrale Differenzialdiagnose"],
     emergencyWhen: "Verdacht auf Myxödemkoma bei schwerer Hypothyreose mit Vigilanzminderung und Hypothermie.",
     title: "Hypothyreose",
@@ -158,7 +159,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["TSH hoch", "fT4 niedrig", "Hashimoto", "Unterfunktion"],
     tags: ["Hypothyreose", "Hashimoto", "Müdigkeit", "Gewichtszunahme", "Hyponatriämie"],
     hasMajorRedFlags: true,
-    sources: [evidence.thyroid, statPearls("NBK519536", "Hypothyroidism", "2024-02-18")]
+    sources: [evidence.centralThyroid, evidence.thyroid, statPearls("NBK519536", "Hypothyroidism", "2024-02-18", "2026-12-28")]
   },
   {
     id: "hyperthyreose",
@@ -208,7 +209,9 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "diabetes-mellitus-entgleisung",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Unter SGLT2-Hemmern ist eine Ketoazidose auch ohne ausgeprägte Hyperglykämie möglich. Bei Verdacht Ketone und Säure-Basen-Status prüfen."],
+    evidenceNotes: ["DKA auch ohne ausgeprägte Hyperglykämie"],
+    lastSourceReview: "2026-12-28",
     emergencyWhen: "Verdacht auf DKA oder HHS, etwa bei tiefer Atmung, starker Austrocknung oder Vigilanzstörung.",
     relatedCauses: ["hhs", "diabetische-ketoazidose"],
     title: "Diabetes mellitus / Hyperglykämische Entgleisung",
@@ -226,7 +229,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Hyperglykämie", "DKA", "HHS", "Polyurie", "Polydipsie", "HbA1c"],
     tags: ["Diabetes", "Hyperglykämie", "DKA", "HHS", "Polyurie", "Gewichtsverlust"],
     hasMajorRedFlags: true,
-    sources: [evidence.crises, statPearls("NBK507713", "Type 1 Diabetes", "2026-11-02")]
+    sources: [evidence.sglt2, evidence.crises, statPearls("NBK507713", "Type 1 Diabetes", "2026-11-02", "2026-12-28")]
   },
   {
     id: "nebenniereninsuffizienz",
@@ -252,7 +255,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "vasovagale-synkope",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Prodromi und kardiale Warnzeichen"],
     practicalNotes: [
       "Synkope während körperlicher Belastung oder bei kardialen Warnzeichen nicht vorschnell als vasovagal einordnen. Dringende kardiovaskuläre Abklärung."
@@ -274,7 +277,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     hasMajorRedFlags: true,
     sources: [
       evidence.syncope,
-      statPearls("NBK470277", "Vasovagal Episode", "2023-07-17"),
+      statPearls("NBK470277", "Vasovagal Episode", "2023-07-17", "2026-12-28"),
       evidence.syncopeAafp,
       evidence.syncopeManual
     ]
@@ -438,7 +441,8 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "ileus",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Passagestörung und Hinweise auf Strangulation"],
+    lastSourceReview: "2026-12-28",
     title: "Ileus / Darmobstruktion",
     category: "zusatz",
     frequency: "relevant",
@@ -454,11 +458,11 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["Darmverschluss", "Obstruktion", "Stuhlverhalt", "Briden"],
     tags: ["Ileus", "Darmverschluss", "Bauchschmerz", "Erbrechen"],
     hasMajorRedFlags: true,
-    sources: [statPearls("NBK558937", "Ileus", "2023-08-23"), statPearls("NBK448079", "Small Bowel Obstruction", "2025-01-19"), evidence.ileus]
+    sources: [statPearls("NBK558937", "Ileus", "2023-08-23", "2026-12-28"), statPearls("NBK448079", "Small Bowel Obstruction", "2025-01-19", "2026-12-28"), evidence.ileus]
   },
   {
     id: "eisenmangelanaemie",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Ferritin und Transferrinsättigung"],
     practicalNotes: ["Entzündung kann Ferritin erhöhen und einen Eisenmangel verdecken. Transferrinsättigung und Entzündungszeichen mitbeurteilen."],
     title: "Eisenmangelanämie",
@@ -477,15 +481,16 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     tags: ["Eisenmangel", "Anämie", "Ferritin", "GI-Blutung"],
     hasMajorRedFlags: true,
     sources: [
+      evidence.cancer,
       evidence.renalAnemia,
-      statPearls("NBK560876", "Iron Deficiency and Microcytic Hypochromic Anemia", "2026-02-21"),
+      statPearls("NBK560876", "Iron Deficiency and Microcytic Hypochromic Anemia", "2026-02-21", "2026-12-28"),
       { title: "NEJM: Iron-Deficiency Anemia", url: "https://www.nejm.org/doi/full/10.1056/NEJMra1401038", type: "review" },
       { title: "MSD Manual Professional: Iron Deficiency Anemia", url: "https://www.msdmanuals.com/professional/hematology-and-oncology/anemias-caused-by-deficient-erythropoiesis/iron-deficiency-anemia", type: "manual", accessedAt: "2026-12-27" }
     ]
   },
   {
     id: "vitamin-b12-folatmangel",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Neurologie auch ohne Anämie"],
     practicalNotes: ["Neue Gangunsicherheit oder neurologische Ausfälle zeitkritisch abklären. Ein normales MCV schließt Vitamin-B12-Mangel nicht aus."],
     title: "Vitamin-B12- oder Folatmangel",
@@ -504,15 +509,16 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     tags: ["B12", "Folat", "Anämie", "Neurologie"],
     hasMajorRedFlags: true,
     sources: [
+      evidence.b12Diagnosis,
       evidence.b12,
-      statPearls("NBK441923", "Vitamin B12 Deficiency", "2024-09-10"),
-      statPearls("NBK535377", "Folic Acid Deficiency", "2025-06-25"),
+      statPearls("NBK441923", "Vitamin B12 Deficiency", "2024-09-10", "2026-12-28"),
+      statPearls("NBK535377", "Folic Acid Deficiency", "2025-06-25", "2026-12-28"),
       evidence.anemiaClinical
     ]
   },
   {
     id: "anaemie-chronische-entzuendung-ckd",
-    lastSourceReview: "2026-12-20",
+    lastSourceReview: "2026-12-28",
     evidenceNotes: ["Entzündung und Eisenverfügbarkeit"],
     practicalNotes: [
       "Hohe oder normale Ferritinwerte allein schließen eine eingeschränkte Eisenverfügbarkeit nicht aus. Bei CKD auch die Transferrinsättigung beurteilen."
@@ -534,7 +540,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     hasMajorRedFlags: true,
     sources: [
       evidence.renalAnemia,
-      statPearls("NBK539871", "Anemia of Chronic Kidney Disease", "2024-07-23"),
+      statPearls("NBK539871", "Anemia of Chronic Kidney Disease", "2024-07-23", "2026-12-28"),
       evidence.anemiaAafp
     ]
   },
@@ -563,7 +569,8 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "raas-mra-hyperkaliaemie",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Arzneimitteleinfluss und Warnzeichen der Hyperkaliämie"],
+    lastSourceReview: "2026-12-28",
     emergencyWhen: "Starker oder rascher Kaliumanstieg, Muskelschwäche oder auffälliges EKG.",
     title: "RAAS-/MRA-assoziierte Hyperkaliämie",
     category: "toxisch-medikamentoes",
@@ -580,7 +587,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["ACE-Hemmer", "ARB", "Spironolacton", "Eplerenon", "RAAS", "MRA"],
     tags: ["Hyperkaliämie", "RAAS", "Medikamente", "CKD"],
     hasMajorRedFlags: true,
-    sources: [evidence.potassium, evidence.hypokalemia]
+    sources: [statPearls("NBK470284", "Hyperkalemia", "2025-12-01", "2026-12-28"), evidence.potassium, evidence.hypokalemia]
   },
   {
     id: "pseudohyperkaliaemie",
@@ -607,7 +614,9 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "rhabdomyolyse",
-    lastSourceReview: "2026-12-20",
+    practicalNotes: ["Die klassische Kombination aus Muskelschmerz, Schwäche und dunklem Urin ist nicht erforderlich. Kalium und Nierenfunktion früh berücksichtigen."],
+    evidenceNotes: ["Variable Klinik bei Muskelzerfall; Kalium und Nierenschaden"],
+    lastSourceReview: "2026-12-28",
     title: "Rhabdomyolyse",
     category: "trauma",
     frequency: "relevant",
@@ -616,18 +625,19 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     shortDescription:
       "Muskelzerfall kann Hyperkaliämie, AKI, Myoglobinurie und systemische Komplikationen verursachen.",
     examples: ["Immobilisation", "Trauma", "Statinassoziiert", "Krampfanfall", "Intoxikation"],
-    typicalClues: ["Muskelschmerz", "Schwäche", "dunkler Urin", "CK stark erhöht"],
+    typicalClues: ["Muskelschmerz oder Schwäche", "Mögliche Dunkelfärbung des Urins", "Deutlich erhöhte Kreatinkinase (CK)"],
     redFlags: ["Hyperkaliämie", "AKI", "Kompartmentsyndrom", "Arrhythmie"],
     relatedSymptoms: ["hyperkaliaemie", "nierenschwaeche-egfr-abfall"],
     symptomEntryIds: ["hyperkaliaemie", "nierenschwaeche-egfr-abfall"],
     searchBoostTerms: ["CK", "Myoglobin", "Muskelzerfall", "dunkler Urin"],
     tags: ["Rhabdomyolyse", "Hyperkaliämie", "AKI", "Trauma"],
     hasMajorRedFlags: true,
-    sources: [statPearls("NBK448168", "Rhabdomyolysis", "2025-07-07"), evidence.aki]
+    sources: [evidence.potassium, evidence.rhabdo, statPearls("NBK448168", "Rhabdomyolysis", "2025-07-07", "2026-12-28"), evidence.aki]
   },
   {
     id: "benigner-paroxysmaler-lagerungsschwindel",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Kurze lageabhängige Episoden gegenüber Dauerschwindel"],
+    lastSourceReview: "2026-12-28",
     title: "Benigner paroxysmaler Lagerungsschwindel",
     category: "zusatz",
     frequency: "haeufig",
@@ -643,11 +653,12 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     searchBoostTerms: ["BPPV", "Lagerungsschwindel", "Dix-Hallpike", "Epley"],
     tags: ["Schwindel", "BPPV", "Vertigo", "Lagerung"],
     hasMajorRedFlags: true,
-    sources: [evidence.vertigo, statPearls("NBK470308", "Benign Paroxysmal Positional Vertigo", "2025-11-30")]
+    sources: [evidence.vertigo, statPearls("NBK470308", "Benign Paroxysmal Positional Vertigo", "2025-11-30", "2026-12-28")]
   },
   {
     id: "vestibulaere-migraene",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Kriterien, Episodendauer und Migränemerkmale"],
+    lastSourceReview: "2026-12-28",
     relatedCauses: ["migraene"],
     title: "Vestibuläre Migräne",
     category: "zusatz",
@@ -655,20 +666,21 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     urgency: "ambulant",
     specialties: ["hno", "neurologie", "allgemeinmedizin"],
     shortDescription:
-      "Episodischer Schwindel im Zusammenhang mit Migräneanamnese, Kopfschmerz, Photophobie oder Phonophobie.",
+      "Wiederkehrende vestibuläre Episoden von fünf Minuten bis 72 Stunden bei Migräneanamnese. Migränemerkmale begleiten mindestens die Hälfte der Episoden; Kopfschmerz ist nicht zwingend.",
     examples: ["Schwindelattacken mit Migränesymptomen", "Migräneäquivalent"],
-    typicalClues: ["wiederkehrende Episoden", "Migräne", "Licht-/Lärmempfindlichkeit", "Übelkeit"],
+    typicalClues: ["Mindestens fünf mittelschwere bis schwere Episoden", "Migränetypischer Kopfschmerz, Licht- und Lärmempfindlichkeit oder visuelle Aura", "Andere vestibuläre Ursachen abgrenzen"],
     redFlags: ["erstmaliger schwerer Kopfschmerz", "fokale Defizite", "anhaltende Gangunfähigkeit"],
     relatedSymptoms: ["schwindel-vertigo", "uebelkeit-erbrechen"],
     symptomEntryIds: ["schwindel-vertigo", "uebelkeit-erbrechen"],
     searchBoostTerms: ["vestibuläre Migräne", "Migräneschwindel", "Photophobie", "Phonophobie"],
     tags: ["Schwindel", "Migräne", "Vertigo", "Neurologie"],
     hasMajorRedFlags: true,
-    sources: [evidence.vestibular, evidence.vertigo]
+    sources: [evidence.vestibularCriteria, statPearls("NBK507859", "Migraine-Associated Vertigo", "2024-02-12", "2026-12-28"), evidence.vestibular, evidence.vertigo]
   },
   {
     id: "vestibularisneuritis",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Zentrale Alternativen und neue Hörminderung"],
+    lastSourceReview: "2026-12-28",
     relatedCauses: ["schlaganfall-tia", "kleinhirnblutung"],
     emergencyWhen: "Zentrale oder unklare Befunde, neue Hörminderung oder schwere Gangunsicherheit: sofortige Schlaganfallabklärung.",
     title: "Akute unilaterale Vestibulopathie (Vestibularisneuritis)",
@@ -680,12 +692,12 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
       "Periphere Ursache eines akuten vestibulären Syndroms (AVS). Vor der Zuordnung zentrale Ursachen wie Kleinhirn- oder Hirnstamminfarkt dringend abgrenzen.",
     examples: ["akute unilaterale Vestibulopathie", "postinfektiöse Neuritis"],
     typicalClues: ["anhaltender Drehschwindel", "Übelkeit", "Nystagmus", "Gangunsicherheit"],
-    redFlags: ["HINTS zentral", "fokale neurologische Zeichen", "neuer Kopf-/Nackenschmerz", "Gangunfähigkeit"],
+    redFlags: ["Zentraler oder unklarer HINTS-Befund bei geeigneter Untersuchungssituation", "Neue Hörminderung oder fokale neurologische Zeichen", "Neuer Kopf- oder Nackenschmerz", "Gangunfähigkeit"],
     relatedSymptoms: ["schwindel-vertigo", "uebelkeit-erbrechen"],
     symptomEntryIds: ["schwindel-vertigo", "uebelkeit-erbrechen"],
     searchBoostTerms: ["Vestibularisneuritis", "akutes vestibuläres Syndrom", "HINTS"],
     tags: ["Schwindel", "Vestibularisneuritis", "AVS", "Schlaganfall"],
     hasMajorRedFlags: true,
-    sources: [evidence.vertigo, evidence.grace]
+    sources: [evidence.hearing, evidence.acuteStroke, statPearls("NBK549866", "Vestibular Neuritis", "2026-11-08", "2026-12-28"), evidence.vertigo, evidence.grace]
   }
 ];

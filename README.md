@@ -249,9 +249,17 @@ Cause- und Symptom-Datensätze können folgende Prüfstatus tragen:
 Für den früheren Stand von 433 Karten ist ein redaktioneller Abgleich dokumentiert. In der
 zweiten Runde wurden 224 Ursachen und 49 Symptom- und Befundkarten mit ausgewählten
 Abschnitten aus StatPearls und thematisch passenden Leitlinien bzw. Fachquellen
-abgeglichen. `evidenceNotes` nennt den jeweiligen Schwerpunkt. Das ist weder eine
-Vollprüfung jeder Einzelaussage noch eine ärztliche Freigabe. Die Tests prüfen IDs,
-Quellenangaben und Rückverweise, nicht die klinische Richtigkeit.
+abgeglichen. Im [Abgleich vom 28.12.2026](docs/kartenabgleich-2026-12-28.md)
+wurden die 282 nach der Projektprüfung noch offenen Karten bearbeitet
+(246 Ursachen und 36 Symptome bzw. Befunde). Bei 118 davon wurden auch Texte
+oder Warnhinweise angepasst. Das Einzelprotokoll nennt die verwendeten
+StatPearls-Abschnitte, `evidenceNotes` den jeweiligen Schwerpunkt. Leitlinien
+und weitere Quellen sind direkt an den Karten verlinkt. Nicht für jede
+Fragestellung lag eine eigene Leitlinie vor.
+
+Der Abgleich ist weder eine Vollprüfung jeder Einzelaussage noch eine ärztliche
+Freigabe. Die Tests prüfen IDs, Quellenangaben, Rückverweise und ausgewählte
+Warnhinweise, nicht die klinische Richtigkeit.
 
 Bei inhaltlichen Änderungen Abgleich und Freigabe erneut bewerten. `lastSourceReview`
 bezeichnet den redaktionellen Quellenabgleich, `accessedAt` den Zugriff auf eine

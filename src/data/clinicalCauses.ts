@@ -191,7 +191,8 @@ export const clinicalCauses: Cause[] = [
   },
   {
     id: "akute-cholangitis", title: "Akute Cholangitis",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Infektzeichen und Abflussstörung; Trias nicht erforderlich"],
+    lastSourceReview: "2026-12-28",
     category: "infektion", frequency: "relevant", urgency: "notfall",
     specialties: ["gastroenterologie", "innere-medizin"],
     shortDescription: "Systemische Entzündungszeichen zusammen mit Cholestase oder Hinweis auf eine Abflussstörung erfordern sofortige klinische Abklärung. Die klassische Trias muss nicht vollständig sein.",
@@ -201,11 +202,12 @@ export const clinicalCauses: Cause[] = [
     relatedSymptoms: ["Akuter Bauchschmerz", "Ikterus", "Erhöhte Leberwerte", "Akutes Fieber"],
     relatedCauses: ["choledocholithiasis", "akute-cholezystitis"],
     tags: ["Cholangitis", "Gallengangsentzündung", "Charcot-Trias"], hasMajorRedFlags: true,
-    sources: [evidence.cholangitis, evidence.tokyo, statPearls("NBK558946", "Cholangitis", "2023-07-03")]
+    sources: [evidence.cholangitis, evidence.tokyo, statPearls("NBK558946", "Cholangitis", "2023-07-03", "2026-12-28")]
   },
   {
     id: "hhs", title: "Hyperosmolares hyperglykämisches Syndrom (HHS)",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Hyperosmolarität und mögliche Überschneidung mit DKA"],
+    lastSourceReview: "2026-12-28",
     category: "endokrin-metabolisch", frequency: "relevant", urgency: "notfall",
     specialties: ["diabetologie", "innere-medizin", "endokrinologie"],
     shortDescription: "Ausgeprägte Hyperglykämie, Hyperosmolarität und erheblicher Flüssigkeitsverlust sind ein Notfall. Mischbilder mit Ketoazidose sind möglich.",
@@ -216,11 +218,12 @@ export const clinicalCauses: Cause[] = [
     relatedCauses: ["diabetes-mellitus-entgleisung", "diabetische-ketoazidose"],
     synonyms: ["HHS", "Hyperosmolares Syndrom", "Hyperosmolarer hyperglykämischer Zustand"],
     tags: ["Hyperosmolares Koma"], hasMajorRedFlags: true,
-    sources: [evidence.crises, statPearls("NBK482142", "Hyperosmolar Hyperglycemic Syndrome", "2023-08-12")]
+    sources: [evidence.crises, statPearls("NBK482142", "Hyperosmolar Hyperglycemic Syndrome", "2023-08-12", "2026-12-28")]
   },
   {
     id: "ektopische-schwangerschaft", title: "Ektope Schwangerschaft / Extrauteringravidität",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Atypische Beschwerden und Kreislaufzeichen"],
+    lastSourceReview: "2026-12-28",
     category: "zusatz", frequency: "relevant", urgency: "notfall",
     specialties: ["gynaekologie", "allgemeinmedizin"],
     shortDescription: "Bei möglicher Schwangerschaft und Bauch- oder Beckenschmerz, Blutung oder Synkope mitdenken. Schon bei Verdacht umgehend gynäkologisch abklären.",
@@ -230,11 +233,12 @@ export const clinicalCauses: Cause[] = [
     relatedSymptoms: ["Übelkeit", "Synkope", "Akuter Bauchschmerz", "Niedriger Blutdruck"],
     synonyms: ["EUG", "Ektopische Schwangerschaft"],
     tags: ["Eileiterschwangerschaft", "Tubargravidität"], hasMajorRedFlags: true,
-    sources: [evidence.pregnancy, statPearls("NBK539860", "Ectopic Pregnancy", "2025-03-27")]
+    sources: [evidence.pregnancy, statPearls("NBK539860", "Ectopic Pregnancy", "2025-03-27", "2026-12-28")]
   },
   {
     id: "praeeklampsie", title: "Präeklampsie",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Organbeteiligung auch ohne Proteinurie"],
+    lastSourceReview: "2026-12-28",
     category: "vaskulaer-kardiovaskulaer", frequency: "relevant", urgency: "notfall",
     specialties: ["gynaekologie", "innere-medizin", "nephrologie"],
     shortDescription: "Hypertonie mit neuer, nicht anders erklärter Organ- oder Plazentabeteiligung in der Schwangerschaft. Eine fehlende Proteinurie schließt die Diagnose nicht aus.",
@@ -243,11 +247,12 @@ export const clinicalCauses: Cause[] = [
     redFlags: ["Starke Kopfschmerzen oder Sehstörung", "Oberbauchschmerz", "Dyspnoe", "Neue neurologische Symptome auch im Wochenbett sofort abklären"],
     relatedSymptoms: ["Hoher Blutdruck", "Proteinurie", "Gewichtszunahme", "Kopfschmerzen", "Sehstörung"],
     tags: ["Präeklampsie", "Schwangerschaftshypertonie", "HELLP", "Wochenbett"], hasMajorRedFlags: true,
-    sources: [evidence.preeclampsia, statPearls("NBK570611", "Preeclampsia", "2024-02-25")]
+    sources: [evidence.preeclampsia, statPearls("NBK570611", "Preeclampsia", "2024-02-25", "2026-12-28")]
   },
   {
     id: "rupturiertes-aortenaneurysma", title: "Rupturiertes Bauchaortenaneurysma",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Ruptur auch bei unvollständiger Symptomkonstellation"],
+    lastSourceReview: "2026-12-28",
     category: "vaskulaer-kardiovaskulaer", frequency: "relevant", urgency: "notfall",
     specialties: ["innere-medizin", "kardiologie", "allgemeinmedizin"],
     shortDescription: "Bei neuem Bauch- oder Rückenschmerz, Kollaps oder Bewusstseinsverlust eine Ruptur erwägen, besonders bei bekanntem Aneurysma. Sofortige Notfallabklärung.",
@@ -258,11 +263,12 @@ export const clinicalCauses: Cause[] = [
     relatedCauses: ["aortendissektion"],
     synonyms: ["Aneurysmaruptur der Bauchaorta"],
     tags: ["AAA", "BAA", "Aortenaneurysma", "Aneurysmaruptur"], hasMajorRedFlags: true,
-    sources: [evidence.aneurysm, statPearls("NBK470237", "Abdominal Aortic Aneurysm", "2025-01-19")]
+    sources: [evidence.aneurysm, statPearls("NBK470237", "Abdominal Aortic Aneurysm", "2025-01-19", "2026-12-28")]
   },
   {
     id: "kohlenmonoxidvergiftung", title: "Kohlenmonoxidvergiftung",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Grenzen der konventionellen Pulsoxymetrie"],
+    lastSourceReview: "2026-12-28",
     category: "toxisch-medikamentoes", frequency: "relevant", urgency: "notfall",
     specialties: ["innere-medizin", "neurologie"],
     shortDescription: "Ähnliche Beschwerden bei mehreren Personen mit gemeinsamer Exposition sind verdächtig. Eine normale Standard-Pulsoxymetrie schließt eine CO-Vergiftung nicht aus.",
@@ -272,11 +278,12 @@ export const clinicalCauses: Cause[] = [
     relatedSymptoms: ["Übelkeit", "Schwindel", "Kopfschmerzen", "Akute Bewusstseinsstörung"],
     synonyms: ["CO-Vergiftung", "CO-Intoxikation"],
     tags: ["CO", "Kohlenmonoxid", "Rauchgas"], hasMajorRedFlags: true,
-    sources: [evidence.co, statPearls("NBK557888", "Carbon Monoxide Poisoning", "2026-06-18")]
+    sources: [evidence.coGuideline, evidence.co, statPearls("NBK557888", "Carbon Monoxide Poisoning", "2026-06-18", "2026-12-28")]
   },
   {
     id: "hoersturz", title: "Plötzlicher sensorineuraler Hörverlust / Hörsturz",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Plötzliche Hörminderung und neurologische Begleitzeichen"],
+    lastSourceReview: "2026-12-28",
     category: "zusatz", frequency: "relevant", urgency: "notfall",
     specialties: ["hno", "neurologie"],
     shortDescription: "Plötzlichen ein- oder beidseitigen Hörverlust ohne erklärenden Außen- oder Mittelohrbefund sofort fachärztlich abklären. Erst ohne erkennbare Ursache von idiopathischem Hörsturz sprechen.",
@@ -286,11 +293,12 @@ export const clinicalCauses: Cause[] = [
     relatedSymptoms: ["Hörminderung"],
     relatedCauses: ["schlaganfall-tia"],
     tags: ["Hörsturz", "Plötzliche Hörminderung", "Innenohrschwerhörigkeit", "SSNHL"], hasMajorRedFlags: true,
-    sources: [evidence.hearing, statPearls("NBK565860", "Sensorineural Hearing Loss", "2026-10-25"), evidence.vertigo]
+    sources: [evidence.neuro, evidence.hearing, statPearls("NBK565860", "Sensorineural Hearing Loss", "2026-10-25", "2026-12-28"), evidence.vertigo]
   },
   {
     id: "migraene", title: "Migräne mit oder ohne Aura",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Aura nicht obligat; atypische Ausfälle akut abklären"],
+    lastSourceReview: "2026-12-28",
     category: "zusatz", frequency: "haeufig", urgency: "ambulant",
     specialties: ["neurologie", "allgemeinmedizin"],
     shortDescription: "Wiederkehrende Kopfschmerzattacken mit Übelkeit oder Licht- und Geräuschempfindlichkeit. Eine Aura kann auftreten, ist aber nicht erforderlich.",
@@ -300,11 +308,12 @@ export const clinicalCauses: Cause[] = [
     relatedSymptoms: ["Übelkeit"],
     relatedCauses: ["vestibulaere-migraene"],
     tags: ["Migräne", "Aura", "Photophobie"], hasMajorRedFlags: true,
-    sources: [evidence.migraine, statPearls("NBK554611", "Migraine With Aura", "2024-02-29")]
+    sources: [evidence.acuteHeadache, evidence.migraine, statPearls("NBK554611", "Migraine With Aura", "2024-02-29", "2026-12-28")]
   },
   {
     id: "akute-cholezystitis", title: "Akute Cholezystitis",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Abgrenzung von Kolik und Cholangitis"],
+    lastSourceReview: "2026-12-28",
     category: "zusatz", frequency: "relevant", urgency: "notfall",
     specialties: ["gastroenterologie", "innere-medizin"],
     shortDescription: "Anhaltende Entzündung der Gallenblase, meist nach Verschluss des Ductus cysticus. Von vorübergehender Kolik und Infektion der Gallengänge abgrenzen.",
@@ -314,7 +323,7 @@ export const clinicalCauses: Cause[] = [
     relatedSymptoms: ["Übelkeit", "Akuter Bauchschmerz"],
     relatedCauses: ["gallensteine-cholezystitis", "akute-cholangitis"],
     tags: ["Gallenblasenentzündung", "Cholezystitis"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK459171", "Acute Cholecystitis", "2025-07-06"), evidence.tokyo]
+    sources: [statPearls("NBK459171", "Acute Cholecystitis", "2025-07-06", "2026-12-28"), evidence.tokyo]
   },
   {
     id: "adult-onset-still-disease", title: "Morbus Still des Erwachsenen",
@@ -444,7 +453,8 @@ export const clinicalCauses: Cause[] = [
   },
   {
     id: "cerebral-salt-wasting", title: "Zerebrales Salzverlustsyndrom",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Volumenmangel als Abgrenzung zum SIADH"],
+    lastSourceReview: "2026-12-28",
     emergencyWhen: "Kreislaufinstabilität, Krampfanfall oder neue Bewusstseinsstörung.",
     category: "endokrin-metabolisch", frequency: "selten", urgency: "zeitnah",
     specialties: ["nephrologie", "neurologie"],
@@ -454,7 +464,7 @@ export const clinicalCauses: Cause[] = [
     redFlags: ["Krampfanfall", "Hypotonie", "Bewusstseinstrübung"],
     relatedSymptoms: ["Hyponatriämie"],
     tags: ["Cerebral Salt Wasting", "CSW"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK534855", "Cerebral Salt Wasting Syndrome", "2025-06-02"), evidence.sodium]
+    sources: [evidence.sodiumDiagnosis, statPearls("NBK534855", "Cerebral Salt Wasting Syndrome", "2025-06-02", "2026-12-28"), evidence.sodium]
   },
   {
     id: "chronische-infektion", title: "Chronische Infektion",
@@ -514,7 +524,8 @@ export const clinicalCauses: Cause[] = [
   },
   {
     id: "hypertensive-nephropathie", title: "Hypertensive Nephropathie",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Wechselseitige Beziehung zwischen Nierenkrankheit und Hypertonie"],
+    lastSourceReview: "2026-12-28",
     category: "vaskulaer-kardiovaskulaer", frequency: "relevant", urgency: "zeitnah",
     specialties: ["nephrologie", "kardiologie"],
     shortDescription: "Langjährige Hypertonie kann renale Gefäße schädigen. Hypertonie kann umgekehrt auch Folge einer Nierenkrankheit sein.",
@@ -523,7 +534,7 @@ export const clinicalCauses: Cause[] = [
     redFlags: ["Aktives Sediment oder rascher Funktionsverlust: andere Ursachen dringend abklären"],
     relatedSymptoms: ["Proteinurie", "eGFR-Abfall"],
     tags: ["Nephrosklerose", "Hypertensive Nierenerkrankung"], hasMajorRedFlags: true,
-    sources: [evidence.nephrosclerosis, statPearls("NBK535404", "Chronic Kidney Disease", "2024-07-31")]
+    sources: [evidence.ckd, evidence.nephrosclerosis, statPearls("NBK535404", "Chronic Kidney Disease", "2024-07-31", "2026-12-28")]
   },
   {
     id: "immobilisation", title: "Hyperkalzämie bei Immobilisation",
@@ -569,7 +580,8 @@ export const clinicalCauses: Cause[] = [
   },
   {
     id: "kleinhirnblutung", title: "Kleinhirnblutung",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Ataxie und Bewusstseinstrübung bei akutem Schwindel"],
+    lastSourceReview: "2026-12-28",
     category: "vaskulaer-kardiovaskulaer", frequency: "selten", urgency: "notfall",
     specialties: ["neurologie"],
     shortDescription: "Eine Blutung in der hinteren Schädelgrube kann sich mit akutem Schwindel und Erbrechen zeigen und den Hirnstamm gefährden.",
@@ -578,7 +590,7 @@ export const clinicalCauses: Cause[] = [
     redFlags: ["Bewusstseinsabfall", "Gangunfähigkeit", "Neue Hirnnervenausfälle"],
     relatedSymptoms: ["Schwindel", "Kopfschmerzen", "Akute Bewusstseinsstörung"],
     tags: ["Zerebelläre Blutung", "Kleinhirnhämatom"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK541076", "Cerebellar Hemorrhage", "2026-03-22"), evidence.vertigo]
+    sources: [statPearls("NBK541076", "Cerebellar Hemorrhage", "2026-03-22", "2026-12-28"), evidence.vertigo]
   },
   {
     id: "konstriktive-perikarditis", title: "Konstriktive Perikarditis",
@@ -651,7 +663,8 @@ export const clinicalCauses: Cause[] = [
   },
   {
     id: "malignom-siadh", title: "Tumorassoziiertes SIADH",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Paraneoplastische Antidiurese und konkurrierende Ursachen"],
+    lastSourceReview: "2026-12-28",
     emergencyWhen: "Krampfanfall oder schwere Vigilanzminderung bei Hyponatriämie.",
     category: "neoplastisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["onkologie", "endokrinologie"],
@@ -662,7 +675,7 @@ export const clinicalCauses: Cause[] = [
     relatedSymptoms: ["Hyponatriämie"],
     relatedCauses: ["siadh", "bronchialkarzinom"],
     tags: ["Paraneoplastisches SIADH", "ADH"], hasMajorRedFlags: true,
-    sources: [evidence.siadh, evidence.sodium]
+    sources: [evidence.sodiumDiagnosis, statPearls("NBK507777", "Syndrome of Inappropriate Antidiuretic Hormone Secretion", "2023-03-06", "2026-12-28"), evidence.siadh, evidence.sodium]
   },
   {
     id: "malignom-unklarer-primaertumor", title: "Malignom mit unbekanntem Primärtumor (CUP)",
@@ -679,7 +692,8 @@ export const clinicalCauses: Cause[] = [
   },
   {
     id: "mdma-intoxikation", title: "MDMA-Intoxikation",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Hyperthermie und akute Hyponatriämie"],
+    lastSourceReview: "2026-12-28",
     category: "toxisch-medikamentoes", frequency: "selten", urgency: "notfall",
     specialties: ["innere-medizin", "neurologie"],
     shortDescription: "MDMA kann Hyperthermie und eine akute Hyponatriämie begünstigen, besonders bei übermäßiger Wasserzufuhr.",
@@ -688,7 +702,7 @@ export const clinicalCauses: Cause[] = [
     redFlags: ["Überwärmung", "Krampf", "Bewusstseinsstörung"],
     relatedSymptoms: ["Hyponatriämie"],
     tags: ["Ecstasy", "MDMA", "Amphetaminderivat"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK538482", "3,4-Methylenedioxymethamphetamine (MDMA) Toxicity", "2024-01-17"), evidence.sodium]
+    sources: [statPearls("NBK538482", "3,4-Methylenedioxymethamphetamine (MDMA) Toxicity", "2024-01-17", "2026-12-28"), evidence.sodium]
   },
   {
     id: "medikamentenfieber", title: "Medikamentenfieber",
@@ -720,7 +734,8 @@ export const clinicalCauses: Cause[] = [
   },
   {
     id: "medikamentoes-nephrotoxisch", title: "Medikamentenbedingte Nierenschädigung",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Funktioneller Filtrationsabfall gegenüber Gewebeschaden"],
+    lastSourceReview: "2026-12-28",
     emergencyWhen: "Anurie, Lungenödem oder schwere Hyperkaliämie.",
     category: "toxisch-medikamentoes", frequency: "relevant", urgency: "zeitnah",
     specialties: ["nephrologie", "innere-medizin"],
@@ -730,7 +745,7 @@ export const clinicalCauses: Cause[] = [
     redFlags: ["Anurie", "Hyperkaliämie", "Lungenödem"],
     relatedSymptoms: ["eGFR-Abfall", "Hyperkaliämie"],
     tags: ["Nephrotoxizität", "Medikamentöses AKI"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK553144", "Nephrotoxic Medications", "2023-06-21"), evidence.aki]
+    sources: [evidence.potassium, statPearls("NBK553144", "Nephrotoxic Medications", "2023-06-21", "2026-12-28"), evidence.aki]
   },
   {
     id: "menstruationsassoziierter-eisenmangel", title: "Eisenmangel bei starker Menstruationsblutung",
@@ -764,7 +779,8 @@ export const clinicalCauses: Cause[] = [
   },
   {
     id: "muskuloskelettaler-thoraxschmerz", title: "Brustwandsyndrom / muskuloskelettaler Thoraxschmerz",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Druckschmerz ist kein alleiniger Infarktausschluss"],
+    lastSourceReview: "2026-12-28",
     category: "zusatz", frequency: "haeufig", urgency: "ambulant",
     specialties: ["allgemeinmedizin", "orthopaedie"],
     shortDescription: "Lokaler, reproduzierbarer Druckschmerz kann für die Brustwand sprechen, schließt aber allein ein akutes Koronarsyndrom nicht aus.",
@@ -773,7 +789,7 @@ export const clinicalCauses: Cause[] = [
     redFlags: ["Neue Belastungsenge", "Luftnot", "Synkope oder Kreislaufinstabilität"],
     relatedSymptoms: ["Thoraxschmerz"],
     tags: ["Brustwandsyndrom", "Costochondritis", "Rippenschmerz"], hasMajorRedFlags: true,
-    sources: [evidence.chest, statPearls("NBK532931", "Costochondritis", "2024-04-20")]
+    sources: [evidence.chest, statPearls("NBK532931", "Costochondritis", "2024-04-20", "2026-12-28")]
   },
   {
     id: "myelodysplastisches-syndrom", title: "Myelodysplastische Neoplasie",
@@ -875,7 +891,8 @@ export const clinicalCauses: Cause[] = [
   },
   {
     id: "postrenale-obstruktion", title: "Postrenale Obstruktion",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Harnabflusshindernis mit Infekt oder Anurie"],
+    lastSourceReview: "2026-12-28",
     emergencyWhen: "Anurie, infizierter Harnstau oder Verlegung der einzigen funktionsfähigen Niere.",
     category: "zusatz", frequency: "relevant", urgency: "zeitnah",
     specialties: ["urologie", "nephrologie"],
@@ -885,11 +902,12 @@ export const clinicalCauses: Cause[] = [
     redFlags: ["Fieber bei Harnstau", "Anurie", "Einzelniere mit Obstruktion"],
     relatedSymptoms: ["eGFR-Abfall", "Flankenschmerz"],
     tags: ["Postrenales AKI", "Abflusshindernis", "Hydronephrose"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK558921", "Obstructive Uropathy", "2026-01-31"), evidence.aki]
+    sources: [evidence.stones, statPearls("NBK558921", "Obstructive Uropathy", "2026-01-31", "2026-12-28"), evidence.aki]
   },
   {
     id: "praerenales-aki-exsikkose", title: "Prärenale Nierenschädigung bei Volumenmangel",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Minderperfusion und Übergang in strukturelle Schädigung"],
+    lastSourceReview: "2026-12-28",
     emergencyWhen: "Schock, ausbleibende Diurese oder schwere Hyperkaliämie.",
     category: "zusatz", frequency: "relevant", urgency: "zeitnah",
     specialties: ["nephrologie", "innere-medizin"],
@@ -900,7 +918,7 @@ export const clinicalCauses: Cause[] = [
     relatedSymptoms: ["eGFR-Abfall"],
     relatedCauses: ["dehydratation-exsikkose", "akutes-nierenversagen"],
     tags: ["Prärenales AKI", "Hypovolämie", "Exsikkose"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK555956", "Adult Dehydration", "2026-08-17"), evidence.aki]
+    sources: [evidence.potassium, statPearls("NBK555956", "Adult Dehydration", "2026-08-17", "2026-12-28"), evidence.aki]
   },
   {
     id: "reflux-gastritis-ulcus", title: "Gastroduodenale Ulkuskrankheit",
@@ -934,20 +952,23 @@ export const clinicalCauses: Cause[] = [
   },
   {
     id: "schwangerschaft", title: "Schwangerschaftsübelkeit und Hyperemesis gravidarum",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Schwere Dehydratation und ektope Schwangerschaft als Alternative"],
+    emergencyWhen: "Verdacht auf ektope Schwangerschaft, schwere Austrocknung oder ausgeprägte Elektrolytstörung.",
+    lastSourceReview: "2026-12-28",
     category: "zusatz", frequency: "haeufig", urgency: "ambulant",
     specialties: ["gynaekologie", "allgemeinmedizin"],
     shortDescription: "Übelkeit ist in der Frühschwangerschaft häufig. Bei anhaltendem Erbrechen und beeinträchtigter Flüssigkeitsaufnahme schwere Verläufe und andere Ursachen prüfen.",
     examples: ["Schwangerschaftserbrechen", "Hyperemesis gravidarum"],
     typicalClues: ["Ausbleiben der Regel", "Frühe Schwangerschaft", "Gewichtsverlust bei schwerem Verlauf"],
-    redFlags: ["Exsikkose", "Ausgeprägte Elektrolytstörung", "Bauchschmerz mit Blutung oder Synkope"],
+    redFlags: ["Austrocknung oder ausgeprägte Elektrolytstörung", "Bei möglicher Schwangerschaft auch isolierten Bauch- oder Beckenschmerz, Blutung oder Synkope sofort auf eine ektope Schwangerschaft abklären."],
     relatedSymptoms: ["Übelkeit"],
     tags: ["Schwangerschaft", "Emesis gravidarum"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK532917", "Hyperemesis Gravidarum", "2025-07-06"), evidence.pregnancy]
+    sources: [statPearls("NBK532917", "Hyperemesis Gravidarum", "2025-07-06", "2026-12-28"), evidence.pregnancy]
   },
   {
     id: "spontane-koronararteriendissektion", title: "Spontane Koronararteriendissektion",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Akutes Koronarsyndrom auch ohne klassische Risikofaktoren"],
+    lastSourceReview: "2026-12-28",
     category: "vaskulaer-kardiovaskulaer", frequency: "selten", urgency: "notfall",
     specialties: ["kardiologie"],
     shortDescription: "Eine spontane Aufspaltung der Koronararterienwand kann auch ohne ausgeprägte klassische Risikofaktoren ein akutes Koronarsyndrom auslösen.",
@@ -956,7 +977,7 @@ export const clinicalCauses: Cause[] = [
     redFlags: ["Anhaltender Schmerz", "Ventrikuläre Arrhythmie", "Schock"],
     relatedSymptoms: ["Thoraxschmerz", "Erhöhtes Troponin"],
     tags: ["SCAD", "Koronardissektion"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK582143", "Spontaneous Coronary Artery Dissection", "2023-06-21"), evidence.chest]
+    sources: [statPearls("NBK582143", "Spontaneous Coronary Artery Dissection", "2023-06-21", "2026-12-28"), evidence.chest]
   },
   {
     id: "stimulanzien-koffein-medikamente", title: "Stimulanzien und koffeinbedingte Palpitationen",
@@ -1001,7 +1022,8 @@ export const clinicalCauses: Cause[] = [
   },
   {
     id: "thiazid-induzierte-hyponatriaemie", title: "Thiazidassoziierte Hyponatriämie",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["Hyponatriämie unter Thiaziden"],
+    lastSourceReview: "2026-12-28",
     emergencyWhen: "Krampfanfall oder schwere Vigilanzminderung bei Hyponatriämie.",
     category: "toxisch-medikamentoes", frequency: "relevant", urgency: "zeitnah",
     specialties: ["nephrologie", "allgemeinmedizin", "kardiologie"],
@@ -1012,7 +1034,7 @@ export const clinicalCauses: Cause[] = [
     relatedSymptoms: ["Hyponatriämie"],
     relatedCauses: ["diuretika", "hyponatriaemie"],
     tags: ["Thiazide", "HCT", "Indapamid"], hasMajorRedFlags: true,
-    sources: [statPearls("NBK532918", "Thiazide Diuretics", "2025-07-06"), evidence.sodium]
+    sources: [statPearls("NBK532918", "Thiazide Diuretics", "2025-07-06", "2026-12-28"), evidence.sodium]
   },
   {
     id: "thrombotische-mikroangiopathie", title: "Thrombotische Mikroangiopathie",
@@ -1086,7 +1108,8 @@ export const clinicalCauses: Cause[] = [
   },
   {
     id: "zns-erkrankung-siadh", title: "SIADH bei ZNS-Erkrankung",
-    lastSourceReview: "2026-12-20",
+    evidenceNotes: ["ZNS-Auslöser und Abgrenzung von Volumen- und Cortisolmangel"],
+    lastSourceReview: "2026-12-28",
     emergencyWhen: "Krampfanfall oder neu aufgetretene Bewusstseinsstörung.",
     category: "endokrin-metabolisch", frequency: "relevant", urgency: "zeitnah",
     specialties: ["neurologie", "endokrinologie", "nephrologie"],
@@ -1097,7 +1120,7 @@ export const clinicalCauses: Cause[] = [
     relatedSymptoms: ["Hyponatriämie"],
     relatedCauses: ["siadh", "cerebral-salt-wasting"],
     tags: ["Zerebrales SIADH", "ADH", "SIADH"], hasMajorRedFlags: true,
-    sources: [evidence.siadh, evidence.sodium]
+    sources: [evidence.sodiumDiagnosis, statPearls("NBK507777", "Syndrome of Inappropriate Antidiuretic Hormone Secretion", "2023-03-06", "2026-12-28"), evidence.siadh, evidence.sodium]
   },
   {
     id: "zyklisches-erbrechen", title: "Syndrom des zyklischen Erbrechens",

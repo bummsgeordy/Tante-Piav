@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="referrer" content="no-referrer" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_DE" />
     <meta property="og:site_name" content="TANTE PIAV" />
@@ -27,6 +27,7 @@
     <noscript>
       <style>
         html .site-header.ready { position: static; }
+        html .only-static { display: block; }
         .site-header.ready nav { flex-wrap: wrap; }
         html .site-header.ready .site-menu, form[role="search"], html .requires-js { display: none; }
         main button { pointer-events: none; }
@@ -40,14 +41,35 @@
       // The static card can be visible before its lazy React view is ready.
       (() => {
         let pending;
+        let fallback;
         function remember(event) {
-          pending = event.target.closest("main button[type=button]");
-          if (pending) event.stopPropagation();
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          clearTimeout(fallback);
+          pending = event.target.closest("main button[type=button], main a[data-context-link]");
+          if (!pending) return;
+          event.stopPropagation();
+          if (pending.href) {
+            event.preventDefault();
+            // Keep the neutral static page reachable even when hydration fails.
+            fallback = setTimeout(() => location.assign(pending.href), 2000);
+          }
+        }
+        function rememberSearch(event) {
+          if (!event.target.matches("main form[role=search]")) return;
+          event.preventDefault();
+          event.stopPropagation();
+          clearTimeout(fallback);
+          pending = event.target;
         }
         document.addEventListener("click", remember, true);
+        document.addEventListener("submit", rememberSearch, true);
         document.addEventListener("piav:interactive", () => {
           document.removeEventListener("click", remember, true);
-          if (pending?.isConnected) pending.click();
+          document.removeEventListener("submit", rememberSearch, true);
+          clearTimeout(fallback);
+          if (!pending?.isConnected) return;
+          if (pending instanceof HTMLFormElement) pending.requestSubmit();
+          else pending.click();
         }, { once: true });
       })();
     </script>

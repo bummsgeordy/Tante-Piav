@@ -1,5 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { SearchSuggestion } from "../utils/searchSuggestions";
+import { hasNegation } from "../utils/practice";
+import { normalizeSearchTerm } from "../utils/normalizeSearchTerm";
 
 interface NoSearchResultsProps {
   query: string;
@@ -7,9 +9,10 @@ interface NoSearchResultsProps {
   onSelect: (term: string) => void;
   action?: { label: string; onClick: () => void };
   filtered?: boolean;
+  activeFilters?: string;
 }
 
-export function NoSearchResults({ query, alternatives, onSelect, action, filtered }: NoSearchResultsProps) {
+export function NoSearchResults({ query, alternatives, onSelect, action, filtered, activeFilters }: NoSearchResultsProps) {
   const term = query.trim();
   return (
     <div className="py-3 text-sm leading-6">
@@ -17,8 +20,10 @@ export function NoSearchResults({ query, alternatives, onSelect, action, filtere
         {filtered ? "Keine Treffer in dieser Auswahl" : "Keine Treffer"}
         {term && <> für „{term}“</>}.
       </p>
+      {activeFilters && <p>Aktive Filter: {activeFilters}.</p>}
       <p className="text-clinical-muted">
-        {filtered ? "Ändere die Auswahl oder die Filter." : "Versuche einen kürzeren Begriff, eine andere Schreibweise oder ein Synonym."}
+        {hasNegation(normalizeSearchTerm(term)) ? "Verneinungen werden nicht als Befund gewertet. Suche nach der tatsächlich vorliegenden Beschwerde."
+          : filtered ? "Ändere die Auswahl oder die Filter." : "Versuche einen kürzeren Begriff, eine andere Schreibweise oder ein Synonym."}
         {" "}Ein fehlender Treffer schließt keine Erkrankung aus.
       </p>
       {alternatives.length > 0 && (

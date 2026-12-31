@@ -194,7 +194,7 @@ const baseCauses: Cause[] = [
     category: "autoimmun",
     frequency: "relevant",
     urgency: "ambulant",
-    specialties: ["gastroenterologie", "paediatrie", "allgemeinmedizin"],
+    specialties: ["gastroenterologie", "paediatrie", "allgemeinmedizin", "ernaehrungsmedizin"],
     shortDescription:
       "Glutenassoziierte Autoimmunenteropathie mit gastrointestinalen, hämatologischen oder unspezifischen Beschwerden.",
     examples: ["Malabsorption", "Eisenmangelanämie", "Gedeihstörung"],
@@ -231,7 +231,7 @@ const baseCauses: Cause[] = [
   {
     id: "bronchialkarzinom",
     emergencyWhen: "Starke Hämoptyse, akute Atemnot, Stridor oder neue fokale neurologische Ausfälle.",
-    lastSourceReview: "2026-12-28",
+    lastSourceReview: "2026-12-31",
     evidenceNotes: ["Hämoptysen und persistierender Husten"],
     title: "Bronchialkarzinom",
     category: "neoplastisch",
@@ -245,7 +245,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Hämoptysen", "Obere Einflussstauung", "Neurologische Ausfälle", "Ruhedyspnoe"],
     relatedSymptoms: ["Dyspnoe", "Gewichtsverlust", "Thoraxschmerz", "Husten"],
     relatedCauses: ["atemwegsinfekt-pneumonie", "lungenembolie"],
-    sources: [evidence.cord, evidence.cancer, evidence.cough, statPearls("NBK482357", "Lung Cancer", "2023-05-08", "2026-12-28")],
+    sources: [evidence.cord, evidence.cancer, evidence.coughSpecialist, statPearls("NBK482357", "Lung Cancer", "2023-05-08", "2026-12-31")],
     tags: ["lungenkrebs", "karzinom", "hämoptyse", "tumor"],
     hasMajorRedFlags: true
   },
@@ -323,7 +323,7 @@ const baseCauses: Cause[] = [
     category: "neoplastisch",
     frequency: "relevant",
     urgency: "zeitnah",
-    specialties: ["onkologie", "innere-medizin", "allgemeinmedizin"],
+    specialties: ["onkologie", "innere-medizin", "allgemeinmedizin", "haematologie"],
     shortDescription:
       "Leukämien, Lymphome und Plasmazellerkrankungen können B-Symptome, Zytopenien, Infekte oder Knochenschmerz erklären.",
     examples: ["Akute Leukämie", "Lymphom", "Multiples Myelom"],
@@ -625,7 +625,7 @@ const baseCauses: Cause[] = [
     category: "psychosomatisch-psychiatrisch",
     frequency: "relevant",
     urgency: "zeitnah",
-    specialties: ["psychiatrie", "paediatrie", "allgemeinmedizin"],
+    specialties: ["psychiatrie", "paediatrie", "allgemeinmedizin", "ernaehrungsmedizin"],
     shortDescription:
       "Essstörungen können Gewichtsveränderung, Elektrolytstörungen, Kreislaufprobleme, endokrine Folgen und hohe psychische Belastung verursachen.",
     examples: ["Anorexia nervosa", "Bulimia nervosa", "Binge-Eating-Störung"],
@@ -660,7 +660,7 @@ const baseCauses: Cause[] = [
   },
   {
     id: "atemwegsinfekt-pneumonie",
-    lastSourceReview: "2026-12-27",
+    lastSourceReview: "2026-12-31",
     evidenceNotes: ["Pneumonie und Atemnot"],
     emergencyWhen: "Schwere Atemnot, akute Hypoxämie, Bewusstseinsstörung oder Schockzeichen.",
     title: "Atemwegsinfekt / Pneumonie",
@@ -675,7 +675,7 @@ const baseCauses: Cause[] = [
     redFlags: ["Hypoxie", "Tachypnoe", "Sepsiszeichen", "Immunsuppression"],
     relatedSymptoms: ["Akutes Fieber", "Dyspnoe", "Thoraxschmerz", "Husten"],
     relatedCauses: ["bronchialkarzinom", "lungenembolie"],
-    sources: [evidence.cough, evidence.sepsis, statPearls("NBK430749", "Community-Acquired Pneumonia", "2026-10-05", "2026-12-27")],
+    sources: [evidence.coughSpecialist, evidence.pneumoniaSeverity, evidence.sepsis, statPearls("NBK430749", "Community-Acquired Pneumonia", "2026-10-05", "2026-12-31")],
     tags: ["pneumonie", "husten", "infekt", "fieber"],
     hasMajorRedFlags: true
   },
@@ -843,7 +843,7 @@ const baseCauses: Cause[] = [
     category: "angeboren",
     frequency: "relevant",
     urgency: "zeitnah",
-    specialties: ["innere-medizin", "paediatrie", "gynaekologie"],
+    specialties: ["innere-medizin", "paediatrie", "gynaekologie", "haematologie"],
     shortDescription:
       "Bei Hämatomen, starker Regelblutung oder Nachblutungen an eine erbliche Blutungsneigung denken. Eine erbliche Thrombophilie erhöht dagegen das Risiko venöser Thrombosen.",
     examples: ["Von-Willebrand-Syndrom", "Hämophilie", "Thrombophilie"],
@@ -928,7 +928,7 @@ const baseCauses: Cause[] = [
     category: "vaskulaer-kardiovaskulaer",
     frequency: "relevant",
     urgency: "notfall",
-    specialties: ["pneumologie", "kardiologie", "allgemeinmedizin"],
+    specialties: ["pneumologie", "kardiologie", "allgemeinmedizin", "angiologie", "innere-medizin"],
     shortDescription:
       "Pulmonale Embolien können Dyspnoe, Thoraxschmerz, Synkope, Tachykardie und Hypoxie verursachen.",
     examples: ["Segmentale Embolie", "Massive Lungenembolie", "Embolie bei TVT"],
@@ -969,7 +969,7 @@ const baseCauses: Cause[] = [
     category: "vaskulaer-kardiovaskulaer",
     frequency: "haeufig",
     urgency: "zeitnah",
-    specialties: ["kardiologie", "allgemeinmedizin", "orthopaedie"],
+    specialties: ["kardiologie", "allgemeinmedizin", "orthopaedie", "angiologie"],
     shortDescription:
       "Atherosklerotische Durchblutungsstörung der Extremitäten mit Claudicatio, Wundheilungsstörung oder kritischer Ischämie.",
     examples: ["Claudicatio intermittens", "Chronische extremitätenbedrohende Ischämie"],

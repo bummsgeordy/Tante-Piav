@@ -90,11 +90,12 @@ export default function App({ initialRoute }: { initialRoute: Route }) {
     setComparison("");
   }, []);
 
-  const goTo = useCallback((page: PageId, symptomId: string | null = null) => {
-    const next = { page, symptomId };
+  const goTo = useCallback((page: PageId, symptomId: string | null = null, presentationId?: string) => {
+    const sameSymptom = symptomId && symptomId === selectedSymptomId;
+    const next = { page, symptomId, presentationId: sameSymptom ? presentationId ?? route.presentationId : presentationId };
     writeRoute(next);
     showRoute(next);
-  }, [showRoute]);
+  }, [showRoute, selectedSymptomId, route.presentationId]);
 
   const navigate = (next: PageId) => {
     const switchView = (next === "app" && page === "symptoms") || (next === "symptoms" && page === "app");
@@ -103,9 +104,15 @@ export default function App({ initialRoute }: { initialRoute: Route }) {
     if (next === page) window.scrollTo({ top: 0, behavior: "instant" });
   };
 
-  const selectInline = (symptomId: string | null) => {
-    if (symptomId === selectedSymptomId) return;
-    const next = { page, symptomId };
+  const choosePresentation = (symptomId: string, presentationId?: string) => {
+    const next = { page, symptomId, presentationId };
+    writeRoute(next, true);
+    setRoute(next);
+  };
+
+  const selectInline = (symptomId: string | null, presentationId?: string) => {
+    if (symptomId === selectedSymptomId && presentationId === route.presentationId) return;
+    const next = { page, symptomId, presentationId };
     // Accordion changes update the shareable address without filling the back stack.
     writeRoute(next, true);
     setInline(true);
@@ -136,8 +143,8 @@ export default function App({ initialRoute }: { initialRoute: Route }) {
     setSelectedCause(cause);
   }, []);
 
-  const selectSymptom = useCallback((entry: SymptomEntry) => {
-    goTo("symptoms", entry.id);
+  const selectSymptom = useCallback((entry: SymptomEntry, presentationId?: string) => {
+    goTo("symptoms", entry.id, presentationId);
   }, [goTo]);
 
   const selectCategory = useCallback((category: CauseCategory, symptomId?: string) => {
@@ -174,14 +181,16 @@ export default function App({ initialRoute }: { initialRoute: Route }) {
           ) : page === "home" ? (
             <StartPage
               onNavigate={navigate}
-              onExplore={(symptomId) => goTo("symptoms", symptomId)}
+              onExplore={(symptomId, presentationId) => goTo("symptoms", symptomId, presentationId)}
               onSearch={(target, term) => {
-                goTo(target.page, target.symptomId);
+                goTo(target.page, target.symptomId, target.presentationId);
                 if (!target.symptomId) setQuery(term);
               }}
             />
           ) : page === "symptoms" ? (
             <SymptomsPage
+              presentationId={route.presentationId}
+              onPresentationChange={choosePresentation}
               focused={!!focusedId}
               onNavigate={navigate}
               onActiveChange={selectInline}
@@ -198,6 +207,8 @@ export default function App({ initialRoute }: { initialRoute: Route }) {
             />
           ) : (
             <HomePage
+              presentationId={route.presentationId}
+              onPresentationChange={choosePresentation}
               symptomId={selectedSymptomId}
               onClearSymptom={() => selectInline(null)}
               onCompare={compareCases}
@@ -216,6 +227,8 @@ export default function App({ initialRoute }: { initialRoute: Route }) {
       {selectedCause ? (
         <Suspense fallback={null}>
           <CauseDetailPage
+            symptomId={selectedSymptomId}
+            presentationId={route.presentationId}
             cause={selectedCause}
             onSelectSymptom={selectSymptom}
             onClose={closeCauseDetail}

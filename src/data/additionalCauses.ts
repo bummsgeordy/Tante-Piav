@@ -218,7 +218,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     category: "endokrin-metabolisch",
     frequency: "haeufig",
     urgency: "zeitnah",
-    specialties: ["diabetologie", "endokrinologie", "innere-medizin", "allgemeinmedizin", "nephrologie", "kardiologie"],
+    specialties: ["diabetologie", "endokrinologie", "innere-medizin", "allgemeinmedizin", "nephrologie", "kardiologie", "ernaehrungsmedizin"],
     shortDescription:
       "Eine Hyperglykämie kann Polyurie, Durst und Gewichtsverlust verursachen. Ketoazidose und hyperosmolares Syndrom sind akute Notfälle.",
     examples: ["Typ-2-Diabetes", "Typ-1-Diabetes", "LADA", "Steroid-induzierte Hyperglykämie", "HHS", "DKA"],
@@ -469,7 +469,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     category: "endokrin-metabolisch",
     frequency: "haeufig",
     urgency: "zeitnah",
-    specialties: ["allgemeinmedizin", "innere-medizin", "gastroenterologie", "gynaekologie"],
+    specialties: ["allgemeinmedizin", "innere-medizin", "gastroenterologie", "gynaekologie", "haematologie", "ernaehrungsmedizin"],
     shortDescription:
       "Häufige Anämieursache durch Blutverlust, erhöhten Bedarf oder Malabsorption; Ursache des Eisenmangels muss aktiv gesucht werden.",
     examples: ["GI-Blutung", "starke Menstruation", "Zöliakie", "Schwangerschaft"],
@@ -497,7 +497,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     category: "endokrin-metabolisch",
     frequency: "relevant",
     urgency: "ambulant",
-    specialties: ["allgemeinmedizin", "innere-medizin", "gastroenterologie", "neurologie"],
+    specialties: ["allgemeinmedizin", "innere-medizin", "gastroenterologie", "neurologie", "haematologie", "ernaehrungsmedizin"],
     shortDescription:
       "Vitamin-B12- und Folatmangel können eine megaloblastäre Anämie verursachen. Neurologische Folgen eines B12-Mangels sind auch ohne Anämie oder Makrozytose möglich.",
     examples: ["perniziöse Anämie", "Malabsorption", "vegane Ernährung", "Medikamente"],
@@ -527,7 +527,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     category: "endokrin-metabolisch",
     frequency: "haeufig",
     urgency: "ambulant",
-    specialties: ["innere-medizin", "nephrologie", "rheumatologie", "allgemeinmedizin"],
+    specialties: ["innere-medizin", "nephrologie", "rheumatologie", "allgemeinmedizin", "haematologie"],
     shortDescription:
       "Normozytäre oder gemischte Anämie bei chronischer Entzündung, CKD, Tumorerkrankung oder Infektion.",
     examples: ["CKD-Anämie", "rheumatische Entzündung", "chronische Infektion", "Malignom"],
@@ -553,7 +553,7 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     category: "zusatz",
     frequency: "relevant",
     urgency: "zeitnah",
-    specialties: ["innere-medizin", "onkologie", "rheumatologie"],
+    specialties: ["innere-medizin", "onkologie", "rheumatologie", "haematologie"],
     shortDescription:
       "Beschleunigter Erythrozytenabbau. Eine Anämie entsteht, wenn das Knochenmark den Verlust nicht mehr ausgleicht.",
     practicalNotes: ["Retikulozyten sind meist erhöht. Bei eingeschränkter Blutbildung, etwa durch Nierenerkrankung oder Infekt, kann der Anstieg ausbleiben."],

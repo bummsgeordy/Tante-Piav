@@ -1,21 +1,24 @@
 import { canonicalSearchReplacements } from "./synonymDictionary";
 
-export const normalizeSearchTerm = (value: string) => {
-  const normalized = value
-    .normalize("NFC")
-    .toLocaleLowerCase("de-DE")
-    .replace(/ä/g, "ae")
-    .replace(/ö/g, "oe")
-    .replace(/ü/g, "ue")
-    .replace(/ß/g, "ss")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/['’`´]/g, "")
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim();
+// Keep the spelling for prefix completion: "Luftn" should suggest "Luftnot",
+// even though a submitted "Luftnot" is also searched as "Dyspnoe".
+export const searchSpelling = (value: string) => value
+  .normalize("NFC")
+  .toLowerCase()
+  .replace(/ä/g, "ae")
+  .replace(/ö/g, "oe")
+  .replace(/ü/g, "ue")
+  .replace(/ß/g, "ss")
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .replace(/['’`´]/g, "")
+  .replace(/[^\p{L}\p{N}]+/gu, " ")
+  .trim();
 
-  return normalized.replace(variants, (_, prefix, word) => prefix + canonicalSearchReplacements[word]);
-};
+export const canonicalTerm = (spelling: string) =>
+  spelling.replace(variants, (_, prefix, word) => prefix + canonicalSearchReplacements[word]);
+
+export const normalizeSearchTerm = (value: string) => canonicalTerm(searchSpelling(value));
 
 // Keys in the dictionary contain only normalized letters, digits and spaces.
 const variants = new RegExp(

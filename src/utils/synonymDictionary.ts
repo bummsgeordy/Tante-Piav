@@ -15,6 +15,8 @@ export const abbreviations = new Map([
 ]);
 
 export const canonicalSearchReplacements: Record<string, string> = {
+  hausarztmedizin: "allgemeinmedizin",
+  "hausaerztliche medizin": "allgemeinmedizin",
   bluthochdruck: "hypertonie",
   "hoher blutdruck": "hypertonie",
   "arterielle hypertonie": "hypertonie",
@@ -74,7 +76,6 @@ export const canonicalSearchReplacements: Record<string, string> = {
   "blutdruck zu niedrig": "hypotonie",
   "rr hoch": "hypertonie",
   "rr niedrig": "hypotonie",
-  "kreatinin steigt": "kreatinin erhoeht",
   "kreatinin hoch": "kreatinin erhoeht",
   "erhoehtes kreatinin": "kreatinin erhoeht",
   "erhoehtem kreatinin": "kreatinin erhoeht",

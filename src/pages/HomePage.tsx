@@ -3,11 +3,14 @@ import { categories, causeGroups } from "../data/categories";
 import { ChevronRight, Headphones } from "lucide-react";
 import { comparisons } from "../data/podcastComparisons";
 import { causes } from "../data/causes";
-import { symptomById } from "../data/symptoms";
+import { symptomById, symptomEntries } from "../data/symptoms";
+import type { SymptomEntry } from "../types/symptom";
+import { PracticeChoices, PracticeOrientation, type PracticeSelection } from "../components/PracticeOrientation";
+import { exactSymptom, exactSymptoms } from "../utils/searchSymptoms";
+import { matchPresentation, presentationFor } from "../utils/practice";
 import { symptomCauses } from "../utils/causeSelection";
 import { NoSearchResults } from "../components/NoSearchResults";
 import type { Cause, CauseFilters, CauseCategory } from "../types/medical";
-import type { SymptomEntry } from "../types/symptom";
 import {
   CollapsedAcronymRail,
   CollapsibleAcronymNav
@@ -21,7 +24,7 @@ import { getFrequencyLabel, getSpecialtyLabel, getUrgencyLabel } from "../utils/
 import { getAlternatives, getSearchSuggestions } from "../utils/searchSuggestions";
 import { findCauses } from "../utils/searchCauses";
 
-interface HomePageProps {
+interface HomePageProps extends PracticeSelection {
   symptomId: string | null;
   onClearSymptom: () => void;
   onCompare: (topic: string) => void;
@@ -31,11 +34,12 @@ interface HomePageProps {
   onQueryChange: (query: string) => void;
   onFiltersChange: (filters: CauseFilters) => void;
   onSelectCause: (cause: Cause) => void;
-  onSelectSymptom: (entry: SymptomEntry) => void;
 }
 
 export function HomePage({
   symptomId,
+  presentationId,
+  onPresentationChange,
   onClearSymptom,
   onCompare,
   targetCategory,
@@ -58,11 +62,14 @@ export function HomePage({
     filters.specialty !== "all" && getSpecialtyLabel(filters.specialty),
     filters.frequency !== "all" && getFrequencyLabel(filters.frequency),
     filters.urgency !== "all" && getUrgencyLabel(filters.urgency)
-  ].filter(Boolean).join(" · ");
+  ].filter((label): label is string => !!label);
   const symptom = symptomId ? symptomById.get(symptomId) : undefined;
-  const hasActiveSearchContext = !!symptom || deferredQuery.trim().length > 0 || !!activeFilters;
+  const presentation = presentationFor(symptom, presentationId);
+  const choices = useMemo(() => exactSymptoms(symptomEntries, deferredQuery)
+    .filter(s => s.guide && (!symptom || s.id === symptom.id)), [deferredQuery, symptom]);
+  const hasActiveSearchContext = !!symptom || deferredQuery.trim().length > 0 || activeFilters.length > 0;
   const scope = useMemo(() => symptom ? symptomCauses(symptom) : causes, [symptom]);
-  const filtered = useMemo(() => activeFilters ? filterCauses(scope, filters) : scope, [activeFilters, scope, filters]);
+  const filtered = useMemo(() => activeFilters.length ? filterCauses(scope, filters) : scope, [activeFilters.length, scope, filters]);
   const search = useMemo(() => findCauses(filtered, deferredQuery), [filtered, deferredQuery]);
   const visibleCauses = useMemo(() => {
     return deferredQuery.trim() || symptom ? search.results : sortByClinicalPriority(search.results);
@@ -200,8 +207,18 @@ export function HomePage({
     setJump({ id: "app-start" });
   };
 
+  const selectOrientation = (entry: SymptomEntry, context?: string) => {
+    onPresentationChange(entry.id, context);
+    onQueryChange("");
+    setJump({ id: "app-start" });
+  };
   const selectSuggestion = (suggestion: string) => {
     setSearchExpansion(null);
+    const entry = exactSymptom(symptomEntries, suggestion);
+    if (entry?.guide && (!symptom || entry.id === symptom.id)) {
+      selectOrientation(entry, matchPresentation(entry, suggestion));
+      return;
+    }
     onQueryChange(suggestion);
     setJump({ id: "causes" });
   };
@@ -213,8 +230,13 @@ export function HomePage({
         tabIndex={-1}
       >
         <div className="mx-auto grid max-w-7xl gap-3 px-3 py-3 sm:px-5 lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.8fr)] lg:items-start lg:px-6">
-          <div className="grid gap-3 lg:relative">
-            {symptom ? <h1 className="sr-only">{symptom.title}: Ursachen nach TANTE PIAV</h1> : <div>
+          {symptom && <div className="min-w-0 lg:col-span-2" id="app-orientation">
+            <h1 className="mb-2 text-xl font-bold text-clinical-ink">{symptom.title}: Ursachen nach TANTE PIAV</h1>
+            <PracticeOrientation compact entry={symptom} presentationId={presentationId}
+              onPresentationChange={onPresentationChange} onSelectCause={onSelectCause} onSelectSymptom={onSelectSymptom} />
+          </div>}
+          <div className="grid min-w-0 gap-3 lg:relative">
+            {!symptom && <div>
               <h1 className="text-xl font-bold text-clinical-ink">Das TANTE-PIAV-Schema</h1>
               <p className="mt-1 text-sm leading-5 text-clinical-muted">
                 Jeder Buchstabe steht für eine Ursachengruppe. Gehe die neun Gruppen
@@ -224,12 +246,16 @@ export function HomePage({
             <SearchBar
               onQueryChange={onQueryChange}
               onSuggestionSelect={selectSuggestion}
-              onSubmit={() => selectSuggestion(query)}
+              onSubmit={selectSuggestion}
               query={query}
               resultCount={visibleCauses.length}
               suggestions={query === deferredQuery ? suggestions : []}
               label={symptom ? "In der Auswahl suchen" : "Suche"}
             />
+            {choices.length === 1 && query === deferredQuery && (
+              <button type="button" className="min-h-11 text-left font-semibold text-clinical-accentDark underline"
+                onClick={() => selectSuggestion(query)}>Zur Orientierung: {choices[0].title}</button>
+            )}
             {!hasActiveSearchContext && <CollapsibleAcronymNav
               activeCategory={currentCategory}
               available={available}
@@ -293,7 +319,9 @@ export function HomePage({
 
           <SearchContextBar
             hasRail={showRail}
-            symptom={symptom?.title}
+            symptom={symptom?.guide?.topic ?? symptom?.title}
+            presentation={presentation?.label}
+            onEdit={symptom ? () => setJump({ id: "app-start" }) : undefined}
             activeFilters={activeFilters}
             onClear={clearSearchAndFilters}
             query={query}
@@ -301,10 +329,15 @@ export function HomePage({
             totalCount={scope.length}
           />
 
+          {query === deferredQuery && <PracticeChoices matches={choices} query={query} onChoose={selectOrientation} />}
+          {presentation && activeFilters.length > 0 && !query.trim() &&
+            <FilteredExamples filtered={filtered} examples={presentation.causeIds}
+              onReset={() => onFiltersChange(defaultFilters)} />}
           {!visibleCauses.length && query === deferredQuery && (
             <NoSearchResults query={query} alternatives={alternatives} onSelect={selectSuggestion}
-              filtered={!!symptom || !!activeFilters}
-              action={activeFilters ? {
+              activeFilters={activeFilters.join(" · ")}
+              filtered={!!symptom || !!activeFilters.length}
+              action={activeFilters.length ? {
                 label: "Filter zurücksetzen",
                 onClick: () => onFiltersChange(defaultFilters)
               } : symptom && findCauses(causes, deferredQuery).results.length ? {
@@ -313,6 +346,7 @@ export function HomePage({
               } : undefined} />
           )}
           <GroupedCauseList
+            highlighted={presentation?.causeIds}
             hasContext={hasActiveSearchContext}
             categories={resultGroups}
             labels={search.labels}
@@ -328,6 +362,21 @@ export function HomePage({
         </div>
       </section>
     </main>
+  );
+}
+
+function FilteredExamples({ filtered, examples, onReset }: {
+  filtered: Cause[];
+  examples: string[];
+  onReset: () => void;
+}) {
+  if (!filtered.length || !examples.length || filtered.some(cause => examples.includes(cause.id))) return null;
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 text-sm" role="status">
+      Die Filter blenden alle Beispiele zur gewählten Frage aus.
+      <button type="button" className="min-h-11 font-semibold text-clinical-accentDark underline"
+        onClick={onReset}>Filter zurücksetzen</button>
+    </div>
   );
 }
 

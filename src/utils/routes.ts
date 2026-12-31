@@ -4,6 +4,7 @@ import type { SymptomEntry } from "../types/symptom";
 export interface Route {
   page: PageId;
   symptomId: string | null;
+  presentationId?: string;
 }
 
 export const siteOrigin = "https://piav.engert.me";
@@ -18,7 +19,11 @@ export const pages = Object.keys(paths) as PageId[];
 
 // Keep published URLs independent of the wording of card titles.
 export const examples = [
-  { id: "dyspnoe-luftnot", slug: "dyspnoe", label: "Atemnot", question: "Welche Ursachen kommen für plötzlich einsetzende Luftnot infrage?" },
+  {
+    id: "dyspnoe-luftnot", slug: "dyspnoe", label: "Atemnot", presentationId: "akut",
+    question: "Welche Ursachen kommen für plötzlich einsetzende Luftnot infrage?",
+    description: "Differenzialdiagnosen bei akuter, zunehmender oder länger bestehender Atemnot: Belastungsbezug, Warnzeichen und mögliche Ursachen nach TANTE PIAV."
+  },
   { id: "muedigkeit-leistungsknick", slug: "muedigkeit", label: "Müdigkeit", question: "Die Leistungsfähigkeit lässt seit Wochen nach. In welche Richtungen kann ich weiterdenken?" },
   { id: "gewichtszunahme-oedeme", slug: "oedeme", label: "Geschwollene Beine", question: "Welche Ursachen kommen bei einseitigen, welche bei beidseitigen Ödemen infrage?" },
   { id: "brustschmerz", slug: "brustschmerz", label: "Brustschmerz", question: "Welche gefährlichen Ursachen darf ich bei der ersten Einschätzung nicht übersehen?" }
@@ -80,8 +85,8 @@ export function pageMeta(page: PageId, entry?: SymptomEntry) {
   return {
     canonical,
     title: `${entry.title}: Differenzialdiagnosen | TANTE PIAV`,
-    description: example
+    description: example?.description ?? (example
       ? `${example.label}: ${example.question} Differenzialdiagnosen und Warnzeichen im TANTE-PIAV-Schema.`
-      : entry.shortDescription
+      : entry.shortDescription)
   };
 }

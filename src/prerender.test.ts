@@ -76,4 +76,21 @@ describe("Statische Seiten und Navigation", () => {
     expect(legacyPage("#examples")).toBeUndefined();
     expect(parseRoute("symptome/../")).toBeNull();
   });
+
+  it("veröffentlicht neutrale, auch ohne Skript lesbare Vergleichsfälle", () => {
+    const preview = byPath.get("symptome/dyspnoe/")!.head;
+    expect(preview).toContain("länger bestehender Atemnot");
+    expect(preview).not.toContain("Welche Ursachen kommen für plötzlich");
+    for (const entry of symptomEntries.filter(s => s.guide)) {
+      const { markup } = byPath.get(pagePath("symptoms", entry.id))!;
+      expect(markup).toContain('class="only-static"');
+      expect(markup.match(/aria-pressed="true"/g)).toHaveLength(1);
+      expect(markup).toMatch(/aria-pressed="true"[^>]*>Unklar</);
+      for (const presentation of entry.guide!.presentations) {
+        expect(markup).toContain(presentation.reasoning);
+        expect(markup).toContain(presentation.next);
+      }
+    }
+    expect(byPath.get("schema/")!.markup).not.toContain('id="app-orientation"');
+  });
 });

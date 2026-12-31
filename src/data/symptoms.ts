@@ -3,11 +3,14 @@ import { symptomCauses } from "../utils/causeSelection";
 import { podcastFindings } from "./podcastSymptoms";
 import type { SymptomEntry } from "../types/symptom";
 import { prepareContent } from "./contentReview";
+import { anemia, bloodPressure, dyspnea, edema, fatigue, kidneyFunction, palpitations, thirst, weightLoss } from "./practiceGuides";
 
 const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   {
     id: "hoher-blutdruck",
-    lastSourceReview: "2026-12-27",
+    guide: bloodPressure,
+    lastSourceReview: "2026-12-31",
+    evidenceNotes: ["NVL Kapitel 3 und 7.5: Bestätigung und Notfall trennen. Endocrine Society 2025, Empfehlungen 1 und 3: Testbedingungen und Störgrößen."],
     title: "Hoher Blutdruck / Hypertonie",
     kind: "vitalparameter",
     synonyms: [
@@ -70,8 +73,10 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Hyperaldosteronismus",
       "Phäochromozytom"
     ],
-    sources: [evidence.bp, evidence.aldosterone, evidence.preeclampsia,
-      statPearls("NBK544305", "Secondary Hypertension", "2026-09-14", "2026-12-27"),
+    sources: [
+      evidence.bpMeasure,
+      evidence.bp, evidence.aldosterone, evidence.preeclampsia,
+      statPearls("NBK544305", "Secondary Hypertension", "2026-09-14", "2026-12-31"),
       {
         title: "AHA/ACC 2025 High Blood Pressure Guideline",
         url: "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001356",
@@ -159,14 +164,18 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "gewichtsabnahme",
-    lastSourceReview: "2026-12-28",
-    evidenceNotes: ["Kachexie als Teilaspekt; Tumorwarnzeichen"],
-    title: "Ungewollte Gewichtsabnahme",
+    guide: weightLoss,
+    lastSourceReview: "2026-12-31",
+    evidenceNotes: ["NICE CG32 und NG12: Nahrungsaufnahme und Warnzeichen trennen. DGEM 073-019 und AAFP 2021 speziell für ältere Erwachsene. Beabsichtigte Abnahme als Vergleich, keine Diätberatung."],
+    title: "Gewichtsabnahme",
     kind: "symptom",
-    synonyms: ["Gewichtsverlust", "ungewollter Gewichtsverlust", "Gewichtsabnahme"],
+    synonyms: ["Gewichtsverlust", "ungewollter Gewichtsverlust", "ungewollte Gewichtsabnahme"],
     shortDescription:
       "Ungewollte Gewichtsabnahme ist nicht automatisch Kachexie. Neben Tumoren auch gastrointestinale, endokrine, infektiöse, psychische, medikamentöse und soziale Ursachen berücksichtigen.",
-    redFlags: ["Fieber oder ausgeprägter Nachtschweiß", "Rascher oder fortschreitender Gewichtsverlust", "Dysphagie, Blut im Stuhl oder Hämoptysen", "Neue Anämie", "Persistierende oder progrediente Lymphknotenschwellung", "Hyperkalzämie", "Neuer ungewollter Gewichtsverlust im höheren Lebensalter"],
+    redFlags: [
+      "Rasch fortschreitender oder neuer ungewollter Gewichtsverlust im Alter, Dysphagie, Blut im Stuhl oder Hämoptysen: dringlich abklären. Bei starker Blutung oder Atemnot sofort Notfallversorgung.",
+      "Fieber, Nachtschweiß, neue Anämie, anhaltende Lymphknotenschwellung oder Hyperkalzämie gezielt einordnen."
+    ],
     commonCauseIds: [
       "depression",
       "nichtmaligne-gastrointestinale-erkrankung",
@@ -175,6 +184,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "hyperthyreose"
     ],
     importantCauseIds: [
+      "mangelernaehrung",
+      "oesophaguskarzinom",
       "malignom-unklarer-primaertumor",
       "kolorektales-karzinom",
       "bronchialkarzinom",
@@ -202,15 +213,16 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Zeitverlauf und prozentualen Gewichtsverlust erfassen",
       "Ernährungs-, Medikamenten-, Alkohol-, Sozial- und Depressionsanamnese",
       "körperliche Untersuchung inkl. Lymphknoten, Abdomen, Schilddrüse",
-      "BB, CRP/BSG, Elektrolyte, Leberwerte, Nierenwerte, Calcium, Glukose/HbA1c, TSH",
+      "Bei ungeklärtem Verlust je nach Befund z. B. Blutbild, CRP/BSG, Elektrolyte, Leber- und Nierenwerte, Calcium, Glukose/HbA1c oder TSH",
       "Urinstatus, Stuhlblut je nach Kontext",
       "weitere Diagnostik fokussiert nach Anamnese und Befund"
     ],
     tags: ["Gewichtsverlust", "B-Symptomatik", "Malignom", "Hyperthyreose", "Depression", "Malabsorption", "Infektion", "Kachexie", "Sarkopenie", "Appetitverlust"],
     sources: [
+      evidence.geriatricNutrition,
       evidence.nutrition,
       evidence.cancer,
-      statPearls("NBK430977", "Anorexia and Cachexia", "2025-01-19", "2026-12-28"),
+      statPearls("NBK430977", "Anorexia and Cachexia", "2025-01-19", "2026-12-31"),
       {
         title: "PMC: Approach to weight loss in adults",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11182459/",
@@ -225,8 +237,9 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "gewichtszunahme-oedeme",
-    lastSourceReview: "2026-12-27",
-    evidenceNotes: ["Verteilung, Verlauf und Thrombose"],
+    guide: edema,
+    lastSourceReview: "2026-12-31",
+    evidenceNotes: ["NICE NG158 1.1 und AWMF 065-002: Thrombose und Embolie je nach Vortestwahrscheinlichkeit abklären; NICE-Pfad nicht für Schwangere. AAFP 2022: Verlauf und Medikamente."],
     title: "Gewichtszunahme / Ödeme / Wassereinlagerung",
     kind: "symptom",
     synonyms: [
@@ -243,13 +256,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     shortDescription:
       "Ein neu einseitig geschwollenes Bein lässt unter anderem an eine tiefe Venenthrombose denken. Bei beidseitigen Ödemen auch Herz, Nieren, Leber, Venen und Medikamente prüfen. Rasche Gewichtszunahme kann auf Flüssigkeitseinlagerung hinweisen.",
     redFlags: [
-      "akute Dyspnoe oder Orthopnoe",
-      "rasche Gewichtszunahme bei bekannter Herzinsuffizienz",
-      "einseitige Beinschwellung mit Schmerz",
-      "Anasarka oder Aszites",
-      "Ödeme plus Proteinurie",
-      "Ödeme plus Hypoalbuminämie",
-      "Schwangerschaft mit Hypertonie/Proteinurie"
+      "Akute Luftnot, neue schwere Orthopnoe oder Thoraxschmerz: sofort Notfallversorgung. Neue einseitige Beinschwellung auch ohne Schmerz noch am selben Tag abklären.",
+      "Rasche Gewichtszunahme bei Herzinsuffizienz, Anasarka, Aszites, Proteinurie oder Hypoalbuminämie gezielt beurteilen. In der Schwangerschaft bei Hypertonie oder Proteinurie dringend geburtshilflich abklären."
     ],
     commonCauseIds: [
       "herzinsuffizienz",
@@ -264,6 +272,9 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "hypothyreose",
       "cushing-syndrom",
       "tiefe-venenthrombose",
+      "haut-weichteilinfektion",
+      "thrombophlebitis",
+      "mangelernaehrung",
       "praeeklampsie"
     ],
     rareButImportantCauseIds: [
@@ -298,21 +309,23 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Amlodipin"
     ],
     sources: [
+      evidence.pe,
       evidence.veins,
-      statPearls("NBK554452", "Peripheral Edema", "2025-04-05", "2026-12-27"),
+      statPearls("NBK554452", "Peripheral Edema", "2025-04-05", "2026-12-31"),
       evidence.preeclampsia,
       {
         title: "AAFP: Beinödeme nach Beginn und Verteilung einordnen (2022)",
         url: "https://www.aafp.org/afp/2022/1100/peripheral-edema",
-        type: "review", accessedAt: "2026-12-27"
+        type: "review", accessedAt: "2026-12-31"
       },
       evidence.cushingNiddk
     ]
   },
   {
     id: "dyspnoe-luftnot",
-    lastSourceReview: "2026-12-27",
-    evidenceNotes: ["Akute Atemnot und Embolieverdacht"],
+    lastSourceReview: "2026-12-31",
+    evidenceNotes: ["Beginn, Belastung und Verschlechterung getrennt; Embolieverdacht nach AWMF 065-002, Abschnitt 3. NHS nur für chronische Beschwerden."],
+    guide: dyspnea,
     title: "Dyspnoe / Luftnot / Atemnot",
     kind: "symptom",
     synonyms: [
@@ -325,17 +338,10 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "nächtliche Luftnot"
     ],
     shortDescription:
-      "Häufig kardial oder pulmonal, aber auch Anämie, metabolische Azidose, Angst/Panik, neuromuskuläre Erkrankungen und systemische Erkrankungen berücksichtigen.",
+      "Beginn und Veränderung zuerst klären, dann Ruhe und Belastung unterscheiden. Auch bei bekannter Herz- oder Lungenerkrankung sind weitere Ursachen möglich.",
     redFlags: [
-      "akute schwere Dyspnoe",
-      "Zyanose oder Hypoxie",
-      "Thoraxschmerz",
-      "Synkope",
-      "Hämoptysen",
-      "Stridor",
-      "einseitig fehlendes Atemgeräusch",
-      "Zeichen der Sepsis",
-      "neurologische Ausfälle"
+      "Bei akuter schwerer Atemnot, Stridor, Zyanose, Hypoxie, Erschöpfung oder instabilem Kreislauf sofortige Notfallversorgung.",
+      "Thoraxschmerz, Synkope, Hämoptysen, einseitig fehlendes Atemgeräusch, Sepsiszeichen oder neue neurologische Ausfälle sofort abklären."
     ],
     commonCauseIds: [
       "herzinsuffizienz",
@@ -362,6 +368,7 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "guillain-barre",
       "interstitielle-lungenerkrankung",
       "pulmonale-hypertonie",
+      "fremdkoerper-atemwege",
       "anaphylaxie",
       "tamponade"
     ],
@@ -392,7 +399,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       evidence.postCovid,
       evidence.pe,
       evidence.gbs,
-      statPearls("NBK499965", "Dyspnea", "2025-12-13"),
+      evidence.dyspneaPractice, evidence.chronicBreathlessness, evidence.adultAspiration, evidence.peOxygen, evidence.peSetting,
+      statPearls("NBK499965", "Dyspnea", "2025-12-13", "2026-12-31"),
       {
         title: "PMC: The Differential Diagnosis of Dyspnea",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5247680/",
@@ -506,21 +514,17 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "palpitationen-tachykardie",
-    lastSourceReview: "2026-12-27",
-    evidenceNotes: ["Arrhythmieverdacht und EKG"],
+    guide: palpitations,
+    lastSourceReview: "2026-12-31",
+    evidenceNotes: ["NICE CG109, Warnzeichen nach Synkope; EKG zwischen Episoden nur begrenzt aussagekräftig (AAFP, Diagnostik)."],
     title: "Palpitationen / Tachykardie",
     kind: "symptom",
     synonyms: ["Palpitationen", "Herzrasen", "Tachykardie", "Herzstolpern", "Pulsrasen", "unregelmäßiger Puls"],
     shortDescription:
       "Palpitationen beschreiben wahrgenommenen Herzschlag, auch bei normaler Frequenz. Eine Tachykardie ist ein Messbefund. Rhythmus, Medikamente und systemische Auslöser prüfen.",
     redFlags: [
-      "Synkope oder Präsynkope",
-      "Thoraxschmerz",
-      "Dyspnoe",
-      "hämodynamische Instabilität",
-      "bekannte strukturelle Herzerkrankung",
-      "familiärer plötzlicher Herztod",
-      "anhaltende Tachykardie"
+      "Bei Kreislaufinstabilität, akutem Thoraxschmerz oder schwerer Atemnot sofort Notfallversorgung.",
+      "Synkope oder Präsynkope, Belastungsbeschwerden, Dyspnoe oder anhaltende Tachykardie dringend beurteilen. Auf strukturelle Herzerkrankung und familiären plötzlichen Herztod achten."
     ],
     commonCauseIds: [
       "vorhofflimmern",
@@ -561,8 +565,9 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     tags: ["Palpitationen", "Herzrasen", "Vorhofflimmern", "Hyperthyreose", "Panikattacke", "Phäochromozytom", "Arrhythmie", "Herzrhythmusstörungen"],
     sources: [
+      evidence.palpitationsEcg,
       evidence.syncope,
-      statPearls("NBK585054", "Evaluation of Suspected Cardiac Arrhythmia", "2023-08-17"),
+      statPearls("NBK585054", "Evaluation of Suspected Cardiac Arrhythmia", "2023-08-17", "2026-12-31"),
       {
         title: "PMC: Approach to palpitations in primary care",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11321539/",
@@ -578,19 +583,17 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "polyurie-polydipsie",
-    lastSourceReview: "2026-12-27",
+    guide: thirst,
+    lastSourceReview: "2026-12-31",
+    evidenceNotes: ["JCEM 2025, Bestätigung einer Polyurie getrennt von Miktionsfrequenz. ADA/EASD 2024, Abschnitt 3: Krisenzeichen und euglykämische Ketoazidose."],
     title: "Polyurie / Polydipsie",
     kind: "symptom",
     synonyms: ["Polyurie", "Polydipsie", "viel Durst", "viel Wasserlassen"],
     shortDescription:
       "Klassisch bei Diabetes mellitus, aber auch AVP-Mangel/Diabetes insipidus, nephrogene Formen, primäre Polydipsie, Hyperkalzämie, Hypokaliämie, CKD und Medikamente beachten.",
     redFlags: [
-      "Exsikkose",
-      "Hyperglykämie mit Ketonen",
-      "Bewusstseinsstörung",
-      "Hypernatriämie",
-      "schwere Hyponatriämie bei primärer Polydipsie",
-      "rascher Beginn nach neurochirurgischem Eingriff oder Schädel-Hirn-Trauma"
+      "Erbrechen mit tiefer oder schneller Atmung, Bewusstseinsstörung, schwere Exsikkose oder Verdacht auf Ketoazidose: sofort Notfallversorgung. Auch unter SGLT2-Hemmern möglich.",
+      "Hyperglykämie mit Ketonen, Hypernatriämie, schwere Hyponatriämie oder rascher Beginn nach neurochirurgischem Eingriff oder Schädel-Hirn-Trauma: dringend abklären."
     ],
     commonCauseIds: [
       "diabetes-mellitus-entgleisung",
@@ -629,9 +632,11 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "bei Verdacht auf AVP-Störung endokrinologische/nephrologische Spezialdiagnostik"
     ],
     tags: ["Polyurie", "Polydipsie", "Diabetes mellitus", "Diabetes insipidus", "AVP-D", "Lithium", "Hyperkalzämie", "Hypokaliämie", "Nykturie", "AVP-R", "primäre Polydipsie"],
-    sources: [evidence.crises,
+    sources: [
+      evidence.sglt2, statPearls("NBK560723", "Adult Diabetic Ketoacidosis", "2025-11-30", "2026-12-31"),
+      evidence.crises,
       evidence.hypotonicPolyuria,
-      statPearls("NBK562251", "Primary Polydipsia", "2023-07-24", "2026-12-27"),
+      statPearls("NBK562251", "Primary Polydipsia", "2023-07-24", "2026-12-31"),
       evidence.diabetesTyp2
     ]
   },
@@ -770,8 +775,9 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "muedigkeit-leistungsknick",
-    lastSourceReview: "2026-12-27",
-    evidenceNotes: ["Schlaf, Belastungsintoleranz und gestufte Basisdiagnostik"],
+    guide: fatigue,
+    lastSourceReview: "2026-12-31",
+    evidenceNotes: ["DEGAM 053-002, Empfehlung 5.3.1: begrenzte Basisdiagnostik bei primär ungeklärter Müdigkeit. Warnzeichen und Belastungsintoleranz gezielt erfragen."],
     title: "Müdigkeit / Leistungsknick",
     kind: "symptom",
     synonyms: [
@@ -785,13 +791,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     shortDescription:
       "Erschöpfung, Einschlafneigung und tatsächlichen Kraftverlust unterscheiden. Schlaf, Stimmung, Infekte und Medikamente mitbedenken. Was hat sich im Alltag verändert und wie lange dauert die Erholung nach Belastung?",
     redFlags: [
-      "B-Symptomatik",
-      "neue Anämie",
-      "Synkope",
-      "Dyspnoe oder Thoraxschmerz",
-      "neurologische Defizite",
-      "Hypotonie/Hyperpigmentierung",
-      "schwere Depression oder Suizidalität"
+      "Akute schwere Dyspnoe, akuter Thoraxschmerz, neue neurologische Ausfälle oder akute Selbstgefährdung: sofort Notfallversorgung.",
+      "Synkope, B-Symptomatik, neue Anämie, Hypotonie mit Hyperpigmentierung oder schwere Depression zeitnah gezielt abklären. Suizidalität direkt erfragen und sofort beurteilen."
     ],
     commonCauseIds: [
       "schlafmangel-schlafstoerung",
@@ -846,10 +847,11 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Nebenniereninsuffizienz"
     ],
     sources: [
+      evidence.cancer,
       evidence.fatigue,
       evidence.sleepApnoea, evidence.meCfs, evidence.postCovid,
       evidence.depression,
-      statPearls("NBK499994", "Anemia", "2026-07-05"),
+      statPearls("NBK499994", "Anemia", "2026-07-05", "2026-12-31"),
       {
         title: "PMC: Fatigue as the Chief Complaint",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8579431/",
@@ -918,20 +920,17 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "nierenschwaeche-egfr-abfall",
-    lastSourceReview: "2026-12-27",
+    guide: kidneyFunction,
+    lastSourceReview: "2026-12-31",
+    evidenceNotes: ["DEGAM 053-048, Abschnitt 6.2 und KDIGO 2024, 1.1.3: kein CKD-Nachweis durch Einzelwert. NICE NG148: Obstruktion und Komplikationen."],
     title: "eGFR-Abfall / erhöhte Kreatininwerte",
     kind: "labor",
     synonyms: ["eGFR niedrig", "Kreatinin erhöht", "Niereninsuffizienz", "Nierenschwäche"],
     shortDescription:
       "Bei rascher Kreatininänderung ist die berechnete eGFR unzuverlässig. Akute und chronische Verläufe anhand von Vorwerten, Kreatininverlauf und Urinausscheidung abgrenzen.",
     redFlags: [
-      "rasch fallende eGFR",
-      "Oligurie/Anurie",
-      "Hyperkaliämie",
-      "Azidose",
-      "Überwässerung/Lungenödem",
-      "Proteinurie plus Hämaturie",
-      "postrenaler Verdacht"
+      "Rascher Kreatininanstieg, Oligurie/Anurie, rasch fallende eGFR oder Abflusshindernis: dringlich abklären. Bei schwerer Hyperkaliämie, schwerer Azidose oder Überwässerung mit Lungenödem sofort Notfallversorgung.",
+      "Proteinurie plus Hämaturie bei akuter Nierenschädigung: auch an Nephritis denken und dringlich nephrologisch abklären."
     ],
     commonCauseIds: [
       "chronische-niereninsuffizienz",
@@ -971,9 +970,11 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "Bei unklarer akuter Nierenschädigung oder Verdacht auf Obstruktion Harnwege dringend sonografisch abklären."
     ],
     tags: ["eGFR", "Kreatinin", "AKI", "CKD", "Proteinurie", "Hämaturie", "Hyperkaliämie", "postrenal", "akutes Nierenversagen", "chronische Nierenkrankheit"],
-    sources: [evidence.gfr, evidence.aki,
+    sources: [
+      evidence.ckdPrimary,
+      evidence.gfr, evidence.aki,
       evidence.ckdNice,
-      statPearls("NBK535404", "Chronic Kidney Disease", "2024-07-31", "2026-12-27"),
+      statPearls("NBK535404", "Chronic Kidney Disease", "2024-07-31", "2026-12-31"),
       evidence.ckd
     ]
   },
@@ -1167,20 +1168,17 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "anaemie",
-    lastSourceReview: "2026-12-28",
-    evidenceNotes: ["Retikulozyten und Mangelzustände"],
+    guide: anemia,
+    lastSourceReview: "2026-12-31",
+    evidenceNotes: ["DGVS 2025: Kreislauf und Blutungsdynamik vor Laborwert. Onkopedia 2025: Ferritin als Akutphaseprotein; CKD-Kontext nach KDIGO 2026."],
     title: "Anämie / niedriges Hämoglobin",
     kind: "labor",
     synonyms: ["Anämie", "Anaemie", "Blutarmut", "Hämoglobin niedrig", "Hb niedrig", "mikrozytär", "makrozytär", "normozytär"],
     shortDescription:
       "Anämie ist ein Befund mit breiter Ätiologie. MCV, Retikulozyten, Eisenstatus, Entzündung, Nierenfunktion, Blutungshinweise und B-Symptomatik strukturieren die Abklärung.",
     redFlags: [
-      "hämodynamische Instabilität oder aktive Blutung",
-      "Thoraxschmerz, Synkope oder Ruhedyspnoe",
-      "Meläna, Hämatochezie oder Hämatemesis",
-      "Panzytopenie oder Blastenverdacht",
-      "B-Symptomatik oder Lymphadenopathie",
-      "rascher Hb-Abfall"
+      "Kreislaufinstabilität, relevante aktive Blutung, Thoraxschmerz, Synkope oder Ruhedyspnoe: sofort Notfallversorgung.",
+      "Rascher Hb-Abfall, Meläna, Hämatochezie, Hämatemesis, Panzytopenie oder Blastenverdacht dringend abklären. B-Symptomatik und Lymphadenopathie beachten."
     ],
     commonCauseIds: [
       "eisenmangelanaemie",
@@ -1212,9 +1210,10 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     ],
     tags: ["Anämie", "Hb", "Eisenmangel", "B12", "Folat", "GI-Blutung", "CKD", "Myelodysplasie"],
     sources: [
+      evidence.ironAssessment, evidence.bleedingRisk,
       evidence.renalAnemia,
       evidence.b12,
-      statPearls("NBK499994", "Anemia", "2026-07-05", "2026-12-28"),
+      statPearls("NBK499994", "Anemia", "2026-07-05", "2026-12-31"),
       evidence.anemiaClinical,
       {
         title: "NEJM: Iron-Deficiency Anemia",

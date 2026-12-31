@@ -6,6 +6,7 @@ import type { MatchLabel } from "../utils/searchIndex";
 import { CauseCard } from "./CauseCard";
 
 interface GroupedCauseListProps {
+  highlighted?: string[];
   hasContext: boolean;
   categories: CauseGroup[];
   emergencies: boolean;
@@ -20,6 +21,7 @@ interface GroupedCauseListProps {
 }
 
 export function GroupedCauseList({
+  highlighted,
   hasContext,
   categories,
   emergencies,
@@ -107,6 +109,7 @@ export function GroupedCauseList({
                         {categoryCauses.map((cause) => (
                           <CauseCard
                             cause={cause}
+                            highlighted={highlighted?.includes(cause.id)}
                             matchLabel={labels.get(cause)}
                             conditional={emergencies && Boolean(cause.emergencyWhen)}
                             key={cause.id}

@@ -38,7 +38,7 @@ export function StartSearch({ onSearch }: { onSearch: (route: Route, query: stri
           setQuery(value);
         }}
         query={query}
-        onSubmit={() => submit(query)}
+        onSubmit={submit}
         onSuggestionSelect={submit}
         suggestions={query === deferred ? suggestions : []}
         busy={pending !== undefined}

@@ -29,6 +29,9 @@ export interface ContentReviewMeta {
 export type Specialty =
   | "allgemeinmedizin"
   | "innere-medizin"
+  | "angiologie"
+  | "haematologie"
+  | "ernaehrungsmedizin"
   | "endokrinologie"
   | "diabetologie"
   | "kardiologie"

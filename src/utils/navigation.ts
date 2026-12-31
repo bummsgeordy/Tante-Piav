@@ -1,5 +1,10 @@
 import { legacyPage, pageHref, pageMeta, parseRoute, type Route } from "./routes";
 
+// Back/forward within this document can recover a curated choice. A reload,
+// a copied link or a new tab always starts from the neutral, public page.
+const contexts = new Map<number, Route>();
+let sequence = Date.now();
+
 export function readRoute(): Route {
   const legacy = legacyPage(location.hash);
   if (legacy) {
@@ -10,17 +15,18 @@ export function readRoute(): Route {
   const root = import.meta.env.BASE_URL;
   const route = parseRoute(location.pathname.slice(root.length));
   if (!route) return { page: "home", symptomId: null };
-  // Keep the App's filter for back/forward without publishing search terms in URLs.
-  if (route.page === "app" && typeof history.state?.symptomId === "string") {
-    route.symptomId = history.state.symptomId;
-  }
-  return route;
+  const saved = contexts.get(history.state?.piav);
+  return saved?.page === route.page && (route.page === "app" || saved.symptomId === route.symptomId)
+    ? saved : route;
 }
 
 export function writeRoute(route: Route, replace = false) {
   const url = new URL(pageHref(route.page, route.symptomId), location.origin);
-  const state = route.page === "app" ? { symptomId: route.symptomId } : null;
-  if (replace || url.pathname === location.pathname) history.replaceState(state, "", url);
+  const update = replace || url.pathname === location.pathname;
+  if (update) contexts.delete(history.state?.piav);
+  const state = route.symptomId ? { piav: ++sequence } : null;
+  if (state) contexts.set(state.piav, route);
+  if (update) history.replaceState(state, "", url);
   else history.pushState(state, "", url);
 }
 

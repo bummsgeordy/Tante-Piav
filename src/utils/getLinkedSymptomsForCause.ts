@@ -23,7 +23,11 @@ symptomEntries.forEach((entry) => {
   );
 });
 
+const linkedByCause = new WeakMap<Cause, SymptomEntry[]>();
+
 export const getLinkedSymptomsForCause = (cause: Cause) => {
+  const cached = linkedByCause.get(cause);
+  if (cached) return cached;
   const linked = new Map<string, SymptomEntry>();
 
   // Keep the card's explicit order (e.g. chest pain first for ACS) before adding backlinks.
@@ -39,5 +43,7 @@ export const getLinkedSymptomsForCause = (cause: Cause) => {
   });
   symptomsByCauseId.get(cause.id)?.forEach(entry => linked.set(entry.id, entry));
 
-  return Array.from(linked.values());
+  const result = Array.from(linked.values());
+  linkedByCause.set(cause, result);
+  return result;
 };

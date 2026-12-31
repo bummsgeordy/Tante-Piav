@@ -7,22 +7,25 @@ import { getLinkedSymptomsForCause } from "../utils/getLinkedSymptomsForCause";
 
 interface CauseCardProps {
   cause: Cause;
+  highlighted?: boolean;
   conditional: boolean;
   matchLabel?: string;
   onSelect: (cause: Cause) => void;
   onSelectSymptom?: (entry: SymptomEntry) => void;
 }
 
-function CauseCardComponent({ cause, conditional, matchLabel, onSelect, onSelectSymptom }: CauseCardProps) {
+function CauseCardComponent({ cause, highlighted, conditional, matchLabel, onSelect, onSelectSymptom }: CauseCardProps) {
   const linkedSymptoms = useMemo(() => getLinkedSymptomsForCause(cause).slice(0, 3), [cause]);
 
   return (
-    <article className="min-w-0 overflow-hidden rounded-md border border-clinical-line bg-white px-2.5 py-2 shadow-sm">
+    <article className={`min-w-0 overflow-hidden rounded-md border bg-white px-2.5 py-2 shadow-sm ${highlighted
+      ? "border-clinical-accent" : "border-clinical-line"}`}>
       <div className="flex min-w-0 flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          {(matchLabel || conditional) && <p className="text-xs font-semibold leading-4 text-clinical-accent">
-            {matchLabel}
-            {conditional && <span className="text-amber-900">{matchLabel && " · "}Notfall bei Warnzeichen</span>}
+          {(highlighted || matchLabel || conditional) && <p className="flex flex-wrap gap-x-2 text-xs font-semibold leading-4 text-clinical-accentDark">
+            {highlighted && <span>Beispiel zur Frage</span>}
+            {matchLabel && <span>{matchLabel}</span>}
+            {conditional && <span className="text-amber-900">Notfall bei Warnzeichen</span>}
           </p>}
           <h3 className="mt-0.5 break-words text-sm font-bold leading-5 text-clinical-ink sm:text-base">
             {cause.title}

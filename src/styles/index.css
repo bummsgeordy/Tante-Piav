@@ -23,6 +23,10 @@ body {
   min-height: 100vh;
 }
 
+.only-static {
+  display: none;
+}
+
 button,
 input,
 select {

@@ -6,7 +6,7 @@ import { examples, type Route } from "../utils/routes";
 
 interface StartPageProps {
   onNavigate: (page: PageId) => void;
-  onExplore: (symptomId: string) => void;
+  onExplore: (symptomId: string, presentationId?: string) => void;
   onSearch: (route: Route, query: string) => void;
 }
 
@@ -36,8 +36,9 @@ export function StartPage({ onNavigate, onExplore, onSearch }: StartPageProps) {
         <section className="start-section" aria-labelledby="examples">
           <h2 id="examples">Vier Fragen aus der Praxis</h2>
           <div className="start-lines">
-            {examples.map(({ id, label, question }) => (
-              <SiteLink page="symptoms" symptomId={id} key={id} onNavigate={() => onExplore(id)}>
+            {examples.map(({ id, label, question, presentationId }) => (
+              <SiteLink page="symptoms" symptomId={id} key={id} data-context-link={presentationId ? "" : undefined}
+                onNavigate={() => onExplore(id, presentationId)}>
                 <strong>{label}</strong><span>{question}</span><ChevronRight size={19} aria-hidden />
               </SiteLink>
             ))}

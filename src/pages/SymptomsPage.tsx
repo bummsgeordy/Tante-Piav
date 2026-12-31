@@ -15,19 +15,20 @@ import type { SymptomEntry, SymptomKind } from "../types/symptom";
 import { getCategoryLabel } from "../utils/getCategoryLabel";
 import { getAlternatives, getSearchSuggestions } from "../utils/searchSuggestions";
 import { findCauses } from "../utils/searchCauses";
-import { exactSymptom, findSymptoms } from "../utils/searchSymptoms";
+import { exactSymptom, exactSymptoms, findSymptoms } from "../utils/searchSymptoms";
+import { matchPresentation } from "../utils/practice";
+import { PracticeChoices, PracticeOrientation, type PracticeSelection } from "../components/PracticeOrientation";
 
-interface SymptomsPageProps {
+interface SymptomsPageProps extends PracticeSelection {
   query: string;
   selectedSymptomId: string | null;
   focused: boolean;
   onNavigate: (page: "app" | "symptoms") => void;
-  onActiveChange: (id: string | null) => void;
+  onActiveChange: (id: string | null, presentationId?: string) => void;
   onSearchCauses: (term: string) => void;
   onQueryChange: (query: string) => void;
   onSelectCause: (cause: Cause) => void;
   onSelectCategory: (category: CauseCategory, symptomId?: string) => void;
-  onSelectSymptom: (entry: SymptomEntry) => void;
 }
 
 const kindGroups: Array<{ kind: SymptomKind; title: string }> = [
@@ -62,9 +63,10 @@ export function SymptomsPage(props: SymptomsPageProps) {
       </nav>
       <h1 className="text-2xl font-bold text-clinical-ink">{entry.title}</h1>
       <p className="mb-3 mt-1 text-sm leading-5 text-clinical-muted">
-        Differenzialdiagnosen zur Orientierung. Auswahl unvollständig, keine Rangfolge. Bitte fachlich prüfen.
+        Auswahl unvollständig. Häufigkeit und Dringlichkeit hängen vom Kontext ab. Fachlich prüfen.
       </p>
       <SymptomMatrixCard entry={entry} isExpanded isActive={false}
+        presentationId={props.presentationId} onPresentationChange={props.onPresentationChange}
         onSelectCategory={onSelectCategory} onSelectCause={onSelectCause} onSelectSymptom={onSelectSymptom} />
     </main>
   );
@@ -72,6 +74,8 @@ export function SymptomsPage(props: SymptomsPageProps) {
 
 function SymptomOverview({
   query,
+  presentationId,
+  onPresentationChange,
   selectedSymptomId,
   onActiveChange,
   onSearchCauses,
@@ -84,6 +88,7 @@ function SymptomOverview({
   const [expandedSymptomIds, setExpandedSymptomIds] = useState<Set<string>>(() => new Set());
   const deferredQuery = useDeferredValue(query);
   const { results: visibleSymptoms, labels } = useMemo(() => findSymptoms(symptomEntries, deferredQuery), [deferredQuery]);
+  const choices = useMemo(() => exactSymptoms(visibleSymptoms, deferredQuery).filter(s => s.guide), [visibleSymptoms, deferredQuery]);
   const [searchKinds, setSearchKinds] = useState<{ query: string; kinds: Set<SymptomKind> }>();
   const expandedKinds = deferredQuery.trim()
     ? searchKinds?.query === deferredQuery ? searchKinds.kinds : new Set(visibleSymptoms.map(s => s.kind))
@@ -121,7 +126,7 @@ function SymptomOverview({
   const submitSearch = (value: string) => {
     const selection = exactSymptom(symptomEntries, value);
     onQueryChange(value);
-    onActiveChange(selection?.id ?? null);
+    onActiveChange(selection?.id ?? null, selection && matchPresentation(selection, value));
     setSearchKinds(undefined);
     setExpandedSymptomIds(new Set(selection ? [selection.id] : []));
     setFocusTarget({ id: selection ? `symptom-${selection.id}` : "symptom-results" });
@@ -165,7 +170,7 @@ function SymptomOverview({
 
   const toggleSymptomEntry = (entry: SymptomEntry) => {
     if (!expandedSymptomIds.has(entry.id)) {
-      onActiveChange(entry.id);
+      onActiveChange(entry.id, matchPresentation(entry, query));
     } else if (entry.id === selectedSymptomId) {
       onActiveChange(null);
     }
@@ -198,7 +203,7 @@ function SymptomOverview({
             label="Symptome und Befunde durchsuchen"
             onQueryChange={changeQuery}
             onSuggestionSelect={submitSearch}
-            onSubmit={() => submitSearch(query)}
+            onSubmit={submitSearch}
             query={query}
             resultCount={visibleSymptoms.length}
             suggestions={query === deferredQuery ? suggestions : []}
@@ -207,10 +212,11 @@ function SymptomOverview({
       </section>
 
       <section
-        className="mx-auto grid max-w-7xl gap-3 px-3 py-3 sm:px-5 lg:px-6"
+        className="mx-auto grid max-w-7xl grid-cols-1 gap-3 px-3 py-3 sm:px-5 lg:px-6"
         id="symptom-results"
         tabIndex={-1}
       >
+        {!selectedSymptomId && query === deferredQuery && <PracticeChoices matches={choices} query={query} onChoose={onSelectSymptom} />}
         {visibleKinds.length > 0 ? (
           <div className="flex flex-wrap items-start gap-2">
             {!query && (
@@ -292,17 +298,25 @@ function SymptomOverview({
 
               {isExpanded ? (
                 <div className="clinical-expand-content" id={contentId}>
-                  <div className="mt-2 grid gap-2 border-t border-clinical-line pt-2">
+                  <div className="mt-2 grid grid-cols-1 gap-2 border-t border-clinical-line pt-2">
                     {entries.map((entry) => (
                       <SymptomMatrixCard
                         entry={entry}
+                        presentationId={entry.id === selectedSymptomId ? presentationId : undefined}
+                        onPresentationChange={onPresentationChange}
                         matchLabel={labels.get(entry)}
                         isExpanded={expandedSymptomIds.has(entry.id)}
                         isActive={entry.id === selectedSymptomId}
                         key={entry.id}
                         onSelectCategory={onSelectCategory}
-                        onSelectCause={onSelectCause}
-                        onSelectSymptom={onSelectSymptom}
+                        onSelectCause={cause => {
+                          if (entry.id !== selectedSymptomId) onActiveChange(entry.id);
+                          onSelectCause(cause);
+                        }}
+                        onSelectSymptom={(target, context) => {
+                          const fromSearch = target.id === entry.id && !expandedSymptomIds.has(entry.id);
+                          onSelectSymptom(target, fromSearch ? matchPresentation(entry, query) : context);
+                        }}
                         onToggle={toggleSymptomEntry}
                       />
                     ))}
@@ -319,6 +333,8 @@ function SymptomOverview({
 
 const SymptomMatrixCard = memo(function SymptomMatrixCard({
   entry,
+  presentationId,
+  onPresentationChange,
   matchLabel,
   isExpanded,
   isActive,
@@ -326,14 +342,13 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
   onSelectCategory,
   onSelectSymptom,
   onToggle
-}: {
+}: PracticeSelection & {
   entry: SymptomEntry;
   matchLabel?: string;
   isExpanded: boolean;
   isActive: boolean;
   onSelectCause: (cause: Cause) => void;
   onSelectCategory: (category: CauseCategory, symptomId?: string) => void;
-  onSelectSymptom: (entry: SymptomEntry) => void;
   onToggle?: (entry: SymptomEntry) => void;
 }) {
   const contentId = `symptom-${entry.id}-content`;
@@ -386,21 +401,14 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
 
       {isExpanded ? (
         <div className={onToggle ? "clinical-expand-content" : undefined} id={contentId}>
-          <div className={`grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.6fr)] ${onToggle ? "mt-3" : ""}`}>
-            <p className="text-sm leading-6 text-clinical-muted">{entry.shortDescription}</p>
-            <aside className="rounded-md border border-red-100 bg-red-50 p-2.5">
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-red-800">
-                Warnzeichen (Red Flags)
-              </h2>
-              <p className="mt-1 text-sm leading-5 text-red-900">
-                {entry.redFlags.join(" · ")}
-              </p>
-            </aside>
+          <div className={onToggle ? "mt-3" : undefined}>
+            <PracticeOrientation entry={entry} presentationId={presentationId} onPresentationChange={onPresentationChange}
+              onSelectCause={onSelectCause} onSelectSymptom={onSelectSymptom} />
           </div>
 
           <PodcastLinks kind="symptom" id={entry.id} />
 
-          <div className="mt-3 grid gap-2 lg:auto-cols-fr lg:grid-flow-col">
+          <div className="mt-3 grid grid-cols-1 gap-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
             <CauseColumn
               causeIds={entry.commonCauseIds}
               onSelectCategory={jumpToCategory}
@@ -425,7 +433,7 @@ const SymptomMatrixCard = memo(function SymptomMatrixCard({
               onSelectCause={onSelectCause} onSelectCategory={onSelectCategory} />
           ) : null}
 
-          <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.32fr)]">
+          <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.32fr)]">
             <section className="rounded-md border border-clinical-line bg-clinical-surface p-2.5">
               <h2 className="text-sm font-semibold text-clinical-ink">
                 Mögliche erste Orientierung
@@ -480,7 +488,7 @@ function CauseColumn({
       <h2 className="text-xs font-semibold uppercase tracking-wide text-clinical-muted">
         {title}
       </h2>
-      <div className="mt-2 grid gap-1.5">
+      <div className="mt-2 grid grid-cols-1 gap-1.5">
         {note && <p className="text-sm text-clinical-muted">{note}</p>}
         {items.map((cause) => {
           return (

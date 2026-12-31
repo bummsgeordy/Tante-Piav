@@ -10,7 +10,7 @@ interface SearchBarProps {
   busy?: boolean;
   query: string;
   onQueryChange: (query: string) => void;
-  onSubmit: () => void;
+  onSubmit: (value: string) => void;
   onSuggestionSelect: (suggestion: string) => void;
   resultCount?: number;
   suggestions?: SearchSuggestion[];
@@ -39,7 +39,8 @@ export function SearchBar({
       onSubmit={(event) => {
         event.preventDefault();
         setEditing(false);
-        onSubmit();
+        // A submission made before hydration already has its value in the input.
+        onSubmit(input.current?.value ?? query);
       }}
       role="search"
       aria-label={label}
@@ -78,6 +79,7 @@ export function SearchBar({
           }}
           placeholder={placeholder}
           autoComplete="off"
+          autoCorrect="off"
           enterKeyHint="search"
           spellCheck={false}
           type="text"

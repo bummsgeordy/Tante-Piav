@@ -1,8 +1,11 @@
 import type { SpecialtyOption } from "../types/medical";
 
 export const specialties: SpecialtyOption[] = [
-  { id: "allgemeinmedizin", label: "Allgemeinmedizin" },
-  { id: "innere-medizin", label: "Innere Medizin" },
+  { id: "allgemeinmedizin", label: "Allgemeinmedizin (Hausarztpraxis)" },
+  { id: "innere-medizin", label: "Allgemeine Innere Medizin" },
+  { id: "angiologie", label: "Angiologie" },
+  { id: "haematologie", label: "Hämatologie" },
+  { id: "ernaehrungsmedizin", label: "Ernährungsmedizin" },
   { id: "endokrinologie", label: "Endokrinologie" },
   { id: "diabetologie", label: "Diabetologie" },
   { id: "kardiologie", label: "Kardiologie" },

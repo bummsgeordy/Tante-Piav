@@ -2,6 +2,7 @@ import { evidence, statPearls } from "./evidence";
 import type { SymptomEntry } from "../types/symptom";
 import { causeById } from "./causes";
 import { references } from "./podcastSources";
+import { acuteDiarrhea, chronicDiarrhea, cough, multipleJoints, singleJoint } from "./practiceGuides";
 
 // Die Fachzuordnung folgt den tatsächlich verlinkten Ursachen. Die Zusatzgruppe
 // außerhalb von TANTE PIAV bekommt keinen künstlichen Akronymbuchstaben.
@@ -59,31 +60,39 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "polyarthritis", title: "Gelenkschmerzen / Polyarthritis", kind: "symptom",
-    lastSourceReview: "2026-12-28",
-    evidenceNotes: ["Synovitis versus Arthralgie"],
+    guide: multipleJoints,
+    lastSourceReview: "2026-12-31",
+    evidenceNotes: ["NICE NG100 1.1.1: Synovitis klinisch einordnen, Überweisung nicht durch Labor verzögern. Bei akut heißem Gelenk auch SANJO beachten."],
     synonyms: ["Polyarthralgie", "Arthralgien", "Gelenkschmerzen", "Wandernde Gelenkschmerzen"],
     tags: ["Gelenkschwellung", "Morgensteifigkeit"],
     shortDescription: "Schmerzen ohne Synovitis von einer entzündlichen Mehrgelenkbeteiligung unterscheiden.",
-    redFlags: ["Fieber und starke Gelenkschmerzen", "Purpura oder neue Organbeteiligung"],
+    redFlags: [
+      "Neues heißes Gelenk, Fieber mit starken Gelenkschmerzen, Purpura oder neue Organbeteiligung: sofort beurteilen."
+    ],
     suggestedBasicWorkup: ["Verteilung, Morgensteife und Hautbefund prüfen", "Infekte, Expositionen und Medikamente einbeziehen", "Persistierende unklare Synovitis früh rheumatologisch abklären, bei mehreren Gelenken dringend. Normale Entzündungswerte oder negative Antikörper schließen eine rheumatoide Arthritis nicht aus."],
     commonCauseIds: ["arthrose", "rheumatoide-arthritis"],
     importantCauseIds: ["systemischer-lupus-erythematodes", "reaktive-arthritis", "spondyloarthritis", "septische-arthritis", "virale-arthritis"],
     rareButImportantCauseIds: ["sarkoidose-granulomatoese-erkrankung", "syphilis", "paraneoplasie", "mischkollagenose"],
-    sources: [evidence.joint, evidence.arthritis, statPearls("NBK537170", "Polyarticular Arthritis", "2025-08-09", "2026-12-28"), references.polyarthritis]
+    sources: [evidence.joint, evidence.arthritis, statPearls("NBK537170", "Polyarticular Arthritis", "2025-08-09", "2026-12-31"), references.polyarthritis]
   }),
   finding({
     id: "monoarthritis", title: "Akute Monoarthritis", kind: "syndrom",
-    lastSourceReview: "2026-12-28",
-    evidenceNotes: ["Infektion trotz Kristallen"],
+    guide: singleJoint,
+    lastSourceReview: "2026-12-31",
+    evidenceNotes: ["NICE NG219 1.1.4 und EBJIS SANJO, Fragen 2–5: Verdacht am nativen Gelenk rasch abklären. Nicht auf Prothesen übertragen."],
     synonyms: ["Monoarthritis", "Heißes Gelenk", "Geschwollenes Handgelenk"],
     tags: ["Gelenkschwellung", "Gelenkerguss"],
     shortDescription: "Ein plötzlich geschwollenes, schmerzhaftes Gelenk kann infektiös sein, auch ohne Fieber.",
-    redFlags: ["Akute Bewegungsschmerzen mit Überwärmung", "Prothese oder Immunsuppression", "Systemische Krankheitszeichen"],
+    redFlags: [
+      "Akutes heißes Gelenk mit Bewegungsschmerz: Infektion auch ohne Fieber sofort abklären. Systemische Krankheitszeichen, Prothese oder Immunsuppression erhöhen die Sorge."
+    ],
     suggestedBasicWorkup: ["Bei Infektionsverdacht sofortige Abklärung einschließlich Gelenkpunktat", "Kristalle schließen eine Infektion nicht aus"],
     commonCauseIds: ["gicht", "cppd", "sturz-prellung-fraktur"],
     importantCauseIds: ["septische-arthritis", "reaktive-arthritis", "protheseninfekt"],
     rareButImportantCauseIds: ["borreliose"],
-    sources: [evidence.gout, evidence.joint, statPearls("NBK542164", "Monoarticular Arthritis", "2023-08-07", "2026-12-28"), references.monoarthritis]
+    sources: [
+      evidence.arthritis,
+      evidence.gout, evidence.joint, statPearls("NBK542164", "Monoarticular Arthritis", "2023-08-07", "2026-12-31"), references.monoarthritis]
   }),
   finding({
     id: "haematurie", title: "Hämaturie / Mikrohämaturie", kind: "befund",
@@ -145,17 +154,25 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "husten", title: "Husten", kind: "symptom",
-    lastSourceReview: "2026-12-28",
-    evidenceNotes: ["Warnzeichen und Medikamente"],
+    lastSourceReview: "2026-12-31", guide: cough,
+    evidenceNotes: ["DGP Tabellen 2 und 3: akute Gefährdung und anhaltende Heiserkeit unterscheiden. DEGAM als älterer hausärztlicher Vergleich, keine neue inhaltliche Fassung 2025."],
     synonyms: ["Reizhusten", "Tussis", "Chronischer Husten"],
-    tags: ["Auswurf"],
-    shortDescription: "Dauer, Auswurf und Expositionen grenzen akute Infekte von anderen Atemwegs- oder Systemerkrankungen ab.",
-    redFlags: ["Bluthusten", "Akute Atemnot", "Fieber mit Instabilität"],
-    suggestedBasicWorkup: ["Atemfrequenz und Sauerstoffsättigung", "Rauch- und Infektionsanamnese, Medikamente einschließlich ACE-Hemmern"],
+    tags: ["Auswurf", "Stridor", "Heiserkeit", "Tachypnoe", "Zyanose", "Hämoptysen"],
+    shortDescription: "Zuerst Atemweg und Kreislauf beurteilen. Dann Beginn, Dauer, Stimmveränderung, Auswurf, Expositionen und Medikamente einordnen.",
+    redFlags: [
+      "Stridor, Zyanose, schwere akute Atemnot oder Fieber mit Instabilität: sofortige Notfallversorgung.",
+      "Akuter Thoraxschmerz, Bluthusten, neue Luftnot, Tachypnoe oder ausgeprägte Tachykardie: unverzüglich abklären.",
+      "Anhaltende Heiserkeit bei längerem Husten: rasche HNO-Abklärung, bei Atemwegsgefährdung sofort."
+    ],
+    suggestedBasicWorkup: ["Atemarbeit, Atemfrequenz, Puls und Sauerstoffsättigung zusammen einschätzen.", "Rauch- und Infektionsanamnese, Gewichtsverlauf sowie Medikamente einschließlich ACE-Hemmern prüfen."],
     commonCauseIds: ["atemwegsinfekt-pneumonie", "asthma", "copd", "arzneimittelnebenwirkung"],
-    importantCauseIds: ["bronchialkarzinom", "herzinsuffizienz", "tuberkulose", "lungenembolie"],
-    rareButImportantCauseIds: ["anca-vaskulitis", "interstitielle-lungenerkrankung"],
-    sources: [evidence.cough, evidence.copd, statPearls("NBK493221", "Cough: Evaluation and Management", "2026-01-31", "2026-12-28"), references.husten]
+    importantCauseIds: ["bronchialkarzinom", "herzinsuffizienz", "tuberkulose", "lungenembolie", "pneumothorax"],
+    rareButImportantCauseIds: ["fremdkoerper-atemwege", "larynxkarzinom", "anca-vaskulitis", "interstitielle-lungenerkrankung"],
+    sources: [evidence.coughSpecialist, evidence.voice, evidence.dysphonia, evidence.hemoptysis, evidence.adultAspiration,
+      evidence.pneumoniaSigns, evidence.copd, evidence.dyspneaPractice, evidence.pe, evidence.chest, evidence.cough,
+      statPearls("NBK459302", "Spontaneous Pneumothorax", "2025-07-22", "2026-12-31"),
+      statPearls("NBK493221", "Cough: Evaluation and Management", "2026-01-31", "2026-12-31"),
+      statPearls("NBK430791", "Chronic Cough", "2024-10-07", "2026-12-31"), references.husten]
   }),
   finding({
     id: "nykturie", title: "Nykturie / nächtliches Wasserlassen", kind: "symptom",
@@ -435,17 +452,21 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "chronische-diarrhoe", title: "Chronische Diarrhö", kind: "symptom",
-    lastSourceReview: "2026-12-28",
-    evidenceNotes: ["Malabsorption und Warnzeichen"],
+    guide: chronicDiarrhea,
+    lastSourceReview: "2026-12-31",
+    evidenceNotes: ["Dauer und Alarmsymptome nach AAFP 2020; NICE NG20 1.1.3: Zöliakietests unter glutenhaltiger Kost."],
     synonyms: ["Chronischer Durchfall", "Chronische Diarrhoe", "Durchfall"],
-    tags: ["Wässriger Stuhl", "Fettstuhl", "Steatorrhö"],
+    tags: ["Wässriger Stuhl", "Fettstuhl", "Steatorrhö", "Blut im Stuhl"],
     shortDescription: "Bei länger als vier Wochen bestehenden Beschwerden wässrige, entzündliche und fettreiche Stühle unterscheiden.",
-    redFlags: ["Blutung, Exsikkose oder Kreislaufstörung", "Nächtliche Symptome, Gewichtsverlust oder Anämie"],
+    redFlags: [
+      "Stärkere Blutung, schwere Austrocknung oder Kreislaufstörung: sofort Notfallversorgung.",
+      "Blut im Stuhl, nächtliche Symptome, Gewichtsverlust oder Anämie zeitnah organisch abklären."
+    ],
     suggestedBasicWorkup: ["Medikamente, Ernährung, Operationen und Reisen erfassen", "Entzündungszeichen, Zöliakie und Malabsorption gezielt einordnen"],
     commonCauseIds: ["reizdarm", "arzneimittelnebenwirkung", "laktoseintoleranz"],
     importantCauseIds: ["zoeliakie", "morbus-crohn", "mikroskopische-kolitis", "exokrine-pankreasinsuffizienz", "kolorektales-karzinom", "sibo"],
     rareButImportantCauseIds: ["amyloidose", "karzinoidsyndrom", "gastrinom"],
-    sources: [evidence.cancer, evidence.celiac, statPearls("NBK544337", "Chronic Diarrhea", "2023-08-07", "2026-12-28"), references.chronischeDiarrhoe]
+    sources: [evidence.cancer, evidence.celiac, statPearls("NBK544337", "Chronic Diarrhea", "2023-08-07", "2026-12-31"), references.chronischeDiarrhoe]
   }),
   finding({
     id: "stuhl-elastase", title: "Niedrige Stuhlelastase", kind: "labor",
@@ -646,12 +667,16 @@ export const podcastFindings: SymptomEntry[] = [
   }),
   finding({
     id: "diarrhoe-akut", title: "Akute Diarrhö", kind: "symptom",
-    lastSourceReview: "2026-12-28",
-    evidenceNotes: ["Infektiöse Diarrhö und Flüssigkeitsverlust"],
+    guide: acuteDiarrhea,
+    lastSourceReview: "2026-12-31",
+    evidenceNotes: ["DGVS 021-024, Empfehlung 1.2: Erregerdiagnostik bei Blut oder schwerem Verlauf. Exposition ist kein Kausalnachweis."],
     synonyms: ["Akuter Durchfall", "Akute Diarrhoe", "Durchfall", "Brechdurchfall"],
-    tags: ["Wässriger Stuhl", "Durchfallerkrankung"],
+    tags: ["Wässriger Stuhl", "Durchfallerkrankung", "Blut im Stuhl"],
     shortDescription: "Zeitverlauf und Expositionen grenzen Infektionen von medikamentösen und anderen Ursachen ab. Von chronischer Diarrhö unterscheiden.",
-    redFlags: ["Blut im Stuhl", "Schwere Austrocknung", "Kreislaufstörung oder starke Bauchschmerzen"],
+    redFlags: [
+      "Bei Kreislaufstörung, schwerer Austrocknung oder starken akuten Bauchschmerzen sofort notfallmäßig beurteilen.",
+      "Blut im Stuhl dringend abklären. Gewichtsverlust oder anhaltende Beschwerden nicht allein der Ernährung zuschreiben."
+    ],
     suggestedBasicWorkup: [
       "Flüssigkeitsbilanz, Fieber, Reisen, Antibiotika und Immunsuppression",
       "Nach Antibiotika oder im Zusammenhang mit einem Klinikaufenthalt auch an Clostridioides difficile denken."
@@ -659,7 +684,7 @@ export const podcastFindings: SymptomEntry[] = [
     commonCauseIds: ["gastroenteritis-intraabdominelle-infektion", "arzneimittelnebenwirkung"],
     importantCauseIds: ["morbus-crohn", "mesenterialischaemie"],
     rareButImportantCauseIds: ["pilzgift"],
-    sources: [evidence.mesentericIschemia, evidence.infection, statPearls("NBK551643", "Bacterial Gastroenteritis", "2026-11-08", "2026-12-28"), references.diarrhoeAkut]
+    sources: [evidence.mesentericIschemia, evidence.infection, statPearls("NBK551643", "Bacterial Gastroenteritis", "2026-11-08", "2026-12-31"), references.diarrhoeAkut]
   }),
   finding({
     id: "zittern", title: "Zittern / Tremor", kind: "befund",

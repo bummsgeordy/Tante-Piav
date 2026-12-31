@@ -3,9 +3,10 @@ import type { SymptomEntry } from "../types/symptom";
 import { getCategoryLabel } from "./getCategoryLabel";
 import { createSearch } from "./searchIndex";
 import { normalizeSearchTerm } from "./normalizeSearchTerm";
+import { presentationQueries } from "./practice";
 
 export const findSymptoms = createSearch<SymptomEntry>(entry => ({
-  aliases: entry.synonyms,
+  aliases: [...entry.synonyms, ...presentationQueries(entry)],
   topics: entry.tags,
   content: [
     entry.kind, entry.shortDescription, ...entry.suggestedBasicWorkup,
@@ -23,12 +24,24 @@ export const findSymptoms = createSearch<SymptomEntry>(entry => ({
 
 export const searchSymptoms = (entries: SymptomEntry[], query: string) => findSymptoms(entries, query).results;
 
+const exactNames = new WeakMap<SymptomEntry, Set<string>>();
+
 // A single related cause or a match in a source is not an exact symptom.
-export function exactSymptom(entries: SymptomEntry[], query: string) {
+export function exactSymptoms(entries: SymptomEntry[], query: string) {
   const term = normalizeSearchTerm(query);
-  if (!term) return;
-  const matches = entries.filter(entry => entry.reviewStatus !== "draft" &&
-    [entry.title, ...entry.synonyms].some(name => normalizeSearchTerm(name) === term)
-  );
+  if (!term) return [];
+  return entries.filter(entry => {
+    if (entry.reviewStatus === "draft") return false;
+    let names = exactNames.get(entry);
+    if (!names) {
+      names = new Set([entry.title, ...entry.synonyms, ...presentationQueries(entry)].map(normalizeSearchTerm));
+      exactNames.set(entry, names);
+    }
+    return names.has(term);
+  });
+}
+
+export function exactSymptom(entries: SymptomEntry[], query: string) {
+  const matches = exactSymptoms(entries, query);
   return matches.length === 1 ? matches[0] : undefined;
 }

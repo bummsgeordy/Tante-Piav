@@ -96,11 +96,32 @@ describe("deutsche Suche", () => {
 
   it("zerlegt die kombinierte Warnung statt sie als Symptom anzubieten", () => {
     const query = "Muskelschwäche oder Herzrhythmusstörungen";
+    expect(startDestination(query)).toEqual({ page: "symptoms", symptomId: null });
+    expect(searchCauses(causes, query)).toEqual([]);
     expect(getSearchSuggestions(query, 8, symptomEntries)).toEqual([]);
     const options = getAlternatives(query, symptomEntries);
     expect(options.map(o => searchSymptoms(symptomEntries, o.term)[0]?.id).sort())
       .toEqual(["muskelschwaeche", "palpitationen-tachykardie"]);
     expect(getAlternatives("xyzxyzxyz", symptomEntries)).toEqual([]);
+  });
+
+  it.each([["Luftn", "Luftnot"], ["Atemn", "Atemnot"], ["Blutho", "Bluthochdruck"], ["Ohnm", "Ohnmacht"], ["Naus", "Nausea"]])(
+    "ergänzt %s auch bei abweichendem medizinischem Suchwort", (prefix, name) => {
+      expect(startSuggestions(prefix)[0].term).toBe(name);
+      expect(getAlternatives(prefix, symptomEntries)[0].term).toBe(name);
+      for (const scope of [symptomEntries, causes]) {
+        const options = getSearchSuggestions(prefix, 8, scope);
+        expect(options[0].term).toBe(name);
+        expect(new Set(options.map(item => normalizeSearchTerm(item.term))).size).toBe(options.length);
+      }
+    }
+  );
+
+  it("findet keine zufälligen Kürzel in Vitamin, Amiodaron oder Kalium", () => {
+    expect(searchCauses(causes, "AMI").map(c => c.id)).not.toContain("hypothyreose");
+    expect(searchCauses(causes, "AMI").map(c => c.id)).not.toContain("vitamin-d-intoxikation");
+    expect(searchCauses(causes, "ALI").map(c => c.id)).not.toContain("hyperkaliaemie");
+    expect(searchSymptoms(symptomEntries, "Mü")[0].id).toBe("muedigkeit-leistungsknick");
   });
 
   it("findet Praxisbegriffe und verwechselt Kürzel nicht mit Wortteilen", () => {
@@ -169,7 +190,7 @@ describe("deutsche Suche", () => {
   );
 
   it.each([["Nachtschweiß", "Fieber"], ["AKI", "CKD"], ["Präsynkope", "Synkope"],
-    ["Bewusstlosigkeit", "Synkope"], ["Palpitationen", "Tachykardie"]])(
+    ["Bewusstlosigkeit", "Synkope"], ["Palpitationen", "Tachykardie"], ["Kreatinin steigt", "Kreatinin erhöht"]])(
     "setzt %s nicht mit %s gleich", (a, b) => {
       expect(normalizeSearchTerm(a)).not.toBe(normalizeSearchTerm(b));
     }

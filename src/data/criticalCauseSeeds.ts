@@ -123,7 +123,7 @@ export const criticalCauseSeeds: Cause[] = [
     category: "vaskulaer-kardiovaskulaer",
     frequency: "selten",
     urgency: "notfall",
-    specialties: ["kardiologie", "innere-medizin", "allgemeinmedizin"],
+    specialties: ["kardiologie", "innere-medizin", "allgemeinmedizin", "angiologie"],
     shortDescription:
       "Seltene zeitkritische Ursache abrupt einsetzender Thorax-, Rücken- oder Bauchschmerzen mit möglicher Organ- oder Extremitätenischämie.",
     examples: ["Aortendissektion", "intramurales Hämatom", "penetrierendes Aortenulkus"],

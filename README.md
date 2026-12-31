@@ -52,7 +52,9 @@ Der ursprüngliche Podcastabgleich ergänzte 217 Ursachen und 47 Symptome bzw. B
 Zum [redaktionellen Abgleich vom 20.12.2026](docs/medizinische-pruefung.md) lagen
 365 Ursachen und 68 Symptome, Befunde und Syndrome vor. Die
 [Projektprüfung vom 27.12.2026](docs/projektpruefung-2026-12-27.md) ergänzt 13
-Ursachenkarten. Der aktuelle Stand umfasst **378 Ursachen und 68 Symptom- und Befundkarten**.
+Ursachenkarten. Zwei weitere Karten zu den Atemwegen aus dem
+[Praxisabgleich vom 31.12.2026](docs/praxisfragen-2026-12-31.md) ergeben
+**380 Ursachen und 68 Symptom- und Befundkarten**.
 51 Folgen haben redaktionelle Kartenbezüge. Der Trailer und der tiermedizinische Fall
 in Folge 32 bleiben als Lernnotizen erhalten, ohne Zuordnung zu humanmedizinischen Karten.
 
@@ -62,6 +64,23 @@ in Folge 32 bleiben als Lernnotizen erhalten, ohne Zuordnung zu humanmedizinisch
 - **Grenzen:** Zuordnungen sind thematisch, kein vollständiger Wortindex. Eine Karte kann breiter sein als die konkrete Erwähnung. Mitbesprochene Erkrankungen werden nicht automatisch Ursachen eines Symptoms. Der Podcast ersetzt keine medizinische Quelle. Fachquellen stehen gesondert an der Karte.
 
 Die neun Buchstaben bleiben unverändert. „Weitere Perspektiven“ bündelt Differenzialdiagnosen ohne eindeutige Zuordnung, etwa neurologische und funktionelle Krankheitsbilder. Reihenfolge und Gruppierung sind Lernhilfen, keine verbindliche Klassifikation.
+
+### Praxisfragen
+
+Auf der Startseite das Beispiel mit **plötzlich einsetzender Luftnot** öffnen oder
+„Luftnot beim Treppensteigen“ suchen. Auf der Symptomkarte jeweils mit „Unklar“
+oder einem anderen Verlauf vergleichen. Unter **App** erscheinen die Ursachen zum
+Symptom nach TANTE PIAV. Die Wahl der Frage hebt nur Beispiele hervor. Erst Suche
+und Filter grenzen die Liste ein. Warnzeichen zum Symptom bleiben über den Filtern.
+Fachgebiete sind optional, darunter Angiologie, Hämatologie und Ernährungsmedizin.
+
+14 bestehende Karten bieten 39 Varianten für zwölf Praxisfragen. Nur hinterlegte
+Formulierungen wählen eine Variante vor. Das ist keine Interpretation einer
+Krankengeschichte. Keine personenbezogenen Angaben eingeben. Die Auswahl lebt
+nur im Arbeitsspeicher der Seite. Die öffentliche Adresse enthält das Thema,
+keine Variante oder Suchanfrage. Teilen oder Neuladen öffnet die neutrale Ansicht.
+Die [Prüftabelle](docs/praxisfragen-2026-12-31.md) trennt Quellenabgleich,
+redaktionelle Beispiele und noch ausstehende klinische Prüfung.
 
 ### Lokaler Redaktionsablauf
 
@@ -173,6 +192,19 @@ npm run audit
 GitHub Actions führt vor jeder Veröffentlichung zusätzlich `npm audit --audit-level=high` aus.
 Der lokale Produktionsbuild lässt sich mit `npm run preview` einschließlich Offline-Funktion prüfen.
 
+Ergänzende Browserprüfung des fertigen Builds in Chromium und WebKit, optional
+mit eigener lokaler Playwright-Installation außerhalb der App-Abhängigkeiten:
+
+```bash
+npm install --prefix .cache/browser --no-save --no-package-lock playwright@1.61.1
+.cache/browser/node_modules/.bin/playwright install chromium webkit
+node scripts/check_practice.mjs
+```
+
+Das Skript stellt `dist/` vorübergehend nur auf der lokalen Schnittstelle bereit.
+Es prüft die Praxisfragen, Rückwege, Tastatur, schmale Ansichten, statisches HTML,
+Ladefehler und den Wechsel zwischen Offline-Versionen in isolierten Browserprofilen.
+
 ## PWA und Offline-Nutzung
 
 Beim ersten Besuch von [TANTE PIAV](https://piav.engert.me/) zeigt **Als App speichern** die passende Anleitung oder eine direkte Installationsoption. Die Geräteauswahl lässt sich korrigieren. Auch nach dem Ausblenden bleibt die Installation über das Browsermenü möglich, etwa in Safari über „Teilen“ auf dem iPhone oder „Ablage“ auf dem Mac.
@@ -201,6 +233,8 @@ Medizinische Inhalte liegen getrennt vom UI-Code in `src/data/`.
 - `src/data/contentAudit.ts`: maschinenlesbares Inventar sichtbarer und ausgeblendeter Inhalte
 - `src/data/referencedCauseCompletions.ts`: Inventar der früheren Referenz-IDs, kein Kartengenerator
 - `src/data/symptoms.ts`: symptom-, befund- und labororientierte Einstiegsebene
+- `src/data/practiceGuides.ts`: optionale Praxisfragen, eindeutige Formulierungen, Einordnung, Gegenfragen und Beispiel-IDs aus den verknüpften Ursachen. Warnzeichen und Quellen stehen weiterhin auf der Symptomkarte.
+- `src/data/practiceGuides.test.ts`: Abnahme der Fragepaare, Suchwege, Verweise und Dringlichkeitsfilter
 - `src/data/podcastFeed.json`: lokaler Stand der Folgennummern, Titel, Daten, Laufzeiten und Originallinks
 - `src/data/podcast.ts`: Lernnotizen, Fallausgänge, Kategorien, Fachhinweise und Synthese
 - `src/data/podcastComparisons.ts`: direkte Vergleiche von Fällen mit ähnlichen Leitsymptomen

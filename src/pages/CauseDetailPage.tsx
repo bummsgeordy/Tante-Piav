@@ -3,15 +3,21 @@ import { useEffect, useRef } from "react";
 import type { Cause } from "../types/medical";
 import type { SymptomEntry } from "../types/symptom";
 import { CauseDetail } from "../components/CauseDetail";
+import { symptomById } from "../data/symptoms";
+import { presentationFor } from "../utils/practice";
 
 interface CauseDetailPageProps {
+  symptomId: string | null;
+  presentationId?: string;
   onSelectSymptom: (entry: SymptomEntry) => void;
   cause: Cause;
   onClose: () => void;
   onSelectCause: (cause: Cause) => void;
 }
 
-export function CauseDetailPage({ cause, onClose, onSelectCause, onSelectSymptom }: CauseDetailPageProps) {
+export function CauseDetailPage({ cause, onClose, onSelectCause, onSelectSymptom, symptomId, presentationId }: CauseDetailPageProps) {
+  const symptom = symptomId ? symptomById.get(symptomId) : undefined;
+  const context = presentationFor(symptom, presentationId);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const backRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -47,7 +53,9 @@ export function CauseDetailPage({ cause, onClose, onSelectCause, onSelectSymptom
             <p className="truncate text-sm font-semibold text-clinical-ink" id="cause-detail-title">
               {cause.title}
             </p>
-            <p className="text-xs text-clinical-muted">Detailansicht</p>
+            <p className="text-xs text-clinical-muted">
+              {symptom ? [symptom.guide?.topic ?? symptom.title, context?.label].filter(Boolean).join(" · ") : "Detailansicht"}
+            </p>
           </div>
         </header>
 

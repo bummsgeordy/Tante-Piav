@@ -10,6 +10,91 @@ export function statPearls(id: string, title: string, edition: string, accessedA
 }
 
 export const evidence = {
+  peSetting: {
+    title: "Geersing et al. (2022): Ausschlussstrategien bei Embolieverdacht nach Versorgungsbereich, Metaanalyse individueller Daten",
+    url: "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1003905",
+    type: "review", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  pneumoniaSigns: {
+    title: "Marchello et al. (2019): Vitalzeichen und Lungenbefund bei ambulanten Atemwegsinfekten, systematische Übersicht",
+    url: "https://www.jabfm.org/content/jabfp/32/2/234.full.pdf",
+    type: "review", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  voice: {
+    title: "S2k 049-008: Dysphonien, Empfehlung 3 zur endoskopischen Abklärung länger als vier Wochen bestehender Heiserkeit",
+    url: "https://register.awmf.org/assets/guidelines/049-008l_S2k_Diagnostik-Therapie-Stoerungen-der-Stimmfunktion-Dysphonien_2023-01.pdf",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  peOxygen: {
+    title: "RIETE (2026): Sauerstoffsättigung bei bestätigter Lungenembolie, Prognosestudie und kein Ausschlusstest",
+    url: "https://doi.org/10.1016/j.eclinm.2026.103889",
+    type: "studie", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  hemoptysis: {
+    title: "American Family Physician: Hämoptysen, Blutungsquelle und akute Gefährdung (2022)",
+    url: "https://www.aafp.org/afp/2022/0200/p144",
+    type: "review", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  pneumoniaSeverity: {
+    title: "NICE NG250: Beurteilung einer ambulant erworbenen Pneumonie bei Erwachsenen, Abschnitt 1.2",
+    url: "https://www.nice.org.uk/guidance/ng250/resources/pneumonia-diagnosis-and-management-pdf-66144010347205",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  geriatricNutrition: {
+    title: "DGEM 073-019: Klinische Ernährung und Hydrierung im Alter, II.1 und Dysphagie (2025)",
+    url: "https://register.awmf.org/assets/guidelines/073-019l_S3_Klinische-Ernaehrung-Hydrierung-im-Alter_2025-09.pdf",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  ironAssessment: {
+    title: "Onkopedia: Eisenmangel und Eisenmangelanämie, Ferritin und Entzündung (April 2025)",
+    url: "https://www.onkopedia.com/de/onkopedia/guidelines/eisenmangel-und-eisenmangelanaemie/%40%40guideline/html/index.html",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  bleedingRisk: {
+    title: "DGVS: Gastrointestinale Blutung, initiale Risikoeinschätzung (2025)",
+    url: "https://www.dgvs.de/new-leitlinien/chapter_69b401126278e/chapter_69b4011279dac/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  palpitationsEcg: {
+    title: "American Family Physician: Palpitationen, EKG und Symptomkorrelation (2017)",
+    url: "https://www.aafp.org/afp/2017/1215/p784",
+    type: "review", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  bpMeasure: {
+    title: "NVL Hypertonie: Messung, Diagnosebestätigung und sekundäre Ursachen, Kapitel 3",
+    url: "https://www.leitlinien.de/themen/hypertonie/version-1/kapitel-3",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  ckdPrimary: {
+    title: "DEGAM 053-048: Nierenkrankheit in der Hausarztpraxis, Abschnitt 6.2",
+    url: "https://register.awmf.org/assets/guidelines/2025-02_053-048l_S3_Versorgung-PatientInnen-chronische-nicht-nierenersatz-therpapiepflichtige-Nierenkrankheit-Hausarztpraxis_01.pdf",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  adultAspiration: {
+    title: "Jang et al. (2022): Fremdkörper in den unteren Atemwegen, retrospektive Multizenterstudie an Erwachsenen",
+    url: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0269493",
+    type: "studie", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  dysphonia: {
+    title: "AAO-HNSF: Abklärung der Dysphonie, beschleunigte Kehlkopfuntersuchung (2018, Zusammenfassung)",
+    url: "https://pubmed.ncbi.nlm.nih.gov/29494316/",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  coughSpecialist: {
+    title: "DGP 020-003: Husten bei Erwachsenen, Tabellen 2 und 3 und Basisdiagnostik (2025)",
+    url: "https://register.awmf.org/assets/guidelines/020-003l_S2k_Fachaerztliche-Diagnostik-Therapie-erwachsene-Patienten-Husten__2025-02_1.pdf",
+    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  dyspneaPractice: {
+    title: "Hessisches Ärzteblatt: Dyspnoe in der internistisch-hausärztlichen Praxis (2020)",
+    url: "https://www.laekh.de/heftarchiv/ausgabe/artikel/2020/dezember-2020/dyspnoe-herausforderung-in-der-internistisch-hausaerztlichen-praxis",
+    type: "review", usage: "link-only", accessedAt: "2026-12-31"
+  },
+  chronicBreathlessness: {
+    title: "NHS England: Chronische Atemnot, Erstbeurteilung und mehrere mögliche Ursachen",
+    url: "https://www.england.nhs.uk/long-read/adult-breathlessness-pathway-pre-diagnosis-diagnostic-pathway-support-tool/",
+    type: "manual", usage: "link-only", accessedAt: "2026-12-31"
+  },
   insomnia: {
     title: "S3-Leitlinie Insomnie bei Erwachsenen (2025): Anamnese und Schlaftagebuch",
     url: "https://register.awmf.org/assets/guidelines/063-003l_S3_Insomnie-bei-Erwachsenen_2025-04.pdf#page=5",
@@ -1191,7 +1276,7 @@ export const evidence = {
     type: "leitlinie", usage: "link-only", accessedAt: "2026-12-20"
   },
   cough: {
-    title: "DEGAM 053-013: Husten und Warnzeichen",
+    title: "DEGAM 053-013: Husten, Tabellen 5.1 und 6.1 (Vergleichsfassung 2021/22, abgelaufen 12/2025)",
     url: "https://register.awmf.org/assets/guidelines/053-013l_S3_akuter-und-chronischer-Husten_2025-11.pdf",
     type: "leitlinie", usage: "link-only", accessedAt: "2026-12-20"
   },

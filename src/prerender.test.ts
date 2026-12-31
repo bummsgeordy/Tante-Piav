@@ -7,6 +7,14 @@ import { legacyPage, pagePath, pages, parseRoute, siteOrigin } from "./utils/rou
 describe("Statische Seiten und Navigation", () => {
   const byPath = new Map(documents.map(doc => [doc.path, doc]));
 
+  it("erhält Umlaute in langen HTML-Seiten ohne Null- oder Ersatzzeichen", () => {
+    for (const { path, head, markup } of documents) {
+      expect((head + markup).includes("\0"), path).toBe(false);
+      expect((head + markup).includes("\uFFFD"), path).toBe(false);
+    }
+    expect(byPath.get("podcast/")!.markup).toContain("Hyperkaliämie");
+  });
+
   it("verwendet eindeutige Titel und kanonische URLs auf der Pages-Domain", () => {
     expect(siteOrigin).toBe("https://" + readFileSync("public/CNAME", "utf8").trim());
     expect(sitemapUrl).toBe(siteOrigin + "/sitemap.xml");

@@ -13,7 +13,9 @@ function render(route: Route) {
     output.setEncoding("utf8");
     output.on("data", chunk => { markup += chunk; });
     output.on("error", reject);
-    output.on("end", () => resolve(markup));
+    // React 18 may pad a full stream buffer with NULs before a multibyte character.
+    // Strip that invalid HTML padding before computing the offline checksums.
+    output.on("end", () => resolve(markup.split("\0").join("")));
     const stream = renderToPipeableStream(<App initialRoute={route} />, {
       onAllReady() { stream.pipe(output); },
       onError: reject

@@ -13,7 +13,9 @@ class Page(HTMLParser):
         self.canonicals, self.anchors, self.redirects, self.robots, self.titles = [], [], [], [], []
         self.description = ""
         self.in_title = self.in_head = False
-        self.feed(path.read_text(encoding="utf-8"))
+        html = path.read_text(encoding="utf-8")
+        require("\x00" not in html and "\ufffd" not in html, f"Ungültige Zeichen in {path}")
+        self.feed(html)
         self.close()
 
     def handle_starttag(self, name, attrs):

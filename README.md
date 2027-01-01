@@ -24,14 +24,14 @@ Das Akronym TANTE PIAV wurde durch Dres. Ingo Krenz und Andreas Klinge im Podcas
 
 ## Podcast und Gesamtliste
 
-Stand 20.12.2026: Der [RSS-Feed von Denkfabrik Medizin](https://denkfabrik-medizin.podigee.io/feed/mp3)
-enthielt die Folgen 1 bis 52 und einen Trailer. Unter **Podcast → Folgen** gibt es zu jedem Eintrag
+Stand 01.01.2027: Der [RSS-Feed von Denkfabrik Medizin](https://denkfabrik-medizin.podigee.io/feed/mp3)
+enthielt die Folgen 1 bis 53 und einen Trailer. Unter **Podcast → Folgen** gibt es zu jedem Eintrag
 Thema, Format und einen direkten Link zum Anhören. Wo vorhanden, stehen Symptome und Zahl der
 Ursachengruppen in der Übersicht. Die ausklappbaren Lernnotizen enthalten den Denkweg und die Fallauflösung bzw. ein Fazit.
 Die Suche berücksichtigt auch die Auflösung. Zeitmarken sind Näherungen und können je nach
 Ausgabe der Audiodatei abweichen.
 
-- **TANTE PIAV**: 19 Folgen mit ausdrücklichem Durchgang. Aufgeführt ist eine Auswahl der diskutierten Möglichkeiten, kein wörtliches Protokoll.
+- **TANTE PIAV**: 20 Folgen mit ausdrücklichem Durchgang. Aufgeführt ist eine Auswahl der diskutierten Möglichkeiten, kein wörtliches Protokoll.
 - **Fall**: 11 weitere Fallfolgen mit eigener redaktioneller Zuordnung zum Schema.
 - **Übrige 22 Folgen und Trailer**: Methoden, Studien, Beobachtungen und Gespräche ohne erfundene Fallauflösung oder nachträglich unterstellten Akronym-Durchgang.
 
@@ -39,6 +39,11 @@ Ausgabe der Audiodatei abweichen.
 Jeder Eintrag führt zur betreffenden Folge. Die Anzahl der Diskussionen sagt nichts über die
 medizinische Wahrscheinlichkeit aus. Die Fragen zum Denkweg beziehen auch die Methodenfolgen ein.
 Ein Beispiel zum Vergleichen: nach `Nachtschweiß` suchen und die Folgen 7, 41 und 43 öffnen.
+
+Die neueste Folge steht oben. Ein Link wie [Folge 53](https://piav.engert.me/podcast/#episode-53)
+öffnet direkt die Lernnotiz, ohne die Fallauflösung vorwegzunehmen. Hier ergänzen neurologische
+Überlegungen die neun Gruppen. Die orthostatische Synkope bleibt eine Arbeitshypothese.
+Der Nachtrag zur weiterhin ungeklärten Diarrhö ist bei Folge 51 verknüpft.
 
 Grundlage sind die Folgenbeschreibungen und lokal automatisch erstellte deutsche Transkripte.
 Die betreffenden Gesprächsstellen wurden gezielt ausgewertet, nicht vollständig gegen das Audio
@@ -53,10 +58,19 @@ Zum [redaktionellen Abgleich vom 20.12.2026](docs/medizinische-pruefung.md) lage
 365 Ursachen und 68 Symptome, Befunde und Syndrome vor. Die
 [Projektprüfung vom 27.12.2026](docs/projektpruefung-2026-12-27.md) ergänzt 13
 Ursachenkarten. Zwei weitere Karten zu den Atemwegen aus dem
-[Praxisabgleich vom 31.12.2026](docs/praxisfragen-2026-12-31.md) ergeben
-**380 Ursachen und 68 Symptom- und Befundkarten**.
-51 Folgen haben redaktionelle Kartenbezüge. Der Trailer und der tiermedizinische Fall
+[Praxisabgleich vom 31.12.2026](docs/praxisfragen-2026-12-31.md) und die neue Karte
+zum Vorhofmyxom aus Folge 53 ergeben **381 Ursachen und 68 Symptom- und Befundkarten**.
+52 Folgen haben redaktionelle Kartenbezüge. Der Trailer und der tiermedizinische Fall
 in Folge 32 bleiben als Lernnotizen erhalten, ohne Zuordnung zu humanmedizinischen Karten.
+
+Quellenabgleich zu Folge 53 (01.01.2027, klinische Freigabe ausstehend):
+[NICE CG109](https://www.nice.org.uk/guidance/cg109), die [Synkopenkohorte von de Ruiter et al.](https://pubmed.ncbi.nlm.nih.gov/28520944/),
+die [Fallserie zum Vorhofmyxom](https://pubmed.ncbi.nlm.nih.gov/11388092/) und
+[CDC zur Lyme-Karditis](https://www.cdc.gov/lyme/hcp/clinical-care/lyme-carditis.html).
+Lokal mit StatPearls abgeglichen: [Syncope](https://www.ncbi.nlm.nih.gov/books/NBK442006/),
+[Orthostatic Hypotension](https://www.ncbi.nlm.nih.gov/books/NBK448192/),
+[Atrial Myxoma](https://www.ncbi.nlm.nih.gov/books/NBK556040/) und
+[Lyme Carditis](https://www.ncbi.nlm.nih.gov/books/NBK546587/).
 
 - **Folge → Karte:** In der geöffneten Folge führen „Symptome & Befunde“ und „Ursachenkarten“ zu den verknüpften Einträgen. Auch Vergleichsdiagnosen und verworfene Hypothesen sind enthalten.
 - **Karte → Folge:** In der Detailansicht unter „Denkfabrik Medizin“ führen nummerierte Links zur Originalfolge. Die Audiowiedergabe ist extern und benötigt eine Internetverbindung.
@@ -88,8 +102,8 @@ Für den Web-Build sind weder Audio noch MacWhisper nötig. Optional auf macOS m
 `curl`, `ffprobe` und der MacWhisper-CLI mit lokalem Parakeet-v3-Modell:
 
 ```bash
-python3 scripts/podcast.py --refresh 52
-python3 scripts/podcast.py --check 52
+python3 scripts/podcast.py --refresh 53
+python3 scripts/podcast.py --check 53
 ```
 
 Ohne Folgennummern verarbeitet das Skript alle Einträge im lokalen Feed (0 = Trailer).

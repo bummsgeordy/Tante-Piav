@@ -245,7 +245,7 @@ async function checkLists(p) {
   await p.waitForFunction(() => document.querySelector("#app-orientation select")?.value === "atemweg");
   await button(p, "Alle Ursachen").click();
   await button(p, "Alles ausklappen").click();
-  assert.equal(await p.locator("#causes article").count(), 380);
+  assert.equal(await p.locator("#causes article").count(), 381);
   await button(p, "Alles einklappen").click();
   await p.locator("#acronym-nav-expanded button").first().click();
   const rail = p.locator("#causes nav[aria-hidden=false]:visible");
@@ -278,6 +278,26 @@ async function checkLists(p) {
   await dialog.locator("summary").filter({ hasText: "Denkfabrik Medizin" }).click();
   assert.match(await dialog.locator("a").filter({ hasText: "Folge 5" }).getAttribute("href"), /Folge-5-/);
   await button(dialog, "Zurück").click();
+
+  await input(p).fill("Folge 5");
+  await open(p, "/podcast/#episode-53");
+  const episode = p.locator("#episode-53[open]");
+  await episode.waitFor();
+  await p.reload();
+  await ready(p);
+  await episode.waitFor();
+  assert.equal(await episode.locator("details[open]").count(), 0, "Fallauflösung bleibt verborgen");
+  assert.match(await episode.innerText(), /9 Ursachengruppen \+ Zusatzperspektive/);
+  await episode.locator("details summary").filter({ hasText: "Ursachenkarten" }).click();
+  await checkWidth(p, "Folge 53");
+  await button(episode, "Vorhofmyxom").click();
+  await dialog.locator("summary").filter({ hasText: "Denkfabrik Medizin" }).click();
+  assert.match(await dialog.locator("a").filter({ hasText: "Folge 53" }).getAttribute("href"), /Folge-53-/);
+  await button(dialog, "Zurück").click();
+  await episode.getByRole("link", { name: /Synkope/ }).click();
+  await p.waitForURL(origin + "/symptome/synkope-kollaps/");
+  await p.locator("main summary").filter({ hasText: "Denkfabrik Medizin" }).first().click();
+  assert.match(await p.locator("main a:visible").filter({ hasText: "Folge 53" }).first().getAttribute("href"), /Folge-53-/);
 }
 
 async function checkLoading(b) {

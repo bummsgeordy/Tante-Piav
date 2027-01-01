@@ -980,11 +980,15 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
   },
   {
     id: "synkope-kollaps",
-    lastSourceReview: "2026-12-27",
+    lastSourceReview: "2027-01-01",
+    evidenceNotes: ["Fremdanamnese, kardiale Warnzeichen und Rhythmusdiagnostik nach NICE CG109. In einer geriatrischen Spezialambulanz waren mehrere Ursachen gleichzeitig möglich."],
     title: "Synkope / Kollaps / Präsynkope",
     kind: "symptom",
     synonyms: [
       "Synkope",
+      "Synkopen",
+      "kurz bewusstlos",
+      "kurz weg",
       "Kollaps",
       "Ohnmacht",
       "Bewusstlosigkeit",
@@ -999,7 +1003,8 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
     redFlags: [
       "Synkope unter Belastung oder im Liegen",
       "Thoraxschmerz, Dyspnoe oder Palpitationen vor Synkope",
-      "bekannte strukturelle Herzerkrankung",
+      "auffälliges EKG, Herzgeräusch oder bekannte strukturelle Herzerkrankung",
+      "Bewusstseinsverlust ohne Vorzeichen bei Menschen über 65 Jahren",
       "Familienanamnese plötzlicher Herztod",
       "persistierende Hypotonie oder Brady-/Tachyarrhythmie",
       "neurologisches Defizit oder stärkster Kopfschmerz",
@@ -1024,21 +1029,25 @@ const symptomEntrySeeds: Omit<SymptomEntry, "piavCategories">[] = [
       "ektopische-schwangerschaft",
       "rupturiertes-aortenaneurysma",
       "tamponade",
-      "ventrikulaere-tachykardie"
+      "ventrikulaere-tachykardie",
+      "long-qt-syndrom",
+      "brugada-syndrom",
+      "vorhofmyxom"
     ],
     mimicCauseIds: ["epileptischer-anfall", "hypoglykaemie", "angststoerung-panikattacken"],
     specialties: ["allgemeinmedizin", "innere-medizin", "kardiologie", "neurologie"],
     suggestedBasicWorkup: [
-      "Ereignis genau rekonstruieren: Position, Belastung, Prodromi, Dauer, Erholung, Verletzung",
+      "Ereignis möglichst mit Augenzeugen rekonstruieren: Position, Belastung, Vorzeichen, Dauer, Bewegungen, Erholung und Verletzungen",
       "Vitalfunktionen und vollständige Erholung prüfen. Bei stabilem Kreislauf und passender Anamnese Blutdruck im Liegen und Stehen messen.",
-      "12-Kanal-EKG",
+      "12-Kanal-EKG. Bei Verdacht auf eine Rhythmusstörung die Dauer der Rhythmusüberwachung an die Häufigkeit der Ereignisse anpassen.",
       "Medikamente, Volumenstatus, Blutungszeichen und Schwangerschaftsmöglichkeit prüfen",
       "Blutbild, Elektrolyte, Glukose, Kreatinin je nach Kontext",
       "Bei Instabilität oder Verdacht auf kardiale Synkope sofort notfallmedizinisch beurteilen."
     ],
     tags: ["Synkope", "Kollaps", "Ohnmacht", "Eileiterschwangerschaft", "Arrhythmie", "Orthostase", "Reflexsynkope", "Herz"],
     sources: [evidence.syncope, evidence.valves, evidence.pregnancy, evidence.aneurysm,
-      statPearls("NBK442006", "Syncope", "2025-06-22", "2026-12-27"),
+      statPearls("NBK442006", "Syncope", "2025-06-22", "2027-01-01"),
+      evidence.syncopeCohort, evidence.brugada, evidence.longQT,
       evidence.syncopeAafp,
       evidence.syncopeManual,
       {

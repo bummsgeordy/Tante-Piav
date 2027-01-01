@@ -284,9 +284,9 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
   },
   {
     id: "orthostatische-hypotonie",
-    lastSourceReview: "2026-12-27",
+    lastSourceReview: "2027-01-01",
     emergencyWhen: "Anhaltende Kreislaufinstabilität, Hinweise auf eine akute relevante Blutung oder neue neurologische Ausfälle.",
-    evidenceNotes: ["Lagewechsel und Volumenmangel"],
+    evidenceNotes: ["Lagewechsel, Volumenmangel und Medikamente; Abgrenzung niedriger Einzelwerte vom orthostatischen Blutdruckabfall"],
     title: "Orthostatische Hypotonie",
     category: "vaskulaer-kardiovaskulaer",
     frequency: "haeufig",
@@ -296,6 +296,10 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
       "Blutdruckabfall beim Aufstehen, häufig durch Volumenmangel, Medikamente, autonome Dysfunktion oder Alter.",
     examples: ["Volumenmangel", "autonome Neuropathie", "medikamentös verstärkte Orthostase"],
     typicalClues: ["Schwindel beim Aufstehen", "Präsynkope", "Sturz", "Besserung im Liegen"],
+    practicalNotes: [
+      "Hitze und Diuretika können Beschwerden verstärken. Einzelne niedrige Blutdruckwerte belegen keine Orthostase.",
+      "Bei stabilem Kreislauf und sicherem Stand Blutdruck und Puls im Liegen und nach dem Aufstehen mit den Beschwerden abgleichen. Bei weiter bestehendem Verdacht trotz unauffälliger Messung weiter abklären."
+    ],
     redFlags: ["Synkope mit Verletzung", "persistierende Hypotonie", "GI-Blutung", "neurologische Defizite"],
     relatedSymptoms: ["synkope-kollaps", "schwindel-vertigo"],
     symptomEntryIds: ["synkope-kollaps", "schwindel-vertigo"],
@@ -304,7 +308,8 @@ export const additionalCauseSeeds: Partial<Cause>[] = [
     hasMajorRedFlags: true,
     sources: [
       evidence.syncope,
-      statPearls("NBK448192", "Orthostatic Hypotension", "2025-01-17"),
+      evidence.drugHypotension,
+      statPearls("NBK448192", "Orthostatic Hypotension", "2025-01-17", "2027-01-01"),
       evidence.syncopeAafp,
       evidence.dizzyAafp
     ]

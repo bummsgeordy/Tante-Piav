@@ -5,6 +5,8 @@ function source(title: string, url: string, type: SourceLink["type"], accessedAt
 }
 
 export const references = {
+  lymeKarditis: source("CDC: Lyme-Karditis, AV-Block und Warnzeichen", "https://www.cdc.gov/lyme/hcp/clinical-care/lyme-carditis.html", "manual", "2027-01-01"),
+  vorhofmyxom: source("Pinede et al. (2001): Klinische Befunde bei 112 linksatrialen Myxomen", "https://pubmed.ncbi.nlm.nih.gov/11388092/", "studie", "2027-01-01"),
   abszess: source("MSD Manual: Abscesses", "https://www.msdmanuals.com/professional/infectious-diseases/biology-of-infectious-disease/abscesses", "manual"),
   adipositasMetabolischesSyndrom: source("MSD Manual: Metabolic Syndrome", "https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/obesity-and-the-metabolic-syndrome/metabolic-syndrome", "manual"),
   adpkd: source("MSD Manual: Autosomal Dominant Polycystic Kidney Disease (ADPKD)", "https://www.msdmanuals.com/professional/nephrology/cystic-kidney-disease/autosomal-dominant-polycystic-kidney-disease-adpkd", "manual"),

@@ -728,7 +728,7 @@ export const evidence = {
   drugHypotension: {
     title: "American Family Physician (2022): Orthostatische Hypotonie, auslösende Medikamente",
     url: "https://www.aafp.org/afp/2022/0100/p39",
-    type: "review", usage: "link-only", accessedAt: "2026-12-27"
+    type: "review", usage: "link-only", accessedAt: "2027-01-01"
   },
   childProteinuria: {
     title: "American Family Physician (2017): Proteinurie im Kindesalter und erster Morgenurin",
@@ -1201,9 +1201,14 @@ export const evidence = {
     type: "leitlinie", usage: "link-only", accessedAt: "2026-12-20"
   },
   syncope: {
-    title: "NICE CG109: Warnzeichen bei Bewusstseinsverlust",
+    title: "NICE CG109: Bewusstseinsverlust ab 16 Jahren, Warnzeichen, Orthostase und Rhythmusdiagnostik",
     url: "https://www.nice.org.uk/guidance/cg109/resources/transient-loss-of-consciousness-blackouts-in-over-16s-pdf-35109337368517",
-    type: "leitlinie", usage: "link-only", accessedAt: "2026-12-27"
+    type: "leitlinie", usage: "link-only", accessedAt: "2027-01-01"
+  },
+  syncopeCohort: {
+    title: "de Ruiter et al. (2018): Mehrere mögliche Ursachen von Synkopen im höheren Alter, Spezialambulanz",
+    url: "https://pubmed.ncbi.nlm.nih.gov/28520944/",
+    type: "studie", usage: "link-only", accessedAt: "2027-01-01"
   },
   valves: {
     title: "NICE NG208: Verdacht auf einen Herzklappenfehler, Abschnitt 1.1",

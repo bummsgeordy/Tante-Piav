@@ -1,5 +1,5 @@
 import { causeById } from "../data/causes";
-import { categories } from "../data/categories";
+import { causeGroups } from "../data/categories";
 import { episodes, type Episode } from "../data/podcast";
 import { comparisons } from "../data/podcastComparisons";
 import { symptomEntries } from "../data/symptoms";
@@ -15,7 +15,7 @@ const index = episodes.map(episode => ({
     ...comparisons.flatMap(group => group.cases
       .filter(item => item.number === episode.number)
       .map(item => group.title + " " + item.clue)),
-    ...categories.flatMap(category => {
+    ...causeGroups.flatMap(category => {
       const mentions = episode.axes[category.id];
       return mentions ? [category.title, mentions] : [];
     }),

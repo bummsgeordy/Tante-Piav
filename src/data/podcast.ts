@@ -1,5 +1,6 @@
 import { causeEpisodes, invertLinks, symptomEpisodes } from "./podcastLinks";
-import type { PiavCategory } from "../types/medical";
+import type { CauseCategory, PiavCategory } from "../types/medical";
+import { evidence } from "./evidence";
 import feed from "./podcastFeed.json";
 
 export const formats = ["TANTE PIAV", "Fall", "Studie", "Methode", "Beobachtung", "Gespräch", "Trailer"] as const;
@@ -11,7 +12,8 @@ interface EpisodeNote {
   at: string;
   outcome: string;
   followUp?: { number: number; at: string; text: string };
-  axes: Partial<Record<PiavCategory, string>>;
+  primarySymptom?: string;
+  axes: Partial<Record<CauseCategory, string>>;
 }
 
 // Editorial notes keyed by episode number, independent of RSS sort order.
@@ -626,6 +628,7 @@ export const notes: Record<number, EpisodeNote> = {
     summary: "Ab 04:54 wird die Diarrhö aufgeschlüsselt. Eine einzige Pankreaserkrankung scheint zunächst beide Probleme zu erklären, trägt aber nicht alle Befunde.",
     at: "30:58",
     outcome: "Die Antikörper sprechen für autoimmunen Typ-1-Diabetes. Für die Diarrhö bleibt die Ursache offen; ab 39:23 wird eine bakterielle Fehlbesiedlung diskutiert.",
+    followUp: { number: 53, at: "01:44", text: "Zur Diarrhö sind Hinweise aus der Hörerschaft eingegangen. Die Ursache bleibt offen." },
     axes: {
       trauma: "Folge eines operativen Eingriffs",
       autoimmun: "Morbus Crohn, Zöliakie, mikroskopische Kolitis, Typ-1-Diabetes",
@@ -645,17 +648,41 @@ export const notes: Record<number, EpisodeNote> = {
     at: "43:26",
     outcome: "Die Autoren interessieren sich für kurze, situationsbezogene Prüfpunkte, etwa bei der Hochdruckabklärung, und für ein gemeinsames Innehalten.",
     axes: {}
+  },
+  53: {
+    format: "TANTE PIAV",
+    topic: "Wiederkehrende Bewusstlosigkeit im höheren Alter",
+    primarySymptom: "synkope-kollaps",
+    summary: "Viermal verliert eine ältere Frau kurz das Bewusstsein. Sie kommt rasch zu sich, fühlt sich danach aber noch lange unwohl. Ab 06:28 gehen Krenz und Klinge das Schema durch. Ab 40:33 wägen sie vor allem einen epileptischen Anfall, eine orthostatische Synkope und eine Bradyarrhythmie gegeneinander ab.",
+    at: "49:34",
+    outcome: "Am ehesten vermuten die beiden eine orthostatische Synkope. Dafür sprechen Schwindel beim Aufstehen und wiederholt niedrige Blutdruckwerte zu Hause, bei Hitze und unter einem Thiazid. Eine Bestätigung durch Messung im Liegen und Stehen wird nicht berichtet. Unauffällige Langzeit-EKGs ohne passendes Ereignis schließen eine intermittierende Rhythmusstörung nicht aus.",
+    axes: {
+      trauma: "Nach einem Sturz an ein chronisches Subduralhämatom denken. War die Verletzung Ursache oder Folge der Bewusstlosigkeit?",
+      autoimmun: "Seltene autonome Störungen, etwa beim Guillain-Barré-Syndrom oder einer autoimmunen autonomen Ganglionopathie",
+      neoplastisch: "Als zusätzliches kleines „n“: Ein Vorhofmyxom kann den Blutfluss im Herzen zeitweise behindern.",
+      "toxisch-medikamentoes": "Blutdrucksenker und Diuretika, sedierende Medikamente, Alkohol sowie Hypoglykämien unter Insulin oder Sulfonylharnstoffen",
+      "endokrin-metabolisch": "Hypoglykämie, etwa bei Insulinom oder Nebenniereninsuffizienz, und schwere Hyponatriämie als andere Ursachen einer Bewusstseinsstörung",
+      "psychosomatisch-psychiatrisch": "Funktionelle Anfälle mit scheinbarer Bewusstlosigkeit (psychogene Pseudosynkope), Panik und absichtlich herbeigeführte Hypoglykämie als getrennte Überlegungen",
+      infektion: "Lyme-Karditis mit AV-Block. Sepsis oder Meningitis passen weniger gut zur raschen Erholung.",
+      angeboren: "Long-QT-Syndrom, Brugada-Syndrom, hypertrophe obstruktive Kardiomyopathie und Wolff-Parkinson-White-Syndrom",
+      "vaskulaer-kardiovaskulaer": "Orthostatische Hypotonie, Reflexsynkope etwa bei Husten oder Pressen, langsame oder schnelle Herzrhythmusstörungen, Aortenstenose, akutes Koronarsyndrom und Lungenembolie",
+      zusatz: "In dieser Folge steht das große „N“ für Neurologie: epileptischer Anfall auch ohne beobachtete Krämpfe, autonome Dysfunktion bei Parkinson oder diabetischer Neuropathie. Ein Anfall ist keine Synkope."
+    }
   }
 };
 
 const symptomsByEpisode = invertLinks(symptomEpisodes);
 const causesByEpisode = invertLinks(causeEpisodes);
 
-export const episodes = feed.map(item => ({
-  ...item, ...notes[item.number],
-  symptoms: symptomsByEpisode.get(item.number) ?? [],
-  causeIds: causesByEpisode.get(item.number) ?? []
-}));
+export const episodes = feed.map(item => {
+  const note = notes[item.number];
+  const symptoms = symptomsByEpisode.get(item.number) ?? [];
+  if (note.primarySymptom) {
+    symptoms.sort((a, b) => Number(b === note.primarySymptom) - Number(a === note.primarySymptom));
+  }
+  return { ...item, ...note, symptoms, causeIds: causesByEpisode.get(item.number) ?? [] };
+});
+export const latestEpisode = episodes[episodes.length - 1];
 export type Episode = typeof episodes[number];
 
 export const prompts: Record<PiavCategory, string> = {
@@ -673,8 +700,9 @@ export const prompts: Record<PiavCategory, string> = {
 export const reasoningSteps = [
   { title: "Problem präzisieren", text: "Zeitverlauf und Ort klären: Hals ist nicht gleich Rachen. Nykturie bedeutet nicht automatisch Polyurie.", refs: [10, 16, 50] },
   { title: "Gefahr und Messfehler unterscheiden", text: "Welche zeitkritische Alternative fehlt? Passt der Messwert zum Befund? Ein möglicher Messfehler ist keine Entwarnung.", refs: [2, 35, 37, 49] },
-  { title: "Alternativen gewichten", text: "Drei plausible Erklärungen und ihre Gegenargumente sammeln. Vorwissen, Versorgungssituation und Aussagekraft des nächsten Tests einbeziehen.", refs: [5, 26, 29, 34, 42] },
-  { title: "Den Rahmen erweitern", text: "Bei Bedarf Anatomie, Neurologie oder Nephrologie ergänzen. Nicht jedes Problem lässt sich unter einen Buchstaben oder eine einzige Diagnose zwingen.", refs: [10, 20, 33, 51] },
+  { title: "Alternativen gewichten", text: "Drei plausible Erklärungen und ihre Gegenargumente sammeln. Vorwissen, Versorgungssituation und Aussagekraft des nächsten Tests einbeziehen.", refs: [5, 26, 29, 34, 42, 53] },
+  { title: "Den Rahmen erweitern", text: "Bei Bedarf Anatomie, Neurologie oder Nephrologie ergänzen. Nicht jedes Problem lässt sich unter einen Buchstaben oder eine einzige Diagnose zwingen.", refs: [10, 20, 33, 51, 53] },
+  { title: "Die Ausgangslage ändern", text: "Welche Ursachen einer kurzen Bewusstlosigkeit würdest du mit 20 anders gewichten als mit 80 Jahren? Welche Rückfrage könnte mehr klären als eine weitere Untersuchung?", refs: [53] },
   { title: "Ergebnis hinterfragen", text: "Was widerspricht der Lieblingshypothese? Was bleibt offen? Dasselbe Leitsymptom kann je nach Begleitbefund zu unterschiedlichen Ergebnissen führen.", refs: [7, 8, 14, 31, 41, 43] },
   { title: "Entscheidung besprechen", text: "Die Ziele der Betroffenen, absolute Effekte, Unsicherheit und Grenzen der Übertragbarkeit gehören neben die Diagnose.", refs: [13, 15, 17, 19, 24, 30, 40, 47, 48] },
   { title: "Rückmeldung einholen", text: "Beobachtungen von gesicherten Befunden trennen, nachfragen und Irrtümer gemeinsam auswerten. Kurze Checklisten können eine Denkpause auslösen.", refs: [9, 22, 28, 32, 36, 38, 44, 45, 46, 52] }
@@ -706,5 +734,10 @@ export const contextNotes: Record<number, {text: string; label: string; url: str
     text: "Dysphagie ist ein Warnzeichen und erfordert zeitnahe medizinische Abklärung, auch bei psychosozialer Belastung.",
     label: "NICE NG12",
     url: "https://www.nice.org.uk/guidance/ng12/chapter/recommendations-organised-by-site-of-cancer"
+  },
+  53: {
+    text: "Bei 117 älteren Menschen einer niederländischen Spezialambulanz wurden 212 mögliche Beiträge zur Synkope erfasst. Mehrere Ursachen konnten gleichzeitig vorliegen. Die Anteile sind keine Wahrscheinlichkeiten für diesen Einzelfall.",
+    label: "Originalstudie: de Ruiter et al. (2018)",
+    url: evidence.syncopeCohort.url
   }
 };

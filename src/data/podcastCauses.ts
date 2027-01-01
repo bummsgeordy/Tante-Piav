@@ -5,6 +5,22 @@ import { references } from "./podcastSources";
 // Die fachlichen Aussagen stammen aus den Fachquellen, nicht aus den Fallauflösungen.
 export const podcastCauses: Cause[] = [
   {
+    id: "vorhofmyxom", title: "Vorhofmyxom",
+    synonyms: ["Herzmyxom", "Atriales Myxom", "Myxom des linken Vorhofs"],
+    lastSourceReview: "2027-01-01",
+    evidenceNotes: ["Intermittierende Flussbehinderung und Embolien; die Fallserie beschreibt linksatriale Tumoren."],
+    category: "neoplastisch", frequency: "selten", urgency: "zeitnah",
+    specialties: ["kardiologie", "innere-medizin"],
+    shortDescription: "Dieser meist im linken Vorhof gelegene gutartige Herztumor kann den Blutfluss durch die Mitralklappe zeitweise behindern oder Embolien auslösen.",
+    examples: ["Linksatriales Myxom mit intermittierender Mitralklappenobstruktion"],
+    typicalClues: ["Lageabhängige Luftnot oder Synkope", "Embolie unklarer Ursache", "Wechselndes Herzgeräusch"],
+    redFlags: ["Synkope bei vermuteter kardialer Ursache", "Akute Luftnot", "Plötzliche neurologische Ausfälle"],
+    emergencyWhen: "Verdacht auf kardiale Synkope, akute schwere Atemnot oder Zeichen einer akuten Embolie.",
+    practicalNotes: ["Bei konkretem Verdacht echokardiographisch abklären. Ein nachgewiesenes Myxom erfordert eine dringliche kardiologische und herzchirurgische Beurteilung."],
+    relatedSymptoms: ["Synkope", "Dyspnoe"], tags: ["Myxom", "Herztumor", "Embolie"], hasMajorRedFlags: true,
+    sources: [statPearls("NBK556040", "Atrial Myxoma", "2026-01-19", "2027-01-01"), references.vorhofmyxom]
+  },
+  {
     id: "nephrotisches-syndrom", title: "Nephrotisches Syndrom",
     practicalNotes: ["Das Thromboserisiko ist erhöht. Bei neuer einseitiger Beinschwellung eine tiefe Venenthrombose noch am selben Tag abklären."],
     emergencyWhen: "Plötzliche Atemnot, Brustschmerz oder Synkope bei möglicher Lungenembolie.",
@@ -1836,16 +1852,18 @@ export const podcastCauses: Cause[] = [
   },
   {
     id: "borreliose", title: "Lyme-Borreliose",
-    lastSourceReview: "2026-12-28",
-    evidenceNotes: ["Erythema migrans und weitere Manifestationen"],
+    lastSourceReview: "2027-01-01",
+    evidenceNotes: ["Erythema migrans und weitere Manifestationen; kardiale Beteiligung mit AV-Block"],
     category: "infektion", frequency: "relevant", urgency: "zeitnah",
-    specialties: ["infektiologie", "neurologie"],
-    shortDescription: "Nach Zeckenübertragung sind Haut-, Gelenk- oder Nervenmanifestationen möglich.",
-    examples: ["Lyme-Arthritis", "Neuroborreliose"],
+    specialties: ["infektiologie", "neurologie", "kardiologie"],
+    shortDescription: "Nach Zeckenübertragung sind Haut-, Gelenk- oder Nervenmanifestationen möglich. Selten ist auch das Herz beteiligt.",
+    examples: ["Lyme-Arthritis", "Neuroborreliose", "Lyme-Karditis mit AV-Block"],
     typicalClues: ["Wanderröte", "Schwellung großer Gelenke"],
     redFlags: ["Synkope bei möglicher Karditis", "Neurologisches Defizit"],
-    relatedSymptoms: [], tags: [], hasMajorRedFlags: true,
-    sources: [evidence.lyme, statPearls("NBK431066", "Lyme Disease", "2024-10-01", "2026-12-28"), references.borreliose]
+    emergencyWhen: "Verdacht auf schwere Lyme-Karditis, etwa bei Synkope oder höhergradigem AV-Block.",
+    relatedSymptoms: [], tags: ["Lyme-Karditis", "Lyme-Karditis mit AV-Block"], hasMajorRedFlags: true,
+    sources: [evidence.lyme, statPearls("NBK431066", "Lyme Disease", "2024-10-01", "2026-12-28"), references.borreliose,
+      references.lymeKarditis, statPearls("NBK546587", "Lyme Carditis", "2023-03-02", "2027-01-01")]
   },
   {
     id: "oesophaguskarzinom", title: "Ösophaguskarzinom",

@@ -1,22 +1,31 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SiteLink } from "../components/SiteLink";
 import { ChevronRight, ExternalLink, Headphones, ListTree, Search, X } from "lucide-react";
-import { categories } from "../data/categories";
-import { contextNotes, formats, prompts, reasoningSteps, type Episode } from "../data/podcast";
+import { causeGroups } from "../data/categories";
+import { contextNotes, formats, latestEpisode, prompts, reasoningSteps, type Episode } from "../data/podcast";
 import { comparisons } from "../data/podcastComparisons";
 import { causeById } from "../data/causes";
-import type { Cause, PiavCategory } from "../types/medical";
+import type { Cause, CauseCategory } from "../types/medical";
 import type { SymptomEntry } from "../types/symptom";
 import { findEpisodes, podcastSymptoms } from "../utils/podcastSearch";
 
 interface PodcastProps {
   onSelectCause: (cause: Cause) => void;
-  onSelectCategory: (id: PiavCategory) => void;
+  onSelectCategory: (id: CauseCategory) => void;
   onSelectSymptom: (entry: SymptomEntry) => void;
 }
 
 const linkStyle = "inline-flex min-h-9 items-center gap-1 text-left text-sm font-semibold text-clinical-accent hover:underline";
 const dateFormatter = new Intl.DateTimeFormat("de-DE", { dateStyle: "medium", timeZone: "UTC" });
+
+function focusEpisode(number: number) {
+  const row = document.getElementById(`episode-${number}`);
+  if (row instanceof HTMLDetailsElement) {
+    row.open = true;
+    row.querySelector("summary")?.focus({ preventScroll: true });
+    row.scrollIntoView({ block: "start" });
+  }
+}
 
 export default function PodcastPage({ onSelectCategory, onSelectSymptom, onSelectCause, comparison }: PodcastProps & { comparison: string }) {
   const [query, setQuery] = useState(comparison);
@@ -30,15 +39,27 @@ export default function PodcastPage({ onSelectCategory, onSelectSymptom, onSelec
   const openEpisode = (number: number) => {
     if (!results.some(item => item.number === number)) reset();
     setSynthesis(false);
-    requestAnimationFrame(() => {
-      const row = document.getElementById(`episode-${number}`);
-      if (row instanceof HTMLDetailsElement) {
-        row.open = true;
-        row.querySelector("summary")?.focus({ preventScroll: true });
-        row.scrollIntoView({ block: "start" });
-      }
-    });
+    requestAnimationFrame(() => focusEpisode(number));
   };
+
+  useEffect(() => {
+    let frame = 0;
+    const showLinkedEpisode = () => {
+      cancelAnimationFrame(frame);
+      const target = /^#episode-(\d+)$/.exec(window.location.hash);
+      if (!target || Number(target[1]) > latestEpisode.number) return;
+      setQuery("");
+      setFormat("Alle");
+      setSynthesis(false);
+      frame = requestAnimationFrame(() => focusEpisode(Number(target[1])));
+    };
+    showLinkedEpisode();
+    window.addEventListener("hashchange", showLinkedEpisode);
+    return () => {
+      window.removeEventListener("hashchange", showLinkedEpisode);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
     <main className="mx-auto max-w-6xl px-3 py-4 sm:px-6">
@@ -49,7 +70,7 @@ export default function PodcastPage({ onSelectCategory, onSelectSymptom, onSelec
         </a>
       </div>
       <p className="text-sm leading-5 text-clinical-muted">
-        Dr. Ingo Krenz und Dr. Andreas Klinge · Stand: 20.12.2026
+        Dr. Ingo Krenz und Dr. Andreas Klinge · Stand: {dateFormatter.format(new Date(latestEpisode.date))}
       </p>
       <div className="requires-js mt-4 flex flex-wrap items-center gap-2 border-b border-clinical-line pb-3">
         <div className="flex rounded-md bg-slate-100 p-1" role="group" aria-label="Ansicht">
@@ -91,7 +112,7 @@ export default function PodcastPage({ onSelectCategory, onSelectSymptom, onSelec
             <strong>TANTE PIAV:</strong> im Podcast durchgegangen. <strong>Fall:</strong> von mir nachträglich zugeordnet.
             Lernnotizen aus automatischen Transkripten, ohne fachliche Freigabe. Zeitmarken sind Näherungen.
           </p>
-          {results.map(episode => (
+          {results.slice().reverse().map(episode => (
             <EpisodeRow key={episode.number} episode={episode} onOpen={openEpisode} onSelectCategory={onSelectCategory}
               onSelectSymptom={onSelectSymptom} onSelectCause={onSelectCause} />
           ))}
@@ -106,8 +127,8 @@ function EpisodeRow({ episode, onSelectCategory, onSelectSymptom, onSelectCause,
 }) {
   const { followUp } = episode;
   const note = contextNotes[episode.number];
-  const groupCount = Object.keys(episode.axes).length;
-  const hasList = groupCount > 0;
+  const groupCount = Object.keys(episode.axes).filter(id => id !== "zusatz").length;
+  const hasList = groupCount > 0 || Boolean(episode.axes.zusatz);
   const symptoms = episode.symptoms.flatMap(id => podcastSymptoms.get(id) ?? []);
   const name = episode.number ? `Folge ${episode.number}` : "Trailer";
   return (
@@ -128,7 +149,8 @@ function EpisodeRow({ episode, onSelectCategory, onSelectSymptom, onSelectCause,
                 {symptoms.slice(0, 2).map(entry => entry.title).join(", ")}
                 {symptoms.length > 2 && ` + ${symptoms.length - 2} weitere`}
               </span>}
-              {hasList && <span className="font-semibold">{groupCount} {groupCount === 1 ? "Ursachengruppe" : "Ursachengruppen"}</span>}
+              {hasList && <span className="font-semibold">{groupCount} {groupCount === 1 ? "Ursachengruppe" : "Ursachengruppen"}
+                {episode.axes.zusatz && " + Zusatzperspektive"}</span>}
             </span>
           )}
         </span>
@@ -144,7 +166,7 @@ function EpisodeRow({ episode, onSelectCategory, onSelectSymptom, onSelectCause,
             <h2 className="mb-1 mt-3 font-bold">{episode.format === "TANTE PIAV"
               ? "Im Gespräch erwogene Möglichkeiten" : "Redaktionelle Zuordnung zum Schema"}</h2>
             <dl className="divide-y divide-clinical-line rounded-md bg-clinical-surface px-3">
-              {categories.map(category => {
+              {causeGroups.map(category => {
                 const text = episode.axes[category.id];
                 return text ? (
                   <div key={category.id} className="grid items-baseline gap-x-3 py-1 sm:grid-cols-[16rem_minmax(0,1fr)]">
@@ -239,14 +261,15 @@ function Synthesis({ results, onOpen }: { results: Episode[]; onOpen: (n: number
           Eigene Synthese der Fallfolgen. Die Zahlen stehen für Folgen, nicht für Erkrankungshäufigkeiten.
           Eine leere Kategorie schließt nichts aus.
         </p>
-        {categories.map(category => {
+        {causeGroups.map(category => {
           const sources = results.filter(episode => episode.axes[category.id]);
+          if (category.id === "zusatz" && !sources.length) return null;
           return (
             <details key={category.id} className="border-b border-clinical-line">
               <summary className="podcast-summary flex items-center gap-2 py-2">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-clinical-ink font-bold text-white">{category.acronym}</span>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-clinical-ink font-bold text-white">{category.acronym ?? "+"}</span>
                 <span className="flex-1"><strong>{category.title}</strong>
-                  <span className="block text-sm text-clinical-muted">{prompts[category.id]}</span>
+                  <span className="block text-sm text-clinical-muted">{category.id === "zusatz" ? category.description : prompts[category.id]}</span>
                 </span>
                 <span className="text-sm font-bold text-clinical-accent">{sources.length}</span>
                 <ChevronRight size={17} aria-hidden />

@@ -3,7 +3,7 @@ import { podcastCauses } from "./podcastCauses";
 import { podcastFindings } from "./podcastSymptoms";
 import { causeEpisodes, symptomEpisodes } from "./podcastLinks";
 import { describe, expect, it } from "vitest";
-import { categories } from "./categories";
+import { categories, causeGroups } from "./categories";
 import { episodes, notes, contextNotes, reasoningSteps } from "./podcast";
 import { comparisons } from "./podcastComparisons";
 import { findEpisodes, podcastSymptoms } from "../utils/podcastSearch";
@@ -40,11 +40,12 @@ describe("Denkfabrik Medizin", () => {
   });
 
   it("trennt Fallhypothesen, Fachhinweise und Methoden und verlinkt nur bekannte Ziele", () => {
-    const ids = categories.map(category => category.id);
+    const ids = causeGroups.map(category => category.id);
     for (const e of episodes) {
       expect(Object.keys(e.axes).length > 0).toBe(["Fall", "TANTE PIAV"].includes(e.format));
       for (const key of Object.keys(e.axes)) expect(ids).toContain(key);
       for (const id of e.symptoms) expect(podcastSymptoms.has(id), id).toBe(true);
+      if (e.primarySymptom) expect(e.symptoms[0]).toBe(e.primarySymptom);
       if (e.number > 0 && !Object.keys(e.axes).length) {
         expect(reasoningSteps.some(step => step.refs.includes(e.number)), e.title).toBe(true);
       }
@@ -93,6 +94,23 @@ describe("Denkfabrik Medizin", () => {
     expect(findEpisodes("Pseudogicht").map(e => e.number)).toContain(20);
     expect(findEpisodes("Knotenrose").map(e => e.number)).toContain(4);
     expect(findEpisodes("Pankreopriver Diabetes").map(e => e.number)).toContain(51);
+  });
+
+  it("trennt in Folge 53 Neurologie und Neoplasien und verknüpft den Synkopenfall", () => {
+    const [episode] = findEpisodes("Folge 53", "TANTE PIAV");
+    expect(episode.symptoms[0]).toBe("synkope-kollaps");
+    for (const { id } of categories) expect(episode.axes[id]).toBeTruthy();
+    expect(episode.axes.neoplastisch).toContain("Vorhofmyxom");
+    expect(episode.axes.zusatz).toContain("Neurologie");
+    expect(episode.causeIds).toEqual(expect.arrayContaining([
+      "orthostatische-hypotonie", "tachyarrhythmie-bradyarrhythmie", "epileptischer-anfall",
+      "borreliose", "vorhofmyxom", "long-qt-syndrom", "brugada-syndrom"
+    ]));
+    expect(podcastSymptoms.get("synkope-kollaps")?.rareButImportantCauseIds).toContain("vorhofmyxom");
+    expect(notes[51].followUp?.number).toBe(episode.number);
+    for (const term of ["#53", "Ohnmacht", "kurz bewusstlos", "Orthostase", "Neurologie", "Vorhofmyxom", "Lyme-Karditis"]) {
+      expect(findEpisodes(term), term).toContain(episode);
+    }
   });
 
   it("vergleicht mindestens zwei verschiedene Fallfolgen pro Thema und macht sie auffindbar", () => {
